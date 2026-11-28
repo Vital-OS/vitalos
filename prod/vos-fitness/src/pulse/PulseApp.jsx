@@ -145,7 +145,7 @@ export default function PulseApp() {
   }
 
   return (
-    <div className="pulse-root">
+    <div className={`pulse-root${page ? ' pulse-root--page' : ''}`}>
       <PageBoundary key={`${user.uid}:${page}`} onBack={() => go('')}>
         {page === 'menu' && <MenuPage onOpen={go} onBack={() => go('')} />}
         {page && page !== 'menu' && (

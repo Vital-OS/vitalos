@@ -107,8 +107,8 @@ export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, se
           {id === 'logbuch' && <Session key="logbuch" subTab="logbuch" recentDays={recentDays} onOpenSession={onOpenSession} onInspectExercise={inspectExercise} onSubNav={onSubNav} />}
           {id === 'learn' && <Learn onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} />}
           {id === 'settings' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <Settings />
+            <div className="pulse-settings">
+              <Settings hideAppearance />
               {signOut && (
                 <button
                   onClick={signOut}

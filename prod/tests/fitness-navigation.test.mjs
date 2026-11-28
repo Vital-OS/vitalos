@@ -46,3 +46,10 @@ test('product Fitness redirects the migrated Skills and 6Pack config paths', () 
   assert.ok(src.includes('6pack-app/firebaseConfig.js'))
   assert.ok(src.includes('6pack-app/skills/firebase.config.js'))
 })
+
+test('product Fitness consumes the shared Pulse UI and mobile layout fixes', () => {
+  assert.match(read('vos-fitness/src/pulse/pulse.css'), /vos-fitness\/src\/pulse\/pulse.css/)
+  assert.match(read('vos-fitness/src/pulse/PulseLog.jsx'), /vos-fitness\/src\/pulse\/PulseLog.jsx/)
+  assert.match(read('vos-fitness/src/pulse/PulseApp.jsx'), /pulse-root--page/)
+  assert.match(read('vos-fitness/src/pulse/Pages.jsx'), /className="pulse-settings"/)
+})
