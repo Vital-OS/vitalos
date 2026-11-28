@@ -25,7 +25,7 @@
 
 
     <application
-        android:name="Application"
+        android:name="at.vitalos.fitness.Application"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/appName"
@@ -68,7 +68,7 @@
             </activity>
 
 
-        <activity android:name="LauncherActivity"
+        <activity android:name="at.vitalos.fitness.LauncherActivity"
             android:alwaysRetainTaskState="true"
             android:label="@string/launcherName"
             android:exported="true">
@@ -136,15 +136,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https"
-                    android:host="@string/hostName"
 
-                />
-            </intent-filter>
 
 
 
@@ -167,7 +159,7 @@
         </provider>
 
         <service
-            android:name=".DelegationService"
+            android:name="at.vitalos.fitness.DelegationService"
             android:enabled="@bool/enableNotification"
             android:exported="@bool/enableNotification">
 

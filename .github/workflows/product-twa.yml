@@ -1,4 +1,4 @@
-name: Build Fitness VOS TWA draft
+name: Build product TWA drafts
 
 on:
   workflow_dispatch:
@@ -21,12 +21,14 @@ jobs:
       - uses: android-actions/setup-android@v3
       - name: Install Android platform
         run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Validate TWA product registry
+        run: node --test ../../tests/fitness-twa-config.test.mjs
       - name: Build unsigned artifacts
-        run: ./gradlew --no-daemon assembleDebug bundleRelease
+        run: ./gradlew --no-daemon --max-workers=1 assembleDebug bundleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: fitness-vos-twa-draft
+          name: vitalos-twa-drafts
           path: |
-            prod/platforms/fitness-twa/app/build/outputs/apk/debug/*.apk
-            prod/platforms/fitness-twa/app/build/outputs/bundle/release/*.aab
+            prod/platforms/fitness-twa/app/build/outputs/apk/*/debug/*.apk
+            prod/platforms/fitness-twa/app/build/outputs/bundle/*Release/*.aab
           if-no-files-found: error

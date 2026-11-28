@@ -1,0 +1,14 @@
+{
+  "name": "6Pack VOS",
+  "short_name": "6Pack",
+  "start_url": "/#sixpack",
+  "scope": "/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "https://vitalos-prod.web.app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -285,8 +285,10 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - [x] vos-fitness: Session-Links und Menü für Skills/6Pack ergänzen, mit Workout-Logging und Rückweg.
 - [x] Fitness-Quellfix für Chronik-Verwaltung geprüft: Bearbeiten, Datum ändern, Löschen mit vollständigem Dokument; Shell Local/Firebase gebaut und Klickpfade abgenommen.
 - [ ] Veröffentlichung/Integration der lokalen Fitness-Commits separat; fitness-app-Pin bleibt unverändert.
-- [ ] Prod/TWA/APK nachgelagert prüfen (Owner: derzeit geringere Priorität). Keine Veröffentlichung aus diesem Arbeitsauftrag.
+- [x] Prod/TWA/APK nach späterem Owner-Auftrag geprüft: Produkt-Hosting veröffentlicht, fünf TWA-Entwürfe gebaut; offene Release-Schritte in prod/NEXT.md.
 
 - [x] Produkt-Shell und Produkt-Fitness: Navigation/Logbuch-Fixes und Firebase-Konfigurationspfade nachgezogen; Builds und Isolation geprüft.
 - [x] Produkt-Shell und Produkt-Fitness veröffentlicht; Fitness-TWA-Debug-APK und unsigniertes AAB gebaut.
 - [ ] Fitness-TWA: Release-Signing und Digital Asset Links einrichten; Android-Geräteabnahme durchführen.
+
+- [x] TWA-Familie VitalOS/Fitness/6Pack/Fuel/Skills: fünf getrennte Debug-APKs und unsignierte AABs gebaut; Paketkennungen, URLs, Herkunft, Provider und Signaturen geprüft. Folgearbeit: prod/NEXT.md.

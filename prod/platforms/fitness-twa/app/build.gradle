@@ -15,6 +15,7 @@
  */
 
 import groovy.xml.MarkupBuilder
+import groovy.json.JsonSlurper
 
 plugins {
     id 'com.android.application'
@@ -49,6 +50,9 @@ def twaManifest = [
     enableSiteSettingsShortcut: 'true',
     orientation: 'portrait-primary',
 ]
+
+// One native wrapper, separate installable product entry points.
+def twaApps = new JsonSlurper().parse(file("../apps.json"))
 
 android {
     compileSdkVersion 36
@@ -149,6 +153,22 @@ android {
         resValue "string", "orientation", twaManifest.orientation
 
 
+    }
+    flavorDimensions "product"
+    productFlavors {
+        twaApps.each { id, entry ->
+            create(id) {
+                dimension "product"
+                applicationId entry.packageId
+                resValue "string", "appName", entry.name
+                resValue "string", "launcherName", entry.launcherName
+                resValue "string", "launchUrl", "https://${entry.host}${entry.startUrl}"
+                resValue "string", "hostName", entry.host
+                resValue "string", "providerAuthority", "${entry.packageId}.fileprovider"
+                resValue "string", "webManifestUrl", "https://${entry.host}/manifest.json"
+                resValue "string", "fullScopeUrl", "https://${entry.host}/"
+            }
+        }
     }
     buildTypes {
         release {

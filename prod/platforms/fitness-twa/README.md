@@ -13,3 +13,33 @@ The Android browser helper requires Android 7 (API 24) or newer. Local `assemble
 `JAVA_HOME=/usr/lib/jvm/java-17-openjdk ANDROID_HOME=/home/alpha/Android/Sdk ANDROID_USER_HOME=/home/alpha/.android ./gradlew --no-daemon --max-workers=1 assembleDebug bundleRelease` passed. Debug APK signature verified with `apksigner`; package `at.vitalos.fitness`, target API36. Release AAB is unsigned. Outputs: `app/build/outputs/apk/debug/app-debug.apk` and `app/build/outputs/bundle/release/app-release.aab`.
 
 Product Fitness Hosting now includes the navigation and Logbuch maintenance fixes (shared source `e84ee6a`); the wrapper requires no native change for these fixes. Live Digital Asset Links are still empty, so verified TWA trust, release signing, device acceptance and Store upload remain open.
+
+## Product TWA family (2026-11-28)
+
+This historical directory now contains one shared Android project with five Gradle
+product flavors. `apps.json` is the registry for package ID, title, host and entry.
+Package IDs remain provisional until Store registration. VitalOS TWA uses
+`at.vitalos.twa` separately from the existing Capacitor app `com.vitalos.app`.
+
+| Flavor | Package | Product launch URL |
+| --- | --- | --- |
+| fitness | at.vitalos.fitness | https://vitalos-fitness-prod.web.app/ |
+| vitalos | at.vitalos.twa | https://vitalos-prod.web.app/ |
+| sixpack | at.vitalos.sixpack | https://vitalos-prod.web.app/#sixpack |
+| fuel | at.vitalos.fuel | https://vitalos-prod.web.app/#fuel |
+| skills | at.vitalos.skills | https://vitalos-prod.web.app/#skills |
+
+6Pack, Fuel and Skills are independent launcher/install entries into their product
+Shell areas. Their web runtime, account and web manifest remain those of the
+product Shell. Their Android icons use the existing app icons. Only VitalOS and
+Fitness advertise external Android App Links, one per host; section launchers
+would otherwise compete for the same host since URL fragments cannot distinguish
+Android intent filters.
+
+Build all APKs serially: `./gradlew --no-daemon --max-workers=1 assembleDebug`.
+Single example: `./gradlew --no-daemon --max-workers=1 assembleSkillsDebug`.
+Outputs: `app/build/outputs/apk/<flavor>/debug/app-<flavor>-debug.apk`.
+Unsigned bundles: `bundleRelease`, under `outputs/bundle/<flavor>Release/`.
+The manual `product-twa.yml` workflow builds and retains the whole family.
+Release signing, publishing each package's correct SHA-256 certificate in Digital
+Asset Links, and authenticated Android acceptance are still required for release.

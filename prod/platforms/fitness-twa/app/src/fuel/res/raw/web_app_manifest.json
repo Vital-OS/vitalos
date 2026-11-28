@@ -1,0 +1,14 @@
+{
+  "name": "Fuel VOS",
+  "short_name": "Fuel",
+  "start_url": "/#fuel",
+  "scope": "/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "https://vitalos-prod.web.app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
