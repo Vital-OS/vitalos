@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T17:52:41+00:00",
+  "generated_at": "2026-11-28T20:47:06+00:00",
   "repo": "nimmsel23/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-28T17:52:22Z",
+   "pushed_at": "2026-11-28T20:46:47Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "dc3514e 2026-11-28T18:51:10+01:00"
+   "master_head": "e0893b3 2026-11-28T21:46:41+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "dc3514eba935a619fd43b38707cf18a5485481ab"
+   "sha": "e0893b34f9231bab6913eaefcf4e16a63976cbc9"
   },
   "commits": [
+   {
+    "sha": "e0893b3",
+    "date": "2026-11-28T21:46:41+01:00",
+    "author": "Alpha",
+    "subject": "chore(submodules): bump fitness,journal after release"
+   },
    {
     "sha": "dc3514e",
     "date": "2026-11-28T18:51:10+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-11-28T07:56:30+01:00",
     "author": "Alpha",
     "subject": "chore: keep session results local"
-   },
-   {
-    "sha": "198a0e7",
-    "date": "2026-11-27T14:31:37+01:00",
-    "author": "Alpha",
-    "subject": "feat(fitness): integrate week 4 and edge-swipe return in Core Skills"
    }
   ],
   "activity": [
    {
     "day": "2026-11-08",
-    "n": 11
+    "n": 10
    },
    {
     "day": "2026-11-09",
@@ -229,18 +229,78 @@
    },
    {
     "day": "2026-11-28",
-    "n": 19
+    "n": 20
    }
   ],
   "workflows": [
    {
+    "name": "Deploy VOS Fitness PWA",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T20:46:50Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46188170579",
+    "sha": "e0893b3"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T20:46:50Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46188170526",
+    "sha": "e0893b3"
+   },
+   {
     "name": "Product shared-source preparation",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T17:52:24Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46172785798",
+    "created_at": "2026-11-28T20:46:50Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46188170518",
+    "sha": "e0893b3"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T20:46:50Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46188170482",
+    "sha": "e0893b3"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T18:28:54Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46176086829",
+    "sha": "dc3514e"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T17:53:41Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46172896155",
+    "sha": "dc3514e"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T17:53:41Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46172896079",
     "sha": "dc3514e"
    },
    {
@@ -254,26 +314,6 @@
     "sha": "ad3c6ea"
    },
    {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T17:33:59Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171158291",
-    "sha": "ad3c6ea"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T17:33:44Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171137147",
-    "sha": "ad3c6ea"
-   },
-   {
     "name": "Deploy Product Hosting",
     "branch": "master",
     "event": "workflow_dispatch",
@@ -282,36 +322,6 @@
     "created_at": "2026-11-28T17:33:05Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171078677",
     "sha": "ad3c6ea"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T17:32:28Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171022938",
-    "sha": "ad3c6ea"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T17:32:28Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171022857",
-    "sha": "ad3c6ea"
-   },
-   {
-    "name": "Deploy VOS Fitness PWA",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T14:46:14Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46156357538",
-    "sha": "6c812ea"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -332,16 +342,6 @@
     "created_at": "2026-11-28T14:09:36Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46153210798",
     "sha": "a0a221a"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:17:19Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46134457716",
-    "sha": "2e4372e"
    }
   ],
   "issues": [
