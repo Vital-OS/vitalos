@@ -5,10 +5,12 @@ Es gelten `../../AGENTS.md` und `../AGENTS.md`. Fitness-, Plan-, 6Pack- und
 weitere App-Quellen kommen aus den gemeinsamen Submodulen im Meta-Repo-Root;
 keine zusätzlichen App-Kopien hier anlegen.
 
-Der Wrapper besitzt Pulse-Oberfläche und Produktanbindung. `src/pulse/PulseLog.jsx`
-ist der wiederverwendete Kern; `PulseApp.jsx` stellt Login, Seiten und Navigation.
-Die Produkt-Shell kann denselben Pulse-Kern einbetten. Fachliche App-Änderungen
-gehören ins zuständige Dev-Repo. Keine unabhängige zweite Fitness-Implementierung.
+Der vollständige Frontend-Einstieg kommt aus `../../vos-fitness/src/main.jsx`.
+`src/main.jsx` ist nur der Import dieses Einstiegs; hier keine UI-Komponenten,
+Styles oder Pulse-Kopien anlegen. Die gemeinsame Oberfläche und ihr Verhalten
+werden ausschließlich in `../../vos-fitness/src/` gepflegt. Produkt-Firebase,
+Buildkonfiguration und Hosting-/TWA-Ausgabe bleiben hier getrennt konfiguriert.
+Fachliche App-Änderungen gehören weiterhin ins zuständige Dev-Repo.
 
 Den Produkt-Build vom Meta-Root mit `pnpm --filter @vitalos/product run
 build:fitness:product` ausführen. Die TWA-Webvorbereitung heißt im Root

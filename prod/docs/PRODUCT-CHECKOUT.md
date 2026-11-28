@@ -167,10 +167,11 @@ The Fitness TWA loads `vitalos-fitness-prod.web.app`, so these UI fixes arrive t
 Hosting. Rebuilding its unchanged native wrapper does not establish signing trust:
 Digital Asset Links, release signing and device acceptance remain separate steps.
 
-### Fitness Pulse shared UI (2026-11-28)
+### Complete shared Fitness frontend (2026-11-28)
 
-Product Fitness now imports Pulse CSS, PulseLog and PulseFeed directly from the
-root vos-fitness wrapper, preserving the product database aliases and account
-container. Mobile page styling and Settings use the same classes. Do not copy
-these shared UI files into prod again; maintain the common source. Product login
-and Firebase configuration remain product-specific.
+`prod/vos-fitness/src/main.jsx` imports `vos-fitness/src/main.jsx` from the meta
+root. The complete UI, providers, authentication screen, pages, Pulse components
+and styles have a single source. Product configuration remains in the product
+Vite/build wrappers, which redirect every Firebase configuration import to
+vitalos-prod and enforce bundle isolation. Product Shell `@pulse` also uses the
+shared source. No UI-copy or build-output copying is part of this path.

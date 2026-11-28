@@ -61,7 +61,7 @@ export function MenuPage({ onOpen, onBack }) {
 // auf die Pulse-Seiten abbilden, einschließlich eingebetteter Skills/6Pack.
 const SUBNAV_TARGET = { today: 'training', session: 'training', plan: 'plan', history: 'logbuch', logbuch: 'logbuch', timer: 'sixpack', skills: 'skills' }
 
-export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, onDateChange, onOpenSession }) {
+export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, sessionDraft, onDateChange, onOpenSession }) {
   const [reviewTab, setReviewTab] = useState(null) // null = Bericht
   const { muscleLanguage, recentDays } = useSettings()
   const { gender, user } = useUser()
@@ -97,7 +97,7 @@ export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, on
       <PageBoundary key={id} onBack={onBack}>
         <Suspense fallback={<div className="pulse-empty">…</div>}>
           {id === 'training' && (
-            <Session key="today" subTab="today" initialDate={sessionDate || undefined} onDateChange={onDateChange}
+            <Session key="today" subTab="today" initialDate={sessionDate || undefined} initialDraft={sessionDraft} onDateChange={onDateChange}
               recentDays={recentDays} onInspectExercise={inspectExercise} onOpenSession={onOpenSession} onSubNav={onSubNav} />
           )}
           {id === 'plan' && <Session key="plan" subTab="plan" recentDays={recentDays} onInspectExercise={inspectExercise} onSubNav={onSubNav} />}

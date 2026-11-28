@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import vm from 'node:vm'
 
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
@@ -33,23 +33,20 @@ test('fitness child routing shares review state and embeds core skills', () => {
   assert.match(src, /subTab={route.reviewSubTab} onSubNav={setTab}/)
 })
 
-test('product Fitness uses the product CoreSkills adapter without the standalone Firebase bootstrap', () => {
-  const src = read('vos-fitness/src/pulse/Pages.jsx')
-  assert.match(src, /src\/shell\/CoreSkillsApp.jsx/)
-  assert.doesNotMatch(src, /@vos-skills\/CoreSkills.jsx/)
-  assert.match(src, /initialDraft={sessionDraft}/)
-  assert.match(src, /id === 'logbuch'.*subTab="logbuch"/)
-})
-
 test('product Fitness redirects the migrated Skills and 6Pack config paths', () => {
   const src = read('vos-fitness/vite.config.cjs')
   assert.ok(src.includes('6pack-app/firebaseConfig.js'))
   assert.ok(src.includes('6pack-app/skills/firebase.config.js'))
 })
 
-test('product Fitness consumes the shared Pulse UI and mobile layout fixes', () => {
-  assert.match(read('vos-fitness/src/pulse/pulse.css'), /vos-fitness\/src\/pulse\/pulse.css/)
-  assert.match(read('vos-fitness/src/pulse/PulseLog.jsx'), /vos-fitness\/src\/pulse\/PulseLog.jsx/)
-  assert.match(read('vos-fitness/src/pulse/PulseApp.jsx'), /pulse-root--page/)
-  assert.match(read('vos-fitness/src/pulse/Pages.jsx'), /className="pulse-settings"/)
+test('product Fitness imports the complete shared entry instead of its own UI', () => {
+  assert.deepEqual(readdirSync(new URL('../vos-fitness/src/', import.meta.url)), ['main.jsx'])
+  assert.equal(read('vos-fitness/src/main.jsx').trim(), "import '../../../vos-fitness/src/main.jsx'")
+  const shared = p => readFileSync(new URL(`../../vos-fitness/src/${p}`, import.meta.url), 'utf8')
+  const app = shared('pulse/PulseApp.jsx')
+  assert.match(app, /pulse-root--page/)
+  assert.match(app, /currentUid.current === user.uid/)
+  assert.match(app, /sessionDraft={sessionSelection.uid === user.uid/)
+  assert.match(shared('pulse/Pages.jsx'), /initialDraft={sessionDraft}/)
+  assert.match(shared('pulse/AuthScreen.jsx'), /sendPasswordResetEmail/)
 })
