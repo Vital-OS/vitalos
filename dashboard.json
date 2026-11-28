@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T14:40:09+00:00",
+  "generated_at": "2026-11-28T14:41:32+00:00",
   "repo": "nimmsel23/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-28T14:39:49Z",
+   "pushed_at": "2026-11-28T14:41:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "81f3b1f 2026-11-28T15:39:33+01:00"
+   "master_head": "81ee788 2026-11-28T15:41:02+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "81f3b1fa60345f2e40e81f5f952a1d61ea9b2b49"
+   "sha": "81ee788709c872688d1dc087791734572fbeef09"
   },
   "commits": [
+   {
+    "sha": "81ee788",
+    "date": "2026-11-28T15:41:02+01:00",
+    "author": "Alpha",
+    "subject": "docs(product): document shared Fitness Pulse UI ownership"
+   },
    {
     "sha": "81f3b1f",
     "date": "2026-11-28T15:39:33+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-26T13:00:06+01:00",
     "author": "Alpha",
     "subject": "chore(submodules): bump journal after release"
-   },
-   {
-    "sha": "7defec1",
-    "date": "2026-11-26T12:43:02+01:00",
-    "author": "Alpha",
-    "subject": "fix(submodules): nur journal-app bumpen, andere Pins wieder auf origin/master"
    }
   ],
   "activity": [
@@ -229,59 +229,19 @@
    },
    {
     "day": "2026-11-28",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
    {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-28T14:39:57Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155819600",
-    "sha": "81f3b1f"
-   },
-   {
     "name": "Auto Shell Pins",
     "branch": "master",
     "event": "workflow_run",
-    "status": "in_progress",
+    "status": "pending",
     "conclusion": null,
-    "created_at": "2026-11-28T14:39:57Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155819594",
-    "sha": "81f3b1f"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-28T14:39:51Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811865",
-    "sha": "81f3b1f"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-28T14:39:51Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811832",
-    "sha": "81f3b1f"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-28T14:39:51Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811817",
-    "sha": "81f3b1f"
+    "created_at": "2026-11-28T14:41:24Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155945943",
+    "sha": "81ee788"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -289,9 +249,49 @@
     "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T14:39:49Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155808826",
-    "sha": "df5e91f"
+    "created_at": "2026-11-28T14:41:24Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155945942",
+    "sha": "81ee788"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T14:41:23Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155943583",
+    "sha": "81ee788"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T14:41:17Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155936440",
+    "sha": "81ee788"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T14:39:51Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811865",
+    "sha": "81f3b1f"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T14:39:51Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811817",
+    "sha": "81f3b1f"
    },
    {
     "name": "Deploy Product Hosting",
