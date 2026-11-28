@@ -260,3 +260,11 @@ vor Produktveröffentlichung angepasst/abgenommen sein. Diese Codekorrektur
 ist kein Hosting-/Functions-Deploy und kein Store-Publish.
 VOICE/BYOK ist ein eigener Funktionsumfang; der private `#voice/settings`-Tab
 wird hierdurch nicht als fertige Store-Funktion angeboten.
+
+### Google OAuth callback (2026-11-28)
+
+Product builds preserve `authDomain: vitalos-prod.firebaseapp.com`; the OAuth
+callback is `https://vitalos-prod.firebaseapp.com/__/auth/handler`. Do not replace
+this with the current Hosting host: web.app hosting does not register new OAuth
+redirect URIs. `product-auth-domain.mjs` validates the product and auth domain for
+both the Store shell and product Fitness builds.
