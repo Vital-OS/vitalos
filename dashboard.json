@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T14:04:20+00:00",
+  "generated_at": "2026-11-28T14:06:50+00:00",
   "repo": "nimmsel23/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-28T14:03:40Z",
+   "pushed_at": "2026-11-28T14:06:33Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e84ee6a 2026-11-28T15:03:33+01:00"
+   "master_head": "a0a221a 2026-11-28T15:06:28+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e84ee6a8ed3ca8cdeb54baf8cf10f9c041b0ed8b"
+   "sha": "a0a221a9ea9839d0235cdd88c31e35163cd04e38"
   },
   "commits": [
+   {
+    "sha": "a0a221a",
+    "date": "2026-11-28T15:06:28+01:00",
+    "author": "Alpha",
+    "subject": "docs(product): record hosting release and TWA build acceptance"
+   },
    {
     "sha": "e84ee6a",
     "date": "2026-11-28T15:03:33+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-25T07:59:12Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(ci): Shell-Pins auf *-dev master zurücksetzen (#73)"
-   },
-   {
-    "sha": "ce2bd83",
-    "date": "2026-11-24T23:41:33+01:00",
-    "author": "Alpha",
-    "subject": "submodules"
    }
   ],
   "activity": [
@@ -229,16 +229,56 @@
    },
    {
     "day": "2026-11-28",
-    "n": 9
+    "n": 10
    }
   ],
   "workflows": [
    {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T14:06:35Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152951121",
+    "sha": "a0a221a"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T14:05:17Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152840426",
+    "sha": "e84ee6a"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T14:05:17Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152840380",
+    "sha": "e84ee6a"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T14:05:04Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152819578",
+    "sha": "e84ee6a"
+   },
+   {
     "name": "Deploy Product Hosting",
     "branch": "master",
     "event": "workflow_dispatch",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-28T14:03:43Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152706243",
     "sha": "e84ee6a"
@@ -254,54 +294,14 @@
     "sha": "e84ee6a"
    },
    {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-28T14:03:42Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152704978",
-    "sha": "e84ee6a"
-   },
-   {
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-28T14:03:42Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152704901",
     "sha": "e84ee6a"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T13:32:56Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46150157998",
-    "sha": "015e485"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T13:32:23Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46150111923",
-    "sha": "015e485"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T13:32:21Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46150109128",
-    "sha": "015e485"
    },
    {
     "name": "Deploy VOS Fitness PWA",
