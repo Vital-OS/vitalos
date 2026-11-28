@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import Journal from '@view/journal'
 import JournalV2 from '@view/journal-v2'
 import * as habitsDb from '@habits-db'
-import { PRODUCT_EDITION } from './productEdition.js'
+import { PRODUCT_EDITION, usesClaritySwitch } from './productEdition.js'
 
 // Die Shell hat keinen globalen QueryClientProvider (Fuel/Door haben eigene) —
 // Journal v1 und v2 (journal-app) nutzen useQuery/useMutation, daher eigener Client.
@@ -29,6 +29,8 @@ export default function JournalApp({ user, onOpenSession, onNavigateShell, runti
             </button>
           </div>
           <JournalV2
+            key={edition}
+            claritySwitch={usesClaritySwitch(edition)} startSmart={usesClaritySwitch(edition)}
             allowSmartLogging
             user={user}
             date={runtimeDate}

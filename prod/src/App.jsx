@@ -186,6 +186,12 @@ export default function App() {
   ))
   const [sessionDraft,  setSessionDraft]  = useState(null)
 
+  function switchEdition(next) {
+    setEdition(next)
+    setTab(getEditionEntryTab(next))
+    setHomeGate(null)
+  }
+
   function openSession(date, draft = null) {
     setSessionDate(date || null)
     setSessionDraft(draft || null)
@@ -623,7 +629,7 @@ export default function App() {
             </div>
             <h1 className="text-[28px] font-bold tracking-tight">{PRODUCT_EDITION.id === 'store' ? `VitalOS · ${getProductEdition(edition).shortName}` : PRODUCT_EDITION.name}</h1>
             <p className="mt-1 text-[15px] text-fit-dim">{authRegistering ? 'Neuen Account erstellen' : (PRODUCT_EDITION.id === 'store' ? getProductEdition(edition).tagline : PRODUCT_EDITION.tagline)}</p>
-            {PRODUCT_EDITION.id === 'store' && <div className="mt-4 flex justify-center"><EditionModeSwitch edition={edition} onChange={setEdition} /></div>}
+            {PRODUCT_EDITION.id === 'store' && <div className="mt-4 flex justify-center"><EditionModeSwitch edition={edition} onChange={switchEdition} /></div>}
           </div>
           <form onSubmit={handleAuthSubmit} className="space-y-3">
             <input type="email" autoComplete="email" placeholder="E-Mail" value={authEmail} onChange={e => setAuthEmail(e.target.value)} required className="vos-surface h-12 w-full rounded-[14px] px-4 text-[16px] text-fit-ink outline-none transition focus:border-fit-accent" />
@@ -746,7 +752,7 @@ export default function App() {
         <div className={`flex-1 min-w-0 transition-all duration-500 ease-in-out ${showSidebar ? (sidebarPinned ? 'lg:ml-[304px]' : 'lg:ml-[108px]') : ''}`}>
         {user?.uid && profileReadyUid === user.uid && <HealthOnboarding key={user.uid} user={user} />}
         {showObserveNavigation && <ObserveNavigation tab={tab} edition={edition} navigate={navigate} />}
-        {PRODUCT_EDITION.id === 'store' && showShellHeader && <div className="mx-4 mt-2 flex justify-end"><EditionModeSwitch edition={edition} onChange={setEdition} /></div>}
+        {PRODUCT_EDITION.id === 'store' && showShellHeader && <div className="mx-4 mt-2 flex justify-end"><EditionModeSwitch edition={edition} onChange={switchEdition} /></div>}
         {isDesktopViewport ? (
           <>
           {showShellHeader ? shellHeader : null}

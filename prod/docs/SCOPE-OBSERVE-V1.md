@@ -1,3 +1,5 @@
+> 2026-11-28: Observe journaling now follows the Owner-approved Clarity Switch direction. See [CLARITY-SWITCH.md](CLARITY-SWITCH.md); older four-field positioning below is historical for this area.
+
 # Observe v1 Release-Scope — Free (Observe) / Premium (Operate)
 
 Status: ENTSCHIEDEN (Daniel, 2026-11-06). Finalisierte Fassung der CEO-Vorlage
