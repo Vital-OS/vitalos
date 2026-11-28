@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T07:47:15+00:00",
+  "generated_at": "2026-11-28T13:31:09+00:00",
   "repo": "nimmsel23/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-28T07:46:51Z",
+   "pushed_at": "2026-11-28T13:30:51Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/vitalos/"
@@ -18,13 +18,31 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "2e4372e 2026-11-28T08:44:44+01:00"
+   "master_head": "015e485 2026-11-28T14:30:44+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "2e4372e94efa5c0570f0d2f2832722b9c837bc96"
+   "sha": "015e485855f7c703ba6e2dba3c95328318a3fc22"
   },
   "commits": [
+   {
+    "sha": "015e485",
+    "date": "2026-11-28T14:30:44+01:00",
+    "author": "Alpha",
+    "subject": "chore(submodules): bump fitness after release"
+   },
+   {
+    "sha": "5ff67d2",
+    "date": "2026-11-28T14:29:16+01:00",
+    "author": "Alpha",
+    "subject": "fix: reconnect nested fitness navigation and shared core skills"
+   },
+   {
+    "sha": "ee668b8",
+    "date": "2026-11-28T11:42:09+01:00",
+    "author": "Alpha",
+    "subject": "docs: auto-update NEXT.md (pre-compact)"
+   },
    {
     "sha": "2e4372e",
     "date": "2026-11-28T08:44:44+01:00",
@@ -126,30 +144,12 @@
     "date": "2026-11-24T23:41:00+01:00",
     "author": "Alpha",
     "subject": "Simplify Core Skills shell navigation and remove forced menu height"
-   },
-   {
-    "sha": "b48d450",
-    "date": "2026-11-24T20:21:30Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(deps): refresh prod/functions lockfile for 2026-W48 (#70)"
-   },
-   {
-    "sha": "b3a522c",
-    "date": "2026-11-24T09:43:43Z",
-    "author": "github-actions[bot]",
-    "subject": "docs(pages): Entwicklungsdashboard nach docs/prod/ (fecfa13)"
-   },
-   {
-    "sha": "fecfa13",
-    "date": "2026-11-24T09:43:16Z",
-    "author": "Cursor Agent",
-    "subject": "chore: remove obsolete prod/coordination (Daniel 24.11.2026)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-08",
-    "n": 36
+    "n": 20
    },
    {
     "day": "2026-11-09",
@@ -229,29 +229,39 @@
    },
    {
     "day": "2026-11-28",
-    "n": 4
+    "n": 7
    }
   ],
   "workflows": [
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T13:30:53Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981581",
+    "sha": "015e485"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-11-28T13:30:53Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981529",
+    "sha": "015e485"
+   },
    {
     "name": "Deploy VOS Fitness PWA",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T07:46:53Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46122768524",
-    "sha": "2e4372e"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T07:46:53Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46122768522",
-    "sha": "2e4372e"
+    "created_at": "2026-11-28T13:30:53Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981503",
+    "sha": "015e485"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -259,8 +269,38 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T07:46:53Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46122768498",
+    "created_at": "2026-11-28T13:30:53Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981466",
+    "sha": "015e485"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T10:17:19Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46134457716",
+    "sha": "2e4372e"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T07:48:48Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46122909258",
+    "sha": "2e4372e"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T07:48:42Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46122901711",
     "sha": "2e4372e"
    },
    {
@@ -274,26 +314,6 @@
     "sha": "198a0e7"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T01:55:59Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46095552437",
-    "sha": "198a0e7"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-11-27T23:27:11Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46082569628",
-    "sha": "198a0e7"
-   },
-   {
     "name": "Close superseded Dependabot PRs",
     "branch": "master",
     "event": "schedule",
@@ -301,16 +321,6 @@
     "conclusion": "success",
     "created_at": "2026-11-27T23:25:48Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46082446025",
-    "sha": "198a0e7"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-27T13:33:46Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46008176930",
     "sha": "198a0e7"
    },
    {
@@ -324,16 +334,6 @@
     "sha": "198a0e7"
    },
    {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-27T13:32:04Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46007925435",
-    "sha": "198a0e7"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/fix-shell-pins-lockfile-478b",
     "event": "pull_request_target",
@@ -342,19 +342,20 @@
     "created_at": "2026-11-25T07:59:19Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/45572420976",
     "sha": "607630e"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/fix-shell-pins-lockfile-478b",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-25T07:53:24Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/45571662978",
-    "sha": "607630e"
    }
   ],
   "issues": [
+   {
+    "number": 76,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-11-28T07:47:22Z",
+    "updated_at": "2026-11-28T07:47:22Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/nimmsel23/vitalos/issues/76",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 74,
     "title": "Shell-Pin: Build oder Checks rot",
@@ -513,15 +514,8 @@
   ]
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Auto Shell Pins:master",
-    "text": "„Auto Shell Pins“ auf master ist rot (failure, 198a0e7)",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46082569628"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  }
