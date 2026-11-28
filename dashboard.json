@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T13:31:52+00:00",
+  "generated_at": "2026-11-28T14:03:31+00:00",
   "repo": "nimmsel23/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-28T13:31:16Z",
+   "pushed_at": "2026-11-28T14:03:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "015e485 2026-11-28T14:30:44+01:00"
+   "master_head": "ebbf88b 2026-11-28T15:02:51+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "015e485855f7c703ba6e2dba3c95328318a3fc22"
+   "sha": "ebbf88b3c5e128435b555eb0821b9cfed07d1d8d"
   },
   "commits": [
+   {
+    "sha": "ebbf88b",
+    "date": "2026-11-28T15:02:51+01:00",
+    "author": "Alpha",
+    "subject": "fix(product): restore fitness navigation and logbook management"
+   },
    {
     "sha": "015e485",
     "date": "2026-11-28T14:30:44+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-11-24T23:41:00+01:00",
     "author": "Alpha",
     "subject": "Remove the extra Core Skills shell header"
-   },
-   {
-    "sha": "4fa7917",
-    "date": "2026-11-24T23:41:00+01:00",
-    "author": "Alpha",
-    "subject": "Simplify Core Skills shell navigation and remove forced menu height"
    }
   ],
   "activity": [
    {
     "day": "2026-11-08",
-    "n": 20
+    "n": 19
    },
    {
     "day": "2026-11-09",
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-11-28",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
@@ -237,31 +237,21 @@
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T13:30:53Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981581",
-    "sha": "015e485"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T14:03:17Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152668857",
+    "sha": "ebbf88b"
    },
    {
     "name": "Product shared-source preparation",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "queued",
     "conclusion": null,
-    "created_at": "2026-11-28T13:30:53Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981529",
-    "sha": "015e485"
-   },
-   {
-    "name": "Deploy VOS Fitness PWA",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-28T13:30:53Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981503",
-    "sha": "015e485"
+    "created_at": "2026-11-28T14:03:17Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152668818",
+    "sha": "ebbf88b"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -269,8 +259,48 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-11-28T14:03:17Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46152668721",
+    "sha": "ebbf88b"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T13:32:56Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46150157998",
+    "sha": "015e485"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T13:32:23Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46150111923",
+    "sha": "015e485"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T13:32:21Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46150109128",
+    "sha": "015e485"
+   },
+   {
+    "name": "Deploy VOS Fitness PWA",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-28T13:30:53Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981466",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46149981503",
     "sha": "015e485"
    },
    {
@@ -281,26 +311,6 @@
     "conclusion": "success",
     "created_at": "2026-11-28T10:17:19Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46134457716",
-    "sha": "2e4372e"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T07:48:48Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46122909258",
-    "sha": "2e4372e"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T07:48:42Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46122901711",
     "sha": "2e4372e"
    },
    {
@@ -324,16 +334,6 @@
     "sha": "198a0e7"
    },
    {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-27T13:33:46Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46008176861",
-    "sha": "198a0e7"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/fix-shell-pins-lockfile-478b",
     "event": "pull_request_target",
@@ -345,15 +345,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 74,
-    "title": "Shell-Pin: Build oder Checks rot",
-    "created_at": "2026-11-26T15:16:25Z",
-    "updated_at": "2026-11-27T23:27:36Z",
-    "labels": [],
-    "url": "https://github.com/nimmsel23/vitalos/issues/74",
-    "author": "vitalos-org-bot[bot]"
-   },
    {
     "number": 48,
     "title": "Vorschlag: täglicher Pin-Check-Workflow für veraltete Submodule-Pins",
