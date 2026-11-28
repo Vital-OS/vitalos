@@ -87,7 +87,7 @@ export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, se
   if (id === 'skills' || id === 'sixpack') {
     return <PageBoundary key={id} onBack={() => onOpen('training')}>
       <CoreSkillsApp user={user} initialRoute={coreRoute} onRouteChange={setCoreRoute}
-        onNavigate={() => onOpen('training')} />
+        onNavigate={(target) => onOpen(target === 'settings' || target === 'skills' ? target : 'training')} />
     </PageBoundary>
   }
   return (
