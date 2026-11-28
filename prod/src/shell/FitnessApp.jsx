@@ -6,24 +6,25 @@ import Learn from '@view/learn/index.jsx'
 import Coach from './CoachApp.jsx'
 import Inbox from '@view/inbox/index.js'
 import ExerciseInsightModal from '@fitness-components/ExerciseInsightModal.jsx'
-import { STORE_BUILD, buildFitnessGateItems } from './NavigationItems.js'
+import { STORE_BUILD, buildFitnessGateItems } from '@shell/NavigationItems.js'
 import { getAnatomy, getAllMuscles, getPlan } from '@db'
 import FitnessAppGate from './FitnessAppGate.jsx'
 import PulseLog from '@pulse/PulseLog.jsx'
+import CoreSkillsApp from './CoreSkillsApp.jsx'
 
 function resolveFitnessRoute(id) {
-  if (!id || id === 'gate' || (STORE_BUILD && (id === 'inbox' || id === 'coach'))) {
-    return { tab: 'gate', sessionSubTab: null, reviewSubTab: null, learnSubTab: null }
-  }
+  if (!id || id === 'gate' || (STORE_BUILD && ['inbox', 'coach'].includes(id))) return { tab: 'gate', sessionSubTab: null, reviewSubTab: null, learnSubTab: null }
   if (id === 'session') return { tab: 'session', sessionSubTab: null, reviewSubTab: null, learnSubTab: null }
   if (id === 'today') return { tab: 'session', sessionSubTab: null, reviewSubTab: null, learnSubTab: null }
-  if (id === 'timer' || id === 'skills' || id === 'plan' || id === 'history') {
+  if (/^(skills|timer)(\/|$)/.test(id)) return { tab: 'core-skills', coreRoute: id.startsWith('timer') ? id.replace(/^timer/, 'sixpack') : id.replace(/^skills\/?/, '') }
+  if (id === 'logbuch' || id.startsWith('logbuch/')) return { tab: 'session', sessionSubTab: 'logbuch', reviewSubTab: null, learnSubTab: null }
+  if (id === 'plan' || id === 'history') {
     return { tab: 'session', sessionSubTab: id, reviewSubTab: null, learnSubTab: null }
   }
   if (id === 'review') return { tab: 'review', sessionSubTab: null, reviewSubTab: null, learnSubTab: null }
   if (id === 'report') return { tab: 'review', sessionSubTab: null, reviewSubTab: 'report', learnSubTab: null }
-  if (id === 'muscles' || id === 'readiness' || id === 'verlauf') {
-    return { tab: 'review', sessionSubTab: null, reviewSubTab: id, learnSubTab: null }
+  if (id === 'muscles' || id === 'readiness' || id === 'verlauf' || id === 'protokoll') {
+    return { tab: 'review', sessionSubTab: null, reviewSubTab: id === 'verlauf' ? 'protokoll' : id, learnSubTab: null }
   }
   if (id === 'pulse') return { tab: 'pulse', sessionSubTab: null, reviewSubTab: null, learnSubTab: null }
   if (id === 'learn') return { tab: 'learn', sessionSubTab: null, reviewSubTab: null, learnSubTab: 'exercises' }
@@ -31,10 +32,8 @@ function resolveFitnessRoute(id) {
   return { tab: id, sessionSubTab: null, reviewSubTab: null, learnSubTab: null }
 }
 
-export default function FitnessApp({ user, recentDays, coverageThreshold, gender, muscleLanguage, taxonomy, subTab, onSubTab, sessionDate, sessionDraft, onOpenSession, onRuntimeDateChange, sidebarPinned, showDesktopChrome }) {
+export default function FitnessApp({ user, recentDays, coverageThreshold, gender, muscleLanguage, taxonomy, subTab, onSubTab, sessionDate, sessionDraft, onOpenSession, onRuntimeDateChange, onNavigateShell, sidebarPinned, showDesktopChrome }) {
   const [inspectorExercise, setInspectorExercise] = useState(null)
-  const [reviewSubTab, setReviewSubTab] = useState(null)
-  const [learnSubTab, setLearnSubTab] = useState('exercises')
 
   const setTab = onSubTab || (() => {})
 
@@ -68,8 +67,6 @@ export default function FitnessApp({ user, recentDays, coverageThreshold, gender
 
   const route = resolveFitnessRoute(subTab)
   const tab = route.tab
-  const activeReviewSubTab = route.reviewSubTab ?? reviewSubTab
-  const activeLearnSubTab = route.learnSubTab ?? learnSubTab
   const gateItems = useMemo(() => buildFitnessGateItems(), [])
 
   async function handleGateSelect(id) {
@@ -82,9 +79,6 @@ export default function FitnessApp({ user, recentDays, coverageThreshold, gender
       } catch {}
     }
 
-    const next = resolveFitnessRoute(id)
-    if (next.reviewSubTab !== null) setReviewSubTab(next.reviewSubTab)
-    if (next.learnSubTab !== null) setLearnSubTab(next.learnSubTab)
     setTab(id)
   }
 
@@ -97,6 +91,12 @@ export default function FitnessApp({ user, recentDays, coverageThreshold, gender
       const lesson = await getAnatomy(id)
       if (lesson) setInspectorExercise(prev => prev ? { ...prev, lesson } : prev)
     } catch {}
+  }
+
+  if (tab === 'core-skills') {
+    return <CoreSkillsApp user={user} initialRoute={route.coreRoute}
+      onRouteChange={next => setTab(next === 'sixpack' || next.startsWith('sixpack/') ? next.replace(/^sixpack/, 'timer') : `skills${next ? `/${next}` : ''}`)}
+      onNavigate={(id, child) => id === 'fitness' ? setTab(child || 'session') : onNavigateShell?.(id, child)} />
   }
 
   return (
@@ -126,10 +126,10 @@ export default function FitnessApp({ user, recentDays, coverageThreshold, gender
             )}
 
             <div className={`animate-in fade-in duration-500 ${tab !== 'gate' ? 'p-4 pb-20 sm:p-10' : ''}`}>
-              {tab === 'session' && <Session key={sessionDate || 'today'} initialDate={sessionDate} initialDraft={sessionDraft} onInspectExercise={inspectExercise} recentDays={recentDays} coverageThreshold={coverageThreshold} subTab={route.sessionSubTab} onDateChange={onRuntimeDateChange} onSubNav={setTab} />}
-              {tab === 'review'  && <WeeklyReview onOpenSession={onOpenSession} onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} gender={gender} recentDays={recentDays} subTab={activeReviewSubTab} onSubNav={setReviewSubTab} />}
-              {tab === 'learn'   && <Learn subTab={activeLearnSubTab} onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} />}
-              {tab === 'pulse'   && <PulseLog embedded user={user} onOpenMore={() => setTab('gate')} />}
+              {tab === 'session' && <Session key={sessionDate || 'today'} initialDate={sessionDate} initialDraft={sessionDraft} onOpenSession={onOpenSession} shell onInspectExercise={inspectExercise} recentDays={recentDays} coverageThreshold={coverageThreshold} subTab={route.sessionSubTab} onDateChange={onRuntimeDateChange} onSubNav={setTab} />}
+              {tab === 'review'  && <WeeklyReview onOpenSession={onOpenSession} onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} gender={gender} recentDays={recentDays} subTab={route.reviewSubTab} onSubNav={setTab} />}
+              {tab === 'learn'   && <Learn subTab={route.learnSubTab} onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} />}
+              {tab === 'pulse'   && <PulseLog key={sessionDate || 'today'} date={sessionDate} embedded user={user} onOpenMore={() => setTab('gate')} />}
               {tab === 'inbox' && !STORE_BUILD && <Inbox />}
               {tab === 'coach' && !STORE_BUILD && <Coach onInspectExercise={inspectExercise} />}
             </div>

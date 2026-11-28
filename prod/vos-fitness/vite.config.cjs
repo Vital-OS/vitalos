@@ -51,6 +51,8 @@ module.exports = defineConfig(async ({ mode }) => {
     path.resolve(RELAX, "firebase.config.js"),
     path.resolve(APP_ROOT, "plan-app/firebase.config.js"),
     path.resolve(APP_ROOT, "skills-app/firebase.config.js"),
+    path.resolve(APP_ROOT, "6pack-app/firebaseConfig.js"),
+    path.resolve(APP_ROOT, "6pack-app/skills/firebase.config.js"),
   ]);
   const productFirebaseConfig = {
     name: "vos-fitness:product-firebase-config",
@@ -84,6 +86,7 @@ module.exports = defineConfig(async ({ mode }) => {
         // functionsInstance/httpsCallable (Push), die Shell-Variante nicht.
         "@cloud/firebase.js": path.resolve(FITNESS, "src/firebase.js"),
         "@cloud": path.resolve(VITALOS, "src/cloud"),
+        "@fitness-components": path.resolve(FITNESS, "src/components"),
         "@components": path.resolve(FITNESS, "src/components"),
         "@lib": path.resolve(FITNESS, "src/lib"),
         "@constants": path.resolve(FITNESS, "src/constants"),
@@ -123,6 +126,7 @@ module.exports = defineConfig(async ({ mode }) => {
       },
       dedupe: ["react", "react-dom", "@tanstack/react-query"],
     },
+    worker: { format: "es" },
     build: {
       outDir,
       emptyOutDir: true,

@@ -153,3 +153,16 @@ Meta-Push gehört zum privaten Shell-Release-Weg, nicht zur Veröffentlichung
 von `prod/`. Produkt-Deploy und Store-Upload bleiben separat.
 Der integrierte private Shell-Build `pnpm run build:firebase` mit allen
 aktuellen Pins war erfolgreich; kein neuer Produkt-Build in diesem Schritt.
+
+## Fitness navigation maintenance (2026-11-28)
+
+The Store shell and product Fitness include the shared Logbuch session management
+(edit, date relocation and deletion), working Review subnavigation and embedded
+6Pack/Skills. Existing Verlauf/history links in product Fitness open Logbuch.
+Product Fitness uses the product `CoreSkillsApp` adapter: importing the standalone
+6Pack bootstrap would include private Firebase configuration and is rejected by
+the build isolation check. Both product builds must pass that check before release.
+
+The Fitness TWA loads `vitalos-fitness-prod.web.app`, so these UI fixes arrive through
+Hosting. Rebuilding its unchanged native wrapper does not establish signing trust:
+Digital Asset Links, release signing and device acceptance remain separate steps.

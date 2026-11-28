@@ -30,8 +30,8 @@ function localToday() {
 
 const DATE_LIKE = /^\d{4}-\d{2}-\d{2}$/
 const FITNESS_DIRECT_ROUTES = new Set([
-  'today', 'session', 'plan', 'history',
-  'review', 'report', 'muscles', 'readiness', 'strength', 'verlauf',
+  'today', 'session', 'plan', 'history', 'logbuch',
+  'review', 'report', 'muscles', 'readiness', 'strength', 'verlauf', 'protokoll',
   'learn', 'exercises', 'anatomy', 'quiz',
   ...(STORE_BUILD ? [] : ['inbox']),
 ])
@@ -47,7 +47,7 @@ function resolveHashDate(value) {
 }
 
 function readHashState() {
-  const raw = window.location.hash.replace(/^#\/?/, '')
+  const [raw, query = ''] = window.location.hash.replace(/^#\/?/, '').split('?')
   if (!raw) return { tab: 'home', subTab: 'hub', date: null }
   const [mainTab = 'home', second = null, third = null] = raw.split('/')
   const subTab = second && !DATE_LIKE.test(second) && second !== 'today' ? second : null
@@ -59,13 +59,12 @@ function readHashState() {
   if (mainTab === 'sixpack') return { tab: 'skills', subTab: ['sixpack', ...raw.split('/').slice(1)].join('/'), date: null }
   if (mainTab === 'skills') return { tab: 'skills', subTab: raw.split('/').slice(1).join('/'), date: null }
 
-  // Legacy Fitness deep links for the extracted apps now open their own
-  // top-level Shell routes.
-  if (mainTab === 'timer' || (mainTab === 'fitness' && second === 'timer')) {
-    return { tab: 'sixpack', subTab: null, date: null }
+  if (mainTab === 'timer') return { tab: 'skills', subTab: 'sixpack', date: null }
+  if (mainTab === 'fitness' && ['timer', 'skills'].includes(second)) {
+    return { tab: 'fitness', subTab: raw.split('/').slice(1).join('/'), date: null }
   }
-  if (mainTab === 'fitness' && second === 'skills') {
-    return { tab: 'skills', subTab: null, date: null }
+  if (mainTab === 'session' && second === 'logbuch') {
+    return { tab: 'fitness', subTab: raw.split('/').slice(1).join('/') + (query ? `?${query}` : ''), date: null }
   }
 
   if (FITNESS_DIRECT_ROUTES.has(mainTab)) {
@@ -109,7 +108,8 @@ function readHashState() {
 
 function buildHashState({ tab, subTab = null, date = null }) {
   if (tab === 'fitness' && subTab) {
-    const parts = [subTab]
+    if (subTab.startsWith('logbuch')) return `#session/${subTab}`
+    const parts = FITNESS_DIRECT_ROUTES.has(subTab) ? [subTab] : ['fitness', subTab]
     if (FITNESS_DATE_ROUTES.has(subTab) && date) parts.push(date)
     return `#${parts.join('/')}`
   }
@@ -657,7 +657,7 @@ export default function App() {
       const settingsProps = { user, signOut }
       const showDesktopChrome = true
       const gateOpen = tab === 'home' && Boolean(homeGate)
-      const showShellHeader = tab !== 'coach' && !gateOpen
+      const showShellHeader = !['coach', 'skills', 'sixpack'].includes(tab) && !(tab === 'fitness' && /^(skills|timer)(\/|$)/.test(fitnessTab || '')) && !gateOpen
       const showSidebar = showDesktopChrome && !gateOpen && edition !== 'observe'
       const showObserveNavigation = showShellHeader && edition === 'observe'
       const shellSubTab = tab === 'fitness'
@@ -679,8 +679,6 @@ export default function App() {
         gender: anatomyModel, muscleLanguage, taxonomy,
         subTab: fitnessTab,
         onSubTab: (id) => {
-          if (id === 'skills') { navigate('skills'); return }
-          if (id === 'timer') { navigate('sixpack'); return }
           setFitnessTab(id)
         },
         sessionDate: sessionDate || runtimeDate, sessionDraft, onOpenSession: openSession,

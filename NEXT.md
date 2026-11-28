@@ -286,3 +286,6 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - [x] Fitness-Quellfix für Chronik-Verwaltung geprüft: Bearbeiten, Datum ändern, Löschen mit vollständigem Dokument; Shell Local/Firebase gebaut und Klickpfade abgenommen.
 - [ ] Veröffentlichung/Integration der lokalen Fitness-Commits separat; fitness-app-Pin bleibt unverändert.
 - [ ] Prod/TWA/APK nachgelagert prüfen (Owner: derzeit geringere Priorität). Keine Veröffentlichung aus diesem Arbeitsauftrag.
+
+- [x] Produkt-Shell und Produkt-Fitness: Navigation/Logbuch-Fixes und Firebase-Konfigurationspfade nachgezogen; Builds und Isolation geprüft.
+- [ ] Produkt-Hosting veröffentlichen und Fitness-TWA-APK bauen; Signing/DAL und Gerätetest separat offen.

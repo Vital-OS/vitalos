@@ -12,6 +12,7 @@ import './pulse.css'
 // Seite aus dem Hash (#/review) — leer = Pulse selbst, 'menu' = Mehr-Liste.
 function pageFromHash() {
   const id = window.location.hash.replace(/^#\/?/, '')
+  if (id === 'verlauf' || id === 'history') return 'logbuch'
   return id === 'menu' || PAGES.some((p) => p.id === id) ? id : ''
 }
 
@@ -46,8 +47,8 @@ export default function PulseApp() {
   }
 
   // Review/Verlauf öffnen einen Tag im Training-Editor (wie openSession in der Haupt-App).
-  function openSession(date) {
-    setSessionSelection({ uid: user?.uid || null, date: date || null })
+  function openSession(date, draft = null) {
+    setSessionSelection({ uid: user?.uid || null, date: date || null, draft })
     go('training')
   }
 
@@ -149,7 +150,8 @@ export default function PulseApp() {
         {page === 'menu' && <MenuPage onOpen={go} onBack={() => go('')} />}
         {page && page !== 'menu' && (
           <SubPage id={page} onBack={() => go('menu')} onOpen={go} sessions={history.uid === user.uid ? history.sessions : []} signOut={signOut}
-            sessionDate={sessionSelection.uid === user.uid ? sessionSelection.date : null} onOpenSession={openSession} />
+            sessionDate={sessionSelection.uid === user.uid ? sessionSelection.date : null} sessionDraft={sessionSelection.uid === user.uid ? sessionSelection.draft : null}
+            onDateChange={(date) => setSessionSelection({ uid: user.uid, date, draft: null })} onOpenSession={openSession} />
         )}
       </PageBoundary>
       <div hidden={!!page}>

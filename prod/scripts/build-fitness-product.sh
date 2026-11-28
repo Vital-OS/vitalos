@@ -9,5 +9,5 @@ export VITE_VOS_FIREBASE_WEB_CONFIG="$(node --input-type=module -e "import { pro
 node scripts/prepare-vitalos-product-config.mjs
 export VITE_VAPID_KEY="$VITE_VOS_FIREBASE_VAPID_KEY"
 pnpm run build:fitness-kb-data
-pnpm exec vite build vos-fitness --config vos-fitness/vite.config.cjs
+pnpm exec vite build "$PWD/vos-fitness" --config "$PWD/vos-fitness/vite.config.cjs"
 node scripts/test-product-firebase-isolation.mjs vos-fitness/dist-firebase
