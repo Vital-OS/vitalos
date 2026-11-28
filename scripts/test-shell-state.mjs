@@ -12,7 +12,7 @@ test('every Shell subtab survives a URL round trip', () => {
   globalThis.window = { location: { hash: '' } }
   const groups = {
     fuel: ['log', 'food', 'supplements', 'micros', 'pots', 'kitchen', 'log-dashboard', 'log-timeline', 'tapboard', 'shutter', 'tagesfaden'],
-    fitness: ['pulse', 'gate', 'session', 'today', 'plan', 'history', 'review', 'report', 'muscles', 'readiness', 'strength', 'verlauf', 'learn', 'exercises', 'anatomy', 'quiz', 'inbox'],
+    fitness: ['skills', 'skills/front-lever', 'timer', 'timer/day/3', 'pulse', 'gate', 'session', 'today', 'plan', 'history', 'logbuch', 'logbuch/chronik', 'logbuch/kodex?ex=id%3Asquat', 'review', 'report', 'muscles', 'readiness', 'protokoll', 'strength', 'verlauf', 'learn', 'exercises', 'anatomy', 'quiz', 'inbox'],
     relax: ['dash', 'session', 'journal', 'ausbildung', 'atem', 'stats', 'physio', 'catalog'],
     door: ['potential', 'plan', 'production', 'profit'],
     game: ['fire', 'focus', 'freedom', 'frame', 'voice', 'door/potential', 'door/plan', 'door/production', 'door/profit'],

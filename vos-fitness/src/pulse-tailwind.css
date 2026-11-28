@@ -4,3 +4,5 @@
 @import "../../fitness-app/src/styles.css";
 @source "../../src";
 @source "../src";
+
+@source "../../6pack-app/skills";

@@ -29,9 +29,9 @@ test('deep links round-trip and legacy hashes still resolve', () => {
     ['#skills?skill=front-lever', 'skills', 'front-lever', '#skills/front-lever'],
     ['#?skill=front-lever', 'skills', 'front-lever', '#skills/front-lever'],
     ['#timer', 'sixpack', null, '#sixpack'],
-    ['#fitness/timer', 'sixpack', null, '#sixpack'],
-    ['#fitness/skills', 'skills', null, '#skills'],
-    ['#fitness/skills?skill=planche', 'skills', 'planche', '#skills/planche'],
+    ['#fitness/timer', 'fitness', 'timer', '#fitness/timer'],
+    ['#fitness/skills', 'fitness', 'skills', '#fitness/skills'],
+    ['#fitness/skills?skill=planche', 'fitness', 'skills/planche', '#fitness/skills/planche'],
   ];
   for (const [hash, tab, subTab, canonical] of cases) {
     const state = withHash(hash, () => readHashState());
@@ -88,5 +88,5 @@ function runNode(args) {
 }
 
 test('embedded Skills leaves documentElement theme and hash alone', () => {
-  runNode(['--test', '--test-force-exit', 'skills-app/tests/embed.test.mjs']);
+  runNode(['--test', '--test-force-exit', '6pack-app/skills/tests/embed.test.mjs']);
 });

@@ -40,7 +40,7 @@ const wrapper = await readFile(new URL('../prod/src/shell/CoreSkillsApp.jsx', im
 assert.match(wrapper, /uid=\{uid\}/, 'wrapper forwards the shell account to 6Pack');
 assert.match(wrapper, /loadRemoteProgram=\{loadProgram\}/, 'wrapper uses shared cloud program persistence');
 assert.match(wrapper, /onWorkoutComplete=\{complete\}/, 'wrapper logs finished workouts');
-assert.match(wrapper, /skills-app\/skills\.css/, '6Pack in the shell uses the Skills CSS');
+assert.match(wrapper, /6pack-app\/skills\/skills\.css/, '6Pack in the shell uses the Skills CSS');
 assert.match(wrapper, /data-theme="skills"/, '6Pack in the shell uses the Skills theme');
 assert.match(wrapper, /enablePush=\{isNativeApp \? undefined : enablePush\}/, 'wrapper forwards host push, never natively');
 const pushModule = await readFile(new URL('../src/shell/sixpackPush.js', import.meta.url), 'utf8');
@@ -65,3 +65,5 @@ let observed;
 authModule.exports.watchPhotoUser(value => { observed = value; });
 assert.equal(observed, user, 'selfies receive the existing logged-in shell user');
 console.log('6pack shell auth: existing Firebase login, UID forwarding and navigation passed.');
+
+assert.doesNotMatch(wrapper, /skills-app\//, 'shared wrapper must use the Skills source owned by 6Pack');

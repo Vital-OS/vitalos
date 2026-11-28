@@ -275,13 +275,14 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 ## 2026-11-28 — Verschachtelte Fitness-Navigation
 
 - [x] Review-Routenbindung und abweichende IDs Logbuch/Protokoll prüfen.
-- [ ] Session → Skills/6Pack und Review → Muskeln/Readiness/Protokoll im Browser prüfen und beheben.
-- [ ] Untertab-Regressionen, Build, lokales Ergebnislog und Commit abschließen.
+- [x] Session → Skills/6Pack und Review → Muskeln/Readiness korrigiert; echte Browser-Klicks bei Desktop/Mobil ohne Laufzeitfehler.
+- [x] Untertab-Regressionen, private Shell-/vos-fitness-Builds und lokales Ergebnislog abgeschlossen; Änderungen lokal committed.
 
 ## 2026-11-28 — Integrations-Nachwehen Fitness / Core / Logbuch
 
 - [x] Veraltete Skills-Quellen gegen gemeinsame Quelle `6pack-app/skills` abgleichen und Wrapper/Resolver/CSS nachziehen.
 - [x] Skills/6Pack als Fitness-Unterbereiche mit Rückweg integrieren; Review, Logbuch-/Protokoll-IDs und verschachtelte Links korrigieren.
 - [x] vos-fitness: Session-Links und Menü für Skills/6Pack ergänzen, mit Workout-Logging und Rückweg.
-- [ ] Fitness-Quellfix für Chronik-Verwaltung samt vollständiger Einzel-Session-Daten prüfen; private Hosts bauen und Klickpfade abnehmen.
+- [x] Fitness-Quellfix für Chronik-Verwaltung geprüft: Bearbeiten, Datum ändern, Löschen mit vollständigem Dokument; Shell Local/Firebase gebaut und Klickpfade abgenommen.
+- [ ] Veröffentlichung/Integration der lokalen Fitness-Commits separat; fitness-app-Pin bleibt unverändert.
 - [ ] Prod/TWA/APK nachgelagert prüfen (Owner: derzeit geringere Priorität). Keine Veröffentlichung aus diesem Arbeitsauftrag.

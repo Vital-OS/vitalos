@@ -214,8 +214,10 @@ export default function App() {
       deepLinkDatePending.current = false
       if (initialHashState.date && initialHashState.date !== runtimeDate) return
     }
+    const locationRoute = readHashState()
+    const fitnessRoute = fitnessTab?.startsWith('logbuch') && locationRoute.tab === 'fitness' && locationRoute.subTab?.startsWith('logbuch/') ? locationRoute.subTab : fitnessTab
     const nextHash = tab === 'fitness'
-      ? buildHashState({ tab, subTab: fitnessTab, date: fitnessTab === 'session' ? (sessionDate || runtimeDate) : null })
+      ? buildHashState({ tab, subTab: fitnessRoute, date: fitnessTab === 'session' ? (sessionDate || runtimeDate) : null })
       : tab === 'home'
         ? buildHashState({ tab, subTab: homeGate, date: homeGate ? null : runtimeDate })
       : tab === 'fuel'
@@ -313,10 +315,12 @@ export default function App() {
     setTab(id)
   }
 
+  function navigateFitness(id) {
+    setFitnessTab(id)
+  }
+
   function handleHomeGateSelect(id) {
     setHomeGate(null)
-    if (id === 'skills') { navigate('skills'); return }
-    if (id === 'timer') { navigate('sixpack'); return }
     setFitnessTab(id)
     setTab('fitness')
   }
@@ -503,7 +507,7 @@ export default function App() {
       const showDesktopChrome = true
       const gateOpen = tab === 'home' && Boolean(homeGate)
       // Core Skills (skills + 6Pack) bringt eigenen Header/Nav mit — kein Datepicker darüber.
-      const showShellHeader = !['coach', 'skills', 'sixpack'].includes(tab) && !gateOpen
+      const showShellHeader = !['coach', 'skills', 'sixpack'].includes(tab) && !(tab === 'fitness' && /^(skills|timer)(\/|$)/.test(fitnessTab || '')) && !gateOpen
       const showSidebar = showDesktopChrome && !gateOpen
       const shellSubTab = tab === 'fitness'
         ? fitnessTab
@@ -523,11 +527,7 @@ export default function App() {
         recentDays, coverageThreshold,
         gender: anatomyModel, muscleLanguage, taxonomy,
         subTab: fitnessTab,
-        onSubTab: (id) => {
-          if (id === 'skills') { navigate('skills'); return }
-          if (id === 'timer') { navigate('sixpack'); return }
-          setFitnessTab(id)
-        },
+        onSubTab: navigateFitness,
         sessionDate: sessionDate || runtimeDate, sessionDraft, onOpenSession: openSession,
         onRuntimeDateChange: changeHeaderDate,
         onNavigateShell: navigate,
@@ -545,7 +545,7 @@ export default function App() {
               ? SUB_NAV.game
             : null
       const shellSubTabSetter = tab === 'fitness'
-        ? setFitnessTab
+        ? navigateFitness
         : tab === 'fuel'
           ? setFuelTab
           : tab === 'relax'
@@ -577,7 +577,7 @@ export default function App() {
         <Sidebar tab={tab} navigate={navigate} pinned={sidebarPinned} setPinned={setSidebarPinned} user={user} onKeyboardHelp={() => setKeyboardHelpOpen(true)}
         subNav={tab === 'fitness' ? SUB_NAV.fitness : tab === 'fuel' ? SUB_NAV.fuel : tab === 'relax' ? SUB_NAV.relax : tab === 'door' ? SUB_NAV.door : tab === 'game' ? SUB_NAV.game : null}
         subTab={tab === 'fitness' ? fitnessTab : tab === 'fuel' ? fuelTab : tab === 'relax' ? relaxTab : tab === 'door' ? doorTab : tab === 'game' ? gameTab : null}
-        onSubTab={tab === 'fitness' ? setFitnessTab : tab === 'fuel' ? setFuelTab : tab === 'relax' ? setRelaxTab : tab === 'door' ? setDoorTab : tab === 'game' ? setGameTab : null}>
+        onSubTab={tab === 'fitness' ? navigateFitness : tab === 'fuel' ? setFuelTab : tab === 'relax' ? setRelaxTab : tab === 'door' ? setDoorTab : tab === 'game' ? setGameTab : null}>
         <UserProfile user={user} subtitle={isLocalMode() ? `${user?.email || 'localhost'} · localhost` : (user?.email || '')} onOpenSettings={() => navigate('settings')} />
         {!isLocalMode() && (
           <button onClick={signOut} className="w-full flex items-center justify-center gap-2 py-2 text-[10px] font-black uppercase tracking-widest text-fit-red bg-fit-red/5 border border-fit-red/10 rounded-xl hover:bg-fit-red/10 transition-all">

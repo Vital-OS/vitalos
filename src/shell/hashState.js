@@ -20,8 +20,8 @@ function localToday() {
 
 const DATE_LIKE = /^\d{4}-\d{2}-\d{2}$/
 const FITNESS_DIRECT_ROUTES = new Set([
-  'today', 'session', 'plan', 'history',
-  'review', 'report', 'muscles', 'readiness', 'strength', 'verlauf',
+  'today', 'session', 'plan', 'history', 'logbuch',
+  'review', 'report', 'muscles', 'readiness', 'strength', 'verlauf', 'protokoll',
   'learn', 'exercises', 'anatomy', 'quiz',
   'inbox',
 ])
@@ -51,11 +51,10 @@ export function readHashState() {
 
   // Legacy Fitness deep links for the extracted apps now open their own
   // top-level Shell routes.
-  if (mainTab === 'timer' || (mainTab === 'fitness' && second === 'timer')) {
-    return { tab: 'sixpack', subTab: null, date: null }
-  }
-  if (mainTab === 'fitness' && second === 'skills') {
-    return { tab: 'skills', subTab: skillFromQuery || null, date: null }
+  if (mainTab === 'timer') return { tab: 'sixpack', subTab: null, date: null }
+  if (mainTab === 'fitness' && ['timer', 'skills'].includes(second)) {
+    const route = segments.slice(1).filter(Boolean).join('/')
+    return { tab: 'fitness', subTab: route + (second === 'skills' && skillFromQuery ? `/${skillFromQuery}` : ''), date: null }
   }
   if (['skills', 'sixpack', 'relax', 'journal', 'habits', 'plan', 'learn'].includes(mainTab) && ['settings', 'setup'].includes(second)) return { tab: 'settings', subTab: null, date: null }
   if (mainTab === 'sixpack') {
@@ -66,6 +65,8 @@ export function readHashState() {
     const route = segments.slice(1).filter(Boolean).join('/') || skillFromQuery
     return { tab: 'skills', subTab: route || null, date: null }
   }
+
+  if (mainTab === 'session' && second === 'logbuch') return { tab: 'fitness', subTab: segments.slice(1).join('/') + (queryPart ? `?${queryPart}` : ''), date: null }
 
   if (FITNESS_DIRECT_ROUTES.has(mainTab)) {
     return {
@@ -104,6 +105,7 @@ export function readHashState() {
 export function buildHashState({ tab, subTab = null, date = null }) {
   if (tab === 'sixpack') return subTab ? `#sixpack/${subTab}` : '#sixpack'
   if (tab === 'skills') return subTab ? `#skills/${subTab}` : '#skills'
+  if (tab === 'fitness' && subTab?.startsWith('logbuch')) return `#session/${subTab}`
   if (tab === 'fitness' && subTab) {
     const parts = FITNESS_DIRECT_ROUTES.has(subTab) ? [subTab] : ['fitness', subTab]
     if (FITNESS_DATE_ROUTES.has(subTab) && date) parts.push(date)

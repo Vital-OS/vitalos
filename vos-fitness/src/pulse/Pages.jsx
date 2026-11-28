@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useSettings } from '@fitness/contexts/SettingsContext.jsx'
 import { useUser } from '@fitness/contexts/UserContext'
@@ -10,6 +10,9 @@ import Session from '@view/session'
 import WeeklyReview from '@view/review'
 import Learn from '@view/learn'
 import Settings from '@view/settings'
+import CoreSkills from '@vos-skills/CoreSkills.jsx'
+import SessionAppSurface from '@fitness/components/SessionAppSurface.jsx'
+import { logWorkoutAsSession } from '@fitness/lib/logExternalWorkout.js'
 
 // Eigene Seiten statt Overlay-Sheet (2026-10-29): Pulse bleibt der eine Screen,
 // alles andere wird bewusst geöffnet (Hash-Route #/<id>, Zurück-Taste geht).
@@ -19,6 +22,8 @@ import Settings from '@view/settings'
 export const PAGES = [
   { id: 'training', label: 'Training' },
   { id: 'plan', label: 'Plan' },
+  { id: 'sixpack', label: '6Pack' },
+  { id: 'skills', label: 'Skills' },
   { id: 'review', label: 'Review' },
   { id: 'logbuch', label: 'Logbuch' },
   { id: 'learn', label: 'Lernen' },
@@ -53,13 +58,15 @@ export function MenuPage({ onOpen, onBack }) {
 }
 
 // Session-Unterseiten (SessionModeTabs/SessionHeader rufen onSubNav('today'|'plan'|'history'|…))
-// auf die Pulse-Seiten abbilden. Skills/6Pack sind eigene Apps, dafür gibt es hier kein Ziel.
-const SUBNAV_TARGET = { today: 'training', session: 'training', plan: 'plan', history: 'logbuch', logbuch: 'logbuch' }
+// auf die Pulse-Seiten abbilden, einschließlich eingebetteter Skills/6Pack.
+const SUBNAV_TARGET = { today: 'training', session: 'training', plan: 'plan', history: 'logbuch', logbuch: 'logbuch', timer: 'sixpack', skills: 'skills' }
 
 export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, onDateChange, onOpenSession }) {
   const [reviewTab, setReviewTab] = useState(null) // null = Bericht
   const { muscleLanguage, recentDays } = useSettings()
-  const { gender } = useUser()
+  const { gender, user } = useUser()
+  const [coreRoute, setCoreRoute] = useState(id === 'sixpack' ? 'sixpack' : '')
+  useEffect(() => setCoreRoute(id === 'sixpack' ? 'sixpack' : ''), [id])
   const [taxonomy] = useState(() => getStaticMuscleTaxonomy())
   const [inspected, setInspected] = useState(null)
 
@@ -79,13 +86,19 @@ export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, on
 
   const page = PAGES.find((p) => p.id === id)
   if (!page) return null
+  if (id === 'skills' || id === 'sixpack') {
+    return <PageBoundary key={id} onBack={() => onOpen('training')}><SessionAppSurface onBack={() => onOpen('training')}>
+      <CoreSkills uid={user?.uid || 'local'} route={coreRoute} onRouteChange={setCoreRoute}
+        onWorkoutComplete={logWorkoutAsSession} onClose={() => onOpen('training')} />
+    </SessionAppSurface></PageBoundary>
+  }
   return (
     <PageShell title={page.label} onBack={onBack} pageId={id}>
       <PageBoundary key={id} onBack={onBack}>
         <Suspense fallback={<div className="pulse-empty">…</div>}>
           {id === 'training' && (
             <Session key="today" subTab="today" initialDate={sessionDate || undefined} onDateChange={onDateChange}
-              recentDays={recentDays} onInspectExercise={inspectExercise} onSubNav={onSubNav} />
+              recentDays={recentDays} onInspectExercise={inspectExercise} onOpenSession={onOpenSession} onSubNav={onSubNav} />
           )}
           {id === 'plan' && <Session key="plan" subTab="plan" recentDays={recentDays} onInspectExercise={inspectExercise} onSubNav={onSubNav} />}
           {id === 'review' && (

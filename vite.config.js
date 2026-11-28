@@ -24,7 +24,7 @@ const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 // zurückgeleitet, sofern es existiert — sonst entstünde z. B. ein zweiter UserContext,
 // zu dem der Provider der Shell nicht passt.
 const PLAN_APP     = resolve(__dirname, 'plan-app')
-const SKILLS_APP   = resolve(__dirname, 'skills-app')
+const SKILLS_APP   = resolve(__dirname, '6pack-app/skills')
 const PLAN_VIEWS   = resolve(PLAN_APP, 'src/views/Plan')
 const MINIAPP_MAPS = [
   { local: resolve(FITNESS_SRC, 'views/Plan'),   source: PLAN_VIEWS },

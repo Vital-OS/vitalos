@@ -70,7 +70,7 @@ export {
 
 // Shell reads stay shared with the standalone apps; writes refresh the week strip.
 import { withActivityRefresh } from '../activityChanges.js';
-import { saveSession as writeSession, deleteSession as removeSession, saveHabitJournal as writeHabitJournal } from './fitness.js';
+import { saveSession as writeSession, relocateSession as moveSession, deleteSession as removeSession, saveHabitJournal as writeHabitJournal } from './fitness.js';
 import { saveJournal as writeJournal, updateJournal as editJournal, deleteJournal as removeJournal } from './journal.js';
 export const saveSession = withActivityRefresh(writeSession);
 export const deleteSession = withActivityRefresh(removeSession);
@@ -78,3 +78,5 @@ export const saveHabitJournal = withActivityRefresh(writeHabitJournal);
 export const saveJournal = withActivityRefresh(writeJournal);
 export const updateJournal = withActivityRefresh(editJournal);
 export const deleteJournal = withActivityRefresh(removeJournal);
+
+export const relocateSession = withActivityRefresh(moveSession);
