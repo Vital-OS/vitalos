@@ -11,3 +11,5 @@ export VITE_VAPID_KEY="$VITE_VOS_FIREBASE_VAPID_KEY"
 pnpm run build:fitness-kb-data
 pnpm exec vite build "$PWD/vos-fitness" --config "$PWD/vos-fitness/vite.config.cjs"
 node scripts/test-product-firebase-isolation.mjs vos-fitness/dist-firebase
+
+node scripts/test-product-update-runtime.mjs vos-fitness/dist-firebase

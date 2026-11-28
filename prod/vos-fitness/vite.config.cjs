@@ -128,6 +128,8 @@ module.exports = defineConfig(async ({ mode }) => {
     },
     worker: { format: "es" },
     build: {
+      // Match the product Shell; Vite 5 Safari lowering corrupts optional bind calls in defaults.
+      target: "esnext",
       outDir,
       emptyOutDir: true,
     },

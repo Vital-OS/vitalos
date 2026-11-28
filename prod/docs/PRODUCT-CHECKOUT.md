@@ -175,3 +175,12 @@ and styles have a single source. Product configuration remains in the product
 Vite/build wrappers, which redirect every Firebase configuration import to
 vitalos-prod and enforce bundle isolation. Product Shell `@pulse` also uses the
 shared source. No UI-copy or build-output copying is part of this path.
+
+### Fitness bundle runtime check (2026-11-28)
+
+Product Fitness targets esnext like the product Shell. The older Vite 5 target
+transform corrupted `fetch?.bind?.(globalThis)` in the update watcher default
+parameter and caused `ReferenceError: a is not defined` on the 6Pack page.
+`build-fitness-product.sh` now executes the compiled watcher from the generated
+asset with its default fetch binding before the build can be deployed. Source-only
+tests and successful bundling did not catch this runtime failure.
