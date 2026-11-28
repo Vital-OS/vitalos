@@ -1,3 +1,5 @@
+> Ausführlicher Stand vom 28.11.2026: [Arbeitsbericht und Handoff](../../docs/ARBEITSSTAND-2026-11-28.md). Priorisierte Folgearbeiten: [prod/NEXT.md](../NEXT.md). Die datierten Abschnitte unten enthalten auch ältere Zwischenstände.
+
 
 ## Owner-Korrektur 2026-11-26: Produkt ist keine Produktionsstufe
 

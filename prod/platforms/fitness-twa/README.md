@@ -1,4 +1,6 @@
-# Fitness VOS Android TWA draft
+> Current family status, release evidence and outstanding acceptance: [session handoff](../../../docs/ARBEITSSTAND-2026-11-28.md#8-twa-familie-und-native-artefakte). The older single-Fitness output paths below are historical; use the flavor paths from the family section.
+
+# VitalOS product TWA family
 
 Generated with Bubblewrap Core 1.27.0 from `vos-fitness/public/manifest.json`. It opens `https://vitalos-fitness-prod.web.app/` and targets Android API 36. The package `at.vitalos.fitness` is provisional until confirmed. Release signing identity, Digital Asset Links, Store upload and device acceptance remain open.
 

@@ -239,3 +239,18 @@ Habits-Flavor teilen `#settings`. App-Quelländerungen liegen in den Dev-Repos.
 Die Meta-Gitlinks werden dafür nicht auf unveröffentlichte lokale Commits gesetzt.
 Builds gegen aktuelle Arbeitscheckouts ersetzen weder den Release der Quellen
 noch einen gepinnten CI-Build, Login-/Gerätetest oder Hosting-/Store-Deploy.
+
+## Gemeinsamer Fitness-Einstieg und TWA-Familie (2026-11-28)
+
+Produkt-Fitness importiert vollständig den Einstieg von vos-fitness/src/main.jsx.
+Im Produkt-Frontend keine zweite UI-/Style-Kopie pflegen; Produkt-Firebase und
+Isolation bleiben Aufgabe der Build-Wrapper.
+
+Die TWA-Familie unter prod/platforms/fitness-twa besitzt fünf Gradle-Flavors.
+Sie lädt zwei Webziele: Produkt-Shell und Produkt-Fitness. Der bestehende Befehl
+product:build:twa ist weiterhin die Fitness-Web-/Assetlinks-Vorbereitung, kein
+APK-Build der gesamten Familie. Native Artefakte entstehen durch Gradle;
+die Startziele und Paketkennungen stehen in apps.json.
+
+Details und Abnahmegrenzen: [Arbeitsbericht](ARBEITSSTAND-2026-11-28.md),
+[Familien-README](../prod/platforms/fitness-twa/README.md).

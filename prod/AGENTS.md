@@ -29,3 +29,5 @@ Freigabe sind getrennte Ergebnisse. Push, Deploy, Upload und Service-Neustarts
 benötigen den jeweiligen Auftrag; ein reiner Build beauftragt sie nicht.
 
 Observe-/Operate-Richtung (Owner 2026-11-28): Observe nutzt Clarity Switch, Operate den strukturierten AlphaOS-Ansatz. Verbindlicher Umfang und Implementierungsgrenzen: `docs/CLARITY-SWITCH.md`. Gemeinsame Einträge/Entwürfe und serverseitige Berechtigungen erhalten; keine privaten AlphaOS-Dienste oder Owner-Daten anbinden.
+
+Session-Handoff 2026-11-28: ../docs/ARBEITSSTAND-2026-11-28.md dokumentiert Quellen, Releases, Testgrenzen und Folgearbeiten. Vor neuer Arbeit dessen historischen Stand gegen aktuelle Branches/Artefakte prüfen; aktive Produktliste: NEXT.md.

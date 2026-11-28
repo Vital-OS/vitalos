@@ -9,7 +9,7 @@ src/                       private Shell
 fitness-app/, fuel-app/…    gemeinsame App-Submodule
 prod/src/                  Store-Shell: Observe / Operate
 prod/android/, prod/ios/    gemeinsames natives Produkt
-prod/platforms/fitness-twa/ separater Fitness-TWA-Pilot
+prod/platforms/fitness-twa/ TWA-Familie: VitalOS/Fitness/6Pack/Fuel/Skills
 pnpm-workspace.yaml        gemeinsamer Workspace einschließlich prod
 pnpm-lock.yaml             gemeinsamer Abhängigkeitsstand
 ```
@@ -18,6 +18,7 @@ pnpm-lock.yaml             gemeinsamer Abhängigkeitsstand
 
 | Aufgabe | Zuständige Doku |
 | --- | --- |
+| Ausführlicher Arbeitsstand, Nachweise und offene Abnahmen (28.11.2026) | [Session-Handoff](docs/ARBEITSSTAND-2026-11-28.md) |
 | Repo-Rollen, Branches und erlaubte Edit-Orte | [AGENTS.md](AGENTS.md) |
 | Gemeinsame Quellen, Befehle und Produkt-Pinning | [Produktstruktur](docs/UNIFIED-PRODUCT.md) |
 | Produktstand und nächste Schritte | [Produktstatus](prod/docs/PRODUCT-CHECKOUT.md) |

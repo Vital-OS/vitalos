@@ -1,5 +1,11 @@
 # NEXT.md
 
+## Handoff 2026-11-28
+
+Ausführlicher Bericht: [Arbeitsstand](docs/ARBEITSSTAND-2026-11-28.md).
+Die fünf priorisierten Produkt-Folgearbeiten stehen in [prod/NEXT.md](prod/NEXT.md).
+Vorhandene Einträge darunter bleiben erhalten; historische Abnahmen nicht als aktuelle Tests ausgeben.
+
 - [ ] Living Dev-Dashboard: `dashboard.yml` einmal manuell laufen lassen; Entwicklungsdashboard unter /prod/ prüfen.
 - [ ] Native Health-Profilübernahme: echter Android-/iPhone-Roundtrip, Xcode-Build/HealthKit-Provisioning; vor Store-Upload Datenschutz/Health-Erklärungen und neue Buildnummer abgleichen (prod/docs/NATIVE-HEALTH-PROFILE.md).
 
