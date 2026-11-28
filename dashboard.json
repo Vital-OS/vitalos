@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T14:38:51+00:00",
+  "generated_at": "2026-11-28T14:40:09+00:00",
   "repo": "nimmsel23/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-28T14:38:27Z",
+   "pushed_at": "2026-11-28T14:39:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "df5e91f 2026-11-28T15:38:23+01:00"
+   "master_head": "81f3b1f 2026-11-28T15:39:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "df5e91f808836fae216a449d8b43bb4895af6ca1"
+   "sha": "81f3b1fa60345f2e40e81f5f952a1d61ea9b2b49"
   },
   "commits": [
+   {
+    "sha": "81f3b1f",
+    "date": "2026-11-28T15:39:33+01:00",
+    "author": "Alpha",
+    "subject": "fix(product): share current Fitness Pulse styling and logging UI"
+   },
    {
     "sha": "df5e91f",
     "date": "2026-11-28T15:38:23+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-26T12:43:02+01:00",
     "author": "Alpha",
     "subject": "fix(submodules): nur journal-app bumpen, andere Pins wieder auf origin/master"
-   },
-   {
-    "sha": "7a5e782",
-    "date": "2026-11-26T12:41:37+01:00",
-    "author": "Alpha",
-    "subject": "Merge remote-tracking branch 'origin/master'"
    }
   ],
   "activity": [
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-11-28",
-    "n": 12
+    "n": 13
    }
   ],
   "workflows": [
    {
-    "name": "Deploy Product Hosting",
+    "name": "Live Smoke (VitalOS)",
     "branch": "master",
-    "event": "workflow_dispatch",
+    "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T14:38:40Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155717608",
-    "sha": "df5e91f"
+    "created_at": "2026-11-28T14:39:57Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155819600",
+    "sha": "81f3b1f"
    },
    {
-    "name": "Product shared-source preparation",
+    "name": "Auto Shell Pins",
     "branch": "master",
-    "event": "push",
+    "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T14:38:29Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155703240",
-    "sha": "df5e91f"
+    "created_at": "2026-11-28T14:39:57Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155819594",
+    "sha": "81f3b1f"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -259,9 +259,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T14:38:29Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155703228",
-    "sha": "df5e91f"
+    "created_at": "2026-11-28T14:39:51Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811865",
+    "sha": "81f3b1f"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T14:39:51Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811832",
+    "sha": "81f3b1f"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -269,39 +279,29 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-28T14:38:29Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155703201",
-    "sha": "df5e91f"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T14:27:17Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46154734860",
-    "sha": "856b2b9"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T14:27:17Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46154734801",
-    "sha": "856b2b9"
+    "created_at": "2026-11-28T14:39:51Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155811817",
+    "sha": "81f3b1f"
    },
    {
     "name": "Deploy Firestore Rules",
     "branch": "master",
     "event": "workflow_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-28T14:39:49Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155808826",
+    "sha": "df5e91f"
+   },
+   {
+    "name": "Deploy Product Hosting",
+    "branch": "master",
+    "event": "workflow_dispatch",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T14:26:59Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46154709235",
-    "sha": "856b2b9"
+    "created_at": "2026-11-28T14:38:40Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155717608",
+    "sha": "df5e91f"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -345,17 +345,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 78,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-11-28T14:26:01Z",
-    "updated_at": "2026-11-28T14:26:01Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/78",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 77,
     "title": "Shell-Pin: Build oder Checks rot",
