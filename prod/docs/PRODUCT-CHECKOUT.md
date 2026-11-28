@@ -166,3 +166,11 @@ the build isolation check. Both product builds must pass that check before relea
 The Fitness TWA loads `vitalos-fitness-prod.web.app`, so these UI fixes arrive through
 Hosting. Rebuilding its unchanged native wrapper does not establish signing trust:
 Digital Asset Links, release signing and device acceptance remain separate steps.
+
+### Fitness Pulse shared UI (2026-11-28)
+
+Product Fitness now imports Pulse CSS, PulseLog and PulseFeed directly from the
+root vos-fitness wrapper, preserving the product database aliases and account
+container. Mobile page styling and Settings use the same classes. Do not copy
+these shared UI files into prod again; maintain the common source. Product login
+and Firebase configuration remain product-specific.
