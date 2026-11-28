@@ -288,4 +288,5 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - [ ] Prod/TWA/APK nachgelagert prüfen (Owner: derzeit geringere Priorität). Keine Veröffentlichung aus diesem Arbeitsauftrag.
 
 - [x] Produkt-Shell und Produkt-Fitness: Navigation/Logbuch-Fixes und Firebase-Konfigurationspfade nachgezogen; Builds und Isolation geprüft.
-- [ ] Produkt-Hosting veröffentlichen und Fitness-TWA-APK bauen; Signing/DAL und Gerätetest separat offen.
+- [x] Produkt-Shell und Produkt-Fitness veröffentlicht; Fitness-TWA-Debug-APK und unsigniertes AAB gebaut.
+- [ ] Fitness-TWA: Release-Signing und Digital Asset Links einrichten; Android-Geräteabnahme durchführen.
