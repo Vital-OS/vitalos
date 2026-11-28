@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T17:32:44+00:00",
+  "generated_at": "2026-11-28T17:52:41+00:00",
   "repo": "nimmsel23/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-28T17:32:27Z",
+   "pushed_at": "2026-11-28T17:52:22Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ad3c6ea 2026-11-28T18:32:19+01:00"
+   "master_head": "dc3514e 2026-11-28T18:51:10+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ad3c6ea8c5a72eb4ff14a8ec1bc6901e5d70b3f8"
+   "sha": "dc3514eba935a619fd43b38707cf18a5485481ab"
   },
   "commits": [
+   {
+    "sha": "dc3514e",
+    "date": "2026-11-28T18:51:10+01:00",
+    "author": "Alpha",
+    "subject": "docs: document shell product TWA and Clarity work with release evidence"
+   },
    {
     "sha": "ad3c6ea",
     "date": "2026-11-28T18:32:19+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-27T14:31:37+01:00",
     "author": "Alpha",
     "subject": "feat(fitness): integrate week 4 and edge-swipe return in Core Skills"
-   },
-   {
-    "sha": "51a8aa8",
-    "date": "2026-11-26T14:23:39+01:00",
-    "author": "Alpha",
-    "subject": "chore(submodules): pin all apps to published master tips"
    }
   ],
   "activity": [
@@ -229,16 +229,66 @@
    },
    {
     "day": "2026-11-28",
-    "n": 18
+    "n": 19
    }
   ],
   "workflows": [
    {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-11-28T17:52:24Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46172785798",
+    "sha": "dc3514e"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T17:33:59Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171158304",
+    "sha": "ad3c6ea"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T17:33:59Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171158291",
+    "sha": "ad3c6ea"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T17:33:44Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171137147",
+    "sha": "ad3c6ea"
+   },
+   {
+    "name": "Deploy Product Hosting",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T17:33:05Z",
+    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171078677",
+    "sha": "ad3c6ea"
+   },
+   {
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-28T17:32:28Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171022938",
     "sha": "ad3c6ea"
@@ -247,51 +297,11 @@
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-28T17:32:28Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171022857",
     "sha": "ad3c6ea"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-28T17:32:28Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46171022801",
-    "sha": "ad3c6ea"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T14:52:27Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46156886547",
-    "sha": "b355cae"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T14:52:27Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46156886495",
-    "sha": "b355cae"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T14:52:23Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46156880570",
-    "sha": "b355cae"
    },
    {
     "name": "Deploy VOS Fitness PWA",
@@ -302,16 +312,6 @@
     "created_at": "2026-11-28T14:46:14Z",
     "url": "https://github.com/nimmsel23/vitalos/actions/runs/46156357538",
     "sha": "6c812ea"
-   },
-   {
-    "name": "Deploy Product Hosting",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T14:38:40Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46155717608",
-    "sha": "df5e91f"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -345,15 +345,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 77,
-    "title": "Shell-Pin: Build oder Checks rot",
-    "created_at": "2026-11-28T14:12:50Z",
-    "updated_at": "2026-11-28T14:12:50Z",
-    "labels": [],
-    "url": "https://github.com/nimmsel23/vitalos/issues/77",
-    "author": "vitalos-org-bot[bot]"
-   },
    {
     "number": 48,
     "title": "Vorschlag: täglicher Pin-Check-Workflow für veraltete Submodule-Pins",
