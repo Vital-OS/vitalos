@@ -3,6 +3,8 @@
 - [ ] Living Dev-Dashboard: `dashboard.yml` einmal manuell laufen lassen; Entwicklungsdashboard unter /prod/ prüfen.
 - [ ] Native Health-Profilübernahme: echter Android-/iPhone-Roundtrip, Xcode-Build/HealthKit-Provisioning; vor Store-Upload Datenschutz/Health-Erklärungen und neue Buildnummer abgleichen (prod/docs/NATIVE-HEALTH-PROFILE.md).
 
+- [ ] vos-fitness Pulse live im Browser abnehmen (Theme-Zwang `2e4372e`, ggf. alter localStorage); Owner-Kommentare zur „schlechten Wirkung“ noch nicht konkretisiert. Verdacht ungeprüft: komplettes fitness-app-Stylesheet (TW4-Basis + Fitness-Themes) überdeckt Teile des Pulse-Looks. Tote `vos-fitness/tailwind.config.cjs` (TW3) ggf. entfernen.
+- [ ] `prod` auf Tailwind 4 umstellen, wenn der laufende Prod-Umbau aufgeräumt wird (aktuell 3.4.19).
 - [ ] Betta-Modul-GAPS: fitness/fuel/journal/habits/learn (`~/.vos/cto/DRAFTS/2026-11-11-BETTA-GAPS.md`)
 Aktive Arbeitsliste (max. 5 Punkte) fuer das vitalos Meta-Repo.
 Stand CTO-Runde 2026-11-09.
@@ -269,3 +271,17 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - [x] Wochenmarkierungen nach Schreibaktionen aktualisieren; Datumswechsel und Profilname korrigieren.
 - [x] Abschließende Firebase-/Local-Builds, 19 Regressionstests und isolierter Desktop-/Mobile-Smoke grün; Pulse zeigt den ausgewählten historischen Tag.
 - [x] Ergebnisse lokal dokumentiert und scoped committed. Kein Push/Deploy.
+
+## 2026-11-28 — Verschachtelte Fitness-Navigation
+
+- [x] Review-Routenbindung und abweichende IDs Logbuch/Protokoll prüfen.
+- [ ] Session → Skills/6Pack und Review → Muskeln/Readiness/Protokoll im Browser prüfen und beheben.
+- [ ] Untertab-Regressionen, Build, lokales Ergebnislog und Commit abschließen.
+
+## 2026-11-28 — Integrations-Nachwehen Fitness / Core / Logbuch
+
+- [x] Veraltete Skills-Quellen gegen gemeinsame Quelle `6pack-app/skills` abgleichen und Wrapper/Resolver/CSS nachziehen.
+- [x] Skills/6Pack als Fitness-Unterbereiche mit Rückweg integrieren; Review, Logbuch-/Protokoll-IDs und verschachtelte Links korrigieren.
+- [x] vos-fitness: Session-Links und Menü für Skills/6Pack ergänzen, mit Workout-Logging und Rückweg.
+- [ ] Fitness-Quellfix für Chronik-Verwaltung samt vollständiger Einzel-Session-Daten prüfen; private Hosts bauen und Klickpfade abnehmen.
+- [ ] Prod/TWA/APK nachgelagert prüfen (Owner: derzeit geringere Priorität). Keine Veröffentlichung aus diesem Arbeitsauftrag.
