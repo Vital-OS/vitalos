@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T22:12:14+00:00",
+  "generated_at": "2026-11-29T22:26:12+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-11-29T22:11:29Z",
+   "pushed_at": "2026-11-29T22:25:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "23bee1a 2026-11-29T23:11:25+01:00"
+   "master_head": "2bb7d1a 2026-11-29T23:25:47+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "23bee1a347b8cfca26713f11dfb68bdee41e3e0a"
+   "sha": "2bb7d1a0bf2fd4c187cc5db71382af2bc841d6aa"
   },
   "commits": [
+   {
+    "sha": "2bb7d1a",
+    "date": "2026-11-29T23:25:47+01:00",
+    "author": "Alpha",
+    "subject": "docs: vitalos-prod-Repo obsolet/geloescht, origin nun Vital-OS/vitalos"
+   },
    {
     "sha": "23bee1a",
     "date": "2026-11-29T23:11:25+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-28T14:29:16+01:00",
     "author": "Alpha",
     "subject": "fix: reconnect nested fitness navigation and shared core skills"
-   },
-   {
-    "sha": "ee668b8",
-    "date": "2026-11-28T11:42:09+01:00",
-    "author": "Alpha",
-    "subject": "docs: auto-update NEXT.md (pre-compact)"
    }
   ],
   "activity": [
@@ -229,16 +229,36 @@
    },
    {
     "day": "2026-11-29",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
    {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:08Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316541114",
+    "sha": "23bee1a"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:13:08Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316541066",
+    "sha": "23bee1a"
+   },
+   {
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-29T22:11:31Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316382949",
     "sha": "23bee1a"
@@ -247,21 +267,11 @@
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-29T22:11:31Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316382946",
     "sha": "23bee1a"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-11-29T21:48:10Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46314167103",
-    "sha": "cdb9584"
    },
    {
     "name": "Close superseded Dependabot PRs",
@@ -281,16 +291,6 @@
     "conclusion": "success",
     "created_at": "2026-11-29T19:14:05Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46299736223",
-    "sha": "cdb9584"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T17:20:37Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46289061926",
     "sha": "cdb9584"
    },
    {
@@ -435,6 +435,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 84,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-11-29T22:12:19Z",
+    "updated_at": "2026-11-29T22:12:19Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/84",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 79,
     "title": "Shell-Pin: Build oder Checks rot",
@@ -595,8 +606,8 @@
    {
     "level": "red",
     "key": "ci:Auto Shell Pins:master",
-    "text": "„Auto Shell Pins“ auf master ist rot (failure, cdb9584)",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46314167103"
+    "text": "„Auto Shell Pins“ auf master ist rot (failure, 23bee1a)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316541066"
    }
   ],
   "ai": null,
