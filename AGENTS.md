@@ -60,8 +60,9 @@ Standard: direkt auf `master` arbeiten, committen, pushen.
 `~/vitalos/prod` ist die kanonische Produktquelle. Der frühere lokale Checkout
 ist unter `~/vitalos-prod-legacy-2026-11-07` archiviert; lokale Änderungen,
 Konfiguration, native Artefakte und Worktrees bleiben dort erhalten.
-`~/vitalos-prod` ist ein lokaler Symlink auf `~/vitalos/prod`. Das private
-GitHub-Repo gleichen Namens bleibt ein separates mögliches Release-Ziel.
+`~/vitalos-prod` ist ein lokaler Symlink auf `~/vitalos/prod`. Das frühere
+GitHub-Repo `vitalos-prod` ist obsolet und wurde beim Org-Umzug
+(2026-11-29) gelöscht; Produktquelle ist ausschließlich `vitalos/prod`.
 
 Einstieg: `README.md`, `docs/UNIFIED-PRODUCT.md`,
 `prod/docs/PRODUCT-CHECKOUT.md`, `prod/docs/FIREBASE.md` und
@@ -109,12 +110,12 @@ Hooks können Pointer zusätzlich stagen oder beim Push Lockfiles ändern;
 ihren tatsächlichen Inhalt prüfen und nicht als Freigabeersatz behandeln.
 Meta-Repo-Push nur nach ausdrücklichem Auftrag. Grundlage dafür
 (verifiziert 2026-11-06): `origin` ist das öffentliche Repo
-`nimmsel23/vitalos`, und `prod/android/app/google-services.json` ist hier
+`Vital-OS/vitalos` (Org-Umzug von `nimmsel23` am 2026-11-29), und
+`prod/android/app/google-services.json` ist hier
 getrackt — jedes Pushen ohne gelöste Spiegelstrategie würde Firebase- und
-Produktwerte in den öffentlichen Ast bringen. Remote `product`
-(nimmsel23/vitalos-prod) existiert nur als Definition und braucht für
-jede Nutzung einen eigenen Auftrag; `product-*`-Tags nur nach
-freigegebenem, dokumentiertem Release.
+Produktwerte in den öffentlichen Ast bringen. Das frühere Repo
+`vitalos-prod` samt Remote `product` ist entfernt; `product-*`-Tags nur
+nach freigegebenem, dokumentiertem Release.
 
 ## Paketmanager und Build-Ziele
 
@@ -131,7 +132,7 @@ Umgebung. Nichts davon ausgeben, kopieren in Doku oder committen.
 **Owner 2026-11-11:** Wenn Produkt-CI Secrets in GitHub fehlen und lokal
 `prod/.product-config/product.env` plus
 `vos-product-firebase-service-account.json` vorliegen, setzt der Agent sie
-selbst per `gh secret set` auf `nimmsel23/vitalos` (Namen:
+selbst per `gh secret set` auf `Vital-OS/vitalos` (Namen:
 `VITE_VOS_FIREBASE_*`, `FIREBASE_SERVICE_ACCOUNT_VITALOS_PROD`) — Werte nie
 loggen oder committen. Das private Secret `FIREBASE_SERVICE_ACCOUNT`
 (`fitness-aos`) nicht überschreiben.
@@ -149,9 +150,8 @@ von Meta-`master` löst die Shell-CI aus. Ein App-Push verschiebt den Parent-
 Gitlink nicht automatisch.
 
 Produkt-Releases pinnen den gesamten Meta-Repo-Stand, optional mit `product-*`-
-Tag. Der Remote `product` ist nur eine Verbindung, keine automatische
-Synchronisierung oder Push-Freigabe. Kein Force-Push zur Ablösung der alten
-Produkt-Historie. Produkt-Hosting, Rules, Functions und Store-Uploads benötigen
+Tag. Der frühere Remote `product` ist entfernt (Repo gelöscht, 2026-11-29).
+Produkt-Hosting, Rules, Functions und Store-Uploads benötigen
 ihren jeweiligen expliziten Veröffentlichungsauftrag.
 
 ## Plan, Mini-Apps und Coach
