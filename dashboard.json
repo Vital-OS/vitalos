@@ -1,15 +1,15 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T17:19:24+00:00",
-  "repo": "nimmsel23/vitalos",
+  "generated_at": "2026-11-29T22:12:14+00:00",
+  "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
-   "html_url": "https://github.com/nimmsel23/vitalos",
-   "pushed_at": "2026-11-29T17:19:08Z",
+   "html_url": "https://github.com/Vital-OS/vitalos",
+   "pushed_at": "2026-11-29T22:11:29Z",
    "default_branch": "master",
    "visibility": "public",
-   "pages_url": "https://nimmsel23.github.io/vitalos/"
+   "pages_url": "https://vital-os.github.io/vitalos/"
   },
   "package": {
    "name": "vitalos",
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "cdb9584 2026-11-29T18:19:06+01:00"
+   "master_head": "23bee1a 2026-11-29T23:11:25+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "cdb9584538491b5b361f38571148cfae9eef282e"
+   "sha": "23bee1a347b8cfca26713f11dfb68bdee41e3e0a"
   },
   "commits": [
+   {
+    "sha": "23bee1a",
+    "date": "2026-11-29T23:11:25+01:00",
+    "author": "Alpha",
+    "subject": "Move repos from nimmsel23 to Vital-OS org"
+   },
    {
     "sha": "cdb9584",
     "date": "2026-11-29T18:19:06+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-11-28T11:42:09+01:00",
     "author": "Alpha",
     "subject": "docs: auto-update NEXT.md (pre-compact)"
-   },
-   {
-    "sha": "2e4372e",
-    "date": "2026-11-28T08:44:44+01:00",
-    "author": "Alpha",
-    "subject": "fix(vos-fitness): Pulse-Theme immer erzwingen, fitness-app-Themes aus localStorage ignorieren"
    }
   ],
   "activity": [
    {
     "day": "2026-11-09",
-    "n": 6
+    "n": 0
    },
    {
     "day": "2026-11-10",
@@ -229,48 +229,88 @@
    },
    {
     "day": "2026-11-29",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-29T17:19:17Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46288931170",
-    "sha": "cdb9584"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-29T17:19:09Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46288919077",
-    "sha": "cdb9584"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-29T17:19:09Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46288919009",
-    "sha": "cdb9584"
-   },
    {
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-11-29T22:11:31Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316382949",
+    "sha": "23bee1a"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-11-29T22:11:31Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316382946",
+    "sha": "23bee1a"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T21:48:10Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46314167103",
+    "sha": "cdb9584"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T21:43:50Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46313766957",
+    "sha": "cdb9584"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T19:14:05Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46299736223",
+    "sha": "cdb9584"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T17:20:37Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46289061926",
+    "sha": "cdb9584"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T17:20:34Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46289056444",
+    "sha": "cdb9584"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-29T17:19:09Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46288919007",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46288919077",
     "sha": "cdb9584"
    },
    {
@@ -280,7 +320,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T17:18:04Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46288818871",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46288818871",
     "sha": "a488c55"
    },
    {
@@ -290,38 +330,8 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T17:18:04Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46288818842",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46288818842",
     "sha": "a488c55"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T16:35:34Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46284882500",
-    "sha": "0bb6668"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T16:35:34Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46284882452",
-    "sha": "0bb6668"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T16:35:29Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46284875252",
-    "sha": "0bb6668"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -330,7 +340,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T16:30:18Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46284370508",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46284370508",
     "sha": "c721d04"
    },
    {
@@ -340,7 +350,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T16:29:59Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46284335337",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46284335337",
     "sha": "9d97b25"
    },
    {
@@ -350,7 +360,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T16:29:59Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46284335305",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46284335305",
     "sha": "9d97b25"
    },
    {
@@ -360,17 +370,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T16:21:41Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46283570274",
-    "sha": "c721d04"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T16:11:13Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46282570093",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46283570274",
     "sha": "c721d04"
    },
    {
@@ -380,7 +380,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T16:10:23Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46282493400",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46282493400",
     "sha": "737a14b"
    },
    {
@@ -390,7 +390,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T16:10:23Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46282492138",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46282492138",
     "sha": "737a14b"
    },
    {
@@ -400,7 +400,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T14:06:58Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46271034195",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46271034195",
     "sha": "f52bf61"
    },
    {
@@ -410,7 +410,7 @@
     "status": "completed",
     "conclusion": "skipped",
     "created_at": "2026-11-29T14:06:58Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46271034058",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46271034058",
     "sha": "f52bf61"
    },
    {
@@ -420,7 +420,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-28T20:47:10Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46188199240",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46188199240",
     "sha": "e0893b3"
    },
    {
@@ -430,7 +430,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-28T20:46:50Z",
-    "url": "https://github.com/nimmsel23/vitalos/actions/runs/46188170579",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46188170579",
     "sha": "e0893b3"
    }
   ],
@@ -441,7 +441,7 @@
     "created_at": "2026-11-28T21:45:17Z",
     "updated_at": "2026-11-29T14:15:57Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/vitalos/issues/79",
+    "url": "https://github.com/Vital-OS/vitalos/issues/79",
     "author": "vitalos-org-bot[bot]"
    },
    {
@@ -450,7 +450,7 @@
     "created_at": "2026-11-20T09:02:19Z",
     "updated_at": "2026-11-20T09:02:19Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/vitalos/issues/48",
+    "url": "https://github.com/Vital-OS/vitalos/issues/48",
     "author": "nimmsel23"
    },
    {
@@ -459,7 +459,7 @@
     "created_at": "2026-11-16T08:13:25Z",
     "updated_at": "2026-11-16T08:13:25Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/vitalos/issues/43",
+    "url": "https://github.com/Vital-OS/vitalos/issues/43",
     "author": "nimmsel23"
    },
    {
@@ -470,7 +470,7 @@
     "labels": [
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/35",
+    "url": "https://github.com/Vital-OS/vitalos/issues/35",
     "author": "nimmsel23"
    },
    {
@@ -482,7 +482,7 @@
      "documentation",
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/33",
+    "url": "https://github.com/Vital-OS/vitalos/issues/33",
     "author": "nimmsel23"
    },
    {
@@ -494,7 +494,7 @@
      "documentation",
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/32",
+    "url": "https://github.com/Vital-OS/vitalos/issues/32",
     "author": "nimmsel23"
    },
    {
@@ -506,7 +506,7 @@
      "documentation",
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/31",
+    "url": "https://github.com/Vital-OS/vitalos/issues/31",
     "author": "nimmsel23"
    },
    {
@@ -518,7 +518,7 @@
      "documentation",
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/30",
+    "url": "https://github.com/Vital-OS/vitalos/issues/30",
     "author": "nimmsel23"
    },
    {
@@ -530,7 +530,7 @@
      "documentation",
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/29",
+    "url": "https://github.com/Vital-OS/vitalos/issues/29",
     "author": "nimmsel23"
    },
    {
@@ -542,7 +542,7 @@
      "documentation",
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/28",
+    "url": "https://github.com/Vital-OS/vitalos/issues/28",
     "author": "nimmsel23"
    },
    {
@@ -554,7 +554,7 @@
      "documentation",
      "enhancement"
     ],
-    "url": "https://github.com/nimmsel23/vitalos/issues/27",
+    "url": "https://github.com/Vital-OS/vitalos/issues/27",
     "author": "nimmsel23"
    },
    {
@@ -563,7 +563,7 @@
     "created_at": "2026-11-11T21:19:39Z",
     "updated_at": "2026-11-23T22:38:37Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/vitalos/issues/20",
+    "url": "https://github.com/Vital-OS/vitalos/issues/20",
     "author": "nimmdaniel"
    }
   ],
@@ -574,7 +574,7 @@
     "created_at": "2026-11-29T14:06:55Z",
     "updated_at": "2026-11-29T14:06:55Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/vitalos/pull/81",
+    "url": "https://github.com/Vital-OS/vitalos/pull/81",
     "author": "nimmsel23",
     "head": "migration/vitalos-org-engine-cutover",
     "base": "master",
@@ -590,8 +590,15 @@
   ]
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Auto Shell Pins:master",
+    "text": "„Auto Shell Pins“ auf master ist rot (failure, cdb9584)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46314167103"
+   }
+  ],
   "ai": null,
   "ai_at": null
  }
