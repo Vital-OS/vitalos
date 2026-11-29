@@ -1,44 +1,44 @@
 [submodule "fitness-dev"]
 	path = fitness-app
-	url = git@github.com:nimmsel23/fitness-dev.git
+	url = git@github.com:Vital-OS/fitness-dev.git
 	ignore = untracked
 	branch = master
 [submodule "fuel-dev"]
 	path = fuel-app
-	url = git@github.com:nimmsel23/fuel-dev.git
+	url = git@github.com:Vital-OS/fuel-dev.git
 	ignore = untracked
 	branch = master
 [submodule "journal-dev"]
 	path = journal-app
-	url = git@github.com:nimmsel23/journal-dev.git
+	url = git@github.com:Vital-OS/journal-dev.git
 	ignore = untracked
 	branch = master
 [submodule "habits-dev"]
 	path = habit-app
-	url = git@github.com:nimmsel23/habits-dev.git
+	url = git@github.com:Vital-OS/habits-dev.git
 	ignore = untracked
 	branch = master
 [submodule "learn-dev"]
 	path = learn-app
-	url = git@github.com:nimmsel23/learn-dev.git
+	url = git@github.com:Vital-OS/learn-dev.git
 	ignore = untracked
 	branch = master
 [submodule "relax-dev"]
 	path = relax-app
-	url = git@github.com:nimmsel23/relax-dev.git
+	url = git@github.com:Vital-OS/relax-dev.git
 	branch = master
 [submodule "6pack-dev"]
 	path = 6pack-app
-	url = git@github.com:nimmsel23/6pack-dev.git
+	url = git@github.com:Vital-OS/6pack-dev.git
 	ignore = untracked
 	branch = master
 [submodule "plan-dev"]
 	path = plan-app
-	url = git@github.com:nimmsel23/plan-dev.git
+	url = git@github.com:Vital-OS/plan-dev.git
 	ignore = untracked
 	branch = master
 [submodule "skills-app"]
 	path = skills-app
-	url = git@github.com:nimmsel23/skills-dev.git
+	url = git@github.com:Vital-OS/skills-dev.git
 	branch = master
 	ignore = untracked
