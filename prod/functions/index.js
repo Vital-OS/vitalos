@@ -210,8 +210,7 @@ exports.scheduledVitalosPushReminders = functions
     const now = getLocalDateParts();
     functions.logger.info("Push check started", { date: now.date, time: now.time });
 
-    const pushDocs = await admin
-      .firestore()
+    const pushDocs = await getFirestore()
       .collectionGroup("settings")
       .where("apps.vitalos.enabled", "==", true)
       .get();
