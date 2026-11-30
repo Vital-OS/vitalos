@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T22:26:12+00:00",
+  "generated_at": "2026-11-30T00:56:40+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-11-29T22:25:52Z",
+   "pushed_at": "2026-11-30T00:56:22Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "2bb7d1a 2026-11-29T23:25:47+01:00"
+   "master_head": "1b31cd3 2026-11-30T01:55:48+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "2bb7d1a0bf2fd4c187cc5db71382af2bc841d6aa"
+   "sha": "1b31cd325e407a84c3f741e9911bb6165bd2ad20"
   },
   "commits": [
+   {
+    "sha": "1b31cd3",
+    "date": "2026-11-30T01:55:48+01:00",
+    "author": "Alpha",
+    "subject": "submodules: App-Gitlinks auf origin/master nachziehen"
+   },
    {
     "sha": "2bb7d1a",
     "date": "2026-11-29T23:25:47+01:00",
@@ -138,19 +144,9 @@
     "date": "2026-11-28T14:30:44+01:00",
     "author": "Alpha",
     "subject": "chore(submodules): bump fitness after release"
-   },
-   {
-    "sha": "5ff67d2",
-    "date": "2026-11-28T14:29:16+01:00",
-    "author": "Alpha",
-    "subject": "fix: reconnect nested fitness navigation and shared core skills"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-09",
-    "n": 0
-   },
    {
     "day": "2026-11-10",
     "n": 22
@@ -230,9 +226,53 @@
    {
     "day": "2026-11-29",
     "n": 5
+   },
+   {
+    "day": "2026-11-30",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-30T00:56:24Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46331862171",
+    "sha": "1b31cd3"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-30T00:56:24Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46331862151",
+    "sha": "1b31cd3"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-11-30T00:56:24Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46331862132",
+    "sha": "1b31cd3"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:53:08Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46320243237",
+    "sha": "2bb7d1a"
+   },
    {
     "name": "Live Smoke (VitalOS)",
     "branch": "master",
@@ -251,26 +291,6 @@
     "conclusion": "failure",
     "created_at": "2026-11-29T22:13:08Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316541066",
-    "sha": "23bee1a"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T22:11:31Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316382949",
-    "sha": "23bee1a"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T22:11:31Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46316382946",
     "sha": "23bee1a"
    },
    {
@@ -304,16 +324,6 @@
     "sha": "cdb9584"
    },
    {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T17:19:09Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46288919077",
-    "sha": "cdb9584"
-   },
-   {
     "name": "Shell pin and lockfile guard",
     "branch": "fix/prod-functions-scheduler-admin-v14",
     "event": "pull_request",
@@ -332,16 +342,6 @@
     "created_at": "2026-11-29T17:18:04Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46288818842",
     "sha": "a488c55"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T16:30:18Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46284370508",
-    "sha": "c721d04"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -439,7 +439,7 @@
     "number": 84,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-11-29T22:12:19Z",
-    "updated_at": "2026-11-29T22:12:19Z",
+    "updated_at": "2026-11-29T22:26:18Z",
     "labels": [
      "dashboard"
     ],
