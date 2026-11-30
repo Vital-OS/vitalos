@@ -64,13 +64,23 @@ jobs:
 
       # fuel-app src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
       # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
+      # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
       - name: Checkout backend (fuel shared SOT)
         uses: actions/checkout@v5
         with:
           repository: nimmsel23/backend
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
           persist-credentials: false
 
       - uses: pnpm/action-setup@v4
