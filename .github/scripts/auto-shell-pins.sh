@@ -139,12 +139,14 @@ if [ "${REPORT:-}" = "deploy" ]; then
   exit 0
 fi
 
+# Nur das Protokoll umschreiben. Das App-Token aus GH_TOKEN gilt allein für
+# vitalos (create-github-app-token ohne repositories). Hängt es per
+# url.insteadOf an https://github.com/, antwortet GitHub auf die öffentlichen
+# *-dev-Repos mit 404. Der Push des Pin-Branches bleibt beim lokalen
+# extraheader von actions/checkout (persist-credentials).
 configure_https_remotes() {
   git config --global url."https://github.com/".insteadOf "git@github.com:"
   git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
-  if [ -n "${GH_TOKEN:-}" ]; then
-    git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
-  fi
 }
 
 date_vienna="$(TZ=Europe/Vienna date +%F)"
@@ -163,7 +165,7 @@ if [ "$DRY_RUN" != 1 ]; then
     }
   fi
   # Zusätzlich zu submodule.<name>.url: Kindprozess sieht url.insteadOf
-  # nur global (Lauf 45479978566).
+  # nur global (Lauf 45479978566). Ohne Token, siehe configure_https_remotes.
   configure_https_remotes
 fi
 
@@ -220,11 +222,13 @@ while read -r key path; do
   fi
   https_url="$(submodule_https_url "$url")"
   git config "submodule.${name}.url" "$https_url"
+  # extraheader des Checkouts gilt für vitalos. Leer überschreibt ihn für
+  # diesen Aufruf, sonst schickt der Klon das Token an die *-dev-Repos.
   if [ ! -e "${path}/.git" ]; then
-    git submodule update --init -- "$path"
+    git -c http.https://github.com/.extraheader= submodule update --init -- "$path"
   fi
   git -C "$path" remote set-url origin "$https_url"
-  git -C "$path" fetch --depth=1 origin "$green"
+  git -C "$path" -c http.https://github.com/.extraheader= fetch --depth=1 origin "$green"
   git -C "$path" checkout --detach "$green"
   git add -- "$path"
 done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')
