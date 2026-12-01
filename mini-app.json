@@ -11,7 +11,7 @@
       "register": {
         "expose": true
       },
-      "sw": {
+      "sw": { "extra": "importScripts('./video-offline-sw.js');",
         "prefix": "vitalos-",
         "shell": [
           "./",

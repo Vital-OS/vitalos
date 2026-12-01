@@ -37,7 +37,7 @@ Sicherheitsvorgaben in diesem Repository.
 
 `~/vitalos` enthält private PWA und Store-Produkt. Die private Shell liegt in
 `src/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
-kein eigenes Git-Repo und keine App-Submodule. Beide Shells verwenden die neun
+kein eigenes Git-Repo und keine App-Submodule. Beide Shells verwenden die acht
 App-Submodule im Root und das gemeinsame `pnpm-lock.yaml`.
 
 Owner-Metapher (2026-11-11): `src/` = Shell-Quellcode; `prod/` = Play-/App-
@@ -197,3 +197,9 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 8. Uebersicht/Rang: `TASKRC=~/.local/state/vitalos-org/taskrc \
    ~/.org/venv/bin/python ~/aos/bin/aos door plan quadrants --json`
    (Eisenhower-Sicht Q1–Q4).
+
+## Habits gehört zu Journal (2026-12-01)
+
+`habit-app` ist kein Submodul/Workspace-Paket mehr. Habits-v1-Quellen liegen unter `journal-app/apps/habits/src`, die gemeinsame Aktivitätsprojektion unter `journal-app/src/lib/habitEvidence.js`. Die private Shell behält Journal v1. V2/Mini-Habits bleiben Standalone-Einstiege. `vos-release habits` und `vos-ship habits` sind kompatible Aliase für Journal. Ein alter lokaler Habits-Checkout mit eigenen Änderungen darf erhalten bleiben; er ist keine Entwicklungs- oder Build-Quelle.
+
+Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf veröffentlichten Journal-Stand pinnen. Kein unveröffentlichter lokaler Commit im Meta-Gitlink. Verifikation und offene Account-Abnahme: `journal-app/docs/CONSOLIDATION.md` bzw. `~/dev/journal-dev/docs/CONSOLIDATION.md`.

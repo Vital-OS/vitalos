@@ -7,7 +7,6 @@ module.exports = {
     'fitness-app/package.json',
     'fuel-app/package.json',
     'journal-app/package.json',
-    'habit-app/package.json',
     'learn-app/package.json',
     'plan-app/package.json',
     '6pack-app/package.json',

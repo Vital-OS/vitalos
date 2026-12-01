@@ -9,11 +9,9 @@ export default function GameApp({ user, subTab, onSubTab }) {
   const isDoor = typeof subTab === 'string' && subTab.startsWith('door')
   return (
     <QueryClientProvider client={shellQueryClient}>
-      <div className="p-4 sm:p-8 lg:p-12 max-w-[1600px] mx-auto">
-        {isDoor
-          ? <DoorV2 embedded user={user} mode={subTab.split('/')[1] || 'potential'} onModeChange={(phase) => onSubTab?.(`door/${phase}`)} />
-          : <Game embedded user={user} mode={subTab} onModeChange={onSubTab} />}
-      </div>
+      {isDoor
+        ? <DoorV2 embedded user={user} mode={subTab.split('/')[1] || 'potential'} onModeChange={(phase) => onSubTab?.(`door/${phase}`)} />
+        : <Game embedded user={user} mode={subTab} onModeChange={onSubTab} />}
     </QueryClientProvider>
   )
 }

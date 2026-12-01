@@ -10,7 +10,7 @@
  *   fuel.js     → fuel-dev/src/client/lib/db/firestore/* (selektiv)
  *   notes.js    → fuel-dev/.../firestore/notes.js       (Freitext-Notizen + History)
  *   journal.js  → journal-dev/src/db.js                (Wrapper)
- *   habits.js   → habits-dev/src/db/index.js           (Wrapper)
+ *   habits.js   → journal-dev/apps/habits/src/db/index.js           (Wrapper)
  *   relax.js    → relax-dev/src/lib/db/index.firestore.js (Session-Funktionen)
  *   settings.js → users/{uid} & push                   (Shell-eigen)
  */
@@ -80,3 +80,5 @@ export const updateJournal = withActivityRefresh(editJournal);
 export const deleteJournal = withActivityRefresh(removeJournal);
 
 export const relocateSession = withActivityRefresh(moveSession);
+
+export { getHabits, getHabitRecordsForDate } from "./habits.js";

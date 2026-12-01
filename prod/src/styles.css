@@ -243,3 +243,21 @@ body {
   animation: spin 0.7s linear infinite;
   display: inline-block;
 }
+
+/* Game/Door-v2 Raster: Shell-Chrome folgt dem Papier-Look, solange data-shell-skin gesetzt ist. */
+html[data-shell-skin="raster"],
+html[data-shell-skin="raster"] body,
+html[data-shell-skin="raster"] .app-shell {
+  background: #f6f6f2;
+  color: #0d0d0d;
+}
+html[data-shell-skin="raster"] {
+  --bg: #f6f6f2;
+  --bg2: #e2e2dc;
+  --ink: #0d0d0d;
+  --accent: #1738ff;
+  --line: color-mix(in srgb, #0d0d0d 18%, transparent);
+}
+html[data-shell-skin="raster"] .vos-bar {
+  background: color-mix(in srgb, #f6f6f2 88%, transparent);
+}

@@ -5,7 +5,7 @@ import tailwindcss from 'tailwindcss'
 import { resolve, dirname, relative, isAbsolute, sep } from 'path'
 import { existsSync, statSync, readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
-import { crossAppAliases } from '@vos/cross-app-aliases'
+import { crossAppAliases } from '../packages/cross-app-aliases/index.mjs'
 import { miniAppSubmodulePlugin } from '../fitness-app/vite-miniapp-submodules.mjs'
 
 const __dirname    = dirname(fileURLToPath(import.meta.url))  // ~/vitalos/
@@ -25,8 +25,8 @@ const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 // zurückgeleitet, sofern es existiert — sonst entstünde z. B. ein zweiter UserContext,
 // zu dem der Provider der Shell nicht passt.
 const PLAN_APP     = resolve(APP_ROOT, 'plan-app')
-const SKILLS_APP   = resolve(APP_ROOT, '6pack-app/skills')
-const SIXPACK_APP  = resolve(APP_ROOT, '6pack-app')
+const SKILLS_APP   = resolve(APP_ROOT, 'fitness-app/training/6pack/skills')
+const SIXPACK_APP  = resolve(APP_ROOT, 'fitness-app/training/6pack')
 const PLAN_VIEWS   = resolve(PLAN_APP, 'src/views/Plan')
 const MINIAPP_MAPS = [
   { local: resolve(FITNESS_SRC, 'views/Plan'),   source: PLAN_VIEWS },
@@ -74,7 +74,7 @@ const miniAppSubmodules = () => ({
 })
 const FUEL_ROOT    = resolve(APP_ROOT, 'fuel-app')
 const JOURNAL_DEV  = resolve(APP_ROOT, 'journal-app')
-const HABITS_DEV   = resolve(APP_ROOT, 'habit-app')
+const HABITS_DEV   = resolve(JOURNAL_DEV, 'apps/habits')
 const LEARN_DEV    = resolve(APP_ROOT, 'learn-app')
 const RELAX_DEV    = resolve(APP_ROOT, 'relax-app')
 const RELAX_BACKEND = 'http://localhost:9123'
@@ -129,7 +129,7 @@ export default defineConfig(({ mode }) => {
     '@view/journal':    resolve(JOURNAL_DEV,          'src/views/JournalVosView.jsx'), // journal-dev
     '@view/journal-v2': resolve(JOURNAL_DEV,          'src/views/v2/JournalV2View.jsx'), // Observe/Operate journal + Smart Log
     '@journal-db':      resolve(JOURNAL_DEV,          'src/db/index.js'), // shared Journal smart-log adapters
-    '@view/habits':     resolve(HABITS_DEV,           'src/views/Habits'),     // habits-dev
+    '@view/habits':     resolve(HABITS_DEV,           'src/views/Habits'),     // journal-dev/apps/habits
     '@view/game':       resolve(JOURNAL_DEV,          'src/views/game/GameV2View.jsx'), // journal-dev (Game: Fire/Focus/Freedom/Frame/Voice)
     '@view/door2':      resolve(JOURNAL_DEV,          'src/views/door/v2/DoorV2View.jsx'), // journal-dev (Door v2: Raster, Quellen, Plan-Board)
     '@view/door':       resolve(JOURNAL_DEV,          'src/views/door/DoorView.jsx'), // journal-dev (Door v1)
@@ -218,12 +218,11 @@ export default defineConfig(({ mode }) => {
           { path: '../fitness-app', name: 'Fitness' },
           { path: '../fuel-app', name: 'Fuel' },
           { path: '../journal-app', name: 'Journal' },
-          { path: '../habit-app', name: 'Habits' },
           { path: '../learn-app', name: 'Learn' },
           { path: '../relax-app', name: 'Relax' },
-          { path: '../6pack-app', name: '6Pack' },
+          { path: '../fitness-app/training/6pack', name: '6Pack' },
           { path: '../plan-app', name: 'Plan' },
-          { path: '../skills-app', name: 'Skills' },
+          { path: '../fitness-app/training/6pack/skills', name: 'Skills' },
         ],
       }),
       react(),

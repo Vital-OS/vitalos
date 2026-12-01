@@ -244,6 +244,13 @@ if [ "$DRY_RUN" = 1 ]; then
   exit 0
 fi
 
+# Der Pin-Loop checkt nur geänderte Submodule aus. pnpm wirft Importer
+# aus dem Lockfile, deren package.json fehlt. Der Frozen-Check im selben
+# Job sieht dieselben Lücken und bleibt grün; die CI (alle Submodule) wird
+# rot. Deshalb vor dem Lockfile alle Workspace-Submodule nicht-rekursiv
+# initialisieren — verschachtelte backend-Submodule bleiben außen vor.
+git submodule update --init
+
 if ! pnpm install --lockfile-only --no-frozen-lockfile; then
   pin_issue_upsert "pnpm-lock.yaml ließ sich nach dem Pin-Bump nicht schreiben (Branch ${branch})."
   exit 1

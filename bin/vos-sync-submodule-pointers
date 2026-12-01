@@ -9,7 +9,6 @@ declare -a SUBMODULE_PATHS=(
   "fitness-app"
   "fuel-app"
   "journal-app"
-  "habit-app"
   "learn-app"
   "relax-app"
   "6pack-app"

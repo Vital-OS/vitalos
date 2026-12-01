@@ -25,12 +25,14 @@ export const FUEL_AI_TABS = new Set(['shutter', 'tagesfaden'])
 const storeLabel = (store, owner) => (STORE_BUILD ? store : owner)
 export const RELAX_OWNER_TABS = new Set(['ausbildung', 'physio', 'catalog'])
 
+// Fitness/Fuel/Relax: gültige Tabs (Hash, Mobile, Journal), nicht in der Desktop-
+// Sidebar. Sidebar-„Fitness“ ist der skills-Slot (Trophy) → SessionGate+Session.
 export const NAV_ITEMS = [
   { id: 'home',     label: 'Journal', Icon: NotebookPen },
-  { id: 'fitness',  label: 'Fitness', Icon: Dumbbell, standaloneUrl: 'https://fitness-vos.web.app' },
-  { id: 'skills',   label: 'Core Skills',  Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app' },
-  { id: 'fuel',     label: 'Fuel',    Icon: Flame, standaloneUrl: 'https://fuel-vos.web.app' },
-  { id: 'relax',    label: 'Relax',   Icon: MoonStar, standaloneUrl: 'https://relax-vos.web.app' },
+  { id: 'fitness',  label: 'Fitness', Icon: Dumbbell, standaloneUrl: 'https://fitness-vos.web.app', hideInSidebar: true },
+  { id: 'skills',   label: 'Fitness', Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app' },
+  { id: 'fuel',     label: 'Fuel',    Icon: Flame, standaloneUrl: 'https://fuel-vos.web.app', hideInSidebar: true },
+  { id: 'relax',    label: 'Relax',   Icon: MoonStar, standaloneUrl: 'https://relax-vos.web.app', hideInSidebar: true },
   { id: 'habits',   label: 'Habits',  Icon: CheckSquare },
   { id: 'door',     label: 'Door',    Icon: DoorOpen },
   { id: 'game',     label: 'Game',    Icon: Compass },

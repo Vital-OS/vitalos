@@ -24,7 +24,7 @@ declare -A CFG=(
   [coach]="nimmsel23/coach-dev|$HOME/dev/coach-dev"
   [fitness]="nimmsel23/fitness-dev|$HOME/dev/fitness-dev"
   [fuel]="nimmsel23/fuel-dev|$HOME/dev/fuel-dev"
-  [habits]="nimmsel23/habits-dev|$HOME/dev/habits-dev"
+  [habits]="Vital-OS/journal-dev|$HOME/dev/journal-dev"
   [journal]="nimmsel23/journal-dev|$HOME/dev/journal-dev"
   [learn]="nimmsel23/learn-dev|$HOME/dev/learn-dev"
   [relax]="nimmsel23/relax-dev|$HOME/dev/relax-dev"
@@ -78,7 +78,7 @@ master_sha="$(git -C "$dir" rev-parse origin/master)"
 info "origin/master=${master_sha:0:7}"
 
 case "$module" in
-  habits) app_dir="$HOME/vitalos/habit-app" ;;
+  habits) app_dir="$HOME/vitalos/journal-app" ;;
   6pack) app_dir="$HOME/vitalos/6pack-app" ;;
   *) app_dir="$HOME/vitalos/${module}-app" ;;
 esac

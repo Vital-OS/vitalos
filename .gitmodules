@@ -13,11 +13,6 @@
 	url = git@github.com:Vital-OS/journal-dev.git
 	ignore = untracked
 	branch = master
-[submodule "habits-dev"]
-	path = habit-app
-	url = git@github.com:Vital-OS/habits-dev.git
-	ignore = untracked
-	branch = master
 [submodule "learn-dev"]
 	path = learn-app
 	url = git@github.com:Vital-OS/learn-dev.git

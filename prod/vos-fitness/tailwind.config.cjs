@@ -17,7 +17,7 @@ module.exports = {
     "./src/**/*.{js,jsx,ts,tsx}",
     siblingGlob("fitness-dev", "fitness-app"),
     siblingGlob("journal-dev", "journal-app"),
-    siblingGlob("habits-dev", "habit-app"),
+    siblingGlob("journal-dev/apps/habits", "journal-app/apps/habits"),
     siblingGlob("learn-dev", "learn-app"),
     siblingGlob("plan-dev", "plan-app"),
     "../src/**/*.{js,jsx,ts,tsx}",

@@ -1,5 +1,6 @@
 import FitnessApp from './FitnessApp.jsx'
 import CoreSkillsApp from './CoreSkillsApp.jsx'
+import FitnessSessionGateApp from './FitnessSessionGateApp.jsx'
 import FuelWrapper from './FuelWrapper.jsx'
 import HabitsApp from './HabitsApp.jsx'
 import DoorApp from './DoorApp.jsx'
@@ -23,12 +24,25 @@ export default function ShellAppRouter({ tab, skillsRoute, setSkillsRoute, fitne
       )}
       {tab === 'fitness' && <FitnessApp {...fitnessProps} user={user} />}
       {tab === 'sixpack' && <CoreSkillsApp user={user} initialRoute="sixpack" onNavigate={navigate} />}
-      {tab === 'skills' && <CoreSkillsApp user={user} initialRoute={skillsRoute} onRouteChange={setSkillsRoute} onNavigate={navigate} />}
+      {tab === 'skills' && (
+        <FitnessSessionGateApp
+          user={user}
+          skillsRoute={skillsRoute}
+          onSkillsRoute={setSkillsRoute}
+          onNavigate={navigate}
+          sessionDate={fitnessProps?.sessionDate}
+          sessionDraft={fitnessProps?.sessionDraft}
+          onOpenSession={openSession}
+          onRuntimeDateChange={onRuntimeDateChange}
+          recentDays={fitnessProps?.recentDays}
+          coverageThreshold={fitnessProps?.coverageThreshold}
+        />
+      )}
       {tab === 'fuel' && FUEL_FRONTDOOR_KEYS.has(fuelTab) && <FuelFrontdoorScreen frontdoorKey={fuelTab} navigate={navigate} />}
       {tab === 'fuel' && !FUEL_FRONTDOOR_KEYS.has(fuelTab) && <FuelWrapper user={user} subTab={fuelTab} onSubTab={setFuelTab} onNavigateShell={navigate} embedded />}
       {tab === 'journal' && <JournalApp user={user} onOpenSession={openSession} onNavigateShell={navigate} runtimeDate={runtimeDate} onRuntimeDateChange={onRuntimeDateChange} edition={edition} />}
       {tab === 'habits' && <HabitsApp key={user?.uid || 'guest'} user={user} runtimeDate={runtimeDate} onRuntimeDateChange={onRuntimeDateChange} onNavigateShell={navigate} onOpenSession={openSession} />}
-      {tab === 'door' && VALID_TABS.has('door') && <DoorApp subTab={doorTab} onSubTab={setDoorTab} />}
+      {tab === 'door' && VALID_TABS.has('door') && <DoorApp user={user} subTab={doorTab} onSubTab={setDoorTab} />}
       {tab === 'game' && VALID_TABS.has('game') && <GameApp user={user} subTab={gameTab} onSubTab={setGameTab} />}
       {tab === 'relax' && <RelaxApp subTab={relaxTab} onSubTab={setRelaxTab} onOpenSession={openSession} runtimeDate={runtimeDate} onRuntimeDateChange={onRuntimeDateChange} />}
       {tab === 'settings' && <SettingsApp {...settingsProps} compact={compact} />}

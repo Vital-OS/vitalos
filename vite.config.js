@@ -5,7 +5,7 @@ import tailwindcssPostcss from '@tailwindcss/postcss'
 import { resolve, dirname, relative, isAbsolute, sep } from 'path'
 import { existsSync, readFileSync, statSync } from 'fs'
 import { fileURLToPath } from 'url'
-import { crossAppAliases } from '@vos/cross-app-aliases'
+import { crossAppAliases } from './packages/cross-app-aliases/index.mjs'
 import { miniAppSubmodulePlugin } from './fitness-app/vite-miniapp-submodules.mjs'
 
 const __dirname    = dirname(fileURLToPath(import.meta.url))  // ~/vitalos/
@@ -24,7 +24,7 @@ const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 // zurückgeleitet, sofern es existiert — sonst entstünde z. B. ein zweiter UserContext,
 // zu dem der Provider der Shell nicht passt.
 const PLAN_APP     = resolve(__dirname, 'plan-app')
-const SKILLS_APP   = resolve(__dirname, '6pack-app/skills')
+const SKILLS_APP   = resolve(__dirname, 'fitness-app/training/6pack/skills')
 const PLAN_VIEWS   = resolve(PLAN_APP, 'src/views/Plan')
 const MINIAPP_MAPS = [
   { local: resolve(FITNESS_SRC, 'views/Plan'),   source: PLAN_VIEWS },
@@ -72,7 +72,7 @@ const miniAppSubmodules = () => ({
 })
 const FUEL_ROOT    = resolve(__dirname, 'fuel-app')
 const JOURNAL_DEV  = resolve(__dirname, 'journal-app')
-const HABITS_DEV   = resolve(__dirname, 'habit-app')
+const HABITS_DEV   = resolve(JOURNAL_DEV, 'apps/habits')
 const LEARN_DEV    = resolve(__dirname, 'learn-app')
 const RELAX_DEV    = resolve(__dirname, 'relax-app')
 const RELAX_BACKEND = 'http://localhost:9123'
@@ -117,7 +117,7 @@ export default defineConfig(({ mode }) => {
     '@view/focus':      resolve(FITNESS_SRC,          'views/Fokus'),          // fitness-dev
     '@view/fitness-settings': resolve(FITNESS_SRC,    'views/Settings'),       // fitness-dev domain sections
     '@view/journal':    resolve(JOURNAL_DEV,          'src/views/JournalVosView.jsx'), // journal-dev
-    '@view/habits':     resolve(HABITS_DEV,           'src/views/Habits'),     // habits-dev
+    '@view/habits':     resolve(HABITS_DEV,           'src/views/Habits'),     // journal-dev/apps/habits
     '@view/game':       resolve(JOURNAL_DEV,          'src/views/game/GameV2View.jsx'), // journal-dev (Game: Fire/Focus/Freedom/Frame/Voice)
     '@view/door2':      resolve(JOURNAL_DEV,          'src/views/door/v2/DoorV2View.jsx'), // journal-dev (Door v2: Raster, Quellen, Plan-Board)
     '@view/door':       resolve(JOURNAL_DEV,          'src/views/door/DoorView.jsx'), // journal-dev (Door v1)
@@ -174,7 +174,7 @@ export default defineConfig(({ mode }) => {
     transform(code, id) {
       if (id.split('?')[0] !== SKILLS_CLOUD) return null
       if (!code.includes(SKILLS_CLOUD_INIT)) {
-        this.error('skills-app/data/cloud.js initialisiert Firebase anders als der Shell-Redirect erwartet.')
+        this.error('fitness-app/training/6pack/skills/data/cloud.js initialisiert Firebase anders als der Shell-Redirect erwartet.')
       }
       const shellImport = `import { app, db, auth } from ${JSON.stringify(SHELL_FIREBASE)};\nexport { auth };`
       return { code: code.replace(SKILLS_CLOUD_INIT, shellImport), map: null }
@@ -183,7 +183,7 @@ export default defineConfig(({ mode }) => {
 
   // 6Pack-Push registriert einen eigenen Messaging-SW. Die Quelle bleibt im
   // Submodul; die Shell liefert sie unter /sixpack-messaging-sw.js aus.
-  const sixpackMessagingSw = resolve(__dirname, '6pack-app/public/sixpack-messaging-sw.js')
+  const sixpackMessagingSw = resolve(__dirname, 'fitness-app/training/6pack/public/sixpack-messaging-sw.js')
   const sixpackMessagingSwPlugin = {
     name: 'vitalos:sixpack-messaging-sw',
     configureServer(server) {
@@ -221,12 +221,11 @@ export default defineConfig(({ mode }) => {
           { path: 'fitness-app', name: 'Fitness' },
           { path: 'fuel-app', name: 'Fuel' },
           { path: 'journal-app', name: 'Journal' },
-          { path: 'habit-app', name: 'Habits' },
           { path: 'learn-app', name: 'Learn' },
           { path: 'relax-app', name: 'Relax' },
-          { path: '6pack-app', name: '6Pack' },
+          { path: 'fitness-app/training/6pack', name: '6Pack' },
           { path: 'plan-app', name: 'Plan' },
-          { path: 'skills-app', name: 'Skills' },
+          { path: 'fitness-app/training/6pack/skills', name: 'Skills' },
         ],
       }),
       firebaseRedirect,

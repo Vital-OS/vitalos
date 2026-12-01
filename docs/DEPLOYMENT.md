@@ -285,3 +285,23 @@ Submodul-Pfade (`fitness-app`, `plan-app`, …) bleiben der Shell-Weg; Pin-Quell
 
 Build-Test vor dem Merge: `git push origin dev:ci-test/<name>` (Nachbarn von `dev`, kein Deploy). Der frühere
 Meta-Repo-Workflow liegt je Repo als `deploy-master.yml.bak-meta` daneben.
+
+## Firebase Auth: Domain-Freigaben und gemeinsame Anmeldung (2026-12-01)
+
+`authDomain` benennt den OAuth-Helfer, `authorizedDomains` erlaubt die tatsächlichen App-Origins. Eine gemeinsame `authDomain` ersetzt diese Freigaben nicht und teilt keinen Browser-Speicher zwischen verschiedenen Domains. Firebase Auth mit LOCAL-Persistenz teilt eine Sitzung auf demselben Origin und mit derselben Firebase-App-Identität; keine eigene Anmeldung im Offline-Service-Worker einführen.
+
+Die bestehenden gemeinsamen Fuel-Adressen sind `https://vos-fuel.web.app/{log,supplements,micros,report}/`, Journal-Minis liegen unter `https://vos-journal.web.app/mini/`. Die Rollen in `vitalos-prod` können unter `https://vos-zentrale.web.app/{ceo,coo,cpo,cto}/` dieselbe Zentrale-Anmeldung verwenden. Separate Vercel-Origins brauchen weiterhin eigene Firebase-Domain-Freigaben. Die Firebase-Projekte `fitness-aos` und `vitalos-prod` bleiben getrennt. Bestehende alte Domains werden nicht blind gelöscht oder umgeleitet.
+
+App-spezifische Manifest-/Offline-SW-Scopes unter einem gemeinsamen Origin sind mit einer gemeinsamen Firebase-Anmeldung vereinbar. Push ist davon getrennt: FCM-Registrierung gehört zum Origin/Browser/Service-Worker; ein gemeinsames Firebase-Projekt teilt keine Notification-Permission über Domains. Änderungen an Push-Registrierung müssen Token-Wechsel, Abmeldung und die bereits vorhandenen Supplement-Aktionen erhalten.
+
+Domain-Pflege mit dem vorhandenen Firebase-CLI-Login (keine Tokens in Argumenten/Logs):
+
+```sh
+node scripts/auth-domains.mjs --project fitness-aos --prune-expired-previews
+node scripts/auth-domains.mjs --project fitness-aos --prune-expired-previews --apply
+node scripts/auth-domains.mjs --project vitalos-prod --add vos-coo.vercel.app --add vos-zentrale.vercel.app --apply
+```
+
+Ohne `--apply` nur Prüfung. Bereinigt werden ausschließlich Preview-Origins, für die nach vollständig erfolgreicher Hosting-Channel-Abfrage kein aktiver Channel existiert. Produktions-, Vercel- und aktive Preview-Domains bleiben erhalten. Am 2026-12-01 wurden 12 abgelaufene Previews entfernt (123 → 111) und die beiden genannten Org-Vercel-Domains in `vitalos-prod` ergänzt (12 → 14). Die Zentrale-Deploy-Quelle in `vos/zentrale/deploy.py` erhält diese Freigaben ebenfalls.
+
+Referenz: https://firebase.google.com/docs/auth/web/auth-state-persistence und https://firebase.google.com/docs/auth/web/redirect-best-practices

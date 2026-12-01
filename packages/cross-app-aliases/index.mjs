@@ -19,7 +19,7 @@ function appDir(nameApp, nameDev) {
 const FITNESS = appDir('fitness-app', 'fitness-dev')
 const FUEL    = appDir('fuel-app', 'fuel-dev')
 const JOURNAL = appDir('journal-app', 'journal-dev')
-const HABITS  = appDir('habit-app', 'habits-dev')
+const HABITS  = `${JOURNAL}/apps/habits`
 const LEARN   = appDir('learn-app', 'learn-dev')
 const RELAX   = appDir('relax-app', 'relax-dev')
 

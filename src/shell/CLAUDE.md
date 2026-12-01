@@ -33,8 +33,14 @@ Pro Sub-Repo ein `*App.jsx` + `*Shell.jsx`:
 - `FitnessApp.jsx` — mounted fitness-dev Views, kennt fitness-dev Routing
 - `FuelApp.jsx` / `FuelShell.jsx` — mounted fuel-dev, inkl. coach-only Tabs
 - `JournalApp.jsx` / `JournalTab.jsx` — journal-dev embedded
-- `HabitsApp.jsx` — habits-dev embedded
+- `HabitsApp.jsx` — journal-dev/apps/habits embedded (v1); Aktivitätsdaten bleiben in den bestehenden Firestore-Owner-Pfaden
 - `LearnApp.jsx` — learn-dev embedded
+- `DoorApp.jsx` — Shell-Door-Tab = Door v2 (`@view/door2`); Door v1 bleibt Standalone/Hash
+- `GameApp.jsx` — Game v2 + `#game/door/<phase>` über dieselbe Door-v2-Familie
+
+Bei Tab `game`/`door` setzt `useRasterShellSkin` am Root `data-shell-skin="raster"`
+(Papier `#f6f6f2` + Chrome-Tokens), weil embedded Views das Vollbild-Theme bewusst
+nicht selbst setzen. Beim Tabwechsel wird der Skin zurückgenommen.
 
 Der `*Shell.jsx` ist für die Layout-Ebene (Sidebar, MobileShell), der `*App.jsx` für den Tab-Content.
 
@@ -85,6 +91,17 @@ Journal und Setup scrollen mit dem Dokument. Die äußeren Wrapper (`html`,
 Journal-Wrapper braucht deshalb weder `h-full` noch `overflow-y-auto`.
 Die globale Overscroll-Begrenzung liegt auf `html`, dem Dokument-Scroller.
 Offene Sheets behalten ihre begrenzte Höhe und ihren eigenen Scrollbereich.
+
+Die Desktop-`Sidebar` ist höhenbegrenzt (`top-6`/`bottom-6`): Logo und Footer
+bleiben fix, Haupt- und Sub-Nav teilen sich einen `min-h-0 flex-1`-Scroller
+(`.scroll-y` + `overscroll-contain`), sonst werden untere Einträge
+abgeschnitten.
+
+**Fitness-Einstiege (2026-12-02):** Sidebar-Eintrag `skills` heißt „Fitness“
+(Trophy). `#skills` öffnet `FitnessSessionGateApp` — design-gestyltes
+SessionGate (Hub) über der Session; Look aus `skills:design` (classic / a / b / c).
+`#fitness` bleibt Journal-/Hash-Direktweg zur Session ohne Gate-Zwang.
+Skills/6Pack weiter über Session-Gate-Hub.
 
 ## Settings/ (Setup-Tab)
 
