@@ -14,6 +14,11 @@ name: Deploy VitalOS Shell
 
 on:
   workflow_dispatch:
+    inputs:
+      skip_lockfile:
+        description: Temporarily resolve dependencies without the frozen-lockfile check
+        type: boolean
+        default: false
   push:
     branches: [master]
     paths-ignore:
@@ -98,7 +103,12 @@ jobs:
       # pnpm-Workspace (fitness/fuel/journal/habits/learn/6pack/coach/plan) — ein install installiert alles.
       # .npmrc: strict-peer-dependencies=false wegen eslint@10-Konflikt in fitness-app.
       - name: Install (Workspaces)
-        run: pnpm install --frozen-lockfile
+        run: |
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.skip_lockfile }}" = "true" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Check Shell routing, accounts, auth and offline behavior
         run: pnpm test

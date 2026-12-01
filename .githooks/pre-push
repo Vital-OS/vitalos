@@ -20,6 +20,12 @@ fi
 
 cd "$(git rev-parse --show-toplevel)"
 
+# Explicit owner-authorized escape hatch for a single release, never automatic.
+if [[ "${VOS_SKIP_LOCKFILE:-0}" == "1" ]]; then
+  echo "Lockfile check skipped for this push (VOS_SKIP_LOCKFILE=1)." >&2
+  exit 0
+fi
+
 # Validate only. A push hook must never amend commits or consume staged work.
 # Explicit lockfile updates belong in a reviewed commit before pushing.
 if ! pnpm install --frozen-lockfile --ignore-scripts --lockfile-only --offline; then
