@@ -60,7 +60,6 @@ REPORT_TZ = ZoneInfo("Europe/Vienna")
 MODULES: dict[str, tuple[str, str, Optional[str]]] = {
     "fitness": ("fitness-dev", "fitness-app", None),
     "fuel": ("fuel-dev", "fuel-app", None),
-    "habits": ("habits-dev", "habit-app", None),
     "journal": ("journal-dev", "journal-app", None),
     "learn": ("learn-dev", "learn-app", None),
     "relax": ("relax-dev", "relax-app", None),

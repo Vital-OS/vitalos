@@ -7,7 +7,7 @@ const VITALOS = path.resolve(__dirname, "..");
 const FUEL = __dirname;
 const FITNESS = path.resolve(VITALOS, "fitness-app");
 const JOURNAL = path.resolve(VITALOS, "journal-app");
-const HABITS = path.resolve(VITALOS, "habit-app");
+const HABITS = path.resolve(JOURNAL, "apps/habits");
 const RELAX = path.resolve(VITALOS, "relax-app");
 
 function resolvePackageEntry(specifier) {

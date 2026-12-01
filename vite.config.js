@@ -72,7 +72,7 @@ const miniAppSubmodules = () => ({
 })
 const FUEL_ROOT    = resolve(__dirname, 'fuel-app')
 const JOURNAL_DEV  = resolve(__dirname, 'journal-app')
-const HABITS_DEV   = resolve(__dirname, 'habit-app')
+const HABITS_DEV   = resolve(JOURNAL_DEV, 'apps/habits')
 const LEARN_DEV    = resolve(__dirname, 'learn-app')
 const RELAX_DEV    = resolve(__dirname, 'relax-app')
 const RELAX_BACKEND = 'http://localhost:9123'
@@ -117,7 +117,7 @@ export default defineConfig(({ mode }) => {
     '@view/focus':      resolve(FITNESS_SRC,          'views/Fokus'),          // fitness-dev
     '@view/fitness-settings': resolve(FITNESS_SRC,    'views/Settings'),       // fitness-dev domain sections
     '@view/journal':    resolve(JOURNAL_DEV,          'src/views/JournalVosView.jsx'), // journal-dev
-    '@view/habits':     resolve(HABITS_DEV,           'src/views/Habits'),     // habits-dev
+    '@view/habits':     resolve(HABITS_DEV,           'src/views/Habits'),     // journal-dev/apps/habits
     '@view/game':       resolve(JOURNAL_DEV,          'src/views/game/GameV2View.jsx'), // journal-dev (Game: Fire/Focus/Freedom/Frame/Voice)
     '@view/door2':      resolve(JOURNAL_DEV,          'src/views/door/v2/DoorV2View.jsx'), // journal-dev (Door v2: Raster, Quellen, Plan-Board)
     '@view/door':       resolve(JOURNAL_DEV,          'src/views/door/DoorView.jsx'), // journal-dev (Door v1)
@@ -221,7 +221,6 @@ export default defineConfig(({ mode }) => {
           { path: 'fitness-app', name: 'Fitness' },
           { path: 'fuel-app', name: 'Fuel' },
           { path: 'journal-app', name: 'Journal' },
-          { path: 'habit-app', name: 'Habits' },
           { path: 'learn-app', name: 'Learn' },
           { path: 'relax-app', name: 'Relax' },
           { path: '6pack-app', name: '6Pack' },

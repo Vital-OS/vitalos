@@ -10,7 +10,6 @@ packages:
   - "skills-app"
   - "fuel-app"
   - "journal-app"
-  - "habit-app"
   - "learn-app"
   - "relax-app"
   - "packages/cross-app-aliases"

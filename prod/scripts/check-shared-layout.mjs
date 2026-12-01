@@ -9,7 +9,7 @@ export const metaRoot = resolve(productRoot, '..');
 export const git = (cwd, args) => execFileSync('git', args, {
   cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
 }).trim();
-export const apps = ['fitness-app', 'fuel-app', 'journal-app', 'habit-app',
+export const apps = ['fitness-app', 'fuel-app', 'journal-app',
   'learn-app', 'relax-app', '6pack-app', 'plan-app', 'skills-app'];
 
 export function checkSharedLayout() {

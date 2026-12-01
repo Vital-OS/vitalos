@@ -1,6 +1,6 @@
 /**
- * habits-dev Firestore-Layer
+ * journal-dev/apps/habits Firestore-Layer
  *
- * Quelle: habits-dev/src/db/index.js
+ * Quelle: journal-dev/apps/habits/src/db/index.js
  */
 export * from "@habits/db/index.js";

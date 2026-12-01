@@ -21,7 +21,7 @@ declare -A NOISE_PATTERNS
 
 STANDALONE_DIRS[fitness]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[fuel]="/home/alpha/dev/fuel-dev"
-STANDALONE_DIRS[habits]="/home/alpha/dev/habits-dev"
+STANDALONE_DIRS[habits]="/home/alpha/dev/journal-dev"
 STANDALONE_DIRS[journal]="/home/alpha/dev/journal-dev"
 STANDALONE_DIRS[learn]="/home/alpha/dev/learn-dev"
 STANDALONE_DIRS[relax]="/home/alpha/dev/relax-dev"
@@ -31,7 +31,7 @@ STANDALONE_DIRS[skills]="/home/alpha/dev/skills-dev"
 
 SUBMODULE_DIRS[fitness]="/home/alpha/vitalos/fitness-app"
 SUBMODULE_DIRS[fuel]="/home/alpha/vitalos/fuel-app"
-SUBMODULE_DIRS[habits]="/home/alpha/vitalos/habit-app"
+SUBMODULE_DIRS[habits]="/home/alpha/vitalos/journal-app"
 SUBMODULE_DIRS[journal]="/home/alpha/vitalos/journal-app"
 SUBMODULE_DIRS[learn]="/home/alpha/vitalos/learn-app"
 SUBMODULE_DIRS[relax]="/home/alpha/vitalos/relax-app"
@@ -103,7 +103,7 @@ CACHE_NOISE='^\?\? (\.firebase/.*|firebase-debug\.log|ui-debug\.log|\.worktrees/
 TOOLING_NOISE='^.{2} (\.claude/|(.*/)?\.gitignore$|(.*/)?\.gitattributes$|.*\.bak([.-].*)?$|.*\.sw[po]$|(.*/)?\.DS_Store$)'
 
 # Fuel mini-app submodules are stable fallbacks; fuel releases must not bump them.
-MODULE_ORDER=(skills fitness fuel habits journal learn relax 6pack plan)
+MODULE_ORDER=(skills fitness fuel journal learn relax 6pack plan)
 SELECTED_MODULES=()
 PARENT_BUMPS=()
 DRY_RUN=0
@@ -279,7 +279,7 @@ resolve_modules() {
                 ;;
             *)
                 module_exists "$1" || { error "Unknown module: $1"; usage; exit 1; }
-                SELECTED_MODULES+=("$1")
+                if [[ "$1" == habits ]]; then SELECTED_MODULES+=(journal); else SELECTED_MODULES+=("$1"); fi
                 ;;
         esac
         shift
@@ -527,7 +527,7 @@ parent_status_filtered() {
 
 # Alle Submodule des Meta-Repos (Pfad relativ zu $VITALOS_DIR); gleiche Liste wie in parent_status_filtered
 # und bin/vos-sync-submodule-pointers.
-PARENT_SUBMODULES=(fitness-app fuel-app habit-app journal-app learn-app relax-app 6pack-app plan-app skills-app)
+PARENT_SUBMODULES=(fitness-app fuel-app journal-app learn-app relax-app 6pack-app plan-app skills-app)
 
 # Der pre-commit-Hook (vos-sync-submodule-pointers --stage) stagt beim `commit -- <pathspec>` weitere Pointer.
 # Git übernimmt sie in den Commit, lässt im echten Index aber den alten Stand zurück ("MM <submodul>"), und der

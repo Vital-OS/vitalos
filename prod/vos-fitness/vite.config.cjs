@@ -8,7 +8,7 @@ const APP_ROOT = path.resolve(VITALOS, "..");
 const FITNESS = path.resolve(APP_ROOT, "fitness-app");
 const FUEL = path.resolve(APP_ROOT, "fuel-app");
 const JOURNAL = path.resolve(APP_ROOT, "journal-app");
-const HABITS = path.resolve(APP_ROOT, "habit-app");
+const HABITS = path.resolve(JOURNAL, "apps/habits");
 const LEARN = path.resolve(APP_ROOT, "learn-app");
 const RELAX = path.resolve(APP_ROOT, "relax-app");
 

@@ -25,7 +25,6 @@ PAIRS=(
   "fitness-dev:fitness-app"
   "fuel-dev:fuel-app"
   "journal-dev:journal-app"
-  "habits-dev:habit-app"
   "learn-dev:learn-app"
 )
 

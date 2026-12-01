@@ -33,7 +33,7 @@ Pro Sub-Repo ein `*App.jsx` + `*Shell.jsx`:
 - `FitnessApp.jsx` — mounted fitness-dev Views, kennt fitness-dev Routing
 - `FuelApp.jsx` / `FuelShell.jsx` — mounted fuel-dev, inkl. coach-only Tabs
 - `JournalApp.jsx` / `JournalTab.jsx` — journal-dev embedded
-- `HabitsApp.jsx` — habits-dev embedded
+- `HabitsApp.jsx` — journal-dev/apps/habits embedded (v1); Aktivitätsdaten bleiben in den bestehenden Firestore-Owner-Pfaden
 - `LearnApp.jsx` — learn-dev embedded
 
 Der `*Shell.jsx` ist für die Layout-Ebene (Sidebar, MobileShell), der `*App.jsx` für den Tab-Content.
