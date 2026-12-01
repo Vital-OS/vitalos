@@ -73,7 +73,13 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
   const gestureRef = useRef(null)
   const suppressClickRef = useRef(false)
   const panelGroups = useMemo(() => getPanelGroups(panelId), [panelId])
-  const activeSlot = PRIMARY_IDS.includes(tab) ? tab : (tab === 'journal' ? 'home' : 'more')
+  const activeSlot = PRIMARY_IDS.includes(tab)
+    ? tab
+    : tab === 'journal'
+      ? 'home'
+      : (tab === 'skills' || tab === 'sixpack')
+        ? 'fitness'
+        : 'more'
   const hubOpen = tab === 'home' && homeGate === 'hub'
 
   function close() { setPanelId(null) }
@@ -143,7 +149,8 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
       setPanelId(id)
       return
     }
-    navigate(id)
+    // Fitness-Slot → SessionGate; Journal-Crossover bleibt Direkt-Session.
+    navigate(id === 'fitness' ? 'skills' : id)
   }
 
   const slots = [

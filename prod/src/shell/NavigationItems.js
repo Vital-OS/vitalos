@@ -25,14 +25,15 @@ export const FUEL_AI_TABS = new Set(['shutter', 'tagesfaden'])
 const storeLabel = (store, owner) => (STORE_BUILD ? store : owner)
 export const RELAX_OWNER_TABS = new Set(['ausbildung', 'physio', 'catalog'])
 
-// Fitness/Fuel/Relax: gültige Tabs (Hash, Mobile, Journal), nicht in der Desktop-
-// Sidebar. Sidebar-„Fitness“ ist der skills-Slot (Trophy) → SessionGate+Session.
+// Desktop-Sidebar: Journal/Fitness/Fuel/Relax/Habits/Door/Game/Setup.
+// Fitness-Klick → SessionGate (`skills`); Journal→Fitness bleibt Direkt-Session.
+// Door/Game bleiben eigene Top-Level-Tabs.
 export const NAV_ITEMS = [
   { id: 'home',     label: 'Journal', Icon: NotebookPen },
-  { id: 'fitness',  label: 'Fitness', Icon: Dumbbell, standaloneUrl: 'https://fitness-vos.web.app', hideInSidebar: true },
-  { id: 'skills',   label: 'Fitness', Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app' },
-  { id: 'fuel',     label: 'Fuel',    Icon: Flame, standaloneUrl: 'https://fuel-vos.web.app', hideInSidebar: true },
-  { id: 'relax',    label: 'Relax',   Icon: MoonStar, standaloneUrl: 'https://relax-vos.web.app', hideInSidebar: true },
+  { id: 'fitness',  label: 'Fitness', Icon: Dumbbell, standaloneUrl: 'https://fitness-vos.web.app', sidebarTab: 'skills' },
+  { id: 'skills',   label: 'Fitness', Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app', hideInSidebar: true },
+  { id: 'fuel',     label: 'Fuel',    Icon: Flame, standaloneUrl: 'https://fuel-vos.web.app' },
+  { id: 'relax',    label: 'Relax',   Icon: MoonStar, standaloneUrl: 'https://relax-vos.web.app' },
   { id: 'habits',   label: 'Habits',  Icon: CheckSquare },
   { id: 'door',     label: 'Door',    Icon: DoorOpen },
   { id: 'game',     label: 'Game',    Icon: Compass },
@@ -151,6 +152,26 @@ export function buildFitnessGateItems() {
       items: learn?.sub ?? [],
     },
   ]
+}
+
+/** Aktive Sidebar-Sektion aus dem Shell-Tab (Drilldown mit Subtabs). */
+export function resolveSidebarSection(tab) {
+  if (tab === 'home' || tab === 'journal') return 'home'
+  if (tab === 'fitness' || tab === 'skills' || tab === 'sixpack') return 'fitness'
+  if (tab === 'fuel') return 'fuel'
+  if (tab === 'relax') return 'relax'
+  if (tab === 'door') return 'door'
+  if (tab === 'game') return 'game'
+  return null
+}
+
+export const SIDEBAR_SECTION_META = {
+  home: { label: 'Journal', entryTab: 'home' },
+  fitness: { label: 'Fitness', entryTab: 'skills' },
+  fuel: { label: 'Fuel', entryTab: 'fuel' },
+  relax: { label: 'Relax', entryTab: 'relax' },
+  door: { label: 'Door', entryTab: 'door' },
+  game: { label: 'Game', entryTab: 'game' },
 }
 
 // Flache Menüliste für Kontextmenüs: Gruppen mit `sub` werden zu "Gruppe · Eintrag".

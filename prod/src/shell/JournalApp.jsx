@@ -19,6 +19,15 @@ export default function JournalApp({ user, onOpenSession, onNavigateShell, runti
   const [jv2Mode, setJv2Mode] = useState('tag')
   const productEdition = edition !== 'core' || PRODUCT_EDITION.id === 'store'
 
+  // Journal→Fitness: immer Direkt-Session (ohne Sidebar-SessionGate).
+  function navigateFromJournal(id, subTab = null) {
+    if (id === 'fitness' && !subTab) {
+      onOpenSession?.(runtimeDate)
+      return
+    }
+    onNavigateShell?.(id, subTab)
+  }
+
   return (
     <QueryClientProvider client={qc}>
       {productEdition && !classic ? (
@@ -56,7 +65,7 @@ export default function JournalApp({ user, onOpenSession, onNavigateShell, runti
             <Journal
               embedded
               onOpenSession={onOpenSession}
-              onNavigateShell={onNavigateShell}
+              onNavigateShell={navigateFromJournal}
               date={runtimeDate}
               onDateChange={onRuntimeDateChange}
             />

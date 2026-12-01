@@ -287,9 +287,12 @@ export default function App() {
       setTab('home')
       return
     }
-    if (id === 'fitness' && !subTab && runtimeDate) {
+    // Bare Fitness ohne Subtab: SessionGate (Sidebar/Hub). Journal Crossover
+    // geht über JournalApp → openSession / navigate('fitness','session').
+    if (id === 'fitness' && !subTab) {
       setHomeGate(null)
-      openSession(runtimeDate)
+      setSkillsRoute('')
+      setTab('skills')
       return
     }
     if (!VALID_TABS.has(id)) return
