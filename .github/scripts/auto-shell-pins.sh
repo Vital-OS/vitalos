@@ -247,9 +247,19 @@ fi
 # Der Pin-Loop checkt nur geänderte Submodule aus. pnpm wirft Importer
 # aus dem Lockfile, deren package.json fehlt. Der Frozen-Check im selben
 # Job sieht dieselben Lücken und bleibt grün; die CI (alle Submodule) wird
-# rot. Deshalb vor dem Lockfile alle Workspace-Submodule nicht-rekursiv
-# initialisieren — verschachtelte backend-Submodule bleiben außen vor.
-git submodule update --init
+# rot. Fehlende Workspace-Submodule deshalb hier noch auschecken, mit
+# derselben Auth wie oben: HTTPS in submodule.<name>.url (insteadOf greift
+# auf dem Runner nicht) und leeres extraheader (vitalos-Token ergibt 404
+# auf den öffentlichen *-dev-Repos). Nicht rekursiv — backend bleibt außen.
+while read -r key path; do
+  name="${key#submodule.}"
+  name="${name%.path}"
+  url="$(git config -f .gitmodules --get "submodule.${name}.url")"
+  git config "submodule.${name}.url" "$(submodule_https_url "$url")"
+  if [ ! -e "${path}/.git" ]; then
+    git -c http.https://github.com/.extraheader= submodule update --init -- "$path"
+  fi
+done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')
 
 if ! pnpm install --lockfile-only --no-frozen-lockfile; then
   pin_issue_upsert "pnpm-lock.yaml ließ sich nach dem Pin-Bump nicht schreiben (Branch ${branch})."
