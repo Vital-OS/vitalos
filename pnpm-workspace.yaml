@@ -40,7 +40,16 @@ overrides:
   # Dependabot-Fix innerhalb ^10). 9.4.1 liegt in ^9.1.0 und nutzt
   # firestore-api@^0.7 / google-gax@6 ohne rimraf@5.
   'firebase-admin>@google-cloud/firestore': 9.4.1
-  'nodemon>minimatch': ^11.0.4
+  # nodemon@3.1.14 verlangt minimatch ^10.2.1. Major 10 endet bei 10.2.6
+  # und hat keinen Fix für GHSA-c859 (gefixt erst 11.0.8) und GHSA-g3hv
+  # (gefixt erst 11.0.1). Der bestehende Sprung auf 11 bleibt, die
+  # Untergrenze ist der Fix 11.0.8. 11.0.4 ist selbst noch verwundbar.
+  'nodemon>minimatch': ^11.0.8
+  # plan-app deklariert eslint ^10.14.0. 10.14.0 zieht minimatch@10.2.6;
+  # das ist der letzte 10.x und bleibt verwundbar. 10.15.0 liegt in
+  # ^10.14.0 und verlangt minimatch ^11.0.5. Kein pnpm update: das
+  # schreibt die Range in plan-app um und zieht Babel/Rollup/Terser mit.
+  'eslint@^10.14.0': 10.15.0
   'brace-expansion@1': ^1.1.21
   'pino-pretty>fast-copy': ^4.1.0
 shamefullyHoist: true
