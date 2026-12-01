@@ -90,6 +90,11 @@ Journal-Wrapper braucht deshalb weder `h-full` noch `overflow-y-auto`.
 Die globale Overscroll-Begrenzung liegt auf `html`, dem Dokument-Scroller.
 Offene Sheets behalten ihre begrenzte Höhe und ihren eigenen Scrollbereich.
 
+Die Desktop-`Sidebar` ist höhenbegrenzt (`top-6`/`bottom-6`): Logo und Footer
+bleiben fix, Haupt- und Sub-Nav teilen sich einen `min-h-0 flex-1`-Scroller
+(`.scroll-y` + `overscroll-contain`), sonst werden untere Einträge
+abgeschnitten.
+
 ## Settings/ (Setup-Tab)
 
 Eigenständiger Setup-Tab — vitalos SSOT. Shell-eigene Sektionen:

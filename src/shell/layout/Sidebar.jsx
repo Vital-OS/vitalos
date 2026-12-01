@@ -11,11 +11,11 @@ export default function Sidebar({ tab, navigate, pinned, setPinned, children, us
   const visibleNavItems = NAV_ITEMS.filter(({ id }) => id !== 'hub')
 
   return (
-    <aside className={`hidden lg:flex flex-col alpha-glass fixed left-3 top-6 bottom-6 z-50 rounded-[2rem] border border-fit-line/70 shadow-2xl shadow-black/20 transition-all duration-500 ease-in-out ${pinned ? 'w-[280px]' : 'w-24'}`}>
-      <div className={`flex h-full flex-col p-3.5 ${!pinned ? 'items-center' : ''}`}>
+    <aside className={`hidden lg:flex flex-col alpha-glass fixed left-3 top-6 bottom-6 z-50 overflow-hidden rounded-[2rem] border border-fit-line/70 shadow-2xl shadow-black/20 transition-all duration-500 ease-in-out ${pinned ? 'w-[280px]' : 'w-24'}`}>
+      <div className={`flex h-full min-h-0 flex-col p-3.5 ${!pinned ? 'items-center' : ''}`}>
 
-        {/* Logo */}
-        <div className={`relative mb-5 flex w-full items-center gap-3 ${!pinned ? 'justify-center' : ''}`}>
+        {/* Logo — fix oben */}
+        <div className={`relative mb-4 flex w-full shrink-0 items-center gap-3 ${!pinned ? 'justify-center' : ''}`}>
           <div className="w-10 h-10 shrink-0 rounded-xl bg-fit-accent text-black flex items-center justify-center shadow-xl shadow-fit-accent/30 transition-transform hover:scale-105">
             <Zap size={20} />
           </div>
@@ -34,78 +34,80 @@ export default function Sidebar({ tab, navigate, pinned, setPinned, children, us
           </button>
         </div>
 
-        {/* Haupt-Nav: ausgeklappt vertikal mit Beschriftung, eingeklappt als schmale Icon-Spalte. */}
-        <nav aria-label="Hauptnavigation" data-shell-nav="vertical" className={`mb-3 flex w-full flex-col gap-1 border-b border-fit-line/30 pb-3 ${!pinned ? 'items-center' : ''}`}>
-          {visibleNavItems.map(({ id, label, Icon }, index) => {
-            const isActive = tab === id
-            // Rechtsklick/Long-Press/Menü-Taste auf Door/Game: Direktwahl der Untereinträge
-            const ItemButton = MENU_APPS[id] ? ContextMenuButton : 'button'
-            const menuProps = MENU_APPS[id]
-              ? { menuLabel: MENU_APPS[id], items: flattenMenuItems(SUB_NAV[id]).map((item) => ({ label: item.label, onSelect: () => navigate(id, item.id) })) }
-              : {}
-            return (
-              <ItemButton key={id} {...menuProps} onClick={() => navigate(id)} title={`${label} (Alt+${index + 1})`} aria-label={label} aria-current={isActive ? 'page' : undefined} aria-keyshortcuts={`Alt+${index + 1}`}
-                className={`flex items-center rounded-xl border transition-all duration-200 ${pinned ? 'w-full gap-3 px-4 py-2.5' : 'p-2.5'} ${isActive ? 'border-fit-accent/30 bg-fit-accent/14 text-fit-accent shadow-lg shadow-fit-accent/10 backdrop-blur' : 'border-transparent text-fit-dim hover:border-white/10 hover:bg-white/5 hover:text-fit-ink'}`}>
-                <Icon size={16} className={`shrink-0 ${isActive ? 'stroke-[3]' : ''}`} />
-                {pinned && <span className="truncate text-sm font-bold">{label}</span>}
-              </ItemButton>
-            )
-          })}
-
-          {(isLocalMode() || user?.email?.includes('alpha') || user?.uid === '59ole36uNpNwml5H6VDYCXyCME92') && (
-            <button key="coach" onClick={() => navigate('coach')} title="Coach" aria-label="Coach" aria-current={tab === 'coach' ? 'page' : undefined}
-              className={`flex items-center rounded-xl border transition-all duration-200 ${pinned ? 'w-full gap-3 px-4 py-2.5' : 'p-2.5'} ${tab === 'coach' ? 'border-red-500/30 bg-red-500/16 text-red-200 shadow-lg shadow-red-500/10 backdrop-blur' : 'border-transparent text-fit-dim hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-200'}`}>
-              <Shield size={16} className={`shrink-0 ${tab === 'coach' ? 'stroke-[3]' : ''}`} />
-              {pinned && <span className="truncate text-sm font-bold">Coach</span>}
-            </button>
-          )}
-        </nav>
-
-        {/* Sub-Nav — reine App-Navigation ohne Shell/Gate-Ziele. Struktur
-            identisch zu fitness-apps eigener Sidebar (@fitness/src/components/
-            layout/Sidebar.jsx): Item mit `sub` klappt bei Aktivität eine
-            zweite Ebene auf (z.B. Review -> Muskeln/Readiness/Verlauf),
-            `noDefaultSub` verhindert dass der erste Sub-Eintrag fälschlich
-            als aktiv markiert wird, wenn eigentlich der Tab selbst (Bericht)
-            angezeigt wird. */}
-        {hasSubNav && (
-          <nav aria-label="Unterbereiche" data-shell-nav="vertical" className="flex-1 space-y-1">
-            {subNav.map(({ id, label, Icon, sub, noDefaultSub }) => {
-              const isChildActive = sub?.some((s) => s.id === subTab)
-              const isActive = subTab === id || isChildActive
+        {/* Haupt- + Sub-Nav scrollen gemeinsam, wenn die Leiste voll wird. */}
+        <div className={`scroll-y min-h-0 flex-1 overscroll-contain pr-0.5 ${!pinned ? 'w-full' : ''}`}>
+          <nav aria-label="Hauptnavigation" data-shell-nav="vertical" className={`mb-3 flex w-full flex-col gap-1 border-b border-fit-line/30 pb-3 ${!pinned ? 'items-center' : ''}`}>
+            {visibleNavItems.map(({ id, label, Icon }, index) => {
+              const isActive = tab === id
+              // Rechtsklick/Long-Press/Menü-Taste auf Door/Game: Direktwahl der Untereinträge
+              const ItemButton = MENU_APPS[id] ? ContextMenuButton : 'button'
+              const menuProps = MENU_APPS[id]
+                ? { menuLabel: MENU_APPS[id], items: flattenMenuItems(SUB_NAV[id]).map((item) => ({ label: item.label, onSelect: () => navigate(id, item.id) })) }
+                : {}
               return (
-                <div key={id}>
-                  <button onClick={() => onSubTab?.(id)}
-                    aria-label={label}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`w-full border transition-all duration-200 ${pinned ? 'gap-4 px-5 py-3.5 rounded-2xl' : 'justify-center p-3.5 rounded-2xl'} ${isActive ? 'border-fit-accent/25 bg-white/10 text-fit-ink shadow-xl shadow-black/10 backdrop-blur font-black' : 'border-transparent text-fit-dim hover:border-white/10 hover:bg-white/5 font-bold'} flex items-center`}>
-                    <Icon size={20} className={isActive ? 'stroke-[3]' : ''} />
-                    {pinned && <span className="text-sm truncate animate-in fade-in slide-in-from-left-4 duration-500">{label}</span>}
-                  </button>
-
-                  {isActive && pinned && sub?.length > 0 && (
-                    <div className="mb-1 ml-4 mt-1 space-y-0.5 border-l-2 border-fit-accent/20 pl-3 animate-in fade-in slide-in-from-top-2 duration-300">
-                      {sub.map(({ id: subId, label: subLabel, Icon: SubIcon }) => {
-                        const isSubActive = subTab === subId || (!isChildActive && !noDefaultSub && sub[0].id === subId)
-                        return (
-                          <button key={subId} onClick={() => onSubTab?.(subId)}
-                            aria-current={isSubActive ? 'page' : undefined}
-                            className={`w-full flex items-center gap-3 rounded-xl border px-4 py-2 text-[11px] font-black uppercase tracking-[0.15em] transition-all ${isSubActive ? 'border-fit-accent/20 bg-fit-accent/12 text-fit-accent backdrop-blur' : 'border-transparent text-fit-dim/60 hover:border-white/10 hover:bg-white/5 hover:text-fit-dim'}`}>
-                            <SubIcon size={13} />
-                            {subLabel}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
-                </div>
+                <ItemButton key={id} {...menuProps} onClick={() => navigate(id)} title={`${label} (Alt+${index + 1})`} aria-label={label} aria-current={isActive ? 'page' : undefined} aria-keyshortcuts={`Alt+${index + 1}`}
+                  className={`flex items-center rounded-xl border transition-all duration-200 ${pinned ? 'w-full gap-3 px-4 py-2.5' : 'p-2.5'} ${isActive ? 'border-fit-accent/30 bg-fit-accent/14 text-fit-accent shadow-lg shadow-fit-accent/10 backdrop-blur' : 'border-transparent text-fit-dim hover:border-white/10 hover:bg-white/5 hover:text-fit-ink'}`}>
+                  <Icon size={16} className={`shrink-0 ${isActive ? 'stroke-[3]' : ''}`} />
+                  {pinned && <span className="truncate text-sm font-bold">{label}</span>}
+                </ItemButton>
               )
             })}
-          </nav>
-        )}
 
-        {/* Footer */}
-        <div className={`mt-auto space-y-2.5 border-t border-fit-line/30 pt-3 ${!pinned ? 'w-full flex flex-col items-center overflow-hidden' : ''}`}>
+            {(isLocalMode() || user?.email?.includes('alpha') || user?.uid === '59ole36uNpNwml5H6VDYCXyCME92') && (
+              <button key="coach" onClick={() => navigate('coach')} title="Coach" aria-label="Coach" aria-current={tab === 'coach' ? 'page' : undefined}
+                className={`flex items-center rounded-xl border transition-all duration-200 ${pinned ? 'w-full gap-3 px-4 py-2.5' : 'p-2.5'} ${tab === 'coach' ? 'border-red-500/30 bg-red-500/16 text-red-200 shadow-lg shadow-red-500/10 backdrop-blur' : 'border-transparent text-fit-dim hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-200'}`}>
+                <Shield size={16} className={`shrink-0 ${tab === 'coach' ? 'stroke-[3]' : ''}`} />
+                {pinned && <span className="truncate text-sm font-bold">Coach</span>}
+              </button>
+            )}
+          </nav>
+
+          {/* Sub-Nav — reine App-Navigation ohne Shell/Gate-Ziele. Struktur
+              identisch zu fitness-apps eigener Sidebar (@fitness/src/components/
+              layout/Sidebar.jsx): Item mit `sub` klappt bei Aktivität eine
+              zweite Ebene auf (z.B. Review -> Muskeln/Readiness/Verlauf),
+              `noDefaultSub` verhindert dass der erste Sub-Eintrag fälschlich
+              als aktiv markiert wird, wenn eigentlich der Tab selbst (Bericht)
+              angezeigt wird. */}
+          {hasSubNav && (
+            <nav aria-label="Unterbereiche" data-shell-nav="vertical" className={`space-y-1 pb-2 ${!pinned ? 'flex flex-col items-center' : ''}`}>
+              {subNav.map(({ id, label, Icon, sub, noDefaultSub }) => {
+                const isChildActive = sub?.some((s) => s.id === subTab)
+                const isActive = subTab === id || isChildActive
+                return (
+                  <div key={id} className={!pinned ? 'w-full flex flex-col items-center' : undefined}>
+                    <button onClick={() => onSubTab?.(id)}
+                      aria-label={label}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`border transition-all duration-200 ${pinned ? 'w-full gap-4 px-5 py-3.5 rounded-2xl' : 'justify-center p-3.5 rounded-2xl'} ${isActive ? 'border-fit-accent/25 bg-white/10 text-fit-ink shadow-xl shadow-black/10 backdrop-blur font-black' : 'border-transparent text-fit-dim hover:border-white/10 hover:bg-white/5 font-bold'} flex items-center`}>
+                      <Icon size={20} className={isActive ? 'stroke-[3]' : ''} />
+                      {pinned && <span className="text-sm truncate animate-in fade-in slide-in-from-left-4 duration-500">{label}</span>}
+                    </button>
+
+                    {isActive && pinned && sub?.length > 0 && (
+                      <div className="mb-1 ml-4 mt-1 space-y-0.5 border-l-2 border-fit-accent/20 pl-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                        {sub.map(({ id: subId, label: subLabel, Icon: SubIcon }) => {
+                          const isSubActive = subTab === subId || (!isChildActive && !noDefaultSub && sub[0].id === subId)
+                          return (
+                            <button key={subId} onClick={() => onSubTab?.(subId)}
+                              aria-current={isSubActive ? 'page' : undefined}
+                              className={`w-full flex items-center gap-3 rounded-xl border px-4 py-2 text-[11px] font-black uppercase tracking-[0.15em] transition-all ${isSubActive ? 'border-fit-accent/20 bg-fit-accent/12 text-fit-accent backdrop-blur' : 'border-transparent text-fit-dim/60 hover:border-white/10 hover:bg-white/5 hover:text-fit-dim'}`}>
+                              <SubIcon size={13} />
+                              {subLabel}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </nav>
+          )}
+        </div>
+
+        {/* Footer — fix unten */}
+        <div className={`mt-2 shrink-0 space-y-2.5 border-t border-fit-line/30 pt-3 ${!pinned ? 'w-full flex flex-col items-center overflow-hidden' : ''}`}>
           <button type="button" onClick={onKeyboardHelp} aria-label="Tastaturkurzbefehle" aria-keyshortcuts="?" title="Tastaturkurzbefehle (?)" className="flex min-h-9 items-center justify-center gap-2 rounded-xl px-2 text-sm text-fit-dim">
             <Keyboard size={18} />{pinned ? 'Tastatur' : null}
           </button>
