@@ -5,7 +5,7 @@ packages:
   - "."
   - "prod"
   - "fitness-app"
-  - "6pack-app"
+  - "fitness-app/training/6pack"
   - "plan-app"
   - "skills-app"
   - "fuel-app"
