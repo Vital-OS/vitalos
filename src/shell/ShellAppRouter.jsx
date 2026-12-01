@@ -43,7 +43,7 @@ export default function ShellAppRouter({ tab, fitnessProps, fuelTab, setFuelTab,
       {tab === 'fuel' && !FUEL_FRONTDOOR_KEYS.has(fuelTab) && <FuelWrapper user={user} subTab={fuelTab} onSubTab={setFuelTab} onNavigateShell={navigate} embedded />}
       {tab === 'journal' && <JournalApp onOpenSession={openSession} onNavigateShell={navigate} runtimeDate={runtimeDate} onRuntimeDateChange={onRuntimeDateChange} />}
       {tab === 'habits' && <HabitsApp runtimeDate={runtimeDate} onRuntimeDateChange={onRuntimeDateChange} />}
-      {tab === 'door' && <DoorApp subTab={doorTab} onSubTab={setDoorTab} />}
+      {tab === 'door' && <DoorApp user={user} subTab={doorTab} onSubTab={setDoorTab} />}
       {tab === 'game' && <GameApp user={user} subTab={gameTab} onSubTab={setGameTab} />}
       {tab === 'relax' && <RelaxApp subTab={relaxTab} onSubTab={setRelaxTab} onOpenSession={openSession} runtimeDate={runtimeDate} onRuntimeDateChange={onRuntimeDateChange} />}
       {tab === 'settings' && <SettingsApp {...settingsProps} compact={compact} />}

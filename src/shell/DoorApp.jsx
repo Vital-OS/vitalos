@@ -1,14 +1,18 @@
 import { shellQueryClient } from './queryClient.js'
 import { QueryClientProvider } from '@tanstack/react-query'
-import Door from '@view/door'
+import DoorV2 from '@view/door2'
 
-
-export default function DoorApp({ subTab, onSubTab }) {
+// Shell-Door-Tab = Door v2 (Raster), dieselbe Familie wie Game.
+// Door v1 (@view/door) bleibt für Standalone-/Hash-Pfade im Journal.
+export default function DoorApp({ user, subTab, onSubTab }) {
   return (
     <QueryClientProvider client={shellQueryClient}>
-      <div className="p-4 sm:p-8 lg:p-12 max-w-[1600px] mx-auto">
-        <Door subTab={subTab} onSubTab={onSubTab} />
-      </div>
+      <DoorV2
+        embedded
+        user={user}
+        mode={subTab || 'potential'}
+        onModeChange={(phase) => onSubTab?.(phase)}
+      />
     </QueryClientProvider>
   )
 }

@@ -20,6 +20,7 @@ import { getEditionEntryTab, getRuntimeEdition, getProductEdition, PRODUCT_EDITI
 import EditionModeSwitch from './shell/EditionModeSwitch.jsx'
 import LegalLinks from './shell/LegalLinks.jsx'
 import HealthOnboarding from './shell/HealthOnboarding.jsx'
+import { useRasterShellSkin } from './shell/useRasterShellSkin.js'
 
 const DAY_START = 8
 const DAY_END   = 20
@@ -185,6 +186,9 @@ export default function App() {
       : null
   ))
   const [sessionDraft,  setSessionDraft]  = useState(null)
+
+  // Game + Door v2: Shell übernimmt Raster-Papier, solange der Tab aktiv ist.
+  useRasterShellSkin(tab === 'game' || tab === 'door')
 
   function switchEdition(next) {
     setEdition(next)

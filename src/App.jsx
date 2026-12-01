@@ -19,6 +19,7 @@ import { createAccountState } from './shell/accountState.js'
 import ShellAppRouter from './shell/ShellAppRouter.jsx'
 import { HomeHubGate } from './shell/HomeGates.jsx'
 import { readHashState, buildHashState } from './shell/hashState.js'
+import { useRasterShellSkin } from './shell/useRasterShellSkin.js'
 
 const accountState = createAccountState(useShellSettings, useFuelStore, shellQueryClient)
 
@@ -69,6 +70,9 @@ export default function App() {
       : null
   ))
   const [sessionDraft,  setSessionDraft]  = useState(null)
+
+  // Game + Door v2: Shell übernimmt Raster-Papier, solange der Tab aktiv ist.
+  useRasterShellSkin(tab === 'game' || tab === 'door')
 
   function openSession(date, draft = null) {
     setSessionDate(date || null)
