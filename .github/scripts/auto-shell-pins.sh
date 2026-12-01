@@ -60,6 +60,24 @@ if [[ "${1:-}" == "--self-test" ]]; then
     && echo "ok  SSH-URL wird HTTPS" || { echo "FAIL SSH-URL wird HTTPS"; fail=1; }
   [ "$(submodule_https_url 'ssh://git@github.com/nimmsel23/backend.git')" = "https://github.com/nimmsel23/backend.git" ] \
     && echo "ok  ssh://-URL wird HTTPS" || { echo "FAIL ssh://-URL wird HTTPS"; fail=1; }
+  # Lauf 46772117490: der Merge braucht eine Identität, die bisher erst vor
+  # dem späteren Commit gesetzt wurde. DRY_RUN führt diese Zeilen nicht aus.
+  # Die Suchmuster werden zusammengesetzt, damit sie sich nicht selbst treffen.
+  script="${BASH_SOURCE[0]}"
+  cfg="git config"
+  name_line="$(grep -n "^[[:space:]]*${cfg} user.name " "$script" | head -1 | cut -d: -f1)"
+  email_line="$(grep -n "^[[:space:]]*${cfg} user.email " "$script" | head -1 | cut -d: -f1)"
+  merge_cmd="git merge --no-edit origin/master"
+  merge_line="$(grep -n "^[[:space:]]*${merge_cmd}" "$script" | head -1 | cut -d: -f1)"
+  ident_count="$(grep -c "^[[:space:]]*${cfg} user.name " "$script" || true)"
+  if [ -n "$name_line" ] && [ -n "$email_line" ] && [ -n "$merge_line" ] \
+    && [ "$name_line" -lt "$merge_line" ] && [ "$email_line" -lt "$merge_line" ] \
+    && [ "$ident_count" = 1 ]; then
+    echo "ok  Git-Identität steht vor dem Merge"
+  else
+    echo "FAIL Git-Identität steht vor dem Merge (name=$name_line email=$email_line merge=$merge_line count=$ident_count)"
+    fail=1
+  fi
   exit "$fail"
 fi
 
@@ -152,6 +170,12 @@ configure_https_remotes() {
 date_vienna="$(TZ=Europe/Vienna date +%F)"
 branch="codex/shell-pins-${date_vienna}"
 if [ "$DRY_RUN" != 1 ]; then
+  # Merge in einen offenen Pin-Branch und der spätere Commit schreiben einen
+  # Commit. Der Runner hat keine Identität (Lauf 46772117490: empty ident name).
+  # Steht sie erst vor dem Commit, scheitert der Merge und pin_issue_upsert
+  # legt ein Issue an, ohne den Pin-PR nachzuziehen.
+  git config user.name "vitalos-org-bot[bot]"
+  git config user.email "357914247+vitalos-org-bot[bot]@users.noreply.github.com"
   open_branch="$(gh pr list -R "$REPO" --state open --limit 30 --json number,headRefName \
     -q '[.[] | select(.headRefName | startswith("codex/shell-pins-"))][0].headRefName // empty')"
   if [ -n "$open_branch" ]; then
@@ -261,8 +285,6 @@ if ! pnpm install --frozen-lockfile; then
   exit 1
 fi
 
-git config user.name "vitalos-org-bot[bot]"
-git config user.email "357914247+vitalos-org-bot[bot]@users.noreply.github.com"
 if git diff --cached --quiet; then
   echo "Index leer nach Lockfile-Lauf. Kein PR."
   exit 0
