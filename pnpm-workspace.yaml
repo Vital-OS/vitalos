@@ -49,6 +49,17 @@ overrides:
   # ^10.14.0 und verlangt minimatch ^11.0.5. Kein pnpm update: das
   # schreibt die Range in plan-app um und zieht Babel/Rollup/Terser mit.
   'eslint@^10.14.0': 10.15.0
+  # tar 7.5.22 bis 7.5.24 liegen in GHSA-25mm (>=7.5.22 <8.0.0). Ein Fix
+  # innerhalb Major 7 gibt es nicht; earliest fixed ist 8.0.0.
+  # @capacitor/cli@8.6.x verlangt ^7.5.3 und ruft nur extract({file,cwd})
+  # auf, das tar 8 weiter anbietet. Engine >=22 deckt sich mit der CLI
+  # und der CI. 8.0.4 (2026-11-30) ist der jüngste Patch außerhalb von
+  # minimumReleaseAge 24h.
+  'tar@7': 8.0.4
+  # websocket-driver 0.7.5, Fix ab 0.8.1. Einziger Konsument ist
+  # faye-websocket@0.11.4 (>=0.5.1) über @firebase/database.
+  # 0.8.3 (2026-12-01) liegt in minimumReleaseAge. Pin wie fuel-dev: 0.8.2.
+  websocket-driver: 0.8.2
   'brace-expansion@1': ^1.1.21
   'pino-pretty>fast-copy': ^4.1.0
 shamefullyHoist: true
