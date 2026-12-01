@@ -5,7 +5,7 @@ packages:
   - "."
   - "prod"
   - "fitness-app"
-  - "6pack-app"
+  - "fitness-app/training/6pack"
   - "plan-app"
   - "skills-app"
   - "fuel-app"
@@ -27,6 +27,11 @@ overrides:
   rolldown: 1.2.16
   'workbox-build>glob': ^14.0.2
   'rimraf@6>glob': ^14.0.2
+  # firebase-admin optionalDep @google-cloud/firestore@9.4.0 pinnt
+  # firestore-api@^0.2 → google-gax@5 → rimraf@5 → glob@10 (CVE, kein
+  # Dependabot-Fix innerhalb ^10). 9.4.1 liegt in ^9.1.0 und nutzt
+  # firestore-api@^0.7 / google-gax@6 ohne rimraf@5.
+  'firebase-admin>@google-cloud/firestore': 9.4.1
   'nodemon>minimatch': ^11.0.4
   'brace-expansion@1': ^1.1.21
   'pino-pretty>fast-copy': ^4.1.0

@@ -23,6 +23,21 @@ pin_relation_needs_reset() {
   esac
 }
 
+# .gitmodules bleibt bei git@github.com: (lokale SSH-Checkouts). Der Runner
+# hat keinen SSH-Key. url.insteadOf allein hat auf ubuntu-26.04 / git 2.56
+# nicht gegriffen (Lauf 46467463811: Permission denied publickey für
+# git@github.com:Vital-OS/fitness-dev.git). submodule.<name>.url in
+# .git/config gewinnt vor .gitmodules; --init überschreibt sie nicht, wenn
+# sie schon gesetzt ist.
+submodule_https_url() {
+  local url="$1"
+  url="${url#ssh://git@github.com/}"
+  url="${url#git@github.com:}"
+  url="${url#https://github.com/}"
+  url="${url%.git}"
+  printf 'https://github.com/%s.git' "$url"
+}
+
 if [[ "${1:-}" == "--self-test" ]]; then
   fail=0
   expect() {
@@ -41,6 +56,10 @@ if [[ "${1:-}" == "--self-test" ]]; then
   expect 1 "behind bleibt" pin_relation_needs_reset behind
   expect 1 "identical bleibt" pin_relation_needs_reset identical
   expect 1 "unbekannt bleibt" pin_relation_needs_reset unknown
+  [ "$(submodule_https_url 'git@github.com:Vital-OS/fitness-dev.git')" = "https://github.com/Vital-OS/fitness-dev.git" ] \
+    && echo "ok  SSH-URL wird HTTPS" || { echo "FAIL SSH-URL wird HTTPS"; fail=1; }
+  [ "$(submodule_https_url 'ssh://git@github.com/nimmsel23/backend.git')" = "https://github.com/nimmsel23/backend.git" ] \
+    && echo "ok  ssh://-URL wird HTTPS" || { echo "FAIL ssh://-URL wird HTTPS"; fail=1; }
   exit "$fail"
 fi
 
@@ -52,7 +71,7 @@ source "$HERE/pin-bump-policy.sh"
 # shellcheck source=shell-pin-issue.sh
 source "$HERE/shell-pin-issue.sh"
 
-REPO="${REPO:-nimmsel23/vitalos}"
+REPO="${REPO:-Vital-OS/vitalos}"
 DRY_RUN="${DRY_RUN:-}"
 LOOKBACK="${LOOKBACK:-30}"
 
@@ -120,12 +139,14 @@ if [ "${REPORT:-}" = "deploy" ]; then
   exit 0
 fi
 
+# Nur das Protokoll umschreiben. Das App-Token aus GH_TOKEN gilt allein für
+# vitalos (create-github-app-token ohne repositories). Hängt es per
+# url.insteadOf an https://github.com/, antwortet GitHub auf die öffentlichen
+# *-dev-Repos mit 404. Der Push des Pin-Branches bleibt beim lokalen
+# extraheader von actions/checkout (persist-credentials).
 configure_https_remotes() {
   git config --global url."https://github.com/".insteadOf "git@github.com:"
   git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
-  if [ -n "${GH_TOKEN:-}" ]; then
-    git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
-  fi
 }
 
 date_vienna="$(TZ=Europe/Vienna date +%F)"
@@ -143,9 +164,8 @@ if [ "$DRY_RUN" != 1 ]; then
       exit 1
     }
   fi
-  # Lokal reicht nicht: `git submodule update` klont mit der SSH-URL aus
-  # .gitmodules, und der Kindprozess sieht url.insteadOf nur global
-  # (Lauf 45479978566: Permission denied publickey).
+  # Zusätzlich zu submodule.<name>.url: Kindprozess sieht url.insteadOf
+  # nur global (Lauf 45479978566). Ohne Token, siehe configure_https_remotes.
   configure_https_remotes
 fi
 
@@ -200,10 +220,15 @@ while read -r key path; do
   if [ "$DRY_RUN" = 1 ]; then
     continue
   fi
+  https_url="$(submodule_https_url "$url")"
+  git config "submodule.${name}.url" "$https_url"
+  # extraheader des Checkouts gilt für vitalos. Leer überschreibt ihn für
+  # diesen Aufruf, sonst schickt der Klon das Token an die *-dev-Repos.
   if [ ! -e "${path}/.git" ]; then
-    git submodule update --init -- "$path"
+    git -c http.https://github.com/.extraheader= submodule update --init -- "$path"
   fi
-  git -C "$path" fetch --depth=1 origin "$green"
+  git -C "$path" remote set-url origin "$https_url"
+  git -C "$path" -c http.https://github.com/.extraheader= fetch --depth=1 origin "$green"
   git -C "$path" checkout --detach "$green"
   git add -- "$path"
 done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')
@@ -218,6 +243,13 @@ if [ "$DRY_RUN" = 1 ]; then
   printf '%s\n' "$rows"
   exit 0
 fi
+
+# Der Pin-Loop checkt nur geänderte Submodule aus. pnpm wirft Importer
+# aus dem Lockfile, deren package.json fehlt. Der Frozen-Check im selben
+# Job sieht dieselben Lücken und bleibt grün; die CI (alle Submodule) wird
+# rot. Deshalb vor dem Lockfile alle Workspace-Submodule nicht-rekursiv
+# initialisieren — verschachtelte backend-Submodule bleiben außen vor.
+git submodule update --init
 
 if ! pnpm install --lockfile-only --no-frozen-lockfile; then
   pin_issue_upsert "pnpm-lock.yaml ließ sich nach dem Pin-Bump nicht schreiben (Branch ${branch})."
@@ -259,7 +291,7 @@ ${off_notes}
 
 Reiner Pin-Bump. \`classify-merge\` stuft das als Klasse A ein (kein \`peer-ok\`) und squash-mergt, sobald alle Checks außer \`open-pr\`/\`classify-merge\` grün sind. Danach läuft Deploy VitalOS Shell auf \`master\`.
 
-Absicherung: Diff nur Mini-App-Gitlinks und \`pnpm-lock.yaml\`, beide Seiten bleiben Submodules unter \`nimmsel23/\`, Autor ist vitalos-org-bot oder der Branch heißt \`codex/shell-pins-*\`.
+Absicherung: Diff nur Mini-App-Gitlinks und \`pnpm-lock.yaml\`, beide Seiten bleiben Submodules unter \`nimmsel23/\` oder \`Vital-OS/\`, Autor ist vitalos-org-bot oder der Branch heißt \`codex/shell-pins-*\`.
 EOF
 )
 

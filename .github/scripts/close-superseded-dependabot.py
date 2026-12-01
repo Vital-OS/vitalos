@@ -228,7 +228,7 @@ def main() -> int:
     if "--self-test" in sys.argv:
         self_test()
         return 0
-    repo = os.environ.get("REPO", "nimmsel23/vitalos")
+    repo = os.environ.get("REPO", "Vital-OS/vitalos")
     base = os.environ.get("BASE", "master")
     dry = os.environ.get("DRY_RUN", "") == "1"
     close_prs(repo, base, dry)

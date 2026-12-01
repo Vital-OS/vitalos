@@ -5,7 +5,7 @@ import tailwindcss from 'tailwindcss'
 import { resolve, dirname, relative, isAbsolute, sep } from 'path'
 import { existsSync, statSync, readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
-import { crossAppAliases } from '@vos/cross-app-aliases'
+import { crossAppAliases } from '../packages/cross-app-aliases/index.mjs'
 import { miniAppSubmodulePlugin } from '../fitness-app/vite-miniapp-submodules.mjs'
 
 const __dirname    = dirname(fileURLToPath(import.meta.url))  // ~/vitalos/
@@ -25,8 +25,8 @@ const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 // zurückgeleitet, sofern es existiert — sonst entstünde z. B. ein zweiter UserContext,
 // zu dem der Provider der Shell nicht passt.
 const PLAN_APP     = resolve(APP_ROOT, 'plan-app')
-const SKILLS_APP   = resolve(APP_ROOT, '6pack-app/skills')
-const SIXPACK_APP  = resolve(APP_ROOT, '6pack-app')
+const SKILLS_APP   = resolve(APP_ROOT, 'fitness-app/training/6pack/skills')
+const SIXPACK_APP  = resolve(APP_ROOT, 'fitness-app/training/6pack')
 const PLAN_VIEWS   = resolve(PLAN_APP, 'src/views/Plan')
 const MINIAPP_MAPS = [
   { local: resolve(FITNESS_SRC, 'views/Plan'),   source: PLAN_VIEWS },
@@ -220,9 +220,9 @@ export default defineConfig(({ mode }) => {
           { path: '../journal-app', name: 'Journal' },
           { path: '../learn-app', name: 'Learn' },
           { path: '../relax-app', name: 'Relax' },
-          { path: '../6pack-app', name: '6Pack' },
+          { path: '../fitness-app/training/6pack', name: '6Pack' },
           { path: '../plan-app', name: 'Plan' },
-          { path: '../skills-app', name: 'Skills' },
+          { path: '../fitness-app/training/6pack/skills', name: 'Skills' },
         ],
       }),
       react(),

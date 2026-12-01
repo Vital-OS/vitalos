@@ -88,5 +88,5 @@ function runNode(args) {
 }
 
 test('embedded Skills leaves documentElement theme and hash alone', () => {
-  runNode(['--test', '--test-force-exit', '6pack-app/skills/tests/embed.test.mjs']);
+  runNode(['--test', '--test-force-exit', 'fitness-app/training/6pack/skills/tests/embed.test.mjs']);
 });

@@ -14,6 +14,11 @@ name: Deploy VitalOS Shell
 
 on:
   workflow_dispatch:
+    inputs:
+      skip_lockfile:
+        description: Temporarily resolve dependencies without the frozen-lockfile check
+        type: boolean
+        default: false
   push:
     branches: [master]
     paths-ignore:
@@ -67,13 +72,23 @@ jobs:
 
       # fuel-app src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
       # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
+      # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
       - name: Checkout backend (fuel shared SOT)
         uses: actions/checkout@v5
         with:
           repository: nimmsel23/backend
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
           persist-credentials: false
 
       - uses: pnpm/action-setup@v4
@@ -88,7 +103,12 @@ jobs:
       # pnpm-Workspace (fitness/fuel/journal/habits/learn/6pack/coach/plan) — ein install installiert alles.
       # .npmrc: strict-peer-dependencies=false wegen eslint@10-Konflikt in fitness-app.
       - name: Install (Workspaces)
-        run: pnpm install --frozen-lockfile
+        run: |
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.skip_lockfile }}" = "true" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Check Shell routing, accounts, auth and offline behavior
         run: pnpm test
@@ -110,19 +130,3 @@ jobs:
           projectId: fitness-aos
           target: vitalos
           channelId: live
-
-      # continue-on-error: eine fehlgeschlagene Notification darf den Run nicht
-      # rot färben — Build+Deploy sind dann bereits erfolgreich durch.
-      - name: Send Telegram Notification
-        if: success()
-        continue-on-error: true
-        uses: appleboy/telegram-action@master
-        with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          message: |
-            🚀 VitalOS (Shell) erfolgreich deployed (master)!
-            
-            🔗 Live-URL: https://vitalos.web.app
-            
-            Commit: ${{ github.event.head_commit.message }}
