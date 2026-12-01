@@ -14,6 +14,8 @@
     "prebuild:firebase": "pnpm run build:fitness-kb-data && pnpm run build:6pack-data",
     "build:firebase": "vite build --mode firebase && pnpm run stamp:sw",
     "stamp:sw": "node packages/mini-app-shell/cli.mjs sw dist-firebase --app vitalos && node packages/mini-app-shell/cli.mjs splash dist-firebase --app vitalos",
+    "vercel-install": "bash scripts/vos-vercel-install.sh",
+    "vercel-build": "pnpm run build:firebase",
     "deploy:preview": "pnpm run build:firebase && pnpm dlx firebase-tools@latest hosting:channel:deploy agent-preview --expires 3d --project fitness-aos",
     "preview": "vite preview",
     "product:check": "pnpm --filter @vitalos/product run check",
