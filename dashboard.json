@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T21:31:47+00:00",
+  "generated_at": "2026-12-01T23:03:15+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-01T21:31:22Z",
+   "pushed_at": "2026-12-01T21:31:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -234,33 +234,13 @@
   ],
   "workflows": [
    {
-    "name": "Product shared-source preparation",
+    "name": "Deploy Firestore Rules",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T21:31:25Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46749791132",
-    "sha": "d7ce319"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T21:31:25Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46749791084",
-    "sha": "d7ce319"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T21:31:25Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46749791019",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T21:32:58Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46750079705",
     "sha": "d7ce319"
    },
    {
@@ -269,9 +249,49 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-01T20:08:27Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46734299100",
-    "sha": "80fbaaf"
+    "created_at": "2026-12-01T21:32:58Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46750079502",
+    "sha": "d7ce319"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T21:32:55Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46750070609",
+    "sha": "d7ce319"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T21:31:25Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46749791132",
+    "sha": "d7ce319"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T21:31:25Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46749791084",
+    "sha": "d7ce319"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T21:31:25Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46749791019",
+    "sha": "d7ce319"
    },
    {
     "name": "Product shared-source preparation",
@@ -342,26 +362,6 @@
     "created_at": "2026-12-01T18:54:48Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46720246383",
     "sha": "957d0a8"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T18:52:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46719887986",
-    "sha": "80fbaaf"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T18:52:45Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46719854253",
-    "sha": "80fbaaf"
    },
    {
     "name": "Shell pin and lockfile guard",
