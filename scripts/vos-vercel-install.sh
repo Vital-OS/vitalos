@@ -7,10 +7,17 @@ cd "$(git rev-parse --show-toplevel)"
 
 TOKEN="${GH_SUBMODULE_TOKEN:-${GITHUB_REPO_CLONE_TOKEN:-}}"
 if [[ -n "${TOKEN}" ]]; then
-  git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "git@github.com:"
-  git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+  GH_BASE="https://x-access-token:${TOKEN}@github.com/"
 else
-  git config --global url."https://github.com/".insteadOf "git@github.com:"
+  GH_BASE="https://github.com/"
+fi
+
+# SSH-URLs in .gitmodules hart auf HTTPS umbiegen — url.insteadOf greift in
+# Vercel-Builds bei Submodule-Clones nicht zuverlässig (Host key verification).
+if [[ -f .gitmodules ]]; then
+  sed -i "s|git@github.com:|${GH_BASE}|g" .gitmodules
+  sed -i "s|ssh://git@github.com/|${GH_BASE}|g" .gitmodules
+  sed -i "s|https://github.com/|${GH_BASE}|g" .gitmodules
 fi
 
 git submodule sync
@@ -33,7 +40,7 @@ if [[ ! -d backend/fuel ]]; then
     exit 1
   fi
   rm -rf backend
-  git clone --depth 1 --branch dev "https://x-access-token:${TOKEN}@github.com/nimmsel23/backend.git" backend
+  git clone --depth 1 --branch dev "${GH_BASE}nimmsel23/backend.git" backend
 fi
 
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
