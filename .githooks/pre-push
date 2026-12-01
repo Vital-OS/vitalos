@@ -22,7 +22,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 # Validate only. A push hook must never amend commits or consume staged work.
 # Explicit lockfile updates belong in a reviewed commit before pushing.
-if ! pnpm install --frozen-lockfile --ignore-scripts; then
+if ! pnpm install --frozen-lockfile --ignore-scripts --lockfile-only --offline; then
   echo "Lockfile validation failed. No files were staged or committed by this hook." >&2
   exit 1
 fi
