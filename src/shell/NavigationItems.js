@@ -10,12 +10,12 @@ import { NAV_ITEMS as FITNESS_NAV_ITEMS } from '@constants/NavigationItems.js'
 // Hash-Routen der Door-/Game-Tabs: #door/<potential|plan|production|profit> (Door v1),
 // #game/<fire|focus|freedom|frame|voice> und #game/door/<phase> (Door v2). Rechtsklick/Long-Press
 // auf Door oder Game öffnet die Direktwahl (SUB_NAV.door / SUB_NAV.game, flattenMenuItems).
-// Fitness/Fuel/Relax bleiben gültige Tabs (Hash, Mobile, Journal-Einstieg),
-// erscheinen aber nicht in der Desktop-Sidebar — Einstieg über Journal/Hub.
+// Fitness/Fuel/Relax: gültige Tabs (Hash, Mobile, Journal), nicht in der Desktop-
+// Sidebar. Sidebar-„Fitness“ ist der skills-Slot (Trophy) → SessionGate+Session.
 export const NAV_ITEMS = [
   { id: 'home',     label: 'Journal', Icon: NotebookPen },
   { id: 'fitness',  label: 'Fitness', Icon: Dumbbell, standaloneUrl: 'https://fitness-vos.web.app', hideInSidebar: true },
-  { id: 'skills',   label: 'Core Skills',  Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app' },
+  { id: 'skills',   label: 'Fitness', Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app' },
   { id: 'fuel',     label: 'Fuel',    Icon: Flame, standaloneUrl: 'https://vos-fuel.web.app', hideInSidebar: true },
   { id: 'relax',    label: 'Relax',   Icon: MoonStar, standaloneUrl: 'https://relax-vos.web.app', hideInSidebar: true },
   { id: 'habits',   label: 'Habits',  Icon: CheckSquare },

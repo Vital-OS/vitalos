@@ -91,6 +91,12 @@ bleiben fix, Haupt- und Sub-Nav teilen sich einen `min-h-0 flex-1`-Scroller
 (`.scroll-y` + `overscroll-contain`), sonst werden untere Einträge
 abgeschnitten.
 
+**Fitness-Einstiege (2026-12-02):** Sidebar-Eintrag `skills` heißt „Fitness“
+(Trophy). `#skills` öffnet `FitnessSessionGateApp` — design-gestyltes
+SessionGate (Hub) über der Session; Look aus `skills:design` (classic / a / b / c).
+`#fitness` bleibt Journal-/Hash-Direktweg zur Session ohne Gate-Zwang.
+Skills/6Pack weiter über Session-Gate-Hub.
+
 ## Settings/ (Setup-Tab)
 
 Eigenständiger Setup-Tab — vitalos SSOT. Shell-eigene Sektionen:

@@ -506,11 +506,13 @@ export default function App() {
       const settingsProps = { user, signOut }
       const showDesktopChrome = true
       const gateOpen = tab === 'home' && Boolean(homeGate)
-      // Core Skills (skills + 6Pack) bringt eigenen Header/Nav mit — kein Datepicker darüber.
-      const showShellHeader = !['coach', 'skills', 'sixpack'].includes(tab) && !(tab === 'fitness' && /^(skills|timer)(\/|$)/.test(fitnessTab || '')) && !gateOpen
+      // skills-Tab = Fitness-SessionGate (Header + Fitness-Subnav); CoreSkills-Embed
+      // (skillsRoute gesetzt) und 6Pack/coach behalten eigenen Chrome.
+      const skillsEmbedOpen = tab === 'skills' && Boolean(skillsRoute)
+      const showShellHeader = !['coach', 'sixpack'].includes(tab) && !skillsEmbedOpen && !(tab === 'fitness' && /^(skills|timer)(\/|$)/.test(fitnessTab || '')) && !gateOpen
       const showSidebar = showDesktopChrome && !gateOpen
-      const shellSubTab = tab === 'fitness'
-        ? fitnessTab
+      const shellSubTab = tab === 'fitness' || tab === 'skills'
+        ? (tab === 'skills' ? (skillsRoute || 'session') : fitnessTab)
         : tab === 'fuel'
           ? fuelTab
           : tab === 'relax'
@@ -533,7 +535,7 @@ export default function App() {
         onNavigateShell: navigate,
         sidebarPinned, showDesktopChrome,
       }
-      const shellSubNav = tab === 'fitness'
+      const shellSubNav = (tab === 'fitness' || tab === 'skills')
         ? SUB_NAV.fitness
         : tab === 'fuel'
           ? SUB_NAV.fuel
@@ -546,6 +548,11 @@ export default function App() {
             : null
       const shellSubTabSetter = tab === 'fitness'
         ? navigateFitness
+        : tab === 'skills'
+          ? (id) => {
+              if (/^(skills|timer)(\/|$)/.test(id || '')) navigate('skills', id)
+              else navigate('fitness', id)
+            }
         : tab === 'fuel'
           ? setFuelTab
           : tab === 'relax'
@@ -575,9 +582,9 @@ export default function App() {
         }}>Zum Inhalt springen</a>
         {showSidebar && (
         <Sidebar tab={tab} navigate={navigate} pinned={sidebarPinned} setPinned={setSidebarPinned} user={user} onKeyboardHelp={() => setKeyboardHelpOpen(true)}
-        subNav={tab === 'fitness' ? SUB_NAV.fitness : tab === 'fuel' ? SUB_NAV.fuel : tab === 'relax' ? SUB_NAV.relax : tab === 'door' ? SUB_NAV.door : tab === 'game' ? SUB_NAV.game : null}
-        subTab={tab === 'fitness' ? fitnessTab : tab === 'fuel' ? fuelTab : tab === 'relax' ? relaxTab : tab === 'door' ? doorTab : tab === 'game' ? gameTab : null}
-        onSubTab={tab === 'fitness' ? navigateFitness : tab === 'fuel' ? setFuelTab : tab === 'relax' ? setRelaxTab : tab === 'door' ? setDoorTab : tab === 'game' ? setGameTab : null}>
+        subNav={shellSubNav}
+        subTab={shellSubTab}
+        onSubTab={shellSubTabSetter}>
         <UserProfile user={user} subtitle={isLocalMode() ? `${user?.email || 'localhost'} · localhost` : (user?.email || '')} onOpenSettings={() => navigate('settings')} />
         {!isLocalMode() && (
           <button onClick={signOut} className="w-full flex items-center justify-center gap-2 py-2 text-[10px] font-black uppercase tracking-widest text-fit-red bg-fit-red/5 border border-fit-red/10 rounded-xl hover:bg-fit-red/10 transition-all">
