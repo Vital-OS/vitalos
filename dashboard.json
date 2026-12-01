@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T23:10:26+00:00",
+  "generated_at": "2026-12-01T23:26:24+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-01T23:10:06Z",
+   "pushed_at": "2026-12-01T23:26:01Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "fa1c99d 2026-12-02T00:08:58+01:00"
+   "master_head": "324b185 2026-12-02T00:19:56+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "fa1c99da3b00ea4fa42dd0f3be705f350ccb8572"
+   "sha": "324b185e207a5f7c04c634ef4e43a4bd6d78a0d0"
   },
   "commits": [
+   {
+    "sha": "324b185",
+    "date": "2026-12-02T00:19:56+01:00",
+    "author": "Alpha",
+    "subject": "docs(prod): note Door v2 + raster shell skin"
+   },
+   {
+    "sha": "7979757",
+    "date": "2026-12-02T00:19:40+01:00",
+    "author": "Alpha",
+    "subject": "feat(shell): Door tab uses Door v2 with Game raster skin"
+   },
    {
     "sha": "fa1c99d",
     "date": "2026-12-02T00:08:58+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-11-30T23:43:02Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "ci: glob 10 aus dem Root-Lockfile nehmen (#88)"
-   },
-   {
-    "sha": "4c6154e",
-    "date": "2026-11-30T22:01:04Z",
-    "author": "nimmsel23",
-    "subject": "fix(ci): Shell-Pins klonen *-dev ohne Vitalos-Token (#87)"
-   },
-   {
-    "sha": "b5376e5",
-    "date": "2026-11-30T21:51:16Z",
-    "author": "nimmsel23",
-    "subject": "ci: Org-Bot auf Vital-OS, Shell-Pins per HTTPS (#86)"
    }
   ],
   "activity": [
@@ -234,24 +234,14 @@
   ],
   "workflows": [
    {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-01T23:10:09Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767128386",
-    "sha": "fa1c99d"
-   },
-   {
-    "name": "Deploy VOS Fitness PWA",
+    "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T23:10:09Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767128313",
-    "sha": "fa1c99d"
+    "created_at": "2026-12-01T23:26:04Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46769713864",
+    "sha": "324b185"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -259,18 +249,38 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T23:10:09Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767128290",
-    "sha": "fa1c99d"
+    "created_at": "2026-12-01T23:26:04Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46769713819",
+    "sha": "324b185"
    },
    {
-    "name": "Deploy VitalOS Shell",
+    "name": "Product shared-source preparation",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T23:10:09Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767128271",
+    "created_at": "2026-12-01T23:26:04Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46769713803",
+    "sha": "324b185"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T23:12:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767477786",
+    "sha": "fa1c99d"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T23:11:47Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767394446",
     "sha": "fa1c99d"
    },
    {
@@ -279,29 +289,19 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-01T21:32:58Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46750079705",
-    "sha": "d7ce319"
+    "created_at": "2026-12-01T23:11:36Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767364517",
+    "sha": "fa1c99d"
    },
    {
-    "name": "Auto Shell Pins",
+    "name": "Deploy VOS Fitness PWA",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "push",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-01T21:32:58Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46750079502",
-    "sha": "d7ce319"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T21:32:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46750070609",
-    "sha": "d7ce319"
+    "created_at": "2026-12-01T23:10:09Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767128313",
+    "sha": "fa1c99d"
    },
    {
     "name": "Product shared-source preparation",
@@ -501,26 +501,6 @@
     "conclusion": "success",
     "created_at": "2026-12-01T14:19:45Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46666116250",
-    "sha": "4ed7e70"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "codex/ci-fix-vitalos-lockfile-6pack",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T14:16:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46665576726",
-    "sha": "4ed7e70"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/ci-fix-vitalos-lockfile-6pack",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T14:16:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46665576665",
     "sha": "4ed7e70"
    }
   ],
