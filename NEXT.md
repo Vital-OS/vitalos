@@ -299,5 +299,5 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 
 - [x] TWA-Familie VitalOS/Fitness/6Pack/Fuel/Skills: fünf getrennte Debug-APKs und unsignierte AABs gebaut; Paketkennungen, URLs, Herkunft, Provider und Signaturen geprüft. Folgearbeit: prod/NEXT.md.
 
-- [ ] 2026-12-01 Habits/Journal: Quellstand aus `~/dev/journal-dev` (fb0f8fb, c5559ef, 35a8776) über den aktuellen Journal-Release-Weg veröffentlichen, danach veröffentlichten Journal-Gitlink adoptieren. Integrierter privater Firebase-Build mit fb0f8fb war grün; kein unveröffentlichter Commit gepinnt. Authentifizierte Praxis-Abnahme Relax/Smart-Log → Habits inkl. Korrektur/Löschung bleibt offen.
+- [x] 2026-12-01 Habits/Journal: Journal PR #78 nach grünem Pflichtcheck gemergt; veröffentlichter Stand c582bf3, Journal Check und Firebase-Live-Deploy erfolgreich. Autorisierter Shell-Pin auf c582bf3 übernommen; Shell-Liveprüfung folgt separat.
 - [ ] Owner-Idee 2026-12-01: `src/` nach `shell/src/`, Modulpfade nach `apps/<name>/` ohne Suffix; als separaten mechanischen Pfadwechsel prüfen, nicht mit Datenverhalten vermischen.
