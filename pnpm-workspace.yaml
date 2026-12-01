@@ -26,8 +26,15 @@ overrides:
   # Meta-Pin hält alle Submodule auf der sicheren Linie (fitness/6pack standalone
   # dürfen zusätzlich den Marker-Fix haben).
   rolldown: 1.2.16
-  'workbox-build>glob': ^14.0.2
-  'rimraf@6>glob': ^14.0.2
+  # glob 14.0.3 ist die letzte im Lockfile auflösbare 14.0.x vor dem
+  # Security-Fix 14.0.6. Die Eltern verlangen ^11 bzw. ^13; diese Overrides
+  # bleiben die einzige Kante auf 14 und heben nur die Untergrenze an.
+  'workbox-build>glob': ^14.0.6
+  'rimraf@6>glob': ^14.0.6
+  # cross-spawn 7.0.6 erfüllt ^7.0.3/^7.0.6, pnpm update hebt die
+  # transitive Abhängigkeit nicht an. 7.1.0 ist der Security-Fix und
+  # bleibt innerhalb der Eltern-Ranges.
+  'cross-spawn@7': ^7.1.0
   # firebase-admin optionalDep @google-cloud/firestore@9.4.0 pinnt
   # firestore-api@^0.2 → google-gax@5 → rimraf@5 → glob@10 (CVE, kein
   # Dependabot-Fix innerhalb ^10). 9.4.1 liegt in ^9.1.0 und nutzt
