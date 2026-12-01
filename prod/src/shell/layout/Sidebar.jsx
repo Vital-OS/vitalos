@@ -16,7 +16,7 @@ function showCoachButton(user, localMode) {
 
 export default function Sidebar({ tab, navigate, pinned, setPinned, children, user, subNav, subTab, onSubTab, onKeyboardHelp, edition = 'core' }) {
   const hasSubNav = Array.isArray(subNav) && subNav.length > 0
-  const visibleNavItems = NAV_ITEMS.filter(({ id }) => id !== 'hub')
+  const visibleNavItems = NAV_ITEMS.filter(({ id, hideInSidebar }) => id !== 'hub' && !hideInSidebar)
   const productEdition = getProductEdition(edition)
 
   return (

@@ -8,7 +8,7 @@ const MENU_APPS = { door: 'Door – 4 P', game: 'Game – Maps & Door' }
 
 export default function Sidebar({ tab, navigate, pinned, setPinned, children, user, subNav, subTab, onSubTab, onKeyboardHelp }) {
   const hasSubNav = Array.isArray(subNav) && subNav.length > 0
-  const visibleNavItems = NAV_ITEMS.filter(({ id }) => id !== 'hub')
+  const visibleNavItems = NAV_ITEMS.filter(({ id, hideInSidebar }) => id !== 'hub' && !hideInSidebar)
 
   return (
     <aside className={`hidden lg:flex flex-col alpha-glass fixed left-3 top-6 bottom-6 z-50 overflow-hidden rounded-[2rem] border border-fit-line/70 shadow-2xl shadow-black/20 transition-all duration-500 ease-in-out ${pinned ? 'w-[280px]' : 'w-24'}`}>
