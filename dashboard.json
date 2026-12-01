@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T14:07:08+00:00",
+  "generated_at": "2026-12-01T14:20:00+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-01T14:06:37Z",
+   "pushed_at": "2026-12-01T14:19:37Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "7eb8115 2026-12-01T15:06:00+01:00"
+   "master_head": "7b27054 2026-12-01T14:19:35Z"
   },
   "work": {
    "branch": "master",
-   "sha": "7eb811584e547e9506da942db8f623131962951e"
+   "sha": "7b27054b7eb344fe03229ca17c9b0b65a24ba3c0"
   },
   "commits": [
+   {
+    "sha": "7b27054",
+    "date": "2026-12-01T14:19:35Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): refresh lockfile for the shared 6pack workspace (#97)"
+   },
    {
     "sha": "7eb8115",
     "date": "2026-12-01T15:06:00+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-28T18:32:19+01:00",
     "author": "Alpha",
     "subject": "chore(submodules): bump journal after release"
-   },
-   {
-    "sha": "a243091",
-    "date": "2026-11-28T18:31:43+01:00",
-    "author": "Alpha",
-    "subject": "feat(product): make Observe Clarity-first and preserve structured Operate"
    }
   ],
   "activity": [
@@ -229,29 +229,19 @@
    },
    {
     "day": "2026-12-01",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
    {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "workflow_dispatch",
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-vitalos-lockfile-6pack",
+    "event": "pull_request_target",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T14:06:54Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46663693689",
-    "sha": "7eb8115"
-   },
-   {
-    "name": "Deploy VOS Fitness PWA",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T14:06:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46663650093",
-    "sha": "7eb8115"
+    "created_at": "2026-12-01T14:19:45Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46666116250",
+    "sha": "4ed7e70"
    },
    {
     "name": "Product shared-source preparation",
@@ -259,9 +249,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T14:06:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46663649571",
-    "sha": "7eb8115"
+    "created_at": "2026-12-01T14:19:39Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46666097374",
+    "sha": "7b27054"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T14:19:39Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46666096880",
+    "sha": "7b27054"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -269,8 +269,118 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-01T14:19:39Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46666096581",
+    "sha": "7b27054"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:19:39Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46666096378",
+    "sha": "7b27054"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:19:20Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46666037826",
+    "sha": "7eb8115"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:18:08Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46665810637",
+    "sha": "7eb8115"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "codex/ci-fix-vitalos-lockfile-6pack",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:16:55Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46665576726",
+    "sha": "4ed7e70"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "codex/ci-fix-vitalos-lockfile-6pack",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:16:55Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46665576665",
+    "sha": "4ed7e70"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:09:46Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46664231232",
+    "sha": "7eb8115"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "codex/shell-pins-2026-12-01",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-01T14:08:55Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46664073564",
+    "sha": "aa5d5f7"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "codex/shell-pins-2026-12-01",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-01T14:08:55Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46664072890",
+    "sha": "aa5d5f7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/shell-pins-2026-12-01",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:08:55Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46664072214",
+    "sha": "aa5d5f7"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T14:08:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46664003909",
+    "sha": "7eb8115"
+   },
+   {
+    "name": "Deploy VOS Fitness PWA",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-01T14:06:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46663649547",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46663650093",
     "sha": "7eb8115"
    },
    {
@@ -292,36 +402,6 @@
     "created_at": "2026-12-01T13:23:44Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46655861201",
     "sha": "b211ff6"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:18:09Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46654885272",
-    "sha": "add8d67"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:18:08Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46654884994",
-    "sha": "add8d67"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:17:54Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46654842427",
-    "sha": "add8d67"
    },
    {
     "name": "Product shared-source preparation",
@@ -372,56 +452,6 @@
     "created_at": "2026-12-01T12:16:09Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46644443746",
     "sha": "54c89bb"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:14:29Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46644161812",
-    "sha": "d02bb61"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/shell-pins-2026-12-01",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:14:26Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46644153517",
-    "sha": "7b7c2e7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:13:59Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46644080764",
-    "sha": "78ec84a"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/shell-pins-2026-12-01",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T07:45:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46600974096",
-    "sha": "7b7c2e7"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "codex/shell-pins-2026-12-01",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T07:45:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46600974022",
-    "sha": "7b7c2e7"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -522,66 +552,6 @@
     "created_at": "2026-11-30T23:45:07Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46539360613",
     "sha": "feeacf2"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "dependabot/github_actions/actions-cefcdd151c",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:45:06Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46539358391",
-    "sha": "feeacf2"
-   },
-   {
-    "name": "PR Preview (VitalOS Shell)",
-    "branch": "dependabot/github_actions/actions-cefcdd151c",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-11-30T23:45:06Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46539358194",
-    "sha": "feeacf2"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "dependabot/github_actions/actions-cefcdd151c",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:45:06Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46539358095",
-    "sha": "feeacf2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-vitalos-glob",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:43:09Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46539077738",
-    "sha": "e32503f"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "codex/ci-fix-vitalos-glob",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T22:04:16Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46523280413",
-    "sha": "e32503f"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/ci-fix-vitalos-glob",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T22:04:16Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46523280282",
-    "sha": "e32503f"
    }
   ],
   "issues": [
@@ -719,6 +689,18 @@
   ],
   "pulls": [
    {
+    "number": 96,
+    "title": "chore(submodules): Shell-Pins 2026-12-01",
+    "created_at": "2026-12-01T14:08:49Z",
+    "updated_at": "2026-12-01T14:08:56Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/vitalos/pull/96",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/shell-pins-2026-12-01",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 95,
     "title": "ci: Org-Bot nach Abschluss der PR-Checks neu bewerten",
     "created_at": "2026-12-01T13:23:39Z",
@@ -824,8 +806,15 @@
   ]
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Deploy VOS Fitness PWA:master",
+    "text": "„Deploy VOS Fitness PWA“ auf master ist rot (failure, 7eb8115)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46663650093"
+   }
+  ],
   "ai": null,
   "ai_at": null
  }
