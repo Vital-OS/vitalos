@@ -39,6 +39,12 @@ Pro Sub-Repo ein `*App.jsx` + `*Shell.jsx`:
 - `JournalApp.jsx` / `JournalTab.jsx` — journal-dev embedded
 - `HabitsApp.jsx` — habits-dev embedded
 - `LearnApp.jsx` — learn-dev embedded
+- `DoorApp.jsx` — Shell-Door-Tab = Door v2 (`@view/door2`); Door v1 bleibt Standalone/Hash
+- `GameApp.jsx` — Game v2 + `#game/door/<phase>` über dieselbe Door-v2-Familie
+
+Bei Tab `game`/`door` setzt `useRasterShellSkin` am Root `data-shell-skin="raster"`
+(Papier `#f6f6f2` + Chrome-Tokens), weil embedded Views das Vollbild-Theme bewusst
+nicht selbst setzen. Beim Tabwechsel wird der Skin zurückgenommen.
 
 Der `*Shell.jsx` ist für die Layout-Ebene (Sidebar, MobileShell), der `*App.jsx` für den Tab-Content.
 
