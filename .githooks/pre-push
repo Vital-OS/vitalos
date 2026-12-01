@@ -20,22 +20,9 @@ fi
 
 cd "$(git rev-parse --show-toplevel)"
 
-# Prüfe ob Lockfile mit allen package.json übereinstimmt
-if pnpm install --frozen-lockfile --ignore-scripts 2>/dev/null; then
-  exit 0
+# Validate only. A push hook must never amend commits or consume staged work.
+# Explicit lockfile updates belong in a reviewed commit before pushing.
+if ! pnpm install --frozen-lockfile --ignore-scripts; then
+  echo "Lockfile validation failed. No files were staged or committed by this hook." >&2
+  exit 1
 fi
-
-echo ""
-echo "⚠️  pnpm-lock.yaml ist nicht synchron mit package.json(s) — aktualisiere..."
-pnpm install --ignore-scripts
-
-# Prüfe ob sich das Lockfile tatsächlich geändert hat
-if git diff --quiet pnpm-lock.yaml; then
-  echo "✅ Lockfile war schon korrekt (pnpm-Fehler ignoriert)"
-  exit 0
-fi
-
-git add pnpm-lock.yaml
-git commit --amend --no-edit --no-verify
-echo "✅ pnpm-lock.yaml aktualisiert und in letzten Commit aufgenommen"
-echo ""
