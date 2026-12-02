@@ -22,11 +22,13 @@ event_checks_all_pins() {
 }
 
 # Pfade, deren Gitlink im Drei-Punkt-Diff von base nach head anders ist.
+# Feld 1 ist ":alter-Modus neuer-Modus <shas> Status". Ein neuer Gitlink
+# beginnt mit ":000000 160000", ein geänderter oder gelöschter mit ":160000".
 # Eine Zeile pro Pfad; Umbenennungen liefern den Zielpfad.
 gitlinks_changed_since_merge_base() {
   local base="$1" head="$2"
   git -c color.ui=never diff --raw "${base}...${head}" | awk -F '\t' '
-    $1 ~ /^:160000 / { print $NF }
+    $1 ~ /^:160000 / || $1 ~ /^:[0-7]+ 160000 / { print $NF }
   '
 }
 
@@ -108,6 +110,10 @@ if [[ "${1:-}" == "--self-test" ]]; then
   git -C "$tmp" update-index --force-remove fitness-app
   git -C "$tmp" commit -q -m del
   del_head="$(git -C "$tmp" rev-parse HEAD)"
+  git -C "$tmp" checkout -q -B pr-add "$base"
+  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_b},plan-app"
+  git -C "$tmp" commit -q -m add
+  add_head="$(git -C "$tmp" rev-parse HEAD)"
 
   sorted_changed() {
     gitlinks_changed_since_merge_base "$1" "$2" | sort
@@ -121,6 +127,9 @@ if [[ "${1:-}" == "--self-test" ]]; then
     sorted_changed "$base" "$both_head"
   expect_eq "fitness-app" "gelöschter Gitlink bleibt im Diff" \
     gitlinks_changed_since_merge_base "$base" "$del_head"
+  expect_eq "plan-app" "neuer Gitlink (Modus 000000 -> 160000)" \
+    gitlinks_changed_since_merge_base "$base" "$add_head"
+  expect_eq "$sha_b" "SHA des neuen Gitlinks" gitlink_sha_at "$add_head" plan-app
   expect_eq "$sha_b" "neuer fitness-Pin" gitlink_sha_at "$pin_head" fitness-app
   expect_eq "$sha_a" "fuel unverändert" gitlink_sha_at "$pin_head" fuel-app
   expect 1 "gelöschter Pfad ist kein Gitlink" gitlink_sha_at "$del_head" fitness-app
