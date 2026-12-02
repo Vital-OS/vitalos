@@ -2,6 +2,11 @@
 # Jeder Mini-App-Gitlink muss Vorfahre oder gleich des *-dev-master sein.
 # ahead/diverged ist der Zustand von ce2bd836 (6pack-app auf einem
 # vitalos-Zweig) und bricht hier mit einer eigenen Meldung ab.
+#
+# Auf pull_request zählen nur Gitlinks, die der PR gegenüber seiner Base
+# ändert (git diff base...head, Modus 160000). Ein PR ohne solche Änderung
+# erbt den Pin-Zustand von master und darf daran nicht scheitern.
+# push, schedule, workflow_dispatch und ein lokaler Lauf prüfen alle Pins.
 set -euo pipefail
 
 pin_relation_on_master() {
@@ -9,6 +14,29 @@ pin_relation_on_master() {
     identical|behind) return 0 ;;
     *) return 1 ;;
   esac
+}
+
+# Alles außer pull_request prüft jeden Pin. Leer (lokaler Lauf) zählt dazu.
+event_checks_all_pins() {
+  [[ "${1:-}" != "pull_request" ]]
+}
+
+# Pfade, deren Gitlink im Drei-Punkt-Diff von base nach head anders ist.
+# Eine Zeile pro Pfad; Umbenennungen liefern den Zielpfad.
+gitlinks_changed_since_merge_base() {
+  local base="$1" head="$2"
+  git -c color.ui=never diff --raw "${base}...${head}" | awk -F '\t' '
+    $1 ~ /^:160000 / { print $NF }
+  '
+}
+
+# SHA des Gitlinks path an rev, sonst Exit 1 (gelöscht oder kein Gitlink).
+gitlink_sha_at() {
+  local rev="$1" path="$2" line mode
+  line="$(git ls-tree "$rev" -- "$path")"
+  mode="${line%% *}"
+  [[ "$mode" == "160000" ]] || return 1
+  git rev-parse "${rev}:${path}"
 }
 
 if [[ "${1:-}" == "--self-test" ]]; then
@@ -24,11 +52,79 @@ if [[ "${1:-}" == "--self-test" ]]; then
       fail=1
     fi
   }
+  expect_eq() {
+    local want="$1" desc="$2" got
+    shift 2
+    got="$("$@")"
+    if [ "$got" = "$want" ]; then
+      echo "ok  $desc"
+    else
+      echo "FAIL $desc"
+      echo "  got:  $(printf '%q' "$got")"
+      echo "  want: $(printf '%q' "$want")"
+      fail=1
+    fi
+  }
   expect 0 "identical" pin_relation_on_master identical
   expect 0 "behind" pin_relation_on_master behind
   expect 1 "ahead" pin_relation_on_master ahead
   expect 1 "diverged" pin_relation_on_master diverged
   expect 1 "leer" pin_relation_on_master ""
+  expect 1 "pull_request nur Diff" event_checks_all_pins pull_request
+  expect 0 "push vollständig" event_checks_all_pins push
+  expect 0 "schedule vollständig" event_checks_all_pins schedule
+  expect 0 "workflow_dispatch vollständig" event_checks_all_pins workflow_dispatch
+  expect 0 "lokaler Lauf vollständig" event_checks_all_pins ""
+
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  git -C "$tmp" init -q -b master
+  git -C "$tmp" config user.email "pin-guard@example.com"
+  git -C "$tmp" config user.name "pin-guard"
+  git -C "$tmp" commit -q --allow-empty -m root
+  sha_a="$(git -C "$tmp" rev-parse HEAD)"
+  git -C "$tmp" commit -q --allow-empty -m other
+  sha_b="$(git -C "$tmp" rev-parse HEAD)"
+  git -C "$tmp" checkout -q -B master "$sha_a"
+  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_a},fitness-app"
+  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_a},fuel-app"
+  git -C "$tmp" commit -q -m pins
+  base="$(git -C "$tmp" rev-parse HEAD)"
+  git -C "$tmp" checkout -q -B pr-file
+  echo x > "$tmp/readme.txt"
+  git -C "$tmp" add readme.txt
+  git -C "$tmp" commit -q -m file
+  file_head="$(git -C "$tmp" rev-parse HEAD)"
+  git -C "$tmp" checkout -q -B pr-pin "$base"
+  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},fitness-app"
+  git -C "$tmp" commit -q -m pin
+  pin_head="$(git -C "$tmp" rev-parse HEAD)"
+  git -C "$tmp" checkout -q -B pr-both "$base"
+  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},fitness-app"
+  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},fuel-app"
+  git -C "$tmp" commit -q -m both
+  both_head="$(git -C "$tmp" rev-parse HEAD)"
+  git -C "$tmp" checkout -q -B pr-del "$base"
+  git -C "$tmp" update-index --force-remove fitness-app
+  git -C "$tmp" commit -q -m del
+  del_head="$(git -C "$tmp" rev-parse HEAD)"
+
+  sorted_changed() {
+    gitlinks_changed_since_merge_base "$1" "$2" | sort
+  }
+  pushd "$tmp" >/dev/null
+  expect_eq "" "Datei ohne Gitlink" \
+    gitlinks_changed_since_merge_base "$base" "$file_head"
+  expect_eq "fitness-app" "nur fitness-Gitlink" \
+    gitlinks_changed_since_merge_base "$base" "$pin_head"
+  expect_eq $'fitness-app\nfuel-app' "beide Gitlinks" \
+    sorted_changed "$base" "$both_head"
+  expect_eq "fitness-app" "gelöschter Gitlink bleibt im Diff" \
+    gitlinks_changed_since_merge_base "$base" "$del_head"
+  expect_eq "$sha_b" "neuer fitness-Pin" gitlink_sha_at "$pin_head" fitness-app
+  expect_eq "$sha_a" "fuel unverändert" gitlink_sha_at "$pin_head" fuel-app
+  expect 1 "gelöschter Pfad ist kein Gitlink" gitlink_sha_at "$del_head" fitness-app
+  popd >/dev/null
   exit "$fail"
 fi
 
@@ -36,15 +132,60 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 
+event="${PIN_CHECK_EVENT:-${GITHUB_EVENT_NAME:-}}"
+rev="HEAD"
 fail=0
+checked=0
+
+path_in_list() {
+  local path="$1" list="$2"
+  [[ -n "$list" ]] || return 1
+  printf '%s\n' "$list" | grep -Fxq -- "$path"
+}
+
+changed=""
+if ! event_checks_all_pins "$event"; then
+  base="${PIN_CHECK_BASE:-}"
+  head="${PIN_CHECK_HEAD:-}"
+  if [[ -z "$base" || -z "$head" ]]; then
+    echo "::error title=Pin-Guard ohne Base/Head::pull_request braucht PIN_CHECK_BASE und PIN_CHECK_HEAD (git diff base...head)."
+    exit 1
+  fi
+  ensure_commit() {
+    local sha="$1"
+    git cat-file -e "${sha}^{commit}" 2>/dev/null && return 0
+    git fetch --no-tags origin "$sha"
+    git cat-file -e "${sha}^{commit}"
+  }
+  if ! ensure_commit "$base" || ! ensure_commit "$head"; then
+    if [[ "${GITHUB_REF:-}" == refs/pull/*/merge ]]; then
+      n="${GITHUB_REF#refs/pull/}"
+      n="${n%/merge}"
+      git fetch --no-tags origin "pull/${n}/head"
+    fi
+    ensure_commit "$base"
+    ensure_commit "$head"
+  fi
+  rev="$head"
+  changed="$(gitlinks_changed_since_merge_base "$base" "$head")"
+fi
+
 while read -r key path; do
+  if ! event_checks_all_pins "$event"; then
+    path_in_list "$path" "$changed" || continue
+  fi
+  if ! current="$(gitlink_sha_at "$rev" "$path")"; then
+    echo "ok  ${path} ist im geprüften Stand kein Gitlink mehr"
+    checked=1
+    continue
+  fi
+  checked=1
   name="${key#submodule.}"
   name="${name%.path}"
   url="$(git config -f .gitmodules --get "submodule.${name}.url")"
   repo="${url#*github.com:}"
   repo="${repo#https://github.com/}"
   repo="${repo%.git}"
-  current="$(git rev-parse "HEAD:${path}")"
   master="$(gh api "repos/${repo}/commits/master" -q .sha)"
   relation="$(gh api "repos/${repo}/compare/${master}...${current}" -q .status)"
   short_cur="${current:0:12}"
@@ -56,5 +197,9 @@ while read -r key path; do
     fail=1
   fi
 done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')
+
+if ! event_checks_all_pins "$event" && [[ "$checked" -eq 0 ]]; then
+  echo "ok  Pull Request ändert keinen Gitlink; Pins auf master werden nicht geprüft."
+fi
 
 exit "$fail"
