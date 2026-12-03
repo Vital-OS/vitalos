@@ -1,9 +1,12 @@
 name: Shell pin and lockfile guard
 
-# Direkt nach einem Push auf master (und auf Pull Requests): ein Pin, der
-# nicht auf dem *-dev-master liegt, und ein veraltetes pnpm-lock.yaml
-# werden als eigene Meldung rot, bevor der Deploy-Install an
-# ERR_PNPM_OUTDATED_LOCKFILE scheitert.
+# Direkt nach einem Push auf master: ein Pin, der nicht auf dem
+# *-dev-master liegt, und ein veraltetes pnpm-lock.yaml werden als eigene
+# Meldung rot, bevor der Deploy-Install an ERR_PNPM_OUTDATED_LOCKFILE
+# scheitert. Auf pull_request prüft pins-on-master nur Gitlinks, die der
+# PR gegenüber seiner Base ändert. Der Lockfile-Job bleibt vollständig:
+# er gleicht pnpm-lock.yaml mit den package.json der ausgecheckten Pins
+# ab und hängt nicht an der Ancestry.
 #
 # Der Install-Schritt von Deploy VitalOS Shell bleibt pnpm install
 # --frozen-lockfile. Hier reicht --lockfile-only: derselbe Abgleich der
@@ -35,6 +38,10 @@ jobs:
       - name: Pins sind Vorfahren von *-dev master
         env:
           GH_TOKEN: ${{ github.token }}
+          # Leer außer bei pull_request. Das Skript prüft dann nur
+          # Gitlinks aus git diff base...head; push bleibt vollständig.
+          PIN_CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+          PIN_CHECK_HEAD: ${{ github.event.pull_request.head.sha }}
         run: bash .github/scripts/check-pin-ancestry.sh
 
   lockfile:
