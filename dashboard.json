@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-02T00:14:16+00:00",
+  "generated_at": "2026-12-03T04:13:36+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-02T00:13:53Z",
+   "pushed_at": "2026-12-02T00:34:33Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-12",
-    "n": 41
-   },
-   {
     "day": "2026-11-13",
-    "n": 31
+    "n": 19
    },
    {
     "day": "2026-11-14",
@@ -230,15 +226,119 @@
    {
     "day": "2026-12-02",
     "n": 6
+   },
+   {
+    "day": "2026-12-03",
+    "n": 0
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T10:55:45Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46866104761",
+    "sha": "029bb23"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-02T05:00:43Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46813967337",
+    "sha": "029bb23"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T04:59:43Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46813835604",
+    "sha": "029bb23"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T04:59:22Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46813794306",
+    "sha": "029bb23"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "codex/ci-fix-org-bot-workflow-run",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-02T00:34:39Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46780064355",
+    "sha": "e8fa567"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-org-bot-workflow-run",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T00:34:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46780060855",
+    "sha": "e8fa567"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "codex/ci-fix-vitalos-pin-guard-pr",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T00:33:12Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46779860116",
+    "sha": "0aaaf2b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-vitalos-pin-guard-pr",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T00:33:10Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46779854128",
+    "sha": "0aaaf2b"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T00:15:28Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46777275917",
+    "sha": "029bb23"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-02T00:15:21Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46777256206",
+    "sha": "029bb23"
+   },
+   {
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-02T00:13:56Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46777041640",
     "sha": "029bb23"
@@ -247,8 +347,8 @@
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T00:13:55Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46777041509",
     "sha": "029bb23"
@@ -257,21 +357,11 @@
     "name": "Product shared-source preparation",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-02T00:13:55Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46777041358",
     "sha": "029bb23"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:54:14Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46774087833",
-    "sha": "383f63d"
    },
    {
     "name": "Product shared-source preparation",
@@ -324,26 +414,6 @@
     "sha": "51b78f4"
    },
    {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:47:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46773042084",
-    "sha": "383f63d"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:40:49Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46772052459",
-    "sha": "ba2bda1"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "dependabot/npm_and_yarn/terser-5.51.4",
     "event": "pull_request_target",
@@ -394,16 +464,6 @@
     "sha": "8e0f018"
    },
    {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:40:01Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46771923482",
-    "sha": "ba2bda1"
-   },
-   {
     "name": "Deploy VOS Fitness PWA",
     "branch": "master",
     "event": "push",
@@ -412,60 +472,9 @@
     "created_at": "2026-12-01T23:10:09Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/46767128313",
     "sha": "fa1c99d"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/functions/minimatch-11.0.10",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:55:15Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46731788170",
-    "sha": "5438718"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "dependabot/npm_and_yarn/functions/minimatch-11.0.10",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T19:55:13Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46731783534",
-    "sha": "5438718"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T18:54:49Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46720249891",
-    "sha": "957d0a8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T18:54:48Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46720246383",
-    "sha": "957d0a8"
    }
   ],
   "issues": [
-   {
-    "number": 104,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-01T23:46:00Z",
-    "updated_at": "2026-12-01T23:46:00Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/vitalos/issues/104",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 103,
     "title": "Shell-Pin: Build oder Checks rot",
@@ -609,6 +618,18 @@
   ],
   "pulls": [
    {
+    "number": 106,
+    "title": "fix(ci): Pin-Guard auf PRs nur für geänderte Gitlinks",
+    "created_at": "2026-12-02T00:26:18Z",
+    "updated_at": "2026-12-02T00:33:09Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/vitalos/pull/106",
+    "author": "nimmsel23",
+    "head": "codex/ci-fix-vitalos-pin-guard-pr",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 105,
     "title": "fix(ci): Git-Identität vor dem Pin-Merge setzen",
     "created_at": "2026-12-01T23:49:55Z",
@@ -693,7 +714,7 @@
     "number": 95,
     "title": "ci: Org-Bot nach Abschluss der PR-Checks neu bewerten",
     "created_at": "2026-12-01T13:23:39Z",
-    "updated_at": "2026-12-01T13:23:59Z",
+    "updated_at": "2026-12-02T00:34:43Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/vitalos/pull/95",
     "author": "vitalos-org-bot[bot]",
@@ -795,8 +816,21 @@
   ]
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Auto Shell Pins:master",
+    "text": "„Auto Shell Pins“ auf master ist rot (failure, 029bb23)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46813967337"
+   },
+   {
+    "level": "red",
+    "key": "ci:Shell pin and lockfile guard:master",
+    "text": "„Shell pin and lockfile guard“ auf master ist rot (failure, 029bb23)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46777041640"
+   }
+  ],
   "ai": null,
   "ai_at": null
  }
