@@ -55,7 +55,7 @@ jobs:
         if: inputs.seed_skills_catalog
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
-          git submodule update --init plan-app
+          git submodule update --init apps/plan
       - name: Deploy Firestore Rules & Indexes + Storage Rules
         run: |
           echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}' > /tmp/sa.json
@@ -71,8 +71,8 @@ jobs:
           seed_dir="$RUNNER_TEMP/skills-catalog-seed"
           mkdir -p "$seed_dir"
           npm install --prefix "$seed_dir" --ignore-scripts --no-audit --no-fund firebase-admin@14.5.0
-          cp plan-app/training/6pack/skills/scripts/seed-skills-catalog.mjs "$seed_dir/seed.mjs"
+          cp apps/plan/training/6pack/skills/scripts/seed-skills-catalog.mjs "$seed_dir/seed.mjs"
           printf '%s' "$FIREBASE_SA" > "$seed_dir/credentials.json"
-          SKILLS_CATALOG_FILE="$GITHUB_WORKSPACE/plan-app/training/6pack/skills/public/skills-catalog.v1.json" \
+          SKILLS_CATALOG_FILE="$GITHUB_WORKSPACE/apps/plan/training/6pack/skills/public/skills-catalog.v1.json" \
             GOOGLE_APPLICATION_CREDENTIALS="$seed_dir/credentials.json" \
             GCLOUD_PROJECT=fitness-aos node "$seed_dir/seed.mjs" --apply

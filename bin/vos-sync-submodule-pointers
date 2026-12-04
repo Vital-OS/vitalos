@@ -6,11 +6,11 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:---stage}"
 
 declare -a SUBMODULE_PATHS=(
-  "fitness-app"
-  "fuel-app"
-  "journal-app"
-  "relax-app"
-  "plan-app"
+  "apps/fitness"
+  "apps/fuel"
+  "apps/journal"
+  "apps/relax"
+  "apps/plan"
 )
 
 RED='\033[0;31m'

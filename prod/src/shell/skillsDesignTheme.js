@@ -1,4 +1,4 @@
-import { DESIGNS, readDesign } from '../../../plan-app/training/6pack/skills/designs/index.js'
+import { DESIGNS, readDesign } from '../../../apps/plan/training/6pack/skills/designs/index.js'
 
 /** Resolve skills:design for theming SessionGate (tokens only, no Shadow-DOM mount). */
 export function resolveSkillsDesignTheme(designId = readDesign()) {

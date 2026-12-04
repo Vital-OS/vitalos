@@ -21,7 +21,7 @@
 #   Grün = mindestens ein lesbarer, erfolgreicher Check, keiner rot/offen
 #   (fail-closed). Commit-Statuses mit Context-Präfix "Vercel" zählen nicht:
 #   Vercel ist kein produktiver Deploy-Pfad (Deploys über Firebase und GitHub
-#   Actions). Der Status ist auf jedem Commit rot, weil fitness-app
+#   Actions). Der Status ist auf jedem Commit rot, weil apps/fitness
 #   vendor/free-exercise-db/dist/exercises.json nicht mitbringt — auch auf den
 #   Master-Deploys fa1c99d und 324b185. Echte GitHub-Checks bleiben blockierend.
 #   Basis mit Branch-Schutz/Rulesets -> Auto-Merge, GitHub
@@ -173,7 +173,7 @@ checks_state() {
   fi
   # Vercel (Context-Präfix "Vercel") ist kein produktiver Deploy-Pfad; Deploys
   # laufen über Firebase und GitHub Actions. Der Status ist auf jedem Commit
-  # rot, weil fitness-app vendor/free-exercise-db/dist/exercises.json nicht
+  # rot, weil apps/fitness vendor/free-exercise-db/dist/exercises.json nicht
   # mitbringt — auch auf den Master-Deploys fa1c99d und 324b185. Der Build
   # bleibt unangetastet. Der Status bleibt auf dem Commit sichtbar, ist aber
   # kein Merge-Signal: failure und pending blockieren nicht, success allein

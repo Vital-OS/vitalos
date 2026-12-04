@@ -4,18 +4,18 @@ const path = require("path");
 const { existsSync } = require("fs");
 
 const VITALOS = path.resolve(__dirname, "..");
-const FITNESS = path.resolve(VITALOS, "fitness-app");
-const FUEL = path.resolve(VITALOS, "fuel-app");
-const JOURNAL = path.resolve(VITALOS, "journal-app");
+const FITNESS = path.resolve(VITALOS, "apps/fitness");
+const FUEL = path.resolve(VITALOS, "apps/fuel");
+const JOURNAL = path.resolve(VITALOS, "apps/journal");
 const HABITS = path.resolve(JOURNAL, "apps/habits");
-const LEARN = path.resolve(VITALOS, "fitness-app");
-const RELAX = path.resolve(VITALOS, "relax-app");
+const LEARN = path.resolve(VITALOS, "apps/fitness");
+const RELAX = path.resolve(VITALOS, "apps/relax");
 
-// Plan kommt aus dem Submodul plan-app; die Kopie fitness-app/src/views/Plan ist nur Fallback.
+// Plan kommt aus dem Submodul apps/plan; die Kopie apps/fitness/src/views/Plan ist nur Fallback.
 // Relative Imports der Fitness-DB-Schicht (z. B. planVersions.js) fehlen dort → auf das Submodul auflösen
 // (gleiche Regel wie in ~/vitalos/vite.config.js).
 const PLAN_COPY = path.resolve(FITNESS, "src/views/Plan");
-const PLAN_SUB = path.resolve(VITALOS, "plan-app/src/views/Plan");
+const PLAN_SUB = path.resolve(VITALOS, "apps/plan/src/views/Plan");
 const planSubmoduleFallback = () => ({
   name: "vos-fitness-plan-submodule-fallback",
   enforce: "pre",
@@ -33,7 +33,7 @@ const planSubmoduleFallback = () => ({
 // (`__VITE_PRELOAD__50b3…`). Vite's import-analysis then replaces only the
 // 16-char marker, leaving `[]50b3…` — invalid JS (black screen, same as vos-6pack).
 // vos-fitness builds today on Vite 6.4.5 (parent); keep this guard so a Vite-8
-// bump or Capacitor lazy `import('./web')` from fitness-app cannot blackscreen
+// bump or Capacitor lazy `import('./web')` from apps/fitness cannot blackscreen
 // fitness-vos.web.app.
 function fixRolldownPreloadMarker() {
   return {
@@ -73,13 +73,13 @@ module.exports = defineConfig(async ({ mode }) => {
     resolve: {
       preserveSymlinks: true,
       alias: {
-        "@src": path.resolve(VITALOS, "src"),
-        "@shell": path.resolve(VITALOS, "src/shell"),
-        "@coach": path.resolve(VITALOS, "src/coach"),
-        // wie in fitness-app/vite.config.js: dessen firebase.js exportiert
+        "@src": path.resolve(VITALOS, "shell/src"),
+        "@shell": path.resolve(VITALOS, "shell/src"),
+        "@coach": path.resolve(VITALOS, "shell/src/coach"),
+        // wie in apps/fitness/vite.config.js: dessen firebase.js exportiert
         // functionsInstance/httpsCallable (Push), die Shell-Variante nicht.
         "@cloud/firebase.js": path.resolve(FITNESS, "src/firebase.js"),
-        "@cloud": path.resolve(VITALOS, "src/cloud"),
+        "@cloud": path.resolve(VITALOS, "shell/src/cloud"),
         "@components": path.resolve(FITNESS, "src/components"),
         "@lib": path.resolve(FITNESS, "src/lib"),
         "@constants": path.resolve(FITNESS, "src/constants"),
@@ -99,7 +99,7 @@ module.exports = defineConfig(async ({ mode }) => {
         "@fitness/lib": path.resolve(FITNESS, "src/lib"),
         "@fitness": FITNESS,
         
-        "@view/dashboard": path.resolve(VITALOS, "src/fitness/dashboard/Dashboard.jsx"),
+        "@view/dashboard": path.resolve(VITALOS, "shell/src/fitness/dashboard/Dashboard.jsx"),
         "@view/session": path.resolve(FITNESS, "src/views/Session"),
         "@view/review": path.resolve(FITNESS, "src/views/WeeklyReview"),
         "@view/muscles": path.resolve(FITNESS, "src/views/Muscles"),
@@ -112,7 +112,7 @@ module.exports = defineConfig(async ({ mode }) => {
         
         "@firebase-config": path.resolve(VITALOS, "firebase.config.js"),
         
-        "fuel/FuelApp": path.resolve(VITALOS, "src/shell/FuelApp.jsx"),
+        "fuel/FuelApp": path.resolve(VITALOS, "shell/src/FuelApp.jsx"),
         "@fuel": path.resolve(FUEL, "src/client"),
         "@fuel-shared": path.resolve(FUEL, "src/shared"),
         "@api": path.resolve(FUEL, "src/client/lib/api.js")

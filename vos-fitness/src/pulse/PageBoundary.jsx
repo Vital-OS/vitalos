@@ -1,6 +1,6 @@
 import { Component } from 'react'
 
-// Ein Fehler in einer eingebetteten fitness-app-View darf nicht den ganzen
+// Ein Fehler in einer eingebetteten apps/fitness-View darf nicht den ganzen
 // React-Baum abräumen (das war der schwarze Bildschirm auf dem iPhone): ohne
 // Boundary unmountet React bei einem Render-Fehler die komplette App und es
 // bleibt nur der dunkle Hintergrund stehen.

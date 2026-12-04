@@ -1,1 +1,1 @@
-../../../fitness-app/src/components/PlanBuilder.jsx
+../../../apps/fitness/src/components/PlanBuilder.jsx

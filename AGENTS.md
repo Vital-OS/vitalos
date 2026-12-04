@@ -1,3 +1,12 @@
+## Pfadstand im Branch refactor/apps-layout (2026-12-04)
+
+- Private Shell: `shell/src/`, ohne weitere `shell/`-Ebene.
+- Fünf App-Submodule: `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/relax`, `apps/plan`.
+- `prod/src/` bleibt die eigenständige Produkt-Shell; sie nutzt dieselben App-Submodule.
+- `master` ist der Hauptbranch; kein zusätzlicher `dev`-Integrationsschritt. Dieser Worktree ist ausdrücklich vom Owner für den mechanischen Pfadumbau beauftragt.
+- Historische Pfad-/Branchangaben weiter unten sind bei Widerspruch überholt.
+- Übergabe, Source-Fix und Integrationsgrenzen: `docs/APPS-LAYOUT.md`.
+
 # AGENTS.md — gemeinsames VitalOS-Meta-Repo
 
 ## Simplicity (Owner 2026-11-11)
@@ -157,9 +166,9 @@ ihren jeweiligen expliziten Veröffentlichungsauftrag.
 ## Plan, Mini-Apps und Coach
 
 Plan besitzt `src/views/Plan` und `training/6pack` einschließlich Skills. Die Shells
-und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `plan-app`.
-Learn kommt aus `fitness-app/src/views/Learn`, Habits aus `journal-app/apps/habits`.
-Die fünf Gitlinks sind `fitness-app`, `fuel-app`, `journal-app`, `relax-app`, `plan-app`.
+und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `apps/plan`.
+Learn kommt aus `apps/fitness/src/views/Learn`, Habits aus `apps/journal/apps/habits`.
+Die fünf Gitlinks sind `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/relax`, `apps/plan`.
 `learn-app`, `6pack-app`, `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr;
 lokale Rest-Checkouts und deren Git-Stores bleiben als Arbeitsstände erhalten.
 Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.
@@ -205,6 +214,6 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 
 ## Habits gehört zu Journal (2026-12-01)
 
-`habit-app` ist kein Submodul/Workspace-Paket mehr. Habits-v1-Quellen liegen unter `journal-app/apps/habits/src`, die gemeinsame Aktivitätsprojektion unter `journal-app/src/lib/habitEvidence.js`. Die private Shell behält Journal v1. V2/Mini-Habits bleiben Standalone-Einstiege. `vos-release habits` und `vos-ship habits` sind kompatible Aliase für Journal. Ein alter lokaler Habits-Checkout mit eigenen Änderungen darf erhalten bleiben; er ist keine Entwicklungs- oder Build-Quelle.
+`habit-app` ist kein Submodul/Workspace-Paket mehr. Habits-v1-Quellen liegen unter `apps/journal/apps/habits/src`, die gemeinsame Aktivitätsprojektion unter `apps/journal/src/lib/habitEvidence.js`. Die private Shell behält Journal v1. V2/Mini-Habits bleiben Standalone-Einstiege. `vos-release habits` und `vos-ship habits` sind kompatible Aliase für Journal. Ein alter lokaler Habits-Checkout mit eigenen Änderungen darf erhalten bleiben; er ist keine Entwicklungs- oder Build-Quelle.
 
-Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf veröffentlichten Journal-Stand pinnen. Kein unveröffentlichter lokaler Commit im Meta-Gitlink. Verifikation und offene Account-Abnahme: `journal-app/docs/CONSOLIDATION.md` bzw. `~/dev/journal-dev/docs/CONSOLIDATION.md`.
+Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf veröffentlichten Journal-Stand pinnen. Kein unveröffentlichter lokaler Commit im Meta-Gitlink. Verifikation und offene Account-Abnahme: `apps/journal/docs/CONSOLIDATION.md` bzw. `~/dev/journal-dev/docs/CONSOLIDATION.md`.

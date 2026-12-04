@@ -35,8 +35,8 @@ test('fitness child routing shares review state and embeds core skills', () => {
 
 test('product Fitness redirects the migrated Skills and 6Pack config paths', () => {
   const src = read('vos-fitness/vite.config.cjs')
-  assert.ok(src.includes('plan-app/training/6pack/firebaseConfig.js'))
-  assert.ok(src.includes('plan-app/training/6pack/skills/firebase.config.js'))
+  assert.ok(src.includes('apps/plan/training/6pack/firebaseConfig.js'))
+  assert.ok(src.includes('apps/plan/training/6pack/skills/firebase.config.js'))
 })
 
 test('product Fitness imports the complete shared entry instead of its own UI', () => {

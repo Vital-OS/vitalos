@@ -34,7 +34,7 @@ export const db = alreadyInit
     });
 
 export const auth = getAuth(app);
-// Wie plan-app (dort läuft der Popup-Login auf iOS): Persistence früh festlegen. Vermutung: die
+// Wie apps/plan (dort läuft der Popup-Login auf iOS): Persistence früh festlegen. Vermutung: die
 // asynchrone Persistence-Init lässt signInWithPopup sein Fenster erst nach dem Klick-Tick öffnen.
 setPersistence(auth, browserLocalPersistence).catch(() => {});
 export const googleProvider = new GoogleAuthProvider();

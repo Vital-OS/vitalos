@@ -4,17 +4,17 @@ import { localISO } from './runtimeDate.js'
 /**
  * Shell-Settings-Store (Zustand) — SSOT für alle vitalos-weiten User-Settings.
  *
- * Nutzt dieselbe createSettingsStore()-Fabrik wie fitness-app (@fitness/src/
+ * Nutzt dieselbe createSettingsStore()-Fabrik wie apps/fitness (@fitness/src/
  * store/settingsStore.js), damit die geteilten UI-Settings (Theme, Layout-
  * Scale, Sidebar-Pin, ...) nicht länger als zwei unabhängig gepflegte
- * Implementierungen (Context+useState in fitness-app vs. Zustand hier)
+ * Implementierungen (Context+useState in apps/fitness vs. Zustand hier)
  * auseinanderlaufen. Persistiert weiterhin auf den historischen `vitalos-*`
- * Einzel-Keys (fitness-app nutzt eigene `fitness-*` Keys, beide Origins sind
+ * Einzel-Keys (apps/fitness nutzt eigene `fitness-*` Keys, beide Origins sind
  * ohnehin getrennte localStorage-Buckets) statt auf einen persist-Middleware-
  * Blob, damit bestehende Werte der User erhalten bleiben.
  *
  * Vitalos-eigene Profil-/Domain-Felder (gender, age, split, ...), die es in
- * fitness-apps Settings-Store nicht gibt, werden per extraFields in denselben
+ * apps/fitnesss Settings-Store nicht gibt, werden per extraFields in denselben
  * Store gemischt statt einen zweiten Hook zu pflegen.
  */
 

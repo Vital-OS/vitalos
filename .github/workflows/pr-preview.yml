@@ -1,6 +1,6 @@
 # PR-Preview für die VitalOS-Shell selbst (vitalos.web.app).
 #
-# Bewusst NUR für vitalos/src — die Submodule (fuel-app, fitness-app, ...)
+# Bewusst NUR für vitalos/src — die Submodule (apps/fuel, apps/fitness, ...)
 # haben ihre eigene lokale Preview-Pipeline (pnpm run deploy:preview +
 # Telegram-Link), die bleibt unangetastet. Dieser Workflow feuert, wenn
 # sich die Shell selbst (src/, public/, Root-Configs) oder dieser Workflow
@@ -41,7 +41,7 @@ jobs:
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
           git submodule sync
-          # Kein --recursive: journal-app pinnt aos-core4, aos-door, aos-game
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
           # und aos-voice außerhalb von src/. Der Shell-Build importiert sie
           # nicht, und das CI-Token kann die Repos nicht lesen.
           git submodule update --init
@@ -59,12 +59,12 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          mkdir -p fitness-app/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-app/fitness/catalog/kb
-          test -d fitness-app/fitness/catalog/kb/exercises/6pack
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      # fuel-app src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
+      # apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
       # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
       # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
       - name: App-Token für nimmsel23/backend

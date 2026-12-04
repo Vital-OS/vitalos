@@ -292,7 +292,7 @@
 .pulse-page-body {
   flex: 1;
   min-width: 0;
-  /* eingebettete fitness-app-Views sind für Shell-Scrollflächen gebaut: nichts darf
+  /* eingebettete apps/fitness-Views sind für Shell-Scrollflächen gebaut: nichts darf
      seitlich überstehen (iOS zoomt/verschiebt sonst die ganze Seite) */
   padding: 1.25rem 1.25rem max(3rem, calc(env(safe-area-inset-bottom) + 2rem));
 }

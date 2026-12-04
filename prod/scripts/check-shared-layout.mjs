@@ -9,8 +9,8 @@ export const metaRoot = resolve(productRoot, '..');
 export const git = (cwd, args) => execFileSync('git', args, {
   cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
 }).trim();
-export const apps = ['fitness-app', 'fuel-app', 'journal-app',
-  'relax-app', 'plan-app'];
+export const apps = ['apps/fitness', 'apps/fuel', 'apps/journal',
+  'apps/relax', 'apps/plan'];
 
 export function checkSharedLayout() {
   assert.equal(realpathSync(git(productRoot, ['rev-parse', '--show-toplevel'])), realpathSync(metaRoot));

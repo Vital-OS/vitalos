@@ -5,10 +5,10 @@ const path = require("path");
 
 const VITALOS = path.resolve(__dirname, "..");
 const FUEL = __dirname;
-const FITNESS = path.resolve(VITALOS, "fitness-app");
-const JOURNAL = path.resolve(VITALOS, "journal-app");
+const FITNESS = path.resolve(VITALOS, "apps/fitness");
+const JOURNAL = path.resolve(VITALOS, "apps/journal");
 const HABITS = path.resolve(JOURNAL, "apps/habits");
-const RELAX = path.resolve(VITALOS, "relax-app");
+const RELAX = path.resolve(VITALOS, "apps/relax");
 
 function resolvePackageEntry(specifier) {
   return require.resolve(specifier, { paths: [FUEL, VITALOS, __dirname] });
@@ -30,6 +30,7 @@ module.exports = defineConfig(async ({ mode }) => {
     resolve: {
       preserveSymlinks: true,
       alias: {
+        "../../../../backend/fuel": path.resolve(FUEL, "../../backend/fuel"),
         "@api": path.resolve(FUEL, appMode === "client" ? "src/client/lib/api.cloud.js" : "src/client/lib/api.local.js"),
         "@db": path.resolve(FUEL, "src/client/lib/db/index.js"),
         "@utils": path.resolve(FUEL, "src/client/lib/db/index.js"),

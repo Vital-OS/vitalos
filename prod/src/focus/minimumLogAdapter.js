@@ -7,7 +7,7 @@
 //     options.rule: 'journal' | 'habit' | 'any' (Default 'any')
 //     options.requiredBeforeHour: 0-23 oder undefined
 // Diese Funktion wird IMMER injiziert (Vite-Alias/relativer Import, sobald
-// `9edb12a` im journal-app-Integrations-Checkout liegt); hier wird NICHT kopiert
+// `9edb12a` im apps/journal-Integrations-Checkout liegt); hier wird NICHT kopiert
 // und nichts ueber Journal-Datenformen angenommen. Entries/Habit-Daten bleiben
 // vollstaendig hinter den Loader-Funktionen.
 //

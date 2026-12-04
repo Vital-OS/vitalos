@@ -67,10 +67,10 @@ jobs:
           SUBMODULE_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
         run: |
           git config --global url."https://x-access-token:${SUBMODULE_TOKEN}@github.com/".insteadOf "git@github.com:"
-          git submodule update --init journal-app
+          git submodule update --init apps/journal
           # Preserve existing Firebase params; never print or commit their contents.
-          if [ -f journal-app/functions/.env.fitness-aos ]; then
-            cp journal-app/functions/.env.fitness-aos backend/functions/journal/.env.fitness-aos
+          if [ -f apps/journal/functions/.env.fitness-aos ]; then
+            cp apps/journal/functions/.env.fitness-aos backend/functions/journal/.env.fitness-aos
           fi
       - uses: actions/setup-node@v5
         with:

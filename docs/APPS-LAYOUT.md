@@ -1,0 +1,98 @@
+# Suffixfreie App-Checkouts und flache Shell
+
+Stand: 2026-12-04, Branch `refactor/apps-layout`, Worktree
+`/home/alpha/.worktrees/vitalos-apps-layout`. Ausgangspunkt: Meta-master
+`ede37ab2`. Der normale Checkout unter `~/vitalos` wurde nicht umgestellt.
+
+## Struktur und Zuständigkeit
+
+```text
+vitalos/
+  shell/src/                 private Shell inkl. Einstieg, Navigation, Layout und DB
+  apps/fitness/             App-Submodul, besitzt auch Learn
+  apps/fuel/                App-Submodul
+  apps/journal/             App-Submodul, besitzt auch Habits
+  apps/relax/               App-Submodul
+  apps/plan/                App-Submodul, besitzt training/6pack inkl. Skills
+  prod/src/                 eigene Produkt-Shell
+  packages/                 gemeinsame Meta-Pakete
+  backend/                  ignorierte externe Backend-Quelle für Fuel
+```
+
+Das bisherige `src/shell/` wurde direkt nach `shell/src/` verschoben.
+Die übrigen bisherigen `src/`-Inhalte wurden daneben einsortiert.
+Es gibt kein `shell/src/shell/`. Root-package.json, Vite-Konfiguration,
+Workspace, gemeinsames Lockfile, public/ und Build-Ausgaben bleiben im
+Meta-Root. App-Repo-Namen auf GitHub und interne Submodule-IDs werden durch
+lokale Pfadnamen nicht umbenannt. `master` bleibt der Hauptbranch.
+
+## Anpassungen
+
+- Gitlinks mittels `git mv` verschoben; `.gitmodules`, pnpm-Importer,
+  relative Imports, Stylesheets und gemeinsame Komponenten-Symlinks angepasst.
+- Private Shell-Aliase zeigen auf die flache Quelle. Produkt-Aliase zu
+  `prod/src/` bleiben separat; beide Shells verwenden dieselben fünf Apps.
+- Vite-Wrapper für Fitness/Fuel, Tailwind-Scans, Rules-Generator,
+  Hosting-/Produkt-CI, Pin-Prüfungen und Release-Skripte auf neue Pfade gebracht.
+- Fuel behält seine eigenständigen relativen Backend-Reexports. Die Meta-
+  Auflösung korrigiert die zusätzliche App-Verzeichnistiefe zum Root-backend.
+- Release-Metadaten verfolgen Gitlinks auch unter einem normalen `apps/`-Baum.
+  Eine Regression prüft mehrere Änderungen seit dem vorherigen App-Pin.
+- Rückwärtskompatibler Fitness-Quellfix für `plan` zusätzlich zu `plan-app`
+  und `plan-dev`, inklusive Training-Resolver, Vite, Tailwind und KB-Build.
+  In bestehendem [Fitness-PR #153](https://github.com/Vital-OS/fitness-dev/pull/153)
+  veröffentlicht: `8b9e067b`, ergänzt durch `49b65c75` (Plan-Datengenerator und CI-Formatierung). Kein zusätzlicher PR für denselben Trainingsumbau.
+
+## Verifikation und Grenzen
+
+Erste Prüfung mit unveränderten App-Pins und lokalem Fitness-Tailwind-Fix:
+
+- Private Firebase-Shell gebaut, Service Worker und Splash erzeugt.
+- Produkt-Shell gebaut; Prüfung auf ausschließlich Produkt-Firebase-Identität bestanden.
+- Produkt-Fitness-Web gebaut; Firebase-Isolation und kompilierten Update-Watcher geprüft.
+- Shell-Regressionssuite: 26 Tests bestanden.
+- Produkt-Navigation, Editionen, Legal-/Kontofunktionen: 19 Tests bestanden.
+- Skills-Embed: 4 Tests bestanden; Release-Metadaten: 11 Tests bestanden.
+- Pin-Policy-/Ancestry-Selbsttests bestanden.
+- Fitness-Source-Regressionen: 5 Tests für alte und suffixfreie Nachbarn bestanden.
+
+PR #153 entfernt zusätzlich die historische Trainingskopie aus Fitness.
+Nach Wechsel auf dessen veröffentlichten Stand werden die Builds wiederholt;
+die endgültigen Revisions-/Prüfresultate stehen im lokalen RESULTS.md.
+Ein GitHub-erreichbarer PR-Commit ist noch kein auf master akzeptierter Stand.
+Vor Übernahme des Meta-Branches muss der Fitness-Fix auf master angekommen sein.
+
+Keine Übernahme nach Meta-master, kein Meta-Push, kein Firebase-Deploy und
+kein APK-/AAB-Release durch diesen Umbau. TWA-Signing/Digital Asset Links werden
+nicht geändert. Ein versehentlich aufgerufener TWA-Web-Release-Schritt hat wegen
+fehlender Android-Signing-Konfiguration korrekt vor dem Build abgebrochen;
+der reine Fitness-Produkt-Build wurde anschließend separat erfolgreich geprüft.
+
+Die breite alte Produktsuite enthält außerdem einen bereits vor dem Umbau
+veralteten Tagline-Test. Der Firestore-Regeltest benötigt generierte Regeln und
+den Emulator; er wurde durch diesen mechanischen Pfadumbau nicht als bestanden
+gewertet. Browser-/Geräteabnahme steht vor Veröffentlichung noch aus.
+
+Technisches Tracking: [VitalOS #112](https://github.com/Vital-OS/vitalos/issues/112).
+
+## Integration
+
+1. Fitness-PR #153: aktuelle Pflichtchecks prüfen und vorgesehenen Merge abwarten.
+   Danach ausschließlich den veröffentlichten master-Stand pinnen.
+2. Aktuellen Meta-master integrieren und sämtliche oben betroffenen Builds
+   gegen die endgültigen Pins wiederholen; bestehenden fremden Änderungen im
+   Hauptcheckout nicht übernehmen oder überschreiben.
+3. Bei tatsächlicher Umstellung des normalen Checkouts lokale Service-
+   Startpfade, Registry/Boot-Report und Shell-PATH-Helfer prüfen. Nicht den
+   laufenden Rechner vorab auf den isolierten Refactor-Worktree umbiegen.
+4. Bewusste Freigabe für Meta-Push/Merge und die dadurch ausgelösten Deploys.
+
+## Fitness-KB und GitHub-Organisation
+
+Das App-Repo heißt bereits `Vital-OS/fitness-dev`. Die eigenständige Fitness-KB
+ist aktuell `nimmsel23/fitness` (main, öffentlich, nicht archiviert).
+`Vital-OS/fitness` lieferte am 2026-12-04 mit dem verbundenen Konto 404.
+Ein möglicher Transfer ist deshalb ein separater Owner-Schritt. Erst danach
+Remotes und KB-Checkouts in Shell-/Produkt-/Fitness-/Plan-/Coach-CI sowie
+Owner-Dokumentation gemeinsam aktualisieren. Die KB bleibt GitHub-SSOT;
+es wurde kein Transfer behauptet oder ausgeführt.

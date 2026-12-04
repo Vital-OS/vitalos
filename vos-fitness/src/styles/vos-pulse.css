@@ -1,7 +1,7 @@
 /*
  * fitness-vos eigener Look ("Pulse") — eigenständige Theme-Definition,
- * unabhängig von den ~25 fitness-app-Themes. Nutzt dieselben CSS-Variablen
- * (--bg/--card/--accent/...), die die importierten fitness-app-Komponenten
+ * unabhängig von den ~25 apps/fitness-Themes. Nutzt dieselben CSS-Variablen
+ * (--bg/--card/--accent/...), die die importierten apps/fitness-Komponenten
  * über die fit-* Tailwind-Utilities konsumieren — kein Component-Code nötig,
  * nur neue Werte für die slim/VOS-Variante.
  */

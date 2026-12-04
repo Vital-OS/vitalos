@@ -58,11 +58,11 @@ REPORT_TZ = ZoneInfo("Europe/Vienna")
 
 # Modul -> (standalone-Ordner, vitalos-Submodul, nested-Pfad in fitness-dev | None)
 MODULES: dict[str, tuple[str, str, Optional[str]]] = {
-    "fitness": ("fitness-dev", "fitness-app", None),
-    "fuel": ("fuel-dev", "fuel-app", None),
-    "journal": ("journal-dev", "journal-app", None),
-    "relax": ("relax-dev", "relax-app", None),
-    "plan": ("plan-dev", "plan-app", None),
+    "fitness": ("fitness-dev", "apps/fitness", None),
+    "fuel": ("fuel-dev", "apps/fuel", None),
+    "journal": ("journal-dev", "apps/journal", None),
+    "relax": ("relax-dev", "apps/relax", None),
+    "plan": ("plan-dev", "apps/plan", None),
 }
 # Reihenfolge wie vos-release: Blätter vor fitness (das 6pack/plan als nested Submodule trägt)
 RELEASE_ORDER = ["plan", "fitness", "fuel", "journal", "relax"]

@@ -231,7 +231,7 @@ importers:
         specifier: ^1.3.0
         version: 1.3.0(vite@6.4.5(@types/node@26.0.1)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.0))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1)
 
-  fitness-app:
+  apps/fitness:
     dependencies:
       '@capacitor/app':
         specifier: ^8.1.2
@@ -481,7 +481,7 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(vite@8.3.8(@types/node@26.0.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1)
 
-  fuel-app:
+  apps/fuel:
     dependencies:
       '@capacitor/android':
         specifier: ^8.6.0
@@ -647,7 +647,7 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(vite@8.3.6(@types/node@26.0.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1)
 
-  journal-app:
+  apps/journal:
     dependencies:
       '@dnd-kit/core':
         specifier: ^6.3.1
@@ -710,7 +710,7 @@ importers:
 
   packages/cross-app-aliases: {}
 
-  plan-app:
+  apps/plan:
     dependencies:
       '@dnd-kit/core':
         specifier: ^6.3.1
@@ -816,7 +816,7 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(vite@8.3.8(@types/node@26.0.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1)
 
-  plan-app/training/6pack:
+  apps/plan/training/6pack:
     dependencies:
       '@capacitor/android':
         specifier: ^8.6.2
@@ -1118,7 +1118,7 @@ importers:
         specifier: ^0.20.0
         version: 0.20.5(vite@5.4.21(@types/node@26.0.1)(lightningcss@1.33.0)(terser@5.51.2))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1)
 
-  relax-app:
+  apps/relax:
     dependencies:
       '@capacitor/android':
         specifier: ^8.6.0

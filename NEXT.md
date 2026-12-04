@@ -9,7 +9,7 @@ Vorhandene Einträge darunter bleiben erhalten; historische Abnahmen nicht als a
 - [ ] Living Dev-Dashboard: `dashboard.yml` einmal manuell laufen lassen; Entwicklungsdashboard unter /prod/ prüfen.
 - [ ] Native Health-Profilübernahme: echter Android-/iPhone-Roundtrip, Xcode-Build/HealthKit-Provisioning; vor Store-Upload Datenschutz/Health-Erklärungen und neue Buildnummer abgleichen (prod/docs/NATIVE-HEALTH-PROFILE.md).
 
-- [ ] vos-fitness Pulse live im Browser abnehmen (Theme-Zwang `2e4372e`, ggf. alter localStorage); Owner-Kommentare zur „schlechten Wirkung“ noch nicht konkretisiert. Verdacht ungeprüft: komplettes fitness-app-Stylesheet (TW4-Basis + Fitness-Themes) überdeckt Teile des Pulse-Looks. Tote `vos-fitness/tailwind.config.cjs` (TW3) ggf. entfernen.
+- [ ] vos-fitness Pulse live im Browser abnehmen (Theme-Zwang `2e4372e`, ggf. alter localStorage); Owner-Kommentare zur „schlechten Wirkung“ noch nicht konkretisiert. Verdacht ungeprüft: komplettes apps/fitness-Stylesheet (TW4-Basis + Fitness-Themes) überdeckt Teile des Pulse-Looks. Tote `vos-fitness/tailwind.config.cjs` (TW3) ggf. entfernen.
 - [ ] `prod` auf Tailwind 4 umstellen, wenn der laufende Prod-Umbau aufgeräumt wird (aktuell 3.4.19).
 - [ ] Betta-Modul-GAPS: fitness/fuel/journal/habits/learn (`~/.vos/cto/DRAFTS/2026-11-11-BETTA-GAPS.md`)
 Aktive Arbeitsliste (max. 5 Punkte) fuer das vitalos Meta-Repo.
@@ -34,7 +34,7 @@ Stand CTO-Runde 2026-11-09.
 
 
 - [ ] C-001 Play-Console (`c09e4d5c`): 3 Fakten an CEO (Konto/App angelegt?); keine Zahlung.
-- [ ] CTO: esbuild Root/`fitness-app` → `^0.28.2` oder pnpm-Override `esbuild: 0.28.2` (Alerts #205/#206; siehe Befund).
+- [ ] CTO: esbuild Root/`apps/fitness` → `^0.28.2` oder pnpm-Override `esbuild: 0.28.2` (Alerts #205/#206; siehe Befund).
 - [ ] SmartLog-Beweis (`5f09bbb1`): Emulator 13:00 — Deploy 5f2f694 steht; Gruennachweis abwarten.
 - [ ] C-001b Closed-Test-Track (`+cto`): Existenz-Fakt an CEO; Owner-Klickliste C-010.
 
@@ -84,7 +84,7 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 
 - [x] Org-Task c3315277: M2-Verteilweg erledigt 2026-11-10 AL — `prod/docs/M2-TESTUSER-APK-VERTEILWEG.md` (Sideload; Owner teilt Link).
 - [x] Org-Task 378427eb (+cto +hit): GitHub-Pages-Kanal erfasst (2026-11-09 AL): Legacy `master`/`/docs` → `nimmsel23.github.io/vitalos` (Root 404, `Index.html` 200); 17 Dateien inkl. Ops-Runbooks; keine Rohsecrets, wohl SA-Mails/Secret-Namen; Empfehlung deaktivieren/beschneiden — Owner-Gate. Doku: `prod/docs/FIREBASE.md` § GitHub Pages + Verweise in `docs/DEPLOYMENT.md` / `docs/UNIFIED-PRODUCT.md`.
-- [ ] Nur-gemeldet-Punkte beobachten (fremde Linien, nicht anfassen): CTO-Notiz der Org (https://github.com/nimmsel23/vos, org/), D vitalos.html, Untracked 20/docs/Index.html; +-Drift journal-app (9502f2b, heads/vitalos).
+- [ ] Nur-gemeldet-Punkte beobachten (fremde Linien, nicht anfassen): CTO-Notiz der Org (https://github.com/nimmsel23/vos, org/), D vitalos.html, Untracked 20/docs/Index.html; +-Drift apps/journal (9502f2b, heads/vitalos).
 - [ ] Submodule-Pointer-Bumps & Shell-Tailwind-4: Modul-PRs master → vitalos und Shell-Upgrade auf Tailwind 4 nach Abschluss der aktiven Dev-Stränge abgleichen.
 
 ## 2026-11-06 (Android-Produktlinie, APK/AAB gebaut)
@@ -105,22 +105,22 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 ## 2026-11-05 (Backend-Auslagerung, Dependabot)
 
 - [ ] Dependabot-Rest (130 Alerts, überwiegend Frontend-Pakete) nach Rescan neu bewerten; Dependabot-Update-Läufe waren gestartet, PRs standen noch aus.
-- [ ] relax-dev: prüfen, ob `server.py`, `server/` und der `server.mjs`-Stub archiviert werden können (angeboten, nicht bestätigt). Pre-push-Hook von relax-app/plan-app scheitert am lokalen `firebase deploy` (Permission): Firebase-Login/Rechte prüfen.
+- [ ] relax-dev: prüfen, ob `server.py`, `server/` und der `server.mjs`-Stub archiviert werden können (angeboten, nicht bestätigt). Pre-push-Hook von apps/relax/apps/plan scheitert am lokalen `firebase deploy` (Permission): Firebase-Login/Rechte prüfen.
 - [ ] Docs mit alten Pfaden (`src/server`, `node-backend`) in `fuel-dev` (`CLAUDE.md`, `ARCHITECTURE.md`) nachziehen. Die neuen Backend-Repos haben kein `node_modules`, ihre Tests wurden nicht ausgeführt.
 - [ ] Plan live (`vos-plan.web.app`) im Browser ansehen (Routinen, Makrozyklen, Fortschritt): bisher nur HTTP 200 und Build.
 
 ## 2026-11-04 (vos-fitness Stabilitätsrunde)
 
 - [ ] `15daf57` und `fcf2717` (vos-fitness) sind nur lokal committet: Push und damit CI-Deploy nach `fitness-vos.web.app` erst auf Zeichen des Nutzers. Danach auf dem iPhone prüfen (Layout, Wischen, Logbuch) – bisher nichts gesehen.
-- [ ] Offene Entscheidungen in `fitness-app` (fremdes Repo, deployt auch nach `fitness-aos`): (1) Learn-Detail-Overlay `z-[100]` liegt vermutlich über dem `ExerciseInsightModal` `z-50` (Mobile, nur aus Code abgeleitet); (2) `settingsStore.js` greift ohne `try/catch` auf `localStorage` zu (weißer Bildschirm bei gesperrtem Storage); (3) `saveSession` überschreibt den ganzen Tag, gleichzeitiges Schreiben von Pulse und Training: letzter gewinnt.
-- [ ] Pulse-Parser ausbauen (Reihenfolge vorgeschlagen): mehrere Übungen pro Zeile, RPE/Pausen, Vorbelegung aus dem heutigen Plan (`useTodayPlan()`). Cardio steckt weiter als Text im `reps`-Feld (Schema kennt nur `reps`/`weight`). Zusammenhang Journal ↔ Pulse-Parser ungeklärt (`journal-app` nutzt weder `parseLogText` noch `@pulse`).
+- [ ] Offene Entscheidungen in `apps/fitness` (fremdes Repo, deployt auch nach `fitness-aos`): (1) Learn-Detail-Overlay `z-[100]` liegt vermutlich über dem `ExerciseInsightModal` `z-50` (Mobile, nur aus Code abgeleitet); (2) `settingsStore.js` greift ohne `try/catch` auf `localStorage` zu (weißer Bildschirm bei gesperrtem Storage); (3) `saveSession` überschreibt den ganzen Tag, gleichzeitiges Schreiben von Pulse und Training: letzter gewinnt.
+- [ ] Pulse-Parser ausbauen (Reihenfolge vorgeschlagen): mehrere Übungen pro Zeile, RPE/Pausen, Vorbelegung aus dem heutigen Plan (`useTodayPlan()`). Cardio steckt weiter als Text im `reps`-Feld (Schema kennt nur `reps`/`weight`). Zusammenhang Journal ↔ Pulse-Parser ungeklärt (`apps/journal` nutzt weder `parseLogText` noch `@pulse`).
 - [ ] Ungeklärt/ungeprüft: Update-Knopf in den Einstellungen (braucht `window.__swRegistration` und `sw-update-available`), Manifest-Icons `"any maskable"` getrennt eintragen, Logout ohne Bestätigung, stille Leerzustände im Lernen-Tab, ob `fitness/kb/*` ohne Login lesbar ist.
 
 ## 2026-11-02 (Shell-Menüs, Hash, firebase/ai)
 
 - [ ] Auf Gerät/Browser bedienen (nur Ladetest gesehen): Rechtsklick/Long-Press in Hub-Kacheln und Bottom-Nav, Klick auf „Heute"/‹ ›/Datepicker ändert den URL-Hash. Prüfen, ob die CI-Deploys nach den Pushes (`0f7ae5e`) grün wurden.
 - [ ] Google-Tasks-Login: Origin(s) (`http://localhost:9190`, Shell-Prod-Host, `vos-journal.web.app`/`vos-door.web.app`) in der Cloud Console beim OAuth-Web-Client unter „Autorisierte JavaScript-Quellen" eintragen (Nutzer-Aufgabe); ob `GOOGLE_OAUTH_CLIENT_SECRET` gesetzt ist, wurde nicht geprüft.
-- [ ] firebase-Versionen angleichen: Root und die meisten Apps auf firebase 11, `fitness-dev` auf 13 (Workaround `AgentPlatformBackend ?? VertexAIBackend` in `fitness-app/src/firebase.js`, Build-Warnung zu `VertexAIBackend` harmlos). Root auf 13 zu heben betrifft alle Apps — nicht entschieden.
+- [ ] firebase-Versionen angleichen: Root und die meisten Apps auf firebase 11, `fitness-dev` auf 13 (Workaround `AgentPlatformBackend ?? VertexAIBackend` in `apps/fitness/src/firebase.js`, Build-Warnung zu `VertexAIBackend` harmlos). Root auf 13 zu heben betrifft alle Apps — nicht entschieden.
 
 ## 2026-11-02 (Fuel-Mini-Apps, Worktree-Aufräumen)
 
@@ -134,13 +134,13 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 - [x] `372336e` ist gepusht und über die CI live (`fitness-vos.web.app`, `sw.js` = `fitness-vos-v4`). Offen nur: Pointer-Bump im Meta-Repo nach dem üblichen Release-Weg, falls für `vos-fitness` nötig (es ist ein Ordner im Meta-Repo, vermutlich nichts zu tun).
 - [ ] `CLAUDE.md` (Abschnitt „vos-fitness Auto-Deploy“) beschreibt noch den Deploy per `.githooks/pre-push`; tatsächlich prüft der Hook nur das Lockfile, deployt wird per CI `deploy-vos-fitness.yml`. Doku bei Gelegenheit angleichen.
 - [ ] Auf dem iPhone prüfen (nichts gesehen): Web-App einmal komplett schließen und neu öffnen (neuer Service Worker `fitness-vos-v4`), dann Tab-Wechsel in Review/Lernen/Einstellungen und Layout unten (`100dvh`, Safe-Area). Tritt noch ein Fehler auf, steht jetzt die Meldung der `PageBoundary` auf dem Bildschirm — Text an Claude geben; die eigentliche Absturzursache ist nicht bewiesen.
-- [ ] Alte Bug-Liste `fitness-app/BUGLIST.md` (22.07., Session-Workout-Details überlappen, Journal-Modal an falscher Position, Composer-Prompt fehlt im Journal) wurde nicht angegangen und betrifft die alte Tab-Oberfläche, nicht Pulse; Katalog-Punkte sind Datenfehler.
+- [ ] Alte Bug-Liste `apps/fitness/BUGLIST.md` (22.07., Session-Workout-Details überlappen, Journal-Modal an falscher Position, Composer-Prompt fehlt im Journal) wurde nicht angegangen und betrifft die alte Tab-Oberfläche, nicht Pulse; Katalog-Punkte sind Datenfehler.
 - [ ] `.bak`-Dateien aus dieser Session in `vos-fitness/` (`public/sw.js.bak`, `src/pulse/*.bak*`) aufräumen.
 
 ## 2026-11-01 (Standalone-Deploy, vos-ship)
 
 - [ ] Prüfen, ob der Shell-Deploy zu `8c511df` grün wurde (`gh run list -R nimmsel23/vitalos --limit 2`); beim Sessionende lief er noch. Die zwei roten `npm_and_yarn`-Einträge bei `bc92f31` sind Dependabot, schon vorher da.
-- [x] 6Pack-Push in der Shell: `SixPackEmbed` registriert über die Shell-Firebase-App (`src/shell/SixPackApp.jsx`, Service Worker `/sixpack-messaging-sw.js`, Scope `/sixpack-push/`). Gerätetest (Token, Hintergrund, Auth-Reihenfolge) steht aus. Die Submodule zeigen bis zum Merge von 6pack-dev#46 und skills-dev#21 auf die Draft-Heads, danach auf `master`.
+- [x] 6Pack-Push in der Shell: `SixPackEmbed` registriert über die Shell-Firebase-App (`shell/src/SixPackApp.jsx`, Service Worker `/sixpack-messaging-sw.js`, Scope `/sixpack-push/`). Gerätetest (Token, Hintergrund, Auth-Reihenfolge) steht aus. Die Submodule zeigen bis zum Merge von 6pack-dev#46 und skills-dev#21 auf die Draft-Heads, danach auf `master`.
 - [ ] `habits-dev` (`a6f8e1a`, nur `dev`) ist nicht released; `coach-dev` auf `master` ist ein Altstand (dort arbeitet eine andere Session). Weitere Repos mit `@vos/cross-app-aliases` nach dem Muster prüfen.
 - [ ] `plan-dev`: Entfernung des verschachtelten `6pack-dev` (`b208e32`, plus `docs/DEPLOY.md`-Hinweis) liegt nur auf `dev`, nicht auf `master`/`vitalos`. `vos-ship plan` erst starten, wenn die andere Plan-Session fertig ist: `dev` enthält deren Commit `58ee478` (Klienten-Feedback, `firestore.rules.part`, Rules noch nicht freigegeben) und uncommittete Änderungen im Arbeitsordner; Nutzer hat nicht entschieden, ob trotzdem released wird.
 - [ ] Mögliche Umzugs-Folgefehler nach `~/dev` (Symlinks, Lockfile-`link:`-Pfade) in weiteren Repos/Worktrees; `vos-release` fängt nur die bekannten Fälle ab. Ein Umzug der `-app`-Checkouts (z. B. `~/.local/vitalos/`) wurde bewusst nicht gebaut, vorher wäre ein lesendes Inventar der Pfad-Abhängigkeiten (`/opt`-Ketten, systemd-Units, Release-Skripte) nötig.
@@ -152,7 +152,7 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 
 ## 2026-10-31 (Shell-Release Door v2)
 
-- [ ] Entscheidung offen: Der Shell-Fix `28cec44` (statische Importe `hotFromJournal`/`profitFromJournal` wegen Build-Guard `vite-no-dynamic-chunks`) liegt nur auf `vitalos` in journal-dev, nicht auf `dev`; jeder Release stolpert deshalb im Import-Block von `journal-app/src/lib/db/journal.js` über denselben Bereich. Nach `dev` zu übernehmen kollidiert mit dem bewusst lazy geladenen Standalone-Build — Architekturentscheidung des Nutzers, nichts getroffen.
+- [ ] Entscheidung offen: Der Shell-Fix `28cec44` (statische Importe `hotFromJournal`/`profitFromJournal` wegen Build-Guard `vite-no-dynamic-chunks`) liegt nur auf `vitalos` in journal-dev, nicht auf `dev`; jeder Release stolpert deshalb im Import-Block von `apps/journal/src/lib/db/journal.js` über denselben Bereich. Nach `dev` zu übernehmen kollidiert mit dem bewusst lazy geladenen Standalone-Build — Architekturentscheidung des Nutzers, nichts getroffen.
 - [ ] Auf dem Handy prüfen (nichts gesehen): Shell nach dem Release `9526677` (Seite online öffnen, zweimal neu laden wegen Service Worker), Door v2 Offline-first/Autosave, Frame-Maps mit Tippen, App-Kill und Flugmodus. Der Shell-Build lief nur in der CI.
 - [ ] Optional: `.github/workflows/deploy-push-functions.yml` deployt nur `scheduledJournalPushReminders`; die Google-Functions und `scheduledDoorReminders` (live, aus journal-dev deployt) kennt er nicht. Harmlos, aber bei einer Absicherung dort wäre ein eigener Eintrag nötig (dann auch `scripts/test-push-function-isolation.mjs` anpassen).
 
@@ -190,15 +190,15 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 ## 2026-10-26 (mini-app-shell, Fuel-Release)
 
 - [ ] `register.reloadWindowMs` setzt noch keine `mini-app.json` — Option ist durchgereicht und getestet, aber ungenutzt; welche App wann `0` oder einen anderen Wert bekommt, ist nicht entschieden. Ob der Push von `635ea53` einen CI-Deploy ausgelöst hat, wurde nicht geprüft.
-- [ ] `fuel-app` per `fuel-release` ausgeliefert (`fuel-vos.web.app`), aber nicht im Browser angesehen (Service-Worker-Cache: ggf. Update-Button nötig).
+- [ ] `apps/fuel` per `fuel-release` ausgeliefert (`fuel-vos.web.app`), aber nicht im Browser angesehen (Service-Worker-Cache: ggf. Update-Button nötig).
 - [ ] Entscheidung offen: `fuel-os.web.app` wird bisher aus `~/vitalos/fuel-os/` (Standalone mit Wochen-Planer, 180 Dateien) bedient; ein `master`-Workflow in `fuel-dev` zielt seit dieser Session ebenfalls auf diese Site und würde sie überschreiben. Beide Codebasen teilen kein Fundament — zusammenlegen, getrennt lassen oder dritte Site, ungeklärt.
 
 ## 2026-10-25 (Shell Door/Game, Plan/Skills)
 
 - [ ] Im Browser prüfen (nichts davon gesehen): Door-/Game-Tab samt Rechtsklick-Menü, vertikale Sidebar, Plan-Tab in `fitness-aos.web.app` (Hard-Reload wegen Service Worker) und in der Shell, Skills-Subtab aus `skills-app`.
-- [ ] `vos-release` und `vos-overview` kennen `skills-app` nicht (`plan-app` schon) — Pointer-Bump von `skills-app` läuft nicht automatisch mit.
-- [ ] Alte eingebettete Kopien `fitness-app/src/views/{Plan,Skills,SixPack}` sind tote Doppel (Build nutzt immer die Submodule) — archivieren statt löschen, vorher Aufrufer prüfen.
-- [ ] Journal-Tags für Plan/Production (Idee: `+q1`–`+q4`, `+hit`) nicht gebaut, Verhalten ungeklärt; `+potential`/`+door` feuern im lokalen Coach-Build nicht (Hooks fehlen in `fitness-app`-Journal-Schicht).
+- [ ] `vos-release` und `vos-overview` kennen `skills-app` nicht (`apps/plan` schon) — Pointer-Bump von `skills-app` läuft nicht automatisch mit.
+- [ ] Alte eingebettete Kopien `apps/fitness/src/views/{Plan,Skills,SixPack}` sind tote Doppel (Build nutzt immer die Submodule) — archivieren statt löschen, vorher Aufrufer prüfen.
+- [ ] Journal-Tags für Plan/Production (Idee: `+q1`–`+q4`, `+hit`) nicht gebaut, Verhalten ungeklärt; `+potential`/`+door` feuern im lokalen Coach-Build nicht (Hooks fehlen in `apps/fitness`-Journal-Schicht).
 - [ ] Door-Zeile im „Mehr"-Sheet (Mobil) hat noch keine Direktwahl.
 - [x] `skills-submodule-auth` richtet keinen SSH-Deploy-Key mehr ein und ruft `api.github.com/meta` nicht mehr auf. `skills-dev` ist öffentlich; der folgende Checkout klont per HTTPS + Token.
 
@@ -209,7 +209,7 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 - [ ] Plan-Fallback (`planVersions.js`) steht doppelt (`vite.config.js`, `vos-fitness/vite.config.cjs`) — ggf. in `packages/cross-app-aliases` zusammenführen.
 - [ ] Fehlerfall des Lockfile-Checks in `vos-release` nie erzwungen getestet; offen, ob alle `*-release`-Skripte `vos-release` aufrufen.
 
-## 2026-10-18 (journal-app)
+## 2026-10-18 (apps/journal)
 
 - [ ] Prüfen, ob `deploy-habits.yml` / `deploy-learn.yml` ebenfalls `--only hosting` mit mehreren Hosting-Einträgen nutzen (gleiches Muster wie bei `deploy-journal.yml`); nicht geprüft.
 - [ ] `journal/{uid}/**`-Rules und Frame-Map-Pfad mit echten Daten im Browser testen (bisher nur deployt).
@@ -217,7 +217,7 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 ## 2026-10-17 (vos-fitness)
 
 - [ ] Entscheidung offen: Soll die Shell `PulseApp` aus `vos-fitness` rendern (neuer Fitness-Tab oder Ersatz für `FitnessApp.jsx`)? Koppelt die Shell an `vos-fitness`, dessen Zweck die Shell-Unabhängigkeit war.
-- [ ] Klären, was `vos-training` als Session-Tab in `vos-fitness` sein soll (Ordner/Repo existiert nicht; evtl. `@view/session` aus fitness-app).
+- [ ] Klären, was `vos-training` als Session-Tab in `vos-fitness` sein soll (Ordner/Repo existiert nicht; evtl. `@view/session` aus apps/fitness).
 - [ ] `standaloneUrl` in der Shell-Navigation: Fitness, Fuel, Relax, Skills und 6Pack (`https://vos-6pack.web.app`) sind gesetzt. Plan und Coach weiter offen.
 - [ ] `vos-fitness`: Pre-Push-Hook und CI deployen bei Änderungen unter `vos-fitness/` doppelt — Hook-Deploy ggf. entfernen.
 
@@ -230,7 +230,7 @@ Aktive Arbeitsliste (max. 5 Punkte) für das vitalos Meta-Repo.
 ## 2026-10-16
 
 - [ ] CI-Lauf `Deploy Fuel PWA` zu `5f93106` prüfen — erster Lauf mit `--only hosting:client`.
-- [ ] Mini-App-CI für `vos-fuel-*` (`deploy-fuel-<x>.yml`, Pfadfilter `fuel-app/**`); Pointer-Bump deployt sonst nur `hosting:client`. Berührt `pnpm-workspace.yaml` + Lockfile.
+- [ ] Mini-App-CI für `vos-fuel-*` (`deploy-fuel-<x>.yml`, Pfadfilter `apps/fuel/**`); Pointer-Bump deployt sonst nur `hosting:client`. Berührt `pnpm-workspace.yaml` + Lockfile.
 - [ ] `packages/mini-app-shell/` ist untracked bzw. noch nicht Teil eines Releases — `fuel-dev` hält eine vendored Kopie (`vendor --check` zeigt Drift).
 - [ ] `bin/learn-release` ist eine fremde, ungetrackte Datei in `~/vitalos` und wird bei `vos-ship` nicht mitcommittet; prüfen, ob sie entfernt oder getrackt werden soll.
 - [ ] **Coach-Deploy-CI-Fix:** Der Preview-Deploy für `coach-dev` ist fehlgeschlagen, da das Submodul `daniel-vitaltrainer-firebase` (privates Repo) nicht ausgecheckt werden konnte. Entscheidung offen: (1) Read-only Deploy-Key in `daniel-vitaltrainer-firebase` und Secret `WEBSITE_DEPLOY_KEY` in `coach-dev` anlegen, (2) Personal Access Token als `GH_SUBMODULE_TOKEN` in `coach-dev` eintragen, oder (3) Submodul als externes Dependency-Target anbinden.
@@ -254,7 +254,7 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 
 ## 2026-11-13 (Repo-Zustand vitalos)
 
-- [ ] **`vitalos`**: `master` liegt 2 Commits vor und 2 zurück gegenüber `origin`. Die Pointer `6pack-app`, `plan-app` und `skills-app` sind modifiziert. Dies ist ein aktueller Drift, der geprüft und behoben werden sollte.
+- [ ] **`vitalos`**: `master` liegt 2 Commits vor und 2 zurück gegenüber `origin`. Die Pointer `6pack-app`, `apps/plan` und `skills-app` sind modifiziert. Dies ist ein aktueller Drift, der geprüft und behoben werden sollte.
 
 **Gemini-Review (potenzielle blinde Flecken, 2026-11-13):**
 *   **Unverifizierte Verifikation:** Die Selbstzusammenfassung des "Lagezelt-UI" berichtet "Verifikation: Screenshots...", obwohl die Ausgabe direkt danach angibt, dass die benötigten Tools (`Playwright-MCP`, `thorium-browser`) nicht gefunden wurden, was auf eine fehlgeschlagene oder unvollständige Verifikation hindeutet.
@@ -290,7 +290,7 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - [x] Skills/6Pack als Fitness-Unterbereiche mit Rückweg integrieren; Review, Logbuch-/Protokoll-IDs und verschachtelte Links korrigieren.
 - [x] vos-fitness: Session-Links und Menü für Skills/6Pack ergänzen, mit Workout-Logging und Rückweg.
 - [x] Fitness-Quellfix für Chronik-Verwaltung geprüft: Bearbeiten, Datum ändern, Löschen mit vollständigem Dokument; Shell Local/Firebase gebaut und Klickpfade abgenommen.
-- [ ] Veröffentlichung/Integration der lokalen Fitness-Commits separat; fitness-app-Pin bleibt unverändert.
+- [ ] Veröffentlichung/Integration der lokalen Fitness-Commits separat; apps/fitness-Pin bleibt unverändert.
 - [x] Prod/TWA/APK nach späterem Owner-Auftrag geprüft: Produkt-Hosting veröffentlicht, fünf TWA-Entwürfe gebaut; offene Release-Schritte in prod/NEXT.md.
 
 - [x] Produkt-Shell und Produkt-Fitness: Navigation/Logbuch-Fixes und Firebase-Konfigurationspfade nachgezogen; Builds und Isolation geprüft.
@@ -300,7 +300,7 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - [x] TWA-Familie VitalOS/Fitness/6Pack/Fuel/Skills: fünf getrennte Debug-APKs und unsignierte AABs gebaut; Paketkennungen, URLs, Herkunft, Provider und Signaturen geprüft. Folgearbeit: prod/NEXT.md.
 
 - [x] 2026-12-01 Habits/Journal: Journal PR #78 nach grünem Pflichtcheck gemergt; veröffentlichter Stand c582bf3, Journal Check und Firebase-Live-Deploy erfolgreich. Autorisierter Shell-Pin auf c582bf3 übernommen; Shell-Liveprüfung folgt separat.
-- [ ] Owner-Idee 2026-12-01: `src/` nach `shell/src/`, Modulpfade nach `apps/<name>/` ohne Suffix; als separaten mechanischen Pfadwechsel prüfen, nicht mit Datenverhalten vermischen.
+- [ ] In Arbeit im Branch `refactor/apps-layout` (2026-12-04), Owner-Idee 2026-12-01: `src/` nach `shell/src/`, Modulpfade nach `apps/<name>/` ohne Suffix; als separaten mechanischen Pfadwechsel prüfen, nicht mit Datenverhalten vermischen.
 
 ## 2026-12-04 — Repo-Konsolidierung
 
@@ -311,3 +311,10 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - [ ] Publish Plan/Fitness/Journal PWA correction commits through their existing checks; then update relevant shell pins and publish the prepared slash redirects.
 - [ ] Authenticated same-account round-trip and real multi-install push acceptance: verify foreground/background ownership and cross-origin duplicate reminder behavior.
 - [ ] Close superseded legacy PRs and archive the named repos only after the remaining acceptance; retain unique local work. See docs/APP-INSTALLATION-AUDIT.md.
+## 2026-12-04 — Apps-Layout-Branch
+
+- Mechanischer Umbau im separaten Worktree: `shell/src/` und fünf `apps/<name>`-Submodule; keine zusätzliche Shell-Ebene.
+- Integration erst nach Veröffentlichung des rückwärtskompatiblen Fitness-Tailwind-Fixes; keine lokal-only Gitlinks committen.
+- Vor Merge aktuellen master integrieren, Builds wiederholen und lokale Services/Boot-Registry auf alte Quellpfade prüfen. Hauptcheckout wurde nicht umgestellt.
+- Fitness-KB-Umzug separat klären: `nimmsel23/fitness` ist derzeit erreichbar; `Vital-OS/fitness` liefert 404. Erst nach tatsächlichem Transfer Remotes/CI/Owner-Doku umstellen.
+- Nachweise und Grenzen: `docs/APPS-LAYOUT.md`.

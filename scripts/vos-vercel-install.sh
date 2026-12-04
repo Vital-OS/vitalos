@@ -29,9 +29,9 @@ if [[ ! -d fitness-kb/.git ]]; then
   rm -rf fitness-kb
   git clone --depth 1 --branch main https://github.com/nimmsel23/fitness.git fitness-kb
 fi
-mkdir -p fitness-app/fitness/catalog
-ln -sfn "$(pwd)/fitness-kb" fitness-app/fitness/catalog/kb
-test -d fitness-app/fitness/catalog/kb/exercises/6pack
+mkdir -p apps/fitness/fitness/catalog
+ln -sfn "$(pwd)/fitness-kb" apps/fitness/fitness/catalog/kb
+test -d apps/fitness/fitness/catalog/kb/exercises/6pack
 
 # fuel shared SOT (privat)
 if [[ ! -d backend/fuel ]]; then

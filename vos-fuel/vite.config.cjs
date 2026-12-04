@@ -3,10 +3,10 @@ const react = require("@vitejs/plugin-react");
 const path = require("path");
 const { existsSync } = require("fs");
 
-// vos-fuel = Wrapper um fuel-app (wie vos-fitness um fitness-app): Views, Hooks und Store kommen per Alias
-// aus fuel-app/src/client, hier liegt nur die Hülle (src/).
+// vos-fuel = Wrapper um apps/fuel (wie vos-fitness um apps/fitness): Views, Hooks und Store kommen per Alias
+// aus apps/fuel/src/client, hier liegt nur die Hülle (src/).
 const VITALOS = path.resolve(__dirname, "..");
-const FUEL = existsSync(path.resolve(VITALOS, "fuel-app")) ? path.resolve(VITALOS, "fuel-app") : path.resolve(VITALOS, "fuel-dev");
+const FUEL = existsSync(path.resolve(VITALOS, "apps/fuel")) ? path.resolve(VITALOS, "apps/fuel") : path.resolve(VITALOS, "fuel-dev");
 const pkg = (spec) => require.resolve(spec, { paths: [FUEL, __dirname, VITALOS] });
 
 module.exports = defineConfig(() => ({
@@ -20,6 +20,7 @@ module.exports = defineConfig(() => ({
   resolve: {
     preserveSymlinks: true,
     alias: {
+        "../../../../backend/fuel": path.resolve(FUEL, "../../backend/fuel"),
       "@api": path.resolve(FUEL, "src/client/lib/api.cloud.js"),
       "@fuel": path.resolve(FUEL, "src/client"),
       "react/jsx-runtime": pkg("react/jsx-runtime"),

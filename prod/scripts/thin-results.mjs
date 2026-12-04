@@ -34,7 +34,7 @@
  *   node thin-results.mjs --engine gemini     # nur Gemini-API statt Engine-Kette
  *   node thin-results.mjs --dry-run           # plant nur, schreibt nichts
  *   node thin-results.mjs --status            # zeigt nur, was anfallen würde
- *   node thin-results.mjs --repo journal-app  # einzelnes Submodule
+ *   node thin-results.mjs --repo apps/journal  # einzelnes Submodule
  *
  * Engine-Kette (reine Textgenerierung, keine Tools → kann nichts anderes
  * anfassen; pro Repo fällt der Lauf bei Ausfall auf die nächste Stufe):
@@ -53,8 +53,8 @@ import { runEngineChain } from './auto-doc-engines.mjs';
 
 // Meta-Repo-Wurzel: prod/scripts/ → zwei Ebenen aufwärts.
 const META = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SUBMODULES = ['fitness-app', 'fuel-app', 'journal-app',
-                    'relax-app', 'plan-app'];
+const SUBMODULES = ['apps/fitness', 'apps/fuel', 'apps/journal',
+                    'apps/relax', 'apps/plan'];
 const THRESHOLD_LINES = 150;
 const TODAY = new Date().toISOString().slice(0, 10);
 const STATE_DIR = resolve(homedir(), '.local/state/vitalos-thin-results');

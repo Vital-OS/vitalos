@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { isCapacitorNative, resolveShellAuthDomain } from "../src/cloud/authDomain.js";
+import { isCapacitorNative, resolveShellAuthDomain } from "../shell/src/cloud/authDomain.js";
 
 const PROJECT = "fitness-aos.firebaseapp.com";
 
@@ -35,7 +35,7 @@ assert.equal(
   true,
 );
 
-const firebaseJs = await readFile(new URL("../src/cloud/firebase.js", import.meta.url), "utf8");
+const firebaseJs = await readFile(new URL("../shell/src/cloud/firebase.js", import.meta.url), "utf8");
 assert.match(firebaseJs, /resolveShellAuthDomain\(config\.authDomain/);
 assert.match(firebaseJs, /initializeApp\(appConfig\)/);
 assert.doesNotMatch(firebaseJs, /initializeApp\(config\)/);

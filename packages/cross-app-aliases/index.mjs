@@ -1,27 +1,16 @@
-import { existsSync } from 'fs'
 import { dirname } from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const VITALOS_ROOT = `${__dirname}/../..`
 
-// Sub-Repos heißen als vitalos-Submodule "*-app" (fitness-app, fuel-app, ...),
-// als eigenständiger Home-Checkout aber "*-dev" (fitness-dev, fuel-dev, ...).
-// Auch unter VITALOS_ROOT kann ein Ordner per lokalem Symlink/Dev-Branch-Setup
-// auf den -dev-Namen zeigen statt auf -app — erster existierender Kandidat
-// gewinnt, damit die anderen vite.configs (die dieses Package nutzen) nicht
-// brechen, nur weil bei jemandem lokal die -dev-Variante nested liegt.
-function appDir(nameApp, nameDev) {
-  const appPath = `${VITALOS_ROOT}/${nameApp}`
-  return existsSync(appPath) ? appPath : `${VITALOS_ROOT}/${nameDev}`
-}
-
-const FITNESS = appDir('fitness-app', 'fitness-dev')
-const FUEL    = appDir('fuel-app', 'fuel-dev')
-const JOURNAL = appDir('journal-app', 'journal-dev')
+// The Meta repo owns the layout; standalone app repos retain their own paths.
+const FITNESS = `${VITALOS_ROOT}/apps/fitness`
+const FUEL = `${VITALOS_ROOT}/apps/fuel`
+const JOURNAL = `${VITALOS_ROOT}/apps/journal`
 const HABITS  = `${JOURNAL}/apps/habits`
 const LEARN   = FITNESS
-const RELAX   = appDir('relax-app', 'relax-dev')
+const RELAX = `${VITALOS_ROOT}/apps/relax`
 
 // SSOT für alle Cross-App-Aliase (Sub-Repo A importiert Code aus Sub-Repo B).
 // Wird als npm-Workspace-Package in ~/vitalos symlinked — nur erreichbar,

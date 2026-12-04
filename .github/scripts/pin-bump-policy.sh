@@ -5,7 +5,7 @@ set -euo pipefail
 
 # Gitlinks der neun Mini-Apps plus das gemeinsame Lockfile. Fuel ist dabei.
 # Jeder andere Pfad (Workflow, .gitmodules, Quellcode) fällt aus der Klasse.
-PIN_PATH_RE='^(fitness-app|fuel-app|journal-app|relax-app|plan-app|pnpm-lock\.yaml)$'
+PIN_PATH_RE='^(apps/fitness|apps/fuel|apps/journal|apps/relax|apps/plan|pnpm-lock\.yaml)$'
 
 pin_files_ok() {
   local files="$1"
@@ -43,10 +43,10 @@ if [[ "${BASH_SOURCE[0]}" == "$0" && "${1:-}" == "--self-test" ]]; then
       fail=1
     fi
   }
-  expect 0 "fuel + lockfile" pin_files_ok $'fuel-app\npnpm-lock.yaml'
-  expect 0 "nur fuel" pin_files_ok "fuel-app"
-  expect 1 "workflow daneben" pin_files_ok $'fuel-app\n.github/workflows/org-bot.yml'
-  expect 1 "gitmodules" pin_files_ok $'fuel-app\n.gitmodules'
+  expect 0 "fuel + lockfile" pin_files_ok $'apps/fuel\npnpm-lock.yaml'
+  expect 0 "nur fuel" pin_files_ok "apps/fuel"
+  expect 1 "workflow daneben" pin_files_ok $'apps/fuel\n.github/workflows/org-bot.yml'
+  expect 1 "gitmodules" pin_files_ok $'apps/fuel\n.gitmodules'
   expect 1 "leer" pin_files_ok ""
   expect 0 "bot, anderer codex-branch" pin_actor_ok 'vitalos-org-bot[bot]' 'codex/shell-fuel-pin-2026-11-23'
   expect 0 "gh-login der app" pin_actor_ok 'app/vitalos-org-bot' 'codex/shell-fuel-pin-2026-11-23'

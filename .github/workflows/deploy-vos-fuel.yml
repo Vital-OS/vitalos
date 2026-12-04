@@ -1,7 +1,7 @@
 name: Deploy VOS Fuel PWA
 
-# Ordner vos-fuel/ -> Hosting-Site `fuel-vos` (fuel-vos.web.app). Wrapper um fuel-app (Alias @fuel), wie vos-fitness
-# um fitness-app. NUR MANUELL (workflow_dispatch), bis fuel-vos live umgeschaltet ist: fuel-dev/deploy-master.yml
+# Ordner vos-fuel/ -> Hosting-Site `fuel-vos` (fuel-vos.web.app). Wrapper um apps/fuel (Alias @fuel), wie vos-fitness
+# um apps/fitness. NUR MANUELL (workflow_dispatch), bis fuel-vos live umgeschaltet ist: fuel-dev/deploy-master.yml
 # deployt bisher die volle App auf dieselbe Site. Nach dem Umschalten den push-Trigger unten aktivieren und in
 # fuel-dev den hosting:client-Schritt entfernen.
 
@@ -11,7 +11,7 @@ on:
   #   branches: [master]
   #   paths:
   #     - 'vos-fuel/**'
-  #     - 'fuel-app'
+  #     - 'apps/fuel'
   #     - '.github/workflows/deploy-vos-fuel.yml'
 
 concurrency:
@@ -28,7 +28,7 @@ jobs:
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
           git submodule sync
-          # Kein --recursive: journal-app pinnt aos-core4, aos-door, aos-game
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
           # und aos-voice außerhalb von src/. Der VOS-Fuel-Build importiert sie
           # nicht, und das CI-Token kann die Repos nicht lesen.
           git submodule update --init
@@ -50,7 +50,7 @@ jobs:
           FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
         run: |
           test -n "$FIREBASE_CONFIG" || { echo "::error::Secret FIREBASE_CONFIG fehlt"; exit 1; }
-          printf '%s\n' "$FIREBASE_CONFIG" > fuel-app/src/client/lib/firebase.config.js
+          printf '%s\n' "$FIREBASE_CONFIG" > apps/fuel/src/client/lib/firebase.config.js
 
       - name: Build VOS Fuel
         working-directory: vos-fuel

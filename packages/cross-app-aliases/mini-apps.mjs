@@ -12,7 +12,7 @@ function firstExisting(root, siblings) {
 }
 
 export function miniAppSubmodulePlugin(root) {
-  const planRoot = firstExisting(root, ['plan-app', 'plan-dev'])
+  const planRoot = firstExisting(root, ['plan', 'plan-app', 'plan-dev'])
   const sixpackRoot = planRoot && resolve(planRoot, 'training/6pack')
   // Skills is owned by the shared 6Pack source, never the legacy Skills repo.
   const skillsRoot = sixpackRoot ? resolve(sixpackRoot, 'skills') : null
@@ -85,6 +85,16 @@ export function miniAppSubmodulePlugin(root) {
       const target = isAbsolute(request)
         ? request
         : resolve(dirname(importerPath), request)
+
+      // Fuel keeps standalone relative re-exports to its sibling backend.
+      // In the Meta layout app owners are one level deeper; backend stays at the root.
+      const appsRoot = resolve(root, '..')
+      if (appsRoot.endsWith(`${sep}apps`)) {
+        const backend = resolve(appsRoot, 'backend')
+        if (target.startsWith(`${backend}${sep}`)) {
+          return resolve(appsRoot, '..', 'backend', relative(backend, target))
+        }
+      }
 
       // Der Plan-Checkout bringt ein eigenes, abweichendes Fitness-Gerüst mit
       // (contexts, lib, components, hooks …). Importe daraus gehören zu den

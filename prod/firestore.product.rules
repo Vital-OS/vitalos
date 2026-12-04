@@ -33,7 +33,7 @@ service cloud.firestore {
         && request.resource.data.dataUrl.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+');
     }
 
-    // >>> module: plan-app/training/6pack/skills/firestore/skills.rules.part
+    // >>> module: apps/plan/training/6pack/skills/firestore/skills.rules.part
 // Skills domain; embedded and deployed only from VitalOS.
     match /skillsCatalogs/{version} {
       allow read: if request.auth != null;
@@ -106,7 +106,7 @@ service cloud.firestore {
       }
     }
     // <<< module
-    // >>> module: plan-app/firestore.rules.part
+    // >>> module: apps/plan/firestore.rules.part
     // Plan-Modul (plan-dev/firestore.rules.part): wird von ~/vitalos (scripts/build-rules.mjs)
     // in firestore.rules eingebettet und nur von dort deployed. Nutzt owner()/isCoach().
     // Pläne (macrocycles): der Besitzer darf nur Pläne schreiben, die er selbst angelegt hat
@@ -167,7 +167,7 @@ service cloud.firestore {
     }
     // <<< module
 
-    // >>> module: journal-app/firestore.rules.part
+    // >>> module: apps/journal/firestore.rules.part
     // Journal-v2-Apps (journal-dev): journal/{uid}/frame/{domain} (Game v2 · Frame Map),
     // journal/{uid}/settings/{door,taskchampion} u. a. Nur der Besitzer; Coach bewusst ausgenommen.
     // Modul-Fragment: wird von ~/vitalos (scripts/build-rules.mjs) in firestore.rules eingebettet

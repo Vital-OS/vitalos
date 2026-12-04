@@ -6,7 +6,7 @@ import { createStore } from 'zustand/vanilla'
 // Run the real wrapper effects with deterministic hook scheduling and stub views.
 async function component(file, exported = 'default') {
   const result = await build({
-    entryPoints: [new URL(`../src/shell/${file}`, import.meta.url).pathname],
+    entryPoints: [new URL(`../shell/src/${file}`, import.meta.url).pathname],
     bundle: true, write: false, format: 'esm', jsxFactory: 'element',
     banner: { js: 'const element = (type, props, ...children) => ({ type, props: { ...props, children } });' },
     plugins: [{ name: 'wrapper-fixtures', setup(b) {
@@ -116,7 +116,7 @@ test('embedded Pulse loads and labels the selected Shell day', async () => {
 })
 
 test('standalone Pulse keeps using today when no date is supplied', async () => {
-  const { localISO } = await import('../src/shell/runtimeDate.js')
+  const { localISO } = await import('../shell/src/runtimeDate.js')
   const Pulse=await component('../../vos-fitness/src/pulse/PulseLog.jsx')
   globalThis.__sessionReads=[]
   renderer(Pulse,{user:{uid:'A'}})()

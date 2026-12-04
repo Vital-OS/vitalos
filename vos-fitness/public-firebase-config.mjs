@@ -1,4 +1,4 @@
-// fitness-app/src/firebase.js importiert ../firebase.config.js relativ.
+// apps/fitness/src/firebase.js importiert ../firebase.config.js relativ.
 // Im Submodul ist das eine leere Platzhalterdatei; die CI von fitness-dev
 // überschreibt sie aus dem Secret FIREBASE_CONFIG. Der vos-fitness-Build tut
 // das nicht und der Alias @firebase-config greift bei relativen Imports nicht.

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import * as esbuild from 'esbuild';
 
-const source = await readFile(new URL('../src/cloud/firebase.js', import.meta.url), 'utf8');
+const source = await readFile(new URL('../shell/src/cloud/firebase.js', import.meta.url), 'utf8');
 const { code } = await esbuild.transform(source.replace(/^import .*;\n/gm, ''), { format: 'cjs' });
 for (const support of [true, false, 'error']) {
   const instance = {};

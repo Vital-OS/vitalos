@@ -6,7 +6,7 @@ Paketierung bleiben eigene Build- und Release-Ziele.
 
 ```text
 src/                       private Shell
-fitness-app/, fuel-app/…    gemeinsame App-Submodule
+apps/fitness/, apps/fuel/…    gemeinsame App-Submodule
 prod/src/                  Store-Shell: Observe / Operate
 prod/android/, prod/ios/    gemeinsames natives Produkt
 prod/platforms/fitness-twa/ TWA-Familie: VitalOS/Fitness/6Pack/Fuel/Skills
@@ -36,3 +36,12 @@ festhalten. CI lädt seine gespeicherten Gitlinks ohne `--remote`.
 Checkout mit Artefakten und Koordinationsdateien ist unter
 `~/vitalos-prod-legacy-2026-11-07` archiviert. Ein gelungener Umzug ist noch
 kein neuer Android-Build oder Store-Release.
+
+## Quellstruktur
+
+Die private Shell liegt in `shell/src/`. Die fünf eigenständigen App-Repos
+werden als Submodule unter `apps/{fitness,fuel,journal,relax,plan}` eingebunden.
+6Pack/Skills gehören zu Plan, Habits zu Journal und Learn zu Fitness;
+ihre Standalone-Einstiege bleiben erhalten. `prod/` verwendet dieselben
+App-Pins und behält seine eigenen Produkt-, Firebase- und Native-Konfigurationen.
+Details und Integrationscheckliste: [apps-Layout](docs/APPS-LAYOUT.md).

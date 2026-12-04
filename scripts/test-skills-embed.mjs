@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { buildHashState, readHashState } from '../src/shell/hashState.js'
+import { buildHashState, readHashState } from '../shell/src/hashState.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -57,7 +57,7 @@ test('existing shell hashes keep their tabs', async () => {
   const session = withHash('#session', () => readHashState())
   assert.equal(session.tab, 'fitness')
   assert.equal(session.subTab, 'session')
-  const nav = await readFile(new URL('../src/shell/NavigationItems.js', import.meta.url), 'utf8')
+  const nav = await readFile(new URL('../shell/src/NavigationItems.js', import.meta.url), 'utf8')
   const block = nav.slice(nav.indexOf('export const NAV_ITEMS'), nav.indexOf('export const VALID_TABS'))
   const ids = [...block.matchAll(/id:\s*'([^']+)'/g)].map((match) => match[1])
   assert.ok(ids.includes('skills') && !ids.includes('sixpack'))
@@ -86,9 +86,9 @@ test('both shells mount Core Skills with both complete embeds and shared Setup',
     '<ErrorBoundary>',
   ])
     assert.ok(source.includes(contract), contract)
-  const settings = await readFile(new URL('../src/shell/Settings/AppSettingsSections.jsx', import.meta.url), 'utf8')
+  const settings = await readFile(new URL('../shell/src/Settings/AppSettingsSections.jsx', import.meta.url), 'utf8')
   for (const id of ['skills', 'fuel', 'journal', 'habits', 'relax']) assert.ok(settings.includes(`id="${id}"`), id)
-  for (const path of ['../src/shell/ShellAppRouter.jsx', '../prod/src/shell/ShellAppRouter.jsx']) {
+  for (const path of ['../shell/src/ShellAppRouter.jsx', '../prod/src/shell/ShellAppRouter.jsx']) {
     const router = await readFile(new URL(path, import.meta.url), 'utf8')
     assert.match(router, /tab === 'skills' && \(\s*<FitnessSessionGateApp/)
     const gate = await readFile(new URL('../prod/src/shell/FitnessSessionGateApp.jsx', import.meta.url), 'utf8')
@@ -105,5 +105,5 @@ function runNode(args) {
 }
 
 test('embedded Skills leaves documentElement theme and hash alone', () => {
-  runNode(['--test', '--test-force-exit', 'plan-app/training/6pack/skills/tests/embed.test.mjs'])
+  runNode(['--test', '--test-force-exit', 'apps/plan/training/6pack/skills/tests/embed.test.mjs'])
 })

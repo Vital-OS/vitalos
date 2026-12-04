@@ -88,8 +88,8 @@ if [[ "${1:-}" == "--self-test" ]]; then
   git -C "$tmp" commit -q --allow-empty -m other
   sha_b="$(git -C "$tmp" rev-parse HEAD)"
   git -C "$tmp" checkout -q -B master "$sha_a"
-  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_a},fitness-app"
-  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_a},fuel-app"
+  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_a},apps/fitness"
+  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_a},apps/fuel"
   git -C "$tmp" commit -q -m pins
   base="$(git -C "$tmp" rev-parse HEAD)"
   git -C "$tmp" checkout -q -B pr-file
@@ -98,20 +98,20 @@ if [[ "${1:-}" == "--self-test" ]]; then
   git -C "$tmp" commit -q -m file
   file_head="$(git -C "$tmp" rev-parse HEAD)"
   git -C "$tmp" checkout -q -B pr-pin "$base"
-  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},fitness-app"
+  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},apps/fitness"
   git -C "$tmp" commit -q -m pin
   pin_head="$(git -C "$tmp" rev-parse HEAD)"
   git -C "$tmp" checkout -q -B pr-both "$base"
-  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},fitness-app"
-  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},fuel-app"
+  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},apps/fitness"
+  git -C "$tmp" update-index --cacheinfo "160000,${sha_b},apps/fuel"
   git -C "$tmp" commit -q -m both
   both_head="$(git -C "$tmp" rev-parse HEAD)"
   git -C "$tmp" checkout -q -B pr-del "$base"
-  git -C "$tmp" update-index --force-remove fitness-app
+  git -C "$tmp" update-index --force-remove apps/fitness
   git -C "$tmp" commit -q -m del
   del_head="$(git -C "$tmp" rev-parse HEAD)"
   git -C "$tmp" checkout -q -B pr-add "$base"
-  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_b},plan-app"
+  git -C "$tmp" update-index --add --cacheinfo "160000,${sha_b},apps/plan"
   git -C "$tmp" commit -q -m add
   add_head="$(git -C "$tmp" rev-parse HEAD)"
 
@@ -121,18 +121,18 @@ if [[ "${1:-}" == "--self-test" ]]; then
   pushd "$tmp" >/dev/null
   expect_eq "" "Datei ohne Gitlink" \
     gitlinks_changed_since_merge_base "$base" "$file_head"
-  expect_eq "fitness-app" "nur fitness-Gitlink" \
+  expect_eq "apps/fitness" "nur fitness-Gitlink" \
     gitlinks_changed_since_merge_base "$base" "$pin_head"
-  expect_eq $'fitness-app\nfuel-app' "beide Gitlinks" \
+  expect_eq $'apps/fitness\napps/fuel' "beide Gitlinks" \
     sorted_changed "$base" "$both_head"
-  expect_eq "fitness-app" "gelöschter Gitlink bleibt im Diff" \
+  expect_eq "apps/fitness" "gelöschter Gitlink bleibt im Diff" \
     gitlinks_changed_since_merge_base "$base" "$del_head"
-  expect_eq "plan-app" "neuer Gitlink (Modus 000000 -> 160000)" \
+  expect_eq "apps/plan" "neuer Gitlink (Modus 000000 -> 160000)" \
     gitlinks_changed_since_merge_base "$base" "$add_head"
-  expect_eq "$sha_b" "SHA des neuen Gitlinks" gitlink_sha_at "$add_head" plan-app
-  expect_eq "$sha_b" "neuer fitness-Pin" gitlink_sha_at "$pin_head" fitness-app
-  expect_eq "$sha_a" "fuel unverändert" gitlink_sha_at "$pin_head" fuel-app
-  expect 1 "gelöschter Pfad ist kein Gitlink" gitlink_sha_at "$del_head" fitness-app
+  expect_eq "$sha_b" "SHA des neuen Gitlinks" gitlink_sha_at "$add_head" apps/plan
+  expect_eq "$sha_b" "neuer fitness-Pin" gitlink_sha_at "$pin_head" apps/fitness
+  expect_eq "$sha_a" "fuel unverändert" gitlink_sha_at "$pin_head" apps/fuel
+  expect 1 "gelöschter Pfad ist kein Gitlink" gitlink_sha_at "$del_head" apps/fitness
   popd >/dev/null
   exit "$fail"
 fi

@@ -50,7 +50,7 @@ try {
   await rm(root, { recursive: true, force: true });
 }
 
-const fitness = join(root, "fitness-app");
+const fitness = join(root, "apps/fitness");
 const pub = join(root, "firebase.config.js");
 const plugin = publicFirebaseConfigRedirect({ fitnessRoot: fitness, publicConfig: pub });
 const importer = join(fitness, "src", "firebase.js");
@@ -61,7 +61,7 @@ assert.equal(plugin.resolveId("../firebase.config.js", null), null);
 assert.equal(plugin.resolveId("@firebase-config", importer), null);
 
 const workflow = await readFile(new URL("../.github/workflows/deploy-vos-fitness.yml", import.meta.url), "utf8");
-assert.match(workflow, /cp firebase\.config\.js fitness-app\/firebase\.config\.js/);
+assert.match(workflow, /cp firebase\.config\.js apps/fitness\/firebase\.config\.js/);
 assert.match(workflow, /node scripts\/check-bundle-apikey\.mjs vos-fitness\/dist-firebase/);
 
 const smoke = await readFile(new URL("../.github/workflows/live-smoke.yml", import.meta.url), "utf8");

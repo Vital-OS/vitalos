@@ -5,18 +5,18 @@ const { existsSync } = require("fs");
 
 const VITALOS = path.resolve(__dirname, "..");
 const APP_ROOT = path.resolve(VITALOS, "..");
-const FITNESS = path.resolve(APP_ROOT, "fitness-app");
-const FUEL = path.resolve(APP_ROOT, "fuel-app");
-const JOURNAL = path.resolve(APP_ROOT, "journal-app");
+const FITNESS = path.resolve(APP_ROOT, "apps/fitness");
+const FUEL = path.resolve(APP_ROOT, "apps/fuel");
+const JOURNAL = path.resolve(APP_ROOT, "apps/journal");
 const HABITS = path.resolve(JOURNAL, "apps/habits");
-const LEARN = path.resolve(APP_ROOT, "fitness-app");
-const RELAX = path.resolve(APP_ROOT, "relax-app");
+const LEARN = path.resolve(APP_ROOT, "apps/fitness");
+const RELAX = path.resolve(APP_ROOT, "apps/relax");
 
-// Plan kommt aus dem Submodul plan-app; die Kopie fitness-app/src/views/Plan ist nur Fallback.
+// Plan kommt aus dem Submodul apps/plan; die Kopie apps/fitness/src/views/Plan ist nur Fallback.
 // Relative Imports der Fitness-DB-Schicht (z. B. planVersions.js) fehlen dort → auf das Submodul auflösen
 // (gleiche Regel wie in ~/vitalos/vite.config.js).
 const PLAN_COPY = path.resolve(FITNESS, "src/views/Plan");
-const PLAN_SUB = path.resolve(APP_ROOT, "plan-app/src/views/Plan");
+const PLAN_SUB = path.resolve(APP_ROOT, "apps/plan/src/views/Plan");
 const planSubmoduleFallback = () => ({
   name: "vos-fitness-plan-submodule-fallback",
   enforce: "pre",
@@ -49,9 +49,9 @@ module.exports = defineConfig(async ({ mode }) => {
     path.resolve(JOURNAL, "src/lib/firebase.config.js"),
     path.resolve(HABITS, "src/lib/firebase.config.js"),
     path.resolve(RELAX, "firebase.config.js"),
-    path.resolve(APP_ROOT, "plan-app/firebase.config.js"),
-    path.resolve(APP_ROOT, "plan-app/training/6pack/firebaseConfig.js"),
-    path.resolve(APP_ROOT, "plan-app/training/6pack/skills/firebase.config.js"),
+    path.resolve(APP_ROOT, "apps/plan/firebase.config.js"),
+    path.resolve(APP_ROOT, "apps/plan/training/6pack/firebaseConfig.js"),
+    path.resolve(APP_ROOT, "apps/plan/training/6pack/skills/firebase.config.js"),
   ]);
   const productFirebaseConfig = {
     name: "vos-fitness:product-firebase-config",
@@ -81,7 +81,7 @@ module.exports = defineConfig(async ({ mode }) => {
         "@src": path.resolve(VITALOS, "src"),
         "@shell": path.resolve(VITALOS, "src/shell"),
         "@coach": path.resolve(VITALOS, "src/coach"),
-        // wie in fitness-app/vite.config.js: dessen firebase.js exportiert
+        // wie in apps/fitness/vite.config.js: dessen firebase.js exportiert
         // functionsInstance/httpsCallable (Push), die Shell-Variante nicht.
         "@cloud/firebase.js": path.resolve(FITNESS, "src/firebase.js"),
         "@cloud": path.resolve(VITALOS, "src/cloud"),

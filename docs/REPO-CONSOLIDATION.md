@@ -4,11 +4,11 @@ Stand 2026-12-04. Gilt für private Shell, gemeinsame Produktquelle und Fitness-
 
 | Funktion | Gitlink / Quelle |
 | --- | --- |
-| Fitness und Learn | `fitness-app`, Learn unter `src/views/Learn` |
-| Plan, Training, 6Pack, Skills | `plan-app`, Core-Apps unter `training/6pack` |
-| Journal und Habits | `journal-app`, Habits unter `apps/habits` |
-| Fuel | `fuel-app` |
-| Relax | `relax-app` |
+| Fitness und Learn | `apps/fitness`, Learn unter `src/views/Learn` |
+| Plan, Training, 6Pack, Skills | `apps/plan`, Core-Apps unter `training/6pack` |
+| Journal und Habits | `apps/journal`, Habits unter `apps/habits` |
+| Fuel | `apps/fuel` |
+| Relax | `apps/relax` |
 
 Die Gitlinks `learn-app`, `6pack-app`, `skills-app` wurden aus dem Index und
 `.gitmodules` entfernt. Lokale Verzeichnisse, Git-Stores, unabhängige Dev-Repos

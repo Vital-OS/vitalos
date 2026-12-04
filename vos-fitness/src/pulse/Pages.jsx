@@ -16,7 +16,7 @@ import { logWorkoutAsSession } from '@fitness/lib/logExternalWorkout.js'
 
 // Eigene Seiten statt Overlay-Sheet (2026-10-29): Pulse bleibt der eine Screen,
 // alles andere wird bewusst geöffnet (Hash-Route #/<id>, Zurück-Taste geht).
-// Training/Plan nutzen den echten `@view/session`-Router aus fitness-app:
+// Training/Plan nutzen den echten `@view/session`-Router aus apps/fitness:
 // `subTab="today"` liefert den kompletten Editor inkl. SessionGateCard,
 // `subTab="plan"` routet intern auf PlanView (siehe Session/index.jsx).
 export const PAGES = [

@@ -6,7 +6,7 @@ import * as habitsDb from '@habits-db'
 import { PRODUCT_EDITION, usesClaritySwitch } from './productEdition.js'
 
 // Die Shell hat keinen globalen QueryClientProvider (Fuel/Door haben eigene) —
-// Journal v1 und v2 (journal-app) nutzen useQuery/useMutation, daher eigener Client.
+// Journal v1 und v2 (apps/journal) nutzen useQuery/useMutation, daher eigener Client.
 const qc = new QueryClient({
   defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
 })

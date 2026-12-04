@@ -131,7 +131,7 @@ Das Meta-Repo deployt nur noch: Shell (`deploy-shell.yml`), Firestore-Rules (man
 ## Fitness, Plan, 6Pack, Skills
 
 `fitness-dev` trägt Plan, 6Pack und Skills **nicht mehr als Gitlinks**. Der Fitness-Build (und Shell, Habits, Learn,
-vos-fitness) löst sie über die Nachbar-Checkouts auf: `../plan-app` | `../plan-dev`, `../6pack-app` | `../6pack-dev`,
+vos-fitness) löst sie über die Nachbar-Checkouts auf: `../apps/plan` | `../plan-dev`, `../6pack-app` | `../6pack-dev`,
 `../skills-app` | `../skills-dev` (Resolver `vite-miniapp-submodules.mjs`; CSS-Importe über die Aliase
 `@vos-6pack/…` und `@vos-skills/…`; Tailwind-Quellen und `build:plan-data` ebenso). Die drei sind normale Module
 wie die anderen. Alte verschachtelte Checkouts: `~/.bak-nest-submodules/`.
@@ -159,7 +159,7 @@ Checks: `vos-workspace-check`, `bash ~/dev/bin/lockfile-drift-check.sh`. Rolldow
 ## Fehlerbilder
 
 - **Alle Deploys rot im Schritt „Install“:** `ERR_PNPM_OUTDATED_LOCKFILE` — `pnpm-lock.yaml` im Meta-Repo passt nicht
-  zu einer `package.json` eines Moduls (2026-10-29: `pino` in `fuel-app`). Der Lockfile-Check in `vos-release`
+  zu einer `package.json` eines Moduls (2026-10-29: `pino` in `apps/fuel`). Der Lockfile-Check in `vos-release`
   committet das Lockfile jetzt mit; manuell: `pnpm install --no-frozen-lockfile`, committen, pushen. Meta-Workflows
   haben keinen Pfadfilter auf das Lockfile — nach dem Fix den Shell-Push abwarten bzw. betroffene Workflows per
   `gh workflow run` starten.
@@ -167,13 +167,13 @@ Checks: `vos-workspace-check`, `bash ~/dev/bin/lockfile-drift-check.sh`. Rolldow
   (Reihenfolge, siehe „Stand 2026-11-01"). `vos-ship` zieht den Root-Lockfile nach und startet den Run neu; manuell:
   `pnpm install --lockfile-only --no-frozen-lockfile` in `~/vitalos`, nur `pnpm-lock.yaml` committen, `vos-release`
   wiederholen, dann `gh workflow run "Live Deploy (<App> master)" -R nimmsel23/<repo> --ref master`.
-- **`Deploy VitalOS Shell` rot mit `Could not resolve "../../<app>/…" from "src/shell/…"`:** Ein Modul hat eine von der Shell
+- **`Deploy VitalOS Shell` rot mit `Could not resolve "../../<app>/…" from "shell/src/…"`:** Ein Modul hat eine von der Shell
   importierte Datei entfernt oder verschoben. Shell-Import anpassen (Beispiel 2026-11-01 oben). Prüfen, bevor man pusht:
   alle `../../<x>-app/…`-Importe unter `src/` und `vos-fitness/` müssen am neuen Pointer existieren.
 - **Fitness-Dependabot scheitert beim Skills-Checkout:** `fitness-dev` braucht `SKILLS_DEPLOY_KEY` als Dependabot-Secret; der passende öffentliche Schlüssel muss in `skills-dev` als read-only Deploy Key hinterlegt sein. `Permission denied (publickey)` bedeutet meist, dass beide Schlüssel nicht zusammenpassen.
 - **Firebase-Preview für Dependabot:** Der Preview-Deploy benötigt einen Firebase-Service-Account. Diesen nicht als Dependabot-Secret freigeben; Fitness-PR [#15](https://github.com/nimmsel23/fitness-dev/pull/15) überspringt den Preview-Deploy für Dependabot, während der separate Check Lint und Build ausführt. Bis PR #15 gemergt ist, ist diese Ausnahme noch nicht aktiv.
 - **Habits-/Learn-Build findet `views/SixPack/workoutDoc.js` nicht:** Der Resolver `miniAppSubmodulePlugin` fehlt oder
-  zeigt auf einen Quellbaum ohne Nachbar-Checkout. Habits bindet ihn zusätzlich für `~/vitalos/fitness-app` ein.
+  zeigt auf einen Quellbaum ohne Nachbar-Checkout. Habits bindet ihn zusätzlich für `~/vitalos/apps/fitness` ein.
 - **Logs:** `gh run list -R nimmsel23/<repo>`, `gh run view <id> --log-failed`; Stand der Live-Sites am
   `Last-Modified` von `https://<site>.web.app/sw.js` (Build-Stempel `vos-<app>-v<build>`).
 
@@ -209,7 +209,7 @@ Wartepunkte (Schritte 2–5, 7), Lockfile-Wiederholung und Functions-End-to-End-
   Dependencies, solange der Pointer noch auf das alte Modul zeigt, macht ihn rot → **Lockfile und Pointer gehören in einen
   Push** (so arbeitet `vos-release`).
 - `deploy-vos-fitness.yml`: laut Daniel Altlast aus der Zeit vor den Master-Checkouts der Standalone-Apps. Läuft nur bei
-  `vos-fitness/**`, dem `fitness-app`-Pointer, `firebase.config.js` oder der Workflow-Datei. Noch nicht abgeschaltet.
+  `vos-fitness/**`, dem `apps/fitness`-Pointer, `firebase.config.js` oder der Workflow-Datei. Noch nicht abgeschaltet.
 - Die Standalone-Live-Deploys (`Live Deploy (<App> master)`) checken **heute noch dieses Meta-Repo** aus und installieren
   gegen den Root-Lockfile — der PR-Merge löst sie vor dem Lockfile-Sync aus. Folge: bei geänderten Dependencies ist der
   erste Run einmal rot (`vos-ship` startet ihn nach dem Sync neu).
@@ -228,9 +228,9 @@ Lockfile abhängig vom Installationsort und lässt sich außerhalb dieses Worksp
 `vite.config.js` auf.
 
 **Shell-Kopplung:** Die Shell importiert alle Apps als Submodule auf ihrem `vitalos`-Branch (stabiler Stand nach `master`).
-Shell-Code im Meta-Repo verweist mit Pfaden wie `../../fitness-app/src/lib/…` in die Apps. Entfernt ein Modul eine dort
+Shell-Code im Meta-Repo verweist mit Pfaden wie `../../apps/fitness/src/lib/…` in die Apps. Entfernt ein Modul eine dort
 importierte Datei, bricht der Shell-Build erst nach dem Push — obwohl das Modul-Release grün ist. Vorfall 2026-11-01:
-`fitness-dev` entfernte `src/lib/sixpackPush.js` (6Pack-Push gehört nur der 6Pack-App), `src/shell/SixPackApp.jsx`
+`fitness-dev` entfernte `src/lib/sixpackPush.js` (6Pack-Push gehört nur der 6Pack-App), `shell/src/SixPackApp.jsx`
 importierte sie weiter → `Could not resolve …`, `Deploy VitalOS Shell` rot (Live-Shell blieb auf dem letzten grünen
 Stand). Der Shell-Wrapper mountet seitdem `6pack-app/embed.jsx` (`SixPackEmbed`) und übergibt die Shell-Firebase-App
 an `enableSixpackPush` (`6pack-app/push.js`, keine zweite `initializeApp`). Der Messaging-Service-Worker liegt unter
@@ -284,7 +284,7 @@ Relax, Plan, Habits, Journal, Fuel und Skills deployen wie Fitness: `deploy-mast
 Repo** (`fetch-depth: 0`, damit der Changelog bei `workflow_dispatch` `git log <parent>..HEAD` lesen kann) und die
 benötigten Nachbarn als `master`-Klone daneben, jeweils mit eigenem Lockfile (`--frozen-lockfile --ignore-scripts`),
 baut und deployt im eigenen Ordner. Das Meta-Repo `vitalos` wird für Standalone-Deploys nicht mehr ausgecheckt;
-Submodul-Pfade (`fitness-app`, `plan-app`, …) bleiben der Shell-Weg; Pin-Quelle ist `origin/master`.
+Submodul-Pfade (`apps/fitness`, `apps/plan`, …) bleiben der Shell-Weg; Pin-Quelle ist `origin/master`.
 
 | App | Nachbarn (master) | Besonderheit |
 |---|---|---|

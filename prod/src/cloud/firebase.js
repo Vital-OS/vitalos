@@ -51,7 +51,7 @@ if (!isNativeShell) setPersistence(auth, browserLocalPersistence).catch(() => {}
 
 export const googleProvider = new GoogleAuthProvider();
 
-// fuel-app (seit a87a883) importiert authDomain für die iOS-Redirect-Prüfung
+// apps/fuel (seit a87a883) importiert authDomain für die iOS-Redirect-Prüfung
 // (sameSiteAuth). Die Shell schreibt die authDomain nicht um; sie gilt wie konfiguriert.
 export const authDomain = config.authDomain;
 
@@ -60,7 +60,7 @@ export const authDomain = config.authDomain;
 // Product AI must use a server-enforced entitlement and quota. Legacy Fuel
 // client-side AI is unavailable until it has a server-backed product adapter.
 export const vertexAI = isProductBuild() ? null : getAI(app, { backend: new VertexAIBackend("us-central1") });
-// fitness-apps Firebase-Layer importiert im Shell-Build weiterhin getVertexAI
+// apps/fitnesss Firebase-Layer importiert im Shell-Build weiterhin getVertexAI
 // aus ../firebase.js. Die Shell stellt deshalb denselben Entry-Point bereit.
 export function getVertexAI() {
   return vertexAI;

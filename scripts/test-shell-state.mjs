@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createStore } from 'zustand/vanilla'
 import { QueryClient } from '@tanstack/react-query'
-import { createAccountState } from '../src/shell/accountState.js'
-import { readHashState, buildHashState } from '../src/shell/hashState.js'
-import { isISODate } from '../src/shell/runtimeDate.js'
-import { shellQueryClient } from '../src/shell/queryClient.js'
-import { withActivityRefresh, ACTIVITY_QUERY_KEY } from '../src/shell/activityChanges.js'
+import { createAccountState } from '../shell/src/accountState.js'
+import { readHashState, buildHashState } from '../shell/src/hashState.js'
+import { isISODate } from '../shell/src/runtimeDate.js'
+import { shellQueryClient } from '../shell/src/queryClient.js'
+import { withActivityRefresh, ACTIVITY_QUERY_KEY } from '../shell/src/activityChanges.js'
 
 test('every Shell subtab survives a URL round trip', () => {
   globalThis.window = { location: { hash: '' } }
@@ -99,9 +99,9 @@ test('the actual Shell store keeps its last valid date when a date input is clea
   const { readFile } = await import('node:fs/promises')
   const values = new Map([['vitalos-runtimeDate', 'broken-date']])
   globalThis.localStorage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)) }
-  const source = (await readFile(new URL('../src/shell/store.js', import.meta.url), 'utf8'))
-    .replace('@fitness/src/store/settingsStore.js', new URL('../fitness-app/src/store/settingsStore.js', import.meta.url).href)
-    .replace('./runtimeDate.js', new URL('../src/shell/runtimeDate.js', import.meta.url).href)
+  const source = (await readFile(new URL('../shell/src/store.js', import.meta.url), 'utf8'))
+    .replace('@fitness/src/store/settingsStore.js', new URL('../apps/fitness/src/store/settingsStore.js', import.meta.url).href)
+    .replace('./runtimeDate.js', new URL('../shell/src/runtimeDate.js', import.meta.url).href)
   const { useShellSettings } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
   assert.equal(isISODate(useShellSettings.getState().runtimeDate), true)
   useShellSettings.getState().setRuntimeDate('2026-11-27')
