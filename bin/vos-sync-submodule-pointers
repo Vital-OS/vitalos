@@ -35,13 +35,20 @@ gitlink_commit_from_index() {
   "$REAL_GIT" -C "$ROOT_DIR" ls-files -s -- "$path" 2>/dev/null | awk '{print $2}'
 }
 
+# Commit hooks export the parent repository context; -C alone does not clear it.
+# Submodule reads must use the child Git store, while parent index writes keep it.
+submodule_git() (
+  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+  "$REAL_GIT" "$@"
+)
+
 remote_contains_commit() {
   local repo_path="$1"
   local commit="$2"
-  "$REAL_GIT" -C "$repo_path" for-each-ref --format='%(refname)' "refs/remotes/origin/*" \
+  submodule_git -C "$repo_path" for-each-ref --format='%(refname)' "refs/remotes/origin/*" \
     | while IFS= read -r ref; do
         [ -n "$ref" ] || continue
-        if "$REAL_GIT" -C "$repo_path" merge-base --is-ancestor "$commit" "$ref" 2>/dev/null; then
+        if submodule_git -C "$repo_path" merge-base --is-ancestor "$commit" "$ref" 2>/dev/null; then
           printf '%s\n' "$ref"
           return 0
         fi
@@ -52,7 +59,7 @@ submodule_package_json_changed() {
   local repo_path="$1"
   local from_commit="$2"
   local to_commit="$3"
-  ! "$REAL_GIT" -C "$repo_path" diff --quiet "$from_commit" "$to_commit" -- package.json 2>/dev/null
+  ! submodule_git -C "$repo_path" diff --quiet "$from_commit" "$to_commit" -- package.json 2>/dev/null
 }
 
 stage_reachable_pointer_updates() {
@@ -66,7 +73,7 @@ stage_reachable_pointer_updates() {
     [ -e "$repo_path/.git" ] || continue
 
     index_commit="$(gitlink_commit_from_index "$submodule_path")"
-    checkout_commit="$("$REAL_GIT" -C "$repo_path" rev-parse HEAD 2>/dev/null || true)"
+    checkout_commit="$(submodule_git -C "$repo_path" rev-parse HEAD 2>/dev/null || true)"
 
     [ -n "$index_commit" ] || continue
     [ -n "$checkout_commit" ] || continue
