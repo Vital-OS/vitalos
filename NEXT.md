@@ -316,5 +316,5 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 - Mechanischer Umbau im separaten Worktree: `shell/src/` und fünf `apps/<name>`-Submodule; keine zusätzliche Shell-Ebene.
 - Integration erst nach Veröffentlichung des rückwärtskompatiblen Fitness-Tailwind-Fixes; keine lokal-only Gitlinks committen.
 - Vor Merge aktuellen master integrieren, Builds wiederholen und lokale Services/Boot-Registry auf alte Quellpfade prüfen. Hauptcheckout wurde nicht umgestellt.
-- Fitness-KB-Umzug separat klären: `nimmsel23/fitness` ist derzeit erreichbar; `Vital-OS/fitness` liefert 404. Erst nach tatsächlichem Transfer Remotes/CI/Owner-Doku umstellen.
+- [x] Fitness-KB auf Owner-Auftrag per gh nach `Vital-OS/fitness` übertragen; Ziel geprüft, lokaler Remote und KB-CI-Referenzen im Umbau-Branch aktualisiert. Andere Consumer separat nachziehen.
 - Nachweise und Grenzen: `docs/APPS-LAYOUT.md`.

@@ -78,7 +78,7 @@ Technisches Tracking: [VitalOS #112](https://github.com/Vital-OS/vitalos/issues/
 ## Integration
 
 1. Fitness-PR #153: aktuelle Pflichtchecks prüfen und vorgesehenen Merge abwarten.
-   Danach ausschließlich den veröffentlichten master-Stand pinnen.
+   Fitness-PR #153 ist nach grünen Pflichtchecks gemergt; veröffentlichter master-Stand: `ce767f5b`.
 2. Aktuellen Meta-master integrieren und sämtliche oben betroffenen Builds
    gegen die endgültigen Pins wiederholen; bestehenden fremden Änderungen im
    Hauptcheckout nicht übernehmen oder überschreiben.
@@ -89,10 +89,11 @@ Technisches Tracking: [VitalOS #112](https://github.com/Vital-OS/vitalos/issues/
 
 ## Fitness-KB und GitHub-Organisation
 
-Das App-Repo heißt bereits `Vital-OS/fitness-dev`. Die eigenständige Fitness-KB
-ist aktuell `nimmsel23/fitness` (main, öffentlich, nicht archiviert).
-`Vital-OS/fitness` lieferte am 2026-12-04 mit dem verbundenen Konto 404.
-Ein möglicher Transfer ist deshalb ein separater Owner-Schritt. Erst danach
-Remotes und KB-Checkouts in Shell-/Produkt-/Fitness-/Plan-/Coach-CI sowie
-Owner-Dokumentation gemeinsam aktualisieren. Die KB bleibt GitHub-SSOT;
-es wurde kein Transfer behauptet oder ausgeführt.
+Auf ausdrücklichen Owner-Auftrag am 2026-12-04 per GitHub-Transfer-API
+von `nimmsel23/fitness` nach `Vital-OS/fitness` übertragen und anschließend
+über `gh api repos/Vital-OS/fitness` verifiziert: öffentlich, main, nicht archiviert.
+Der lokale Remote von `~/dev/fitness` zeigt auf `git@github.com:Vital-OS/fitness.git`.
+Vorhandene uncommittete KB-Arbeit wurde nicht verändert. Die fünf betroffenen
+Meta-Hosting-/Produkt-/Preview-Workflows beziehen die KB jetzt aus `Vital-OS/fitness`.
+Andere bereits veröffentlichte Consumer können vorerst GitHubs alten Repository-
+Redirect nutzen; deren Umstellung erfolgt im jeweiligen Owner-Repo. Die KB bleibt GitHub-SSOT.
