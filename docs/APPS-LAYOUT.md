@@ -50,15 +50,16 @@ Erste Prüfung mit unveränderten App-Pins und lokalem Fitness-Tailwind-Fix:
 - Private Firebase-Shell gebaut, Service Worker und Splash erzeugt.
 - Produkt-Shell gebaut; Prüfung auf ausschließlich Produkt-Firebase-Identität bestanden.
 - Produkt-Fitness-Web gebaut; Firebase-Isolation und kompilierten Update-Watcher geprüft.
-- Shell-Regressionssuite: 26 Tests bestanden.
+- Shell-Regressionssuite: 27 Tests bestanden (inklusive neuem Layout-Vertrag).
 - Produkt-Navigation, Editionen, Legal-/Kontofunktionen: 19 Tests bestanden.
 - Skills-Embed: 4 Tests bestanden; Release-Metadaten: 11 Tests bestanden.
 - Pin-Policy-/Ancestry-Selbsttests bestanden.
 - Fitness-Source-Regressionen: 5 Tests für alte und suffixfreie Nachbarn bestanden.
 
 PR #153 entfernt zusätzlich die historische Trainingskopie aus Fitness.
-Nach Wechsel auf dessen veröffentlichten Stand werden die Builds wiederholt;
-die endgültigen Revisions-/Prüfresultate stehen im lokalen RESULTS.md.
+Die drei Meta-Builds wurden gegen dessen veröffentlichten master-Stand `ce767f5b`
+erneut erfolgreich geprüft (private Shell, Produkt-Shell, Produkt-Fitness inkl.
+Firebase-Isolation und kompiliertem Update-Watcher).
 Ein GitHub-erreichbarer PR-Commit ist noch kein auf master akzeptierter Stand.
 Vor Übernahme des Meta-Branches muss der Fitness-Fix auf master angekommen sein.
 
@@ -97,3 +98,16 @@ Vorhandene uncommittete KB-Arbeit wurde nicht verändert. Die fünf betroffenen
 Meta-Hosting-/Produkt-/Preview-Workflows beziehen die KB jetzt aus `Vital-OS/fitness`.
 Andere bereits veröffentlichte Consumer können vorerst GitHubs alten Repository-
 Redirect nutzen; deren Umstellung erfolgt im jeweiligen Owner-Repo. Die KB bleibt GitHub-SSOT.
+
+## Standalone-Fitness-Nachprüfung
+
+Der eigenständige Live-Build nach #153 deckte zwei zusätzliche Verträge auf,
+die der Meta-/Preview-Build nicht geprüft hatte: einen direkten Import nach
+`training/6pack` und die Paketauflösung im separat gebauten Clip-Worker.
+Der Resolver wurde um den direkten alten Trainingspfad ergänzt und zusätzlich
+im Worker-Build aktiviert. Eigener Standalone-Build mit Vite8, sechs
+Resolver-Regressionen und Biome bestanden. Die vier aktiven KB-CI-Referenzen
+wurden ebenfalls auf die neue Organisation gesetzt. Die notwendige Release-
+Reparatur läuft über [Fitness #168](https://github.com/Vital-OS/fitness-dev/pull/168),
+Commit `67898019`. Dieser Folge-PR wurde durch die bestehende Repo-Automation
+angelegt; kein paralleler manueller PR wurde hinzugefügt.
