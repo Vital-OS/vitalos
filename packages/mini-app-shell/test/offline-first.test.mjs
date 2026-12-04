@@ -89,3 +89,12 @@ test('navPassthrough: Rechtsseiten gehen am Service Worker vorbei', async () => 
   }
   assert.deepEqual(w.calls, []);
 });
+
+
+test('exact app redirects leave the nested Plan API cache intact', async () => {
+  const w = setup({ sw: { navPassthroughExact: ['/plan', '/plan/'], api: { swr: ['/plan/today'] } } });
+  assert.equal(await w.ask('/plan', {}, 'navigate'), undefined);
+  assert.equal(await w.ask('/plan/', {}, 'navigate'), undefined);
+  assert.equal(await (await w.ask('/plan/today')).text(), 'net:https://app.test/plan/today');
+  assert.ok(w.stores.get('vos-t-offline-data-v1').has('https://app.test/plan/today'));
+});

@@ -305,3 +305,9 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 ## 2026-12-04 — Repo-Konsolidierung
 
 - GitHub-Archivierung separat abschließen: alte PRs/Issues zuordnen, lokale Änderungen sichern, historische Nachbar-Checkouts insbesondere in Plan-CI entfernen. Die Shell benötigt nur noch fünf Owner-Repos.
+
+## 2026-12-04 — Installation and repository retirement
+
+- [ ] Publish Plan/Fitness/Journal PWA correction commits through their existing checks; then update relevant shell pins and publish the prepared slash redirects.
+- [ ] Authenticated same-account round-trip and real multi-install push acceptance: verify foreground/background ownership and cross-origin duplicate reminder behavior.
+- [ ] Close superseded legacy PRs and archive the named repos only after the remaining acceptance; retain unique local work. See docs/APP-INSTALLATION-AUDIT.md.
