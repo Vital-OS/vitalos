@@ -314,7 +314,7 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 ## 2026-12-04 — Apps-Layout-Branch
 
 - Mechanischer Umbau im separaten Worktree: `shell/src/` und fünf `apps/<name>`-Submodule; keine zusätzliche Shell-Ebene.
-- Integration erst nach Veröffentlichung des rückwärtskompatiblen Fitness-Tailwind-Fixes; keine lokal-only Gitlinks committen.
+- [x] Fitness-Kompatibilität veröffentlicht und akzeptiert: PR153/PR168, master `ea0cd185`; kein lokal-only Gitlink.
 - Vor Merge aktuellen master integrieren, Builds wiederholen und lokale Services/Boot-Registry auf alte Quellpfade prüfen. Hauptcheckout wurde nicht umgestellt.
 - [x] Fitness-KB auf Owner-Auftrag per gh nach `Vital-OS/fitness` übertragen; Ziel geprüft, lokaler Remote und KB-CI-Referenzen im Umbau-Branch aktualisiert. Andere Consumer separat nachziehen.
 - Nachweise und Grenzen: `docs/APPS-LAYOUT.md`.

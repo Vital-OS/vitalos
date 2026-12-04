@@ -63,8 +63,9 @@ Firebase-Isolation und kompiliertem Update-Watcher).
 Ein GitHub-erreichbarer PR-Commit ist noch kein auf master akzeptierter Stand.
 Vor Übernahme des Meta-Branches muss der Fitness-Fix auf master angekommen sein.
 
-Keine Übernahme nach Meta-master, kein Meta-Push, kein Firebase-Deploy und
-kein APK-/AAB-Release durch diesen Umbau. TWA-Signing/Digital Asset Links werden
+Keine Übernahme nach Meta-master, kein Meta-Push, kein Shell-/Produkt-Deploy und
+kein APK-/AAB-Release durch diesen Umbau. Die autorisierten Fitness-Source-Merges
+lösen ihren eigenständigen CI-/Hosting-Release aus; dieser wird separat geprüft. TWA-Signing/Digital Asset Links werden
 nicht geändert. Ein versehentlich aufgerufener TWA-Web-Release-Schritt hat wegen
 fehlender Android-Signing-Konfiguration korrekt vor dem Build abgebrochen;
 der reine Fitness-Produkt-Build wurde anschließend separat erfolgreich geprüft.
@@ -110,4 +111,6 @@ Resolver-Regressionen und Biome bestanden. Die vier aktiven KB-CI-Referenzen
 wurden ebenfalls auf die neue Organisation gesetzt. Die notwendige Release-
 Reparatur läuft über [Fitness #168](https://github.com/Vital-OS/fitness-dev/pull/168),
 Commit `67898019`. Dieser Folge-PR wurde durch die bestehende Repo-Automation
-angelegt; kein paralleler manueller PR wurde hinzugefügt.
+angelegt; kein paralleler manueller PR wurde hinzugefügt. Pflichtcheck und
+Standalone-Build sind grün; #168 ist als `ea0cd185` nach master gemergt und
+auch im Meta-Branch gepinnt. Der zugehörige Hosting-Release wird separat geprüft.
