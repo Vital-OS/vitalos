@@ -1,5 +1,5 @@
-# Living Dashboard → https://nimmsel23.github.io/vitalos/
-# Engine + Doku: https://github.com/nimmsel23/dashboards/tree/engine
+# Living Dashboard → https://vital-os.github.io/vitalos/
+# Engine + Doku: https://github.com/Vital-OS/dashboards/tree/engine
 # Wie alle *-dev-Repos: Evidenz, Ampel, Pages. Branch master (Shell hat kein dev).
 # Verlinkt die Dev-Boards der eingebundenen Submodule (fitness-dev, fuel-dev, …).
 name: Dashboard
@@ -27,8 +27,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   dashboard:
-    uses: nimmsel23/dashboards/.github/workflows/repo-dashboard.yml@engine
+    uses: Vital-OS/dashboards/.github/workflows/repo-dashboard.yml@engine
     with:
+      engine_owner: Vital-OS
       branch: master
       deep: ${{ github.event.schedule == '40 4 * * 1' || inputs.deep == true }}
     secrets: inherit
