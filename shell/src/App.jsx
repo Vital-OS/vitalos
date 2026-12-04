@@ -20,6 +20,7 @@ import ShellAppRouter from './ShellAppRouter.jsx'
 import { HomeHubGate } from './HomeGates.jsx'
 import { readHashState, buildHashState } from './hashState.js'
 import { useRasterShellSkin } from './useRasterShellSkin.js'
+import { trackPageView, trackEvent, identifyUser, resetAnalyticsUser } from './cloud/analytics.js'
 
 const accountState = createAccountState(useShellSettings, useFuelStore, shellQueryClient)
 
@@ -241,6 +242,26 @@ export default function App() {
         : buildHashState({ tab })
     if (window.location.hash !== nextHash) history.pushState(null, '', nextHash)
   }, [tab, fitnessTab, homeGate, fuelTab, relaxTab, doorTab, gameTab, sixpackRoute, skillsRoute, runtimeDate, sessionDate])
+
+  // Analytics: Page-View bei jedem Tab-Wechsel
+  useEffect(() => {
+    trackPageView(`/${tab}`, `VitalOS · ${tab}`)
+    trackEvent('shell_tab_view', { tab })
+  }, [tab])
+
+  // Analytics: User identifizieren nach Login
+  useEffect(() => {
+    if (user?.uid && !isLocalMode()) {
+      identifyUser(user.uid, { email: user.email || null })
+    }
+  }, [user?.uid])
+
+  // Analytics: Reset bei Logout
+  useEffect(() => {
+    if (!user && !authLoading && !isLocalMode()) {
+      resetAnalyticsUser()
+    }
+  }, [user, authLoading])
 
   useEffect(() => {
     function syncFromLocation() {
