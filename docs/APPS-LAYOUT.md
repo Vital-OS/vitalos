@@ -60,8 +60,9 @@ PR #153 entfernt zusätzlich die historische Trainingskopie aus Fitness.
 Die drei Meta-Builds wurden gegen dessen veröffentlichten master-Stand `ce767f5b`
 erneut erfolgreich geprüft (private Shell, Produkt-Shell, Produkt-Fitness inkl.
 Firebase-Isolation und kompiliertem Update-Watcher).
-Ein GitHub-erreichbarer PR-Commit ist noch kein auf master akzeptierter Stand.
-Vor Übernahme des Meta-Branches muss der Fitness-Fix auf master angekommen sein.
+Die finale Quelle ist der veröffentlichte Fitness-master-Stand `ea0cd185`;
+Layoutprüfung und 27 Shell-Tests wurden gegen den endgültigen Pin wiederholt.
+Auch der lokale Shell-Modus (Coach-/Local-DB-Aliase) wurde damit erfolgreich gebaut.
 
 Keine Übernahme nach Meta-master, kein Meta-Push, kein Shell-/Produkt-Deploy und
 kein APK-/AAB-Release durch diesen Umbau. Die autorisierten Fitness-Source-Merges
@@ -79,11 +80,11 @@ Technisches Tracking: [VitalOS #112](https://github.com/Vital-OS/vitalos/issues/
 
 ## Integration
 
-1. Fitness-PR #153: aktuelle Pflichtchecks prüfen und vorgesehenen Merge abwarten.
-   Fitness-PR #153 ist nach grünen Pflichtchecks gemergt; veröffentlichter master-Stand: `ce767f5b`.
-2. Aktuellen Meta-master integrieren und sämtliche oben betroffenen Builds
-   gegen die endgültigen Pins wiederholen; bestehenden fremden Änderungen im
-   Hauptcheckout nicht übernehmen oder überschreiben.
+1. Erledigt: Fitness-PRs #153 und #168 nach grünen Pflichtchecks gemergt;
+   endgültiger veröffentlichter master-Stand `ea0cd185` ist gepinnt.
+2. Erledigt: auf Meta-master `2537a26d` rebasiert, beide NEXT-Einträge beim
+   einzigen Konflikt erhalten. Vor späterer Übernahme erneut auf zwischenzeitliche
+   master-Änderungen prüfen; fremde Änderungen im Hauptcheckout erhalten.
 3. Bei tatsächlicher Umstellung des normalen Checkouts lokale Service-
    Startpfade, Registry/Boot-Report und Shell-PATH-Helfer prüfen. Nicht den
    laufenden Rechner vorab auf den isolierten Refactor-Worktree umbiegen.
@@ -113,4 +114,8 @@ Reparatur läuft über [Fitness #168](https://github.com/Vital-OS/fitness-dev/pu
 Commit `67898019`. Dieser Folge-PR wurde durch die bestehende Repo-Automation
 angelegt; kein paralleler manueller PR wurde hinzugefügt. Pflichtcheck und
 Standalone-Build sind grün; #168 ist als `ea0cd185` nach master gemergt und
-auch im Meta-Branch gepinnt. Der zugehörige Hosting-Release wird separat geprüft.
+auch im Meta-Branch gepinnt. Der Hosting-Release
+[47345670974](https://github.com/Vital-OS/fitness-dev/actions/runs/47345670974)
+ist erfolgreich, einschließlich Mini-App-Unterpfaden und Learn-Hosting.
+`fitness-aos.web.app` und `learn-vos.web.app` antworteten anschließend mit HTTP 200.
+Dies ist ein Build-/Deploy-/HTTP-Nachweis, keine Browser-/Account-/Geräteabnahme.
