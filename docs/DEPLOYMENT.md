@@ -1,5 +1,16 @@
 # Deployment — private PWA und gemeinsamer Produktquellstand
 
+## Quellenkonsolidierung 2026-12-04
+
+Die Shell und das Produkt verwenden fünf App-Gitlinks: Fitness, Fuel, Journal,
+Relax und Plan. Plan enthält Training, 6Pack und Skills; Fitness enthält Learn;
+Journal enthält Habits. Alte lokale `learn-app`-/`6pack-app`-/`skills-app`-Checkouts
+bleiben erhalten, werden aber weder installiert noch gebaut. Standalone-URLs
+bleiben unverändert. Details: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
+`vos-release`/`vos-ship`/`vos-release-pr` akzeptieren die alten Modulnamen weiter:
+`skills` und `6pack` führen zu Plan, `learn` zu Fitness, `habits` zu Journal.
+Die folgenden älteren Abschnittstabellen beschreiben den früheren Stand.
+
 Stand der gemeinsamen Struktur: 2026-11-09. Die private Shell im Root und das
 Store-Produkt unter `prod/` verwenden dieselben App-Gitlinks. App-Releases:
 `dev → master` (Standalone) + Shell-Pin auf `origin/master` (kein `vitalos`-

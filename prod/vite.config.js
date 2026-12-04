@@ -6,7 +6,7 @@ import { resolve, dirname, relative, isAbsolute, sep } from 'path'
 import { existsSync, statSync, readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { crossAppAliases } from '../packages/cross-app-aliases/index.mjs'
-import { miniAppSubmodulePlugin } from '../fitness-app/vite-miniapp-submodules.mjs'
+import { miniAppSubmodulePlugin } from '../packages/cross-app-aliases/mini-apps.mjs'
 
 const __dirname    = dirname(fileURLToPath(import.meta.url))  // ~/vitalos/
 const APP_ROOT = resolve(__dirname, '..')
@@ -14,7 +14,7 @@ const VITALOS_SRC  = resolve(__dirname, 'src')
 const FITNESS_DEV  = resolve(APP_ROOT, 'fitness-app')
 const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 
-// Plan und Skills kommen in der Shell aus den eigenen Submodulen plan-app und skills-app
+// Plan, 6Pack und Skills kommen aus plan-app; Learn kommt aus fitness-app
 // (nicht aus der eingebetteten Kopie unter fitness-app/src/views bzw. dem verschachtelten
 // fitness-app/plan und fitness-app/Skills). Die Views in fitness-app importieren weiterhin
 // ihre alten Pfade; dieser Resolver biegt sie auf die Submodule um (Muster wie
@@ -25,8 +25,8 @@ const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 // zurückgeleitet, sofern es existiert — sonst entstünde z. B. ein zweiter UserContext,
 // zu dem der Provider der Shell nicht passt.
 const PLAN_APP     = resolve(APP_ROOT, 'plan-app')
-const SKILLS_APP   = resolve(APP_ROOT, 'fitness-app/training/6pack/skills')
-const SIXPACK_APP  = resolve(APP_ROOT, 'fitness-app/training/6pack')
+const SKILLS_APP   = resolve(APP_ROOT, 'plan-app/training/6pack/skills')
+const SIXPACK_APP  = resolve(APP_ROOT, 'plan-app/training/6pack')
 const PLAN_VIEWS   = resolve(PLAN_APP, 'src/views/Plan')
 const MINIAPP_MAPS = [
   { local: resolve(FITNESS_SRC, 'views/Plan'),   source: PLAN_VIEWS },
@@ -54,7 +54,7 @@ const miniAppSubmodules = () => ({
     const importerPath = importer.split('?')[0]
     const target = isAbsolute(request) ? request : resolve(dirname(importerPath), request)
 
-    // 1. fitness-app/src/views/{Plan,Skills}/* → plan-app / skills-app
+    // 1. fitness-app/src/views/{Plan,Skills}/* → plan-app
     for (const map of MINIAPP_MAPS) {
       if (!insideDir(map.local, target)) continue
       const hit = existingFile(resolve(map.source, relative(map.local, target)))
@@ -75,7 +75,7 @@ const miniAppSubmodules = () => ({
 const FUEL_ROOT    = resolve(APP_ROOT, 'fuel-app')
 const JOURNAL_DEV  = resolve(APP_ROOT, 'journal-app')
 const HABITS_DEV   = resolve(JOURNAL_DEV, 'apps/habits')
-const LEARN_DEV    = resolve(APP_ROOT, 'learn-app')
+const LEARN_DEV    = FITNESS_DEV
 const RELAX_DEV    = resolve(APP_ROOT, 'relax-app')
 const RELAX_BACKEND = 'http://localhost:9123'
 const BACKEND      = 'http://localhost:9150'
@@ -121,7 +121,7 @@ export default defineConfig(({ mode }) => {
     '@view/session':    resolve(FITNESS_SRC,          'views/Session'),        // fitness-dev
     '@view/review':     resolve(FITNESS_SRC,          'views/WeeklyReview'),   // fitness-dev
     '@view/muscles':    resolve(FITNESS_SRC,          'views/Muscles'),        // fitness-dev
-    '@view/learn':      resolve(LEARN_DEV,            'src/views/Learn'),      // learn-dev
+    '@view/learn':      resolve(LEARN_DEV,            'src/views/Learn'),      // fitness-dev
     '@view/inbox':      resolve(FITNESS_SRC,          'views/Inbox'),          // fitness-dev
     '@view/anamnese':   resolve(FITNESS_SRC,          'views/Anamnese'),       // fitness-dev
     '@view/focus':      resolve(FITNESS_SRC,          'views/Fokus'),          // fitness-dev
@@ -218,11 +218,11 @@ export default defineConfig(({ mode }) => {
           { path: '../fitness-app', name: 'Fitness' },
           { path: '../fuel-app', name: 'Fuel' },
           { path: '../journal-app', name: 'Journal' },
-          { path: '../learn-app', name: 'Learn' },
+          { path: '../fitness-app/src/views/Learn', name: 'Learn' },
           { path: '../relax-app', name: 'Relax' },
-          { path: '../fitness-app/training/6pack', name: '6Pack' },
+          { path: '../plan-app/training/6pack', name: '6Pack' },
           { path: '../plan-app', name: 'Plan' },
-          { path: '../fitness-app/training/6pack/skills', name: 'Skills' },
+          { path: '../plan-app/training/6pack/skills', name: 'Skills' },
         ],
       }),
       react(),

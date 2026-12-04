@@ -5,7 +5,7 @@ set -euo pipefail
 
 # Gitlinks der neun Mini-Apps plus das gemeinsame Lockfile. Fuel ist dabei.
 # Jeder andere Pfad (Workflow, .gitmodules, Quellcode) fällt aus der Klasse.
-PIN_PATH_RE='^(fitness-app|fuel-app|journal-app|habit-app|learn-app|relax-app|6pack-app|plan-app|skills-app|pnpm-lock\.yaml)$'
+PIN_PATH_RE='^(fitness-app|fuel-app|journal-app|relax-app|plan-app|pnpm-lock\.yaml)$'
 
 pin_files_ok() {
   local files="$1"

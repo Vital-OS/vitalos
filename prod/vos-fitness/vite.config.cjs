@@ -9,7 +9,7 @@ const FITNESS = path.resolve(APP_ROOT, "fitness-app");
 const FUEL = path.resolve(APP_ROOT, "fuel-app");
 const JOURNAL = path.resolve(APP_ROOT, "journal-app");
 const HABITS = path.resolve(JOURNAL, "apps/habits");
-const LEARN = path.resolve(APP_ROOT, "learn-app");
+const LEARN = path.resolve(APP_ROOT, "fitness-app");
 const RELAX = path.resolve(APP_ROOT, "relax-app");
 
 // Plan kommt aus dem Submodul plan-app; die Kopie fitness-app/src/views/Plan ist nur Fallback.
@@ -33,7 +33,7 @@ const planSubmoduleFallback = () => ({
 module.exports = defineConfig(async ({ mode }) => {
   if (process.env.VITE_VOS_PRODUCT_BUILD !== '1') throw new Error('Use the explicit VitalOS product build commands');
   const { vosChangelog } = await import('../packages/mini-app-shell/vos-changelog-vite.mjs');
-  const { miniAppSubmodulePlugin } = await import('../../fitness-app/vite-miniapp-submodules.mjs');
+  const { miniAppSubmodulePlugin } = await import('../../packages/cross-app-aliases/mini-apps.mjs');
   const env = loadEnv(mode, process.cwd(), "");
   const appMode = process.env.VITE_APP_MODE || env.VITE_APP_MODE || "client";
   const outDir = appMode === "client" ? "./dist-firebase" : "./dist";
@@ -50,9 +50,8 @@ module.exports = defineConfig(async ({ mode }) => {
     path.resolve(HABITS, "src/lib/firebase.config.js"),
     path.resolve(RELAX, "firebase.config.js"),
     path.resolve(APP_ROOT, "plan-app/firebase.config.js"),
-    path.resolve(APP_ROOT, "skills-app/firebase.config.js"),
-    path.resolve(APP_ROOT, "fitness-app/training/6pack/firebaseConfig.js"),
-    path.resolve(APP_ROOT, "fitness-app/training/6pack/skills/firebase.config.js"),
+    path.resolve(APP_ROOT, "plan-app/training/6pack/firebaseConfig.js"),
+    path.resolve(APP_ROOT, "plan-app/training/6pack/skills/firebase.config.js"),
   ]);
   const productFirebaseConfig = {
     name: "vos-fitness:product-firebase-config",

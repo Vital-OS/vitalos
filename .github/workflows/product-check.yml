@@ -9,8 +9,6 @@ on:
       # Pin-Bumps (Gitlinks) lösen den Product-Check mit aus — reine
       # Submodule-Änderungen landen sonst ungetestet auf master.
       - 'fitness-app'
-      - '6pack-app'
-      - 'skills-app'
       - 'plan-app'
       - 'fuel-app'
       - '.github/workflows/product-check.yml'
@@ -46,10 +44,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: Skills submodule (public)
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
       - name: Fetch exact app pins
         env:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
@@ -101,11 +95,6 @@ jobs:
         if: steps.gate.outputs.present == 'true'
         with:
           fetch-depth: 0
-      - name: Skills submodule (public)
-        if: steps.gate.outputs.present == 'true'
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
       - name: Fetch exact app pins
         if: steps.gate.outputs.present == 'true'
         env:
@@ -193,10 +182,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Skills submodule (public)
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
       - name: Fetch exact app pins
         env:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}

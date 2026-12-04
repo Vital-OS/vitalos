@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { miniAppSubmodulePlugin } from '../packages/cross-app-aliases/mini-apps.mjs'
+import { crossAppAliases } from '../packages/cross-app-aliases/index.mjs'
+
+const fitness = resolve('fitness-app')
+const plan = resolve('plan-app')
+const plugin = miniAppSubmodulePlugin(fitness)
+const context = { resolve: async () => null }
+for (const source of [
+  'training/6pack/embed.jsx',
+  'training/6pack/skills/embed.jsx',
+  'src/views/SixPack/embed.jsx',
+  'src/views/Skills/embed.jsx',
+]) {
+  const expected =
+    source.endsWith('Skills/embed.jsx') || source.includes('/skills/')
+      ? resolve(plan, 'training/6pack/skills/embed.jsx')
+      : resolve(plan, 'training/6pack/embed.jsx')
+  assert.equal(await plugin.resolveId.call(context, resolve(fitness, source), resolve('src/App.jsx')), expected)
+}
+const aliases = plugin.config().resolve.alias
+assert.equal(aliases.find((a) => a.find.test('@vos-skills/embed.jsx')).replacement, `${plan}/training/6pack/skills/`)
+assert.equal(resolve(crossAppAliases()['@learn']), resolve(fitness, 'src'))
+const modules = readFileSync('.gitmodules', 'utf8')
+const workspace = readFileSync('pnpm-workspace.yaml', 'utf8')
+for (const retired of ['learn-app', '6pack-app', 'skills-app']) {
+  assert(!modules.includes(retired))
+  assert(!workspace.includes(retired))
+}
+assert(workspace.includes('plan-app/training/6pack'))
+const wrapper = readFileSync('prod/src/shell/CoreSkillsApp.jsx', 'utf8')
+assert(wrapper.includes('plan-app/training/6pack/skills/embed.jsx'))
+assert(existsSync(resolve(fitness, 'src/views/Learn/index.jsx')))
+assert(existsSync(resolve('journal-app/apps/habits/src')))
+// The production build must reject a hidden dependency on a retired checkout.
+assert.throws(
+  () =>
+    plugin.generateBundle.call({
+      getModuleIds: () => [resolve('skills-app/embed.jsx')],
+      error: (message) => {
+        throw new Error(message)
+      },
+    }),
+  /Retired app source/,
+)
+console.log('Consolidated sources: Plan embeds, Learn/Fitness, Habits/Journal and retired-source guard passed.')

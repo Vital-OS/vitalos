@@ -5,10 +5,7 @@
 # per-Repo-Workflows in fitness/fuel/journal/habits/learn können nie bauen
 # und wurden deshalb deaktiviert (2026-07-03).
 #
-# Submodule-Zugriff: journal-app, habit-app, learn-app sind PRIVATE.
-# Submodule-Zugriff: alle Sub-Repos sind seit 2026-07-03 public —
-# GITHUB_TOKEN reicht. (Historie: journal/habits/learn waren private,
-# deshalb der insteadOf-Umweg statt checkout submodules: true über SSH-URLs.)
+# Fünf öffentliche Owner-Repos: Fitness, Fuel, Journal, Relax und Plan.
 
 name: Deploy VitalOS Shell
 
@@ -37,11 +34,6 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-
-      - name: Skills submodule (public)
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
 
       - name: Submodules via HTTPS + Token
         run: |

@@ -53,8 +53,8 @@ import { runEngineChain } from './auto-doc-engines.mjs';
 
 // Meta-Repo-Wurzel: prod/scripts/ → zwei Ebenen aufwärts.
 const META = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SUBMODULES = ['fitness-app', 'fuel-app', 'journal-app', 'learn-app',
-                    'relax-app', 'plan-app', 'skills-app', '6pack-app'];
+const SUBMODULES = ['fitness-app', 'fuel-app', 'journal-app',
+                    'relax-app', 'plan-app'];
 const THRESHOLD_LINES = 150;
 const TODAY = new Date().toISOString().slice(0, 10);
 const STATE_DIR = resolve(homedir(), '.local/state/vitalos-thin-results');

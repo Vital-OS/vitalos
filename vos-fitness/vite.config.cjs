@@ -8,7 +8,7 @@ const FITNESS = path.resolve(VITALOS, "fitness-app");
 const FUEL = path.resolve(VITALOS, "fuel-app");
 const JOURNAL = path.resolve(VITALOS, "journal-app");
 const HABITS = path.resolve(JOURNAL, "apps/habits");
-const LEARN = path.resolve(VITALOS, "learn-app");
+const LEARN = path.resolve(VITALOS, "fitness-app");
 const RELAX = path.resolve(VITALOS, "relax-app");
 
 // Plan kommt aus dem Submodul plan-app; die Kopie fitness-app/src/views/Plan ist nur Fallback.
@@ -48,7 +48,7 @@ function fixRolldownPreloadMarker() {
 
 module.exports = defineConfig(async ({ mode }) => {
   const { vosChangelog } = await import('../packages/mini-app-shell/vos-changelog-vite.mjs');
-  const { miniAppSubmodulePlugin } = await import('../fitness-app/vite-miniapp-submodules.mjs');
+  const { miniAppSubmodulePlugin } = await import('../packages/cross-app-aliases/mini-apps.mjs');
   const { publicFirebaseConfigRedirect } = await import('./public-firebase-config.mjs');
   const env = loadEnv(mode, process.cwd(), "");
   const appMode = process.env.VITE_APP_MODE || env.VITE_APP_MODE || "client";

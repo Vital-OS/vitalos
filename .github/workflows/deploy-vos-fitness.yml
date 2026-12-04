@@ -22,11 +22,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Skills submodule (public)
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
-
       - name: Submodules via HTTPS + Token
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"

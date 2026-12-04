@@ -25,7 +25,7 @@ PAIRS=(
   "fitness-dev:fitness-app"
   "fuel-dev:fuel-app"
   "journal-dev:journal-app"
-  "learn-dev:learn-app"
+  "plan-dev:plan-app"
 )
 
 only="${1:-}"

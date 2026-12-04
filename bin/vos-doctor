@@ -39,7 +39,7 @@ MODULES: dict[str, tuple[Path, Path, str, bool]] = {
     "fitness": (HOME / "dev" / "fitness-dev", VITALOS / "fitness-app", "nimmsel23/fitness-dev", True),
     "journal": (HOME / "dev" / "journal-dev", VITALOS / "journal-app", "nimmsel23/journal-dev", True),
     "relax":   (HOME / "dev" / "relax-dev",   VITALOS / "relax-app",   "nimmsel23/relax-dev",   False),
-    "learn":   (HOME / "dev" / "learn-dev",   VITALOS / "learn-app",   "nimmsel23/learn-dev",   True),
+    "plan":    (HOME / "dev" / "plan-dev",    VITALOS / "plan-app",    "Vital-OS/plan-dev",    True),
 }
 VITALOS_REPO = "nimmsel23/vitalos"
 

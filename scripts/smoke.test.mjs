@@ -7,3 +7,5 @@ import './test-sixpack-menu-height.mjs'
 import '../packages/mini-app-shell/test/offline-first.test.mjs'
 
 import './auth-domains.test.mjs'
+
+import './test-consolidated-sources.mjs'

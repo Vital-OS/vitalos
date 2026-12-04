@@ -20,7 +20,7 @@ const FITNESS = appDir('fitness-app', 'fitness-dev')
 const FUEL    = appDir('fuel-app', 'fuel-dev')
 const JOURNAL = appDir('journal-app', 'journal-dev')
 const HABITS  = `${JOURNAL}/apps/habits`
-const LEARN   = appDir('learn-app', 'learn-dev')
+const LEARN   = FITNESS
 const RELAX   = appDir('relax-app', 'relax-dev')
 
 // SSOT für alle Cross-App-Aliase (Sub-Repo A importiert Code aus Sub-Repo B).

@@ -301,3 +301,7 @@ Historische Review-Feststellungen aus den Oktober-Sessions wurden konsolidiert:
 
 - [x] 2026-12-01 Habits/Journal: Journal PR #78 nach grünem Pflichtcheck gemergt; veröffentlichter Stand c582bf3, Journal Check und Firebase-Live-Deploy erfolgreich. Autorisierter Shell-Pin auf c582bf3 übernommen; Shell-Liveprüfung folgt separat.
 - [ ] Owner-Idee 2026-12-01: `src/` nach `shell/src/`, Modulpfade nach `apps/<name>/` ohne Suffix; als separaten mechanischen Pfadwechsel prüfen, nicht mit Datenverhalten vermischen.
+
+## 2026-12-04 — Repo-Konsolidierung
+
+- GitHub-Archivierung separat abschließen: alte PRs/Issues zuordnen, lokale Änderungen sichern, historische Nachbar-Checkouts insbesondere in Plan-CI entfernen. Die Shell benötigt nur noch fünf Owner-Repos.

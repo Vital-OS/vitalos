@@ -37,7 +37,7 @@ Sicherheitsvorgaben in diesem Repository.
 
 `~/vitalos` enthält private PWA und Store-Produkt. Die private Shell liegt in
 `src/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
-kein eigenes Git-Repo und keine App-Submodule. Beide Shells verwenden die acht
+kein eigenes Git-Repo und keine App-Submodule. Beide Shells verwenden die fünf
 App-Submodule im Root und das gemeinsame `pnpm-lock.yaml`.
 
 Owner-Metapher (2026-11-11): `src/` = Shell-Quellcode; `prod/` = Play-/App-
@@ -156,10 +156,15 @@ ihren jeweiligen expliziten Veröffentlichungsauftrag.
 
 ## Plan, Mini-Apps und Coach
 
-Plan-Quellen liegen in `~/dev/plan-dev`, 6Pack und Skills in ihren eigenen
-Dev-Repos. Fitness löst diese über Nachbar-Checkouts (`*-app` / `*-dev`) auf;
-es besitzt keine eigenen verschachtelten Gitlinks dafür. Keine alten
-Anweisungen zum Kopieren nach `fitness/src/views/Plan` übernehmen.
+Plan besitzt `src/views/Plan` und `training/6pack` einschließlich Skills. Die Shells
+und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `plan-app`.
+Learn kommt aus `fitness-app/src/views/Learn`, Habits aus `journal-app/apps/habits`.
+Die fünf Gitlinks sind `fitness-app`, `fuel-app`, `journal-app`, `relax-app`, `plan-app`.
+`learn-app`, `6pack-app`, `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr;
+lokale Rest-Checkouts und deren Git-Stores bleiben als Arbeitsstände erhalten.
+Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.
+Release-Aliase: `learn` → Fitness, `6pack`/`skills` → Plan, `habits` → Journal.
+Keine Standalone-Einstiege oder Hosting-Sites dadurch entfernen.
 
 Coach ist unabhängig in `~/dev/coach-dev`, kein VitalOS-App-Submodul.
 Coach besitzt `firestore.rules.part`; nur veröffentlichte Quellen importieren

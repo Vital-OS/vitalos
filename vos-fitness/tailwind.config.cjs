@@ -18,8 +18,8 @@ module.exports = {
     siblingGlob("fitness-dev", "fitness-app"),
     siblingGlob("journal-dev", "journal-app"),
     siblingGlob("journal-dev/apps/habits", "journal-app/apps/habits"),
-    siblingGlob("learn-dev", "learn-app"),
     siblingGlob("plan-dev", "plan-app"),
+    "../plan-app/training/6pack/**/*.{js,jsx,ts,tsx}",
     "../src/**/*.{js,jsx,ts,tsx}",
   ],
   safelist: [

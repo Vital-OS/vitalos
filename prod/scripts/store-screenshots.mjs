@@ -164,7 +164,7 @@ async function generateData() {
   await run(process.execPath, [resolve(REPO, 'fitness-app/scripts/exercise-data.mjs')])
   await run(process.execPath, [resolve(REPO, 'fitness-app/scripts/build-coaching-notes.mjs')])
   await run(process.execPath, [resolve(REPO, 'fitness-app/scripts/build-bp3d-map.mjs')])
-  await run(process.execPath, [resolve(REPO, 'fitness-app/training/6pack/build-data.mjs')])
+  await run(process.execPath, [resolve(REPO, 'plan-app/training/6pack/build-data.mjs')])
 }
 
 function productEnv() {

@@ -9,11 +9,8 @@ declare -a SUBMODULE_PATHS=(
   "fitness-app"
   "fuel-app"
   "journal-app"
-  "learn-app"
   "relax-app"
-  "6pack-app"
   "plan-app"
-  "skills-app"
 )
 
 RED='\033[0;31m'

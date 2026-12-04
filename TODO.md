@@ -48,3 +48,5 @@
 ## 2026-11-11 — C-013 Datenschutz und Kontolöschung
 
 - [ ] Blocker: Function-Deploy nach `vitalos-prod` gehört nicht zum Shell-Auto-Deploy. Ohne ihn hat der In-App-Knopf keine Serverwirkung. Weg dafür ist `deploy-delete-own-account.yml` (`workflow_dispatch`, `dry_run` standardmäßig true, nur `functions:vitalos:deleteOwnAccount`). Lauf und Prüfung an einem neuen Wegwerfkonto sind offen. Nie bestehende Personenkonten.
+
+- [x] 2026-12-04: Repo-Anbindungen der Shell auf fünf Owner-Repos konsolidieren; Plan enthält Training/6Pack/Skills, Fitness enthält Learn, Journal enthält Habits. Alte lokale Checkouts erhalten.

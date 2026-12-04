@@ -127,7 +127,7 @@ service cloud.firestore {
         && (resource.data.uploaderUid == request.auth.uid || isCoach());
     }
 
-    // >>> module: skills-app/firestore/skills.rules.part
+    // >>> module: plan-app/training/6pack/skills/firestore/skills.rules.part
 // Skills domain; embedded and deployed only from VitalOS.
     match /skillsCatalogs/{version} {
       allow read: if request.auth != null;

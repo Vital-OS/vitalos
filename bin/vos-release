@@ -23,25 +23,23 @@ STANDALONE_DIRS[fitness]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[fuel]="/home/alpha/dev/fuel-dev"
 STANDALONE_DIRS[habits]="/home/alpha/dev/journal-dev"
 STANDALONE_DIRS[journal]="/home/alpha/dev/journal-dev"
-STANDALONE_DIRS[learn]="/home/alpha/dev/learn-dev"
+STANDALONE_DIRS[learn]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[relax]="/home/alpha/dev/relax-dev"
-STANDALONE_DIRS[6pack]="/home/alpha/dev/6pack-dev"
+STANDALONE_DIRS[6pack]="/home/alpha/dev/plan-dev"
 STANDALONE_DIRS[plan]="/home/alpha/dev/plan-dev"
-STANDALONE_DIRS[skills]="/home/alpha/dev/skills-dev"
+STANDALONE_DIRS[skills]="/home/alpha/dev/plan-dev"
 
 SUBMODULE_DIRS[fitness]="/home/alpha/vitalos/fitness-app"
 SUBMODULE_DIRS[fuel]="/home/alpha/vitalos/fuel-app"
 SUBMODULE_DIRS[habits]="/home/alpha/vitalos/journal-app"
 SUBMODULE_DIRS[journal]="/home/alpha/vitalos/journal-app"
-SUBMODULE_DIRS[learn]="/home/alpha/vitalos/learn-app"
+SUBMODULE_DIRS[learn]="/home/alpha/vitalos/fitness-app"
 SUBMODULE_DIRS[relax]="/home/alpha/vitalos/relax-app"
-SUBMODULE_DIRS[6pack]="/home/alpha/vitalos/6pack-app"
+SUBMODULE_DIRS[6pack]="/home/alpha/vitalos/plan-app"
 SUBMODULE_DIRS[plan]="/home/alpha/vitalos/plan-app"
-SUBMODULE_DIRS[skills]="/home/alpha/vitalos/skills-app"
+SUBMODULE_DIRS[skills]="/home/alpha/vitalos/plan-app"
 
-# skills, plan und 6pack sind seit 2026-10-29 normale Module: fitness-dev trägt sie nicht mehr als
-# Gitlinks, der Fitness-Build löst sie über die Nachbar-Checkouts auf (plan-app|plan-dev usw.).
-# Ihr Release: Pin origin/master → Pointer-Bump im Meta-Repo.
+# Plan besitzt Training/6Pack/Skills; Fitness besitzt Learn. Alte Modulnamen bleiben Aliase.
 
 SOURCE_BRANCHES[fitness]="master"
 SOURCE_BRANCHES[fuel]="master"
@@ -103,7 +101,7 @@ CACHE_NOISE='^\?\? (\.firebase/.*|firebase-debug\.log|ui-debug\.log|\.worktrees/
 TOOLING_NOISE='^.{2} (\.claude/|(.*/)?\.gitignore$|(.*/)?\.gitattributes$|.*\.bak([.-].*)?$|.*\.sw[po]$|(.*/)?\.DS_Store$)'
 
 # Fuel mini-app submodules are stable fallbacks; fuel releases must not bump them.
-MODULE_ORDER=(skills fitness fuel journal learn relax 6pack plan)
+MODULE_ORDER=(fitness fuel journal relax plan)
 SELECTED_MODULES=()
 PARENT_BUMPS=()
 DRY_RUN=0
@@ -122,8 +120,7 @@ Usage:
 Modules:
   skills fitness fuel habits journal learn relax 6pack plan
 
-  skills, plan und 6pack sind eigenständige Module (fitness-dev trägt sie nicht mehr als Gitlinks;
-  der Fitness-Build nimmt die Nachbar-Checkouts). Jedes Modul wird einzeln ausgeliefert.
+  skills und 6pack sind Aliase für plan; learn für fitness; habits für journal.
 
 Behavior:
   - Weg: origin/dev wird per Fast-Forward nach master geschoben (kein PR), dann Shell-Pin.
@@ -279,7 +276,12 @@ resolve_modules() {
                 ;;
             *)
                 module_exists "$1" || { error "Unknown module: $1"; usage; exit 1; }
-                if [[ "$1" == habits ]]; then SELECTED_MODULES+=(journal); else SELECTED_MODULES+=("$1"); fi
+                case "$1" in
+                  habits) SELECTED_MODULES+=(journal) ;;
+                  learn) SELECTED_MODULES+=(fitness) ;;
+                  6pack|skills) SELECTED_MODULES+=(plan) ;;
+                  *) SELECTED_MODULES+=("$1") ;;
+                esac
                 ;;
         esac
         shift
@@ -521,13 +523,13 @@ parent_status_filtered() {
     # Reine Doku-Änderungen (Markdown, docs/) und Firebase-Cache blockieren auch das Meta-Repo nie —
     # der Pointer-Commit läuft mit Pathspec (nur die Submodule), Doku bleibt unangetastet.
     "$REAL_GIT" -C "$VITALOS_DIR" status --short --untracked-files=all -- . "${DOC_EXCLUDES[@]}" 2>/dev/null \
-        | grep -vE '^( M|\?\?) (fitness-app|fuel-app|habit-app|journal-app|learn-app|relax-app|6pack-app|plan-app|skills-app)$' \
+        | grep -vE '^( M|\?\?) (fitness-app|fuel-app|journal-app|relax-app|plan-app)$' \
         | grep -vE "$CACHE_NOISE" | grep -vE "$TOOLING_NOISE" || true
 }
 
 # Alle Submodule des Meta-Repos (Pfad relativ zu $VITALOS_DIR); gleiche Liste wie in parent_status_filtered
 # und bin/vos-sync-submodule-pointers.
-PARENT_SUBMODULES=(fitness-app fuel-app journal-app learn-app relax-app 6pack-app plan-app skills-app)
+PARENT_SUBMODULES=(fitness-app fuel-app journal-app relax-app plan-app)
 
 # Der pre-commit-Hook (vos-sync-submodule-pointers --stage) stagt beim `commit -- <pathspec>` weitere Pointer.
 # Git übernimmt sie in den Commit, lässt im echten Index aber den alten Stand zurück ("MM <submodul>"), und der

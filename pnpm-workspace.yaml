@@ -5,12 +5,10 @@ packages:
   - "."
   - "prod"
   - "fitness-app"
-  - "fitness-app/training/6pack"
+  - "plan-app/training/6pack"
   - "plan-app"
-  - "skills-app"
   - "fuel-app"
   - "journal-app"
-  - "learn-app"
   - "relax-app"
   - "packages/cross-app-aliases"
 allowBuilds:

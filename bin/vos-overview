@@ -61,13 +61,11 @@ MODULES: dict[str, tuple[str, str, Optional[str]]] = {
     "fitness": ("fitness-dev", "fitness-app", None),
     "fuel": ("fuel-dev", "fuel-app", None),
     "journal": ("journal-dev", "journal-app", None),
-    "learn": ("learn-dev", "learn-app", None),
     "relax": ("relax-dev", "relax-app", None),
-    "6pack": ("6pack-dev", "6pack-app", "6pack"),
-    "plan": ("plan-dev", "plan-app", "plan"),
+    "plan": ("plan-dev", "plan-app", None),
 }
 # Reihenfolge wie vos-release: Blätter vor fitness (das 6pack/plan als nested Submodule trägt)
-RELEASE_ORDER = ["6pack", "plan", "fitness", "fuel", "habits", "journal", "learn", "relax"]
+RELEASE_ORDER = ["plan", "fitness", "fuel", "journal", "relax"]
 NESTED_PARENT = "fitness"
 
 
