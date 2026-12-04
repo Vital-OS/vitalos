@@ -2,7 +2,9 @@
 
 Stand: 2026-12-04, Branch `refactor/apps-layout`, Worktree
 `/home/alpha/.worktrees/vitalos-apps-layout`. Ausgangspunkt: Meta-master
-`ede37ab2`. Der normale Checkout unter `~/vitalos` wurde nicht umgestellt.
+`ede37ab2`. Der normale Checkout unter `~/vitalos` wurde nach ausdrücklicher Owner-Freigabe
+am 2026-12-04 auf diesen Stand umgestellt; bestehende Arbeitsdateien und
+Git-Stores wurden erhalten und neu an `apps/<name>` angebunden.
 
 ## Struktur und Zuständigkeit
 
@@ -119,3 +121,19 @@ auch im Meta-Branch gepinnt. Der Hosting-Release
 ist erfolgreich, einschließlich Mini-App-Unterpfaden und Learn-Hosting.
 `fitness-aos.web.app` und `learn-vos.web.app` antworteten anschließend mit HTTP 200.
 Dies ist ein Build-/Deploy-/HTTP-Nachweis, keine Browser-/Account-/Geräteabnahme.
+
+## Meta-master freigegeben (2026-12-04)
+
+Owner-Auftrag: „push meta branch master now“. Der Hauptcheckout wurde per
+Fast-forward integriert. Gitdateien und core.worktree der fünf vorhandenen
+App-Checkouts sowie der bereits initialisierten verschachtelten Submodule
+wurden an die neue Lage angepasst. Bestehende untracked/ignorierte Dateien
+blieben erhalten; die App-Indizes und getrackten Dateien sind sauber.
+Der pnpm-Workspace wurde offline/frozen neu verlinkt, die 27 Shell-Tests und
+Produkt-Layoutprüfung im echten Hauptcheckout wiederholt. Boot-Report und
+Registry prüfen jetzt `shell/src/main.jsx` und die fünf `apps/*/.git`-Pfade
+(Dotfiles-Commit `ea631561`); Positiv- und Fehlpfadfall wurden geprüft.
+Es wurden keine laufenden Services beendet oder neu gestartet. Die systemd-
+Benutzer-Bus-Abfrage war aus dieser Umgebung nicht verfügbar.
+Meta-master-Push und dessen Hosting-Läufe werden im lokalen RESULTS.md und
+technischen Issue #112 mit dem tatsächlichen Ergebnis nachgetragen.
