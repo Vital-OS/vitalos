@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T05:30:36+00:00",
+  "generated_at": "2026-12-04T05:38:10+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-04T04:31:35Z",
+   "pushed_at": "2026-12-04T05:37:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ede37ab 2026-12-04T05:27:38+01:00"
+   "master_head": "6dbe4f1 2026-12-04T05:37:49Z"
   },
   "work": {
    "branch": "master",
-   "sha": "ede37ab2a376d2b4da65241ca0fc0b5e3cc9c4b1"
+   "sha": "6dbe4f1c0ed48d8315d2c390ee618c22c90ae2a2"
   },
   "commits": [
+   {
+    "sha": "6dbe4f1",
+    "date": "2026-12-04T05:37:49Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): Pin-Guard auf PRs nur für geänderte Gitlinks (#106)"
+   },
    {
     "sha": "ede37ab",
     "date": "2026-12-04T05:27:38+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-01T14:16:09+01:00",
     "author": "Alpha",
     "subject": "fix(release): validate frozen lockfile without installing packages"
-   },
-   {
-    "sha": "b7de740",
-    "date": "2026-12-01T14:16:09+01:00",
-    "author": "Alpha",
-    "subject": "fix(release): never amend commits from pre-push hook"
    }
   ],
   "activity": [
@@ -229,10 +229,60 @@
    },
    {
     "day": "2026-12-04",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-vitalos-pin-guard-pr",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T05:37:57Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47275295719",
+    "sha": "0aaaf2b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "repository_dispatch",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T05:37:35Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47275251167",
+    "sha": "ede37ab"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/functions/glob-14.0.7",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T05:37:30Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47275241360",
+    "sha": "54c89bb"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/functions/minimatch-11.0.10",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T05:37:04Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47275189188",
+    "sha": "5438718"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/functions/fast-xml-parser-5.12.1",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T05:36:41Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47275140304",
+    "sha": "f1b98ed"
+   },
    {
     "name": "Auto Shell Pins",
     "branch": "master",
@@ -241,16 +291,6 @@
     "conclusion": "success",
     "created_at": "2026-12-04T04:33:02Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47267382430",
-    "sha": "ede37ab"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T04:33:02Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47267382347",
     "sha": "ede37ab"
    },
    {
@@ -474,16 +514,6 @@
     "sha": "ede37ab"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/functions/fast-xml-parser-5.12.1",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T13:23:59Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47115280925",
-    "sha": "f1b98ed"
-   },
-   {
     "name": "Shell pin and lockfile guard",
     "branch": "dependabot/npm_and_yarn/functions/fast-xml-parser-5.12.1",
     "event": "pull_request",
@@ -522,46 +552,6 @@
     "created_at": "2026-12-03T04:53:53Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47038597730",
     "sha": "029bb23"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/ci-fix-org-bot-workflow-run",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-02T00:34:39Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46780064355",
-    "sha": "e8fa567"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-org-bot-workflow-run",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T00:34:38Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46780060855",
-    "sha": "e8fa567"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/ci-fix-vitalos-pin-guard-pr",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T00:33:12Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46779860116",
-    "sha": "0aaaf2b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-vitalos-pin-guard-pr",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T00:33:10Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/46779854128",
-    "sha": "0aaaf2b"
    }
   ],
   "issues": [
@@ -711,7 +701,7 @@
     "number": 109,
     "title": "chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /functions",
     "created_at": "2026-12-03T13:23:46Z",
-    "updated_at": "2026-12-03T13:23:50Z",
+    "updated_at": "2026-12-04T05:36:39Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -719,18 +709,6 @@
     "url": "https://github.com/Vital-OS/vitalos/pull/109",
     "author": "dependabot[bot]",
     "head": "dependabot/npm_and_yarn/functions/fast-xml-parser-5.12.1",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 106,
-    "title": "fix(ci): Pin-Guard auf PRs nur für geänderte Gitlinks",
-    "created_at": "2026-12-02T00:26:18Z",
-    "updated_at": "2026-12-02T00:33:09Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/vitalos/pull/106",
-    "author": "nimmsel23",
-    "head": "codex/ci-fix-vitalos-pin-guard-pr",
     "base": "master",
     "draft": false
    },
@@ -780,7 +758,7 @@
     "number": 100,
     "title": "chore(deps): bump minimatch from 11.0.4 to 11.0.10 in /functions",
     "created_at": "2026-12-01T19:55:06Z",
-    "updated_at": "2026-12-01T19:55:10Z",
+    "updated_at": "2026-12-04T05:37:02Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -843,7 +821,7 @@
     "number": 93,
     "title": "chore(deps): bump glob from 14.0.3 to 14.0.7 in /functions",
     "created_at": "2026-12-01T12:16:01Z",
-    "updated_at": "2026-12-01T12:16:05Z",
+    "updated_at": "2026-12-04T05:37:29Z",
     "labels": [
      "dependencies",
      "javascript"
