@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T15:52:54+00:00",
+  "generated_at": "2026-12-05T15:58:07+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-05T15:52:31Z",
+   "pushed_at": "2026-12-05T15:57:46Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "b569a3f 2026-12-05T16:52:28+01:00"
+   "master_head": "b3f74e9 2026-12-05T16:57:41+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b569a3fc872cc91c1a47f34401f9935c7d60c675"
+   "sha": "b3f74e9dd03f9ff38e92cd44ec058c19c7891ccd"
   },
   "commits": [
+   {
+    "sha": "b3f74e9",
+    "date": "2026-12-05T16:57:41+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(deps): prod auf Vite 6.4.5 gezogen — vite-5-Linie aus"
+   },
    {
     "sha": "b569a3f",
     "date": "2026-12-05T16:52:28+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T14:42:06+01:00",
     "author": "nimmsel23",
     "subject": "fix(githooks): post-commit auf Apps-Layout aktualisiert"
-   },
-   {
-    "sha": "e8c639f",
-    "date": "2026-12-05T13:15:38Z",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump websocket-driver in /prod/functions"
    }
   ],
   "activity": [
@@ -229,16 +229,56 @@
    },
    {
     "day": "2026-12-05",
-    "n": 23
+    "n": 24
    }
   ],
   "workflows": [
    {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:57:48Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539202277",
+    "sha": "b3f74e9"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:57:48Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539202228",
+    "sha": "b3f74e9"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:57:48Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539202151",
+    "sha": "b3f74e9"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:57:48Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539202039",
+    "sha": "b3f74e9"
+   },
+   {
     "name": "Live Smoke (VitalOS)",
     "branch": "master",
     "event": "workflow_run",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-05T15:52:27Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47538706463",
     "sha": "fc8a045"
@@ -271,46 +311,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-05T15:52:06Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47538674784",
-    "sha": "fc8a045"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-05T15:50:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47538559960",
-    "sha": "fc8a045"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T15:50:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47538559847",
-    "sha": "fc8a045"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T15:50:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47538559806",
-    "sha": "fc8a045"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T15:50:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47538559773",
     "sha": "fc8a045"
    },
    {
@@ -425,6 +425,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 135,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-05T15:53:04Z",
+    "updated_at": "2026-12-05T15:53:04Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/135",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 134,
     "title": "Shell-Pin: Build oder Checks rot",
@@ -843,15 +854,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Product shared-source preparation:master",
-    "text": "„Product shared-source preparation“ auf master ist rot (failure, fc8a045)",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47538559960"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
