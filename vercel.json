@@ -4,7 +4,13 @@
     "deploymentEnabled": {
       "dependabot/*": false,
       "dependabot/**": false,
-      "codex/ci-unblock-merge-2026-12-03": false
+      "codex/ci-unblock-merge-2026-12-03": false,
+      "codex/*": false,
+      "vibe/*": false,
+      "claude/*": false,
+      "research/*": false,
+      "orch/*": false,
+      "ci-test/*": false
     }
   },
   "framework": null,
