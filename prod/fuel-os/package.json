@@ -42,7 +42,7 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "vite": "^5.4.8"
+    "vite": "^6.4.5"
   },
   "description": "Independent Fuel OS app for fuel-os.web.app",
   "packageManager": "pnpm@11.3.0"
