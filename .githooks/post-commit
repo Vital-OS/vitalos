@@ -1,23 +1,26 @@
 #!/bin/bash
-# vitalos post-commit hook: Lokale Warnung dass Build/Deploy via post-push triggert
-# (Nicht selbst deployen — das passiert auf post-push nach Push zu remote)
+# vitalos post-commit hook: Lokale Warnung, dass ein Push nach master die
+# Shell-CI (Deploy VitalOS Shell) auslöst. Selbst nichts deployen.
 
 CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 if [ "$CURRENT_BRANCH" != "master" ]; then exit 0; fi
 
 cd "$(git rev-parse --show-toplevel)"
 
-# Prüfe ob Submodule-Pointer geändert wurden
-SUBMODULE_CHANGED=$(git diff --cached --name-only | grep -E '^(fitness-dev|fuel-dev|journal-dev|habits-dev|learn-dev|relax-dev)$' || true)
+# Apps-Layout (2026-12-04): Submodule unter apps/ (habits gehört zu journal,
+# learn zu fitness). diff-tree statt --cached: nach dem Commit ist der Staging-
+# Bereich leer, der Commit selbst ist die Quelle.
+SUBMODULE_CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -E '^apps/(fitness|fuel|journal|relax|plan)$' || true)
 if [ -n "$SUBMODULE_CHANGED" ]; then
   echo "ℹ️  Submodule-Pointer geändert: $SUBMODULE_CHANGED"
-  echo "   Nach push: vitalos wird zu Firebase gebaut und deployed."
+  echo "   Nach Push: Deploy VitalOS Shell (CI) baut und deployed die Shell mit den gepinnten App-Ständen."
 fi
 
 CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -Ev '\.(md|bak)$' || true)
-TRIGGER="^(src/|public/|index.html|vite.config|package.json|firebase.json|tailwind)"
+# Private Shell liegt seit dem Apps-Layout vollständig in shell/ (src, public, Config).
+TRIGGER='^shell/'
 
 if echo "$CHANGED" | grep -qE "$TRIGGER"; then
-  echo "ℹ️  vitalos code changes detected (src/, public/, config)."
-  echo "   Nach push: Build + Deploy zu Firebase werden triggert via post-push hook."
+  echo "ℹ️  vitalos code changes detected (shell/)."
+  echo "   Nach Push: Deploy VitalOS Shell (CI) baut und deployed zu Firebase."
 fi
