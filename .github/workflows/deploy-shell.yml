@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (ohne Submodules)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -47,7 +47,7 @@ jobs:
       # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
       # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.
       - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: Vital-OS/fitness
           ref: main
@@ -67,7 +67,7 @@ jobs:
       # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
       - name: App-Token für nimmsel23/backend
         id: backend-token
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
@@ -75,7 +75,7 @@ jobs:
           repositories: backend
 
       - name: Checkout backend (fuel shared SOT)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: nimmsel23/backend
           ref: dev
@@ -83,11 +83,11 @@ jobs:
           token: ${{ steps.backend-token.outputs.token }}
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
