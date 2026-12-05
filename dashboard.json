@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T14:40:38+00:00",
+  "generated_at": "2026-12-05T15:32:50+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-05T14:40:21Z",
+   "pushed_at": "2026-12-05T15:32:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ba1beb5 2026-12-05T15:40:15+01:00"
+   "master_head": "4ebf090 2026-12-05T16:32:18+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ba1beb511f2391596a61a564c60b697187b1d525"
+   "sha": "4ebf09042ccd92e6a9600d0ac46389dedce2f3cd"
   },
   "commits": [
+   {
+    "sha": "4ebf090",
+    "date": "2026-12-05T16:32:18+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(shell): Pin apps/fitness auf origin/master 9cdfa803"
+   },
    {
     "sha": "ba1beb5",
     "date": "2026-12-05T15:40:15+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-04T05:27:38+01:00",
     "author": "Alpha",
     "subject": "refactor(shell): consolidate app sources under Plan, Fitness and Journal"
-   },
-   {
-    "sha": "e6bed2f",
-    "date": "2026-12-03T13:21:46Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(ci): Agent-PRs wieder mergebar machen (#108)"
    }
   ],
   "activity": [
@@ -229,29 +229,39 @@
    },
    {
     "day": "2026-12-05",
-    "n": 9
+    "n": 10
    }
   ],
   "workflows": [
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:32:32Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47536796432",
+    "sha": "4ebf090"
+   },
+   {
+    "name": "Deploy VOS Fitness PWA",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:32:32Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47536796326",
+    "sha": "4ebf090"
+   },
    {
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T14:40:23Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531844454",
-    "sha": "ba1beb5"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T14:40:23Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531844416",
-    "sha": "ba1beb5"
+    "created_at": "2026-12-05T15:32:32Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47536796270",
+    "sha": "4ebf090"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -259,18 +269,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T14:40:23Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531844367",
-    "sha": "ba1beb5"
+    "created_at": "2026-12-05T15:32:32Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47536796262",
+    "sha": "4ebf090"
    },
    {
-    "name": "Product shared-source preparation",
+    "name": "Auto Shell Pins",
     "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-05T14:40:23Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531844363",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T14:42:02Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47532000526",
     "sha": "ba1beb5"
    },
    {
@@ -279,19 +289,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-05T14:35:26Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531388078",
-    "sha": "3118498"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T14:35:26Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531388059",
-    "sha": "3118498"
+    "created_at": "2026-12-05T14:42:02Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47532000462",
+    "sha": "ba1beb5"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -299,9 +299,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-05T14:34:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531290877",
-    "sha": "3118498"
+    "created_at": "2026-12-05T14:41:24Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531942202",
+    "sha": "ba1beb5"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -309,9 +309,19 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-05T14:34:17Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531279005",
-    "sha": "3118498"
+    "created_at": "2026-12-05T14:41:24Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531942161",
+    "sha": "ba1beb5"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T14:40:23Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47531844416",
+    "sha": "ba1beb5"
    },
    {
     "name": ".github/workflows/dashboard.yml",
@@ -512,24 +522,47 @@
     "created_at": "2026-12-05T13:15:45Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47524040187",
     "sha": "e8c639f"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T13:14:50Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47523954204",
-    "sha": "d55a13f"
    }
   ],
   "issues": [
    {
+    "number": 130,
+    "title": "Org-Umzug, CI und Struktur (Epic)",
+    "created_at": "2026-12-05T15:30:51Z",
+    "updated_at": "2026-12-05T15:30:51Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/130",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 129,
+    "title": "Cloud-Dashboards je Repo (Epic)",
+    "created_at": "2026-12-05T15:30:49Z",
+    "updated_at": "2026-12-05T15:30:49Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/129",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 128,
+    "title": "Prod-Reife: Produkt, Billing und Datenschutz (Epic)",
+    "created_at": "2026-12-05T15:30:46Z",
+    "updated_at": "2026-12-05T15:30:46Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/128",
+    "author": "nimmsel23"
+   },
+   {
     "number": 126,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-05T14:34:24Z",
-    "updated_at": "2026-12-05T14:34:24Z",
+    "updated_at": "2026-12-05T14:40:44Z",
     "labels": [
      "dashboard"
     ],
@@ -639,8 +672,10 @@
     "number": 43,
     "title": "[cpo] Pilot-Readiness: 3–5 Pilotklienten im 4-Wochen-Startblock mit dem bestehenden Build begleiten",
     "created_at": "2026-11-16T08:13:25Z",
-    "updated_at": "2026-11-16T08:13:25Z",
-    "labels": [],
+    "updated_at": "2026-12-05T15:32:01Z",
+    "labels": [
+     "later"
+    ],
     "url": "https://github.com/Vital-OS/vitalos/issues/43",
     "author": "nimmsel23"
    },
@@ -838,7 +873,7 @@
     "number": 102,
     "title": "deps: bump terser from 5.51.2 to 5.51.4",
     "created_at": "2026-12-01T23:40:38Z",
-    "updated_at": "2026-12-05T13:17:23Z",
+    "updated_at": "2026-12-05T15:32:34Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -853,7 +888,7 @@
     "number": 101,
     "title": "chore(deps): bump websocket-driver from 0.7.5 to 0.8.3 in /functions",
     "created_at": "2026-12-01T23:40:15Z",
-    "updated_at": "2026-12-01T23:40:19Z",
+    "updated_at": "2026-12-05T15:32:33Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -976,7 +1011,7 @@
     "number": 89,
     "title": "ci: bump the actions group across 1 directory with 7 updates",
     "created_at": "2026-11-30T23:45:00Z",
-    "updated_at": "2026-12-04T14:03:08Z",
+    "updated_at": "2026-12-05T15:32:35Z",
     "labels": [
      "dependencies",
      "github_actions"
@@ -1006,7 +1041,13 @@
    "https://fuel-vos.web.app",
    "https://observe-vos.web.app",
    "https://vitalos.web.app"
-  ]
+  ],
+  "app_links": {
+   "live": "https://fitness-vos.web.app",
+   "apk": null,
+   "twa_apk": null,
+   "twa_pending": false
+  }
  },
  "assessment": {
   "status": "red",
