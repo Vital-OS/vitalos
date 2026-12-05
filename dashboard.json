@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T15:59:49+00:00",
+  "generated_at": "2026-12-05T16:00:39+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-05T15:59:34Z",
+   "pushed_at": "2026-12-05T15:59:57Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "8283417 2026-12-05T16:59:23+01:00"
+   "master_head": "8320832 2026-12-05T15:59:31Z"
   },
   "work": {
    "branch": "master",
-   "sha": "8283417f43f9b9e5be8aaea043a337dc29f1db00"
+   "sha": "83208326f02078a9a578c1094f4a0085efc837f5"
   },
   "commits": [
+   {
+    "sha": "8320832",
+    "date": "2026-12-05T15:59:31Z",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): apps/plan auf master 83d54616 (Wrapper-Shell + Supabase-Look, plan-dev#77) (#136)"
+   },
    {
     "sha": "8283417",
     "date": "2026-12-05T16:59:23+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T15:33:54+01:00",
     "author": "nimmsel23",
     "subject": "ci(dashboard): Engine-Cutover auf Vital-OS — gleicher Fix wie fuel-dev #66"
-   },
-   {
-    "sha": "5ed55fe",
-    "date": "2026-12-05T15:32:57+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(pin): apps/fuel auf 081330e — Spinner, Bring!-Einkaufszettel, Duplikat-Fix, Ontologie-Doku, Dashboard-Cutover (#57–#66)"
    }
   ],
   "activity": [
@@ -229,10 +229,20 @@
    },
    {
     "day": "2026-12-05",
-    "n": 25
+    "n": 26
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T16:00:24Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539444594",
+    "sha": "8320832"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/plan-fitness-pin",
@@ -267,20 +277,10 @@
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-05T15:59:34Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539358539",
-    "sha": "8320832"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T15:59:34Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539358528",
     "sha": "8320832"
    },
    {
@@ -297,8 +297,8 @@
     "name": "Live Smoke (VitalOS)",
     "branch": "master",
     "event": "workflow_run",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-05T15:59:10Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47539324284",
     "sha": "b3f74e9"
