@@ -34,6 +34,11 @@ on:
 permissions:
   contents: read
 
+# Dependabot-PRs ziehen transitive Pakete oft frisch; die pnpm-Alterssperre (24 h) ließ sie
+# dann rot werden. Für Dependabot aus, für alle anderen unverändert (Owner 2026-12-05).
+env:
+  pnpm_config_minimum_release_age: ${{ github.actor == 'dependabot[bot]' && '0' || '' }}
+
 jobs:
   layout:
     # Pull Requests führen nur den Rules-Emulator aus. Layout und Produkt-Build
