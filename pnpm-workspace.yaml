@@ -20,6 +20,9 @@ allowBuilds:
   esbuild: true
   protobufjs: true
 overrides:
+  # cross-spawn 7.0.6 (via capacitor-cli, eslint u. a., Build/Dev-Tooling):
+  # CVE-2026-137199 (critical, ReDoS). Fix 7.1.1 liegt in ^7 — kein Major-Sprung.
+  cross-spawn: 7.1.1
   '@firebase/util': 1.12.1
   '@grpc/grpc-js': 1.14.7
   # Vite 8.3.x: rolldown 1.3.0 hängt xxhash an __VITE_PRELOAD__ → Blackscreen.
