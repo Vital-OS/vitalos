@@ -26,6 +26,8 @@
     "product:manifest": "pnpm --filter @vitalos/product run release:manifest",
     "product:native:sync": "pnpm --filter @vitalos/product run native:sync",
     "product:build:twa": "pnpm --filter @vitalos/product run build:fitness:twa:web",
+    "twa:build": "scripts/twa-apk.sh build",
+    "twa:send": "scripts/twa-apk.sh send",
     "tooling:biome": "pnpm dlx @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=false --no-errors-on-unmatched scripts",
     "tooling:knip": "pnpm dlx knip@6.44.2 --no-progress",
     "tooling:syncpack": "pnpm dlx syncpack@15.3.3 lint --config tooling/syncpack.config.cjs --dependency-types prod,dev",
