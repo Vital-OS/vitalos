@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T16:09:59+00:00",
+  "generated_at": "2026-12-05T16:11:36+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-05T16:09:40Z",
+   "pushed_at": "2026-12-05T16:11:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,18 +18,30 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "8de0c00 2026-12-05T17:09:04+01:00"
+   "master_head": "c4b6b47 2026-12-05T17:11:13+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "8de0c006ab4f5d23af9343e4c0ae154eef827107"
+   "sha": "c4b6b47d47f9c3be22900903acc4b0d3946c97ba"
   },
   "commits": [
+   {
+    "sha": "c4b6b47",
+    "date": "2026-12-05T17:11:13+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge pull request #138 from Vital-OS/vibe/vercel-preview-off"
+   },
    {
     "sha": "8de0c00",
     "date": "2026-12-05T17:09:04+01:00",
     "author": "nimmsel23",
     "subject": "chore(hooks): pre-commit Pointer-Auto-Staging gekickt (Owner 2026-12-05)"
+   },
+   {
+    "sha": "8b2d59b",
+    "date": "2026-12-05T17:08:47+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(vercel): keine Preview-Deploys fuer Agent-Branches"
    },
    {
     "sha": "c5753bd",
@@ -132,18 +144,6 @@
     "date": "2026-12-05T16:32:18+01:00",
     "author": "nimmsel23",
     "subject": "chore(shell): Pin apps/fitness auf origin/master 9cdfa803"
-   },
-   {
-    "sha": "ba1beb5",
-    "date": "2026-12-05T15:40:15+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): bump journal,relax,plan after release"
-   },
-   {
-    "sha": "ac1a3bd",
-    "date": "2026-12-05T15:39:49+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(lock): pnpm-lock.yaml an journal/relax/plan-Pins angepasst (vos-release)"
    }
   ],
   "activity": [
@@ -229,28 +229,48 @@
    },
    {
     "day": "2026-12-05",
-    "n": 28
+    "n": 30
    }
   ],
   "workflows": [
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T16:09:42Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540366204",
-    "sha": "8de0c00"
-   },
    {
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T16:09:42Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540366161",
+    "created_at": "2026-12-05T16:11:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540527822",
+    "sha": "c4b6b47"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T16:11:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540527712",
+    "sha": "c4b6b47"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T16:11:14Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540522167",
+    "sha": "8de0c00"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T16:11:14Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540521992",
     "sha": "8de0c00"
    },
    {
@@ -258,10 +278,10 @@
     "branch": "master",
     "event": "workflow_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T16:09:31Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540349852",
-    "sha": "c5753bd"
+    "conclusion": "skipped",
+    "created_at": "2026-12-05T16:10:05Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540403134",
+    "sha": "8de0c00"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -282,26 +302,6 @@
     "created_at": "2026-12-05T16:09:02Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540300951",
     "sha": "8b2d59b"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T16:08:44Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540272104",
-    "sha": "c5753bd"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T16:08:44Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47540272050",
-    "sha": "c5753bd"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -664,18 +664,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 138,
-    "title": "chore(vercel): keine Preview-Deploys fuer Agent-Branches",
-    "created_at": "2026-12-05T16:08:58Z",
-    "updated_at": "2026-12-05T16:08:58Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/vitalos/pull/138",
-    "author": "vitalos-org-bot[bot]",
-    "head": "vibe/vercel-preview-off",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 132,
     "title": "fix(ci): PR-Preview für Dependabot überspringen",
