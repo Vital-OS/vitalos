@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T23:13:20+00:00",
+  "generated_at": "2026-12-05T23:22:43+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-05T23:13:00Z",
+   "pushed_at": "2026-12-05T23:22:27Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "2f230be 2026-12-06T00:12:55+01:00"
+   "master_head": "0032077 2026-12-06T00:22:20+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "2f230bec9a0e44bf067ce61e3fcff9504120bb44"
+   "sha": "00320777d3c9b9335702e6273e24db2888bb98a9"
   },
   "commits": [
+   {
+    "sha": "0032077",
+    "date": "2026-12-06T00:22:20+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): Shell-Pins auf TWA-Alias-Commits (alle fünf Apps)"
+   },
    {
     "sha": "2f230be",
     "date": "2026-12-06T00:12:55+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T16:50:48+01:00",
     "author": "nimmsel23",
     "subject": "fix(deps): cross-spawn 7.1.1 gepinnt (CVE-2026-137199, critical)"
-   },
-   {
-    "sha": "f256371",
-    "date": "2026-12-05T16:47:21+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(shell): apps/plan-Pin WIRKLICH auf d134145e (kb-dir Apps-Layout-Fix)"
    }
   ],
   "activity": [
@@ -234,14 +234,14 @@
   ],
   "workflows": [
    {
-    "name": "Product shared-source preparation",
+    "name": "Deploy VOS Fitness PWA",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:13:02Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47581212004",
-    "sha": "2f230be"
+    "created_at": "2026-12-05T23:22:29Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47582077212",
+    "sha": "0032077"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -249,9 +249,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:13:02Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47581211866",
-    "sha": "2f230be"
+    "created_at": "2026-12-05T23:22:29Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47582077199",
+    "sha": "0032077"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -259,29 +259,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:13:02Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47581211845",
-    "sha": "2f230be"
+    "created_at": "2026-12-05T23:22:29Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47582077195",
+    "sha": "0032077"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Product shared-source preparation",
     "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T22:50:51Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47579162625",
-    "sha": "7c9307e"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T22:06:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47574959890",
-    "sha": "7c9307e"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T23:22:29Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47582077130",
+    "sha": "0032077"
    },
    {
     "name": "Auto Shell Pins",
@@ -289,9 +279,29 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-05T22:05:53Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47574909471",
-    "sha": "7c9307e"
+    "created_at": "2026-12-05T23:14:54Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47581374860",
+    "sha": "2f230be"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T23:14:54Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47581374801",
+    "sha": "2f230be"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-05T23:14:34Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47581348236",
+    "sha": "2f230be"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -299,19 +309,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-05T22:05:50Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47574905048",
-    "sha": "7c9307e"
-   },
-   {
-    "name": "Deploy VOS Fitness PWA",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T22:04:08Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47574737137",
-    "sha": "7c9307e"
+    "created_at": "2026-12-05T23:14:34Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47581348158",
+    "sha": "2f230be"
    },
    {
     "name": "Close superseded Dependabot PRs",
@@ -372,16 +372,6 @@
     "created_at": "2026-12-05T16:31:26Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47542515254",
     "sha": "1126122"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "dependabot/github_actions/actions-cefcdd151c",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T16:16:54Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47541086727",
-    "sha": "441b2da"
    }
   ],
   "issues": [
