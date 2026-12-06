@@ -11,6 +11,14 @@ if [ ! -d "$ROOT/fitness-kb/exercises/6pack" ]; then
   echo "shell-sources: Fitness-KB fehlt - klone Vital-OS/fitness@main"
   git clone --depth 1 --recurse-submodules --shallow-submodules \
     https://github.com/Vital-OS/fitness.git "$ROOT/fitness-kb"
+else
+  # Bestehender Checkout (z.B. von vos-vercel-install.sh) kann das
+  # verschachtelte Vendor-Submodule vermissen - nachziehen.
+  VENDOR_JSON="$ROOT/fitness-kb/vendor/free-exercise-db/dist/exercises.json"
+  if [ ! -f "$VENDOR_JSON" ]; then
+    echo "shell-sources: Vendor-Submodule fehlt - init in fitness-kb"
+    git -C "$ROOT/fitness-kb" submodule update --init --recursive
+  fi
 fi
 mkdir -p "$ROOT/apps/fitness/fitness/catalog"
 ln -sfn "$ROOT/fitness-kb" "$ROOT/apps/fitness/fitness/catalog/kb"

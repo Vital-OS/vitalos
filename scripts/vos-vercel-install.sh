@@ -27,7 +27,8 @@ git submodule update --init
 # KB-SOT (öffentlich), gleiches Muster wie deploy-shell.yml
 if [[ ! -d fitness-kb/.git ]]; then
   rm -rf fitness-kb
-  git clone --depth 1 --branch main https://github.com/nimmsel23/fitness.git fitness-kb
+  git clone --depth 1 --branch main --recurse-submodules --shallow-submodules \
+    https://github.com/Vital-OS/fitness.git fitness-kb
 fi
 mkdir -p apps/fitness/fitness/catalog
 ln -sfn "$(pwd)/fitness-kb" apps/fitness/fitness/catalog/kb
