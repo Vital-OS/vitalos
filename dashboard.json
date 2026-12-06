@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T15:44:54+00:00",
+  "generated_at": "2026-12-06T16:08:56+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-06T15:44:36Z",
+   "pushed_at": "2026-12-06T16:08:36Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "9880419 2026-12-06T16:44:34+01:00"
+   "master_head": "50c775e 2026-12-06T17:08:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "988041956f4e7cbef71840281556049715ad6032"
+   "sha": "50c775e04a5c24ae84dea8ecf3f15893dad406aa"
   },
   "commits": [
+   {
+    "sha": "50c775e",
+    "date": "2026-12-06T17:08:33+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(shell): Vendor-Submodule im KB-Checkout sicherstellen"
+   },
    {
     "sha": "9880419",
     "date": "2026-12-06T16:44:34+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T17:11:13+01:00",
     "author": "nimmsel23",
     "subject": "Merge pull request #138 from Vital-OS/vibe/vercel-preview-off"
-   },
-   {
-    "sha": "8de0c00",
-    "date": "2026-12-05T17:09:04+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(hooks): pre-commit Pointer-Auto-Staging gekickt (Owner 2026-12-05)"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-06",
-    "n": 10
+    "n": 11
    }
   ],
   "workflows": [
    {
-    "name": "Product shared-source preparation",
+    "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T15:44:38Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668772228",
-    "sha": "9880419"
+    "created_at": "2026-12-06T16:08:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47671204878",
+    "sha": "50c775e"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -249,29 +249,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T15:44:38Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668772150",
-    "sha": "9880419"
+    "created_at": "2026-12-06T16:08:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47671204675",
+    "sha": "50c775e"
    },
    {
-    "name": "Shell pin and lockfile guard",
+    "name": "Live Smoke (VitalOS)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T15:44:38Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668772126",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:46:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668939164",
     "sha": "9880419"
    },
    {
     "name": "Auto Shell Pins",
     "branch": "master",
-    "event": "schedule",
+    "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-06T14:25:04Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47660711837",
-    "sha": "94b2853"
+    "created_at": "2026-12-06T15:46:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668939126",
+    "sha": "9880419"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T15:46:08Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668924473",
+    "sha": "9880419"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:46:08Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668924464",
+    "sha": "9880419"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T15:44:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668772228",
+    "sha": "9880419"
    },
    {
     "name": "Close superseded Dependabot PRs",
@@ -284,16 +314,6 @@
     "sha": "94b2853"
    },
    {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-06T13:43:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47656658010",
-    "sha": "94b2853"
-   },
-   {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "repository_dispatch",
@@ -301,26 +321,6 @@
     "conclusion": "success",
     "created_at": "2026-12-06T13:42:54Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47656585145",
-    "sha": "94b2853"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T13:27:44Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47655110683",
-    "sha": "94b2853"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:30:33Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47644172893",
     "sha": "94b2853"
    },
    {
