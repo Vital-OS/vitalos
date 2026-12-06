@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T13:53:19+00:00",
+  "generated_at": "2026-12-06T15:44:54+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-06T11:29:44Z",
+   "pushed_at": "2026-12-06T15:44:36Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "94b2853 2026-12-06T11:29:07Z"
+   "master_head": "9880419 2026-12-06T16:44:34+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "94b2853148cd0b3e3c8287518b0cd2427a62025c"
+   "sha": "988041956f4e7cbef71840281556049715ad6032"
   },
   "commits": [
+   {
+    "sha": "9880419",
+    "date": "2026-12-06T16:44:34+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(shell): Vercel-Build mit KB- und backend-Quellen versorgen"
+   },
    {
     "sha": "94b2853",
     "date": "2026-12-06T11:29:07Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T17:09:04+01:00",
     "author": "nimmsel23",
     "subject": "chore(hooks): pre-commit Pointer-Auto-Staging gekickt (Owner 2026-12-05)"
-   },
-   {
-    "sha": "8b2d59b",
-    "date": "2026-12-05T17:08:47+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(vercel): keine Preview-Deploys fuer Agent-Branches"
    }
   ],
   "activity": [
@@ -229,10 +229,60 @@
    },
    {
     "day": "2026-12-06",
-    "n": 9
+    "n": 10
    }
   ],
   "workflows": [
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:44:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668772228",
+    "sha": "9880419"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:44:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668772150",
+    "sha": "9880419"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:44:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47668772126",
+    "sha": "9880419"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T14:25:04Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47660711837",
+    "sha": "94b2853"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T14:22:27Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47660454614",
+    "sha": "94b2853"
+   },
    {
     "name": "Live Smoke (VitalOS)",
     "branch": "master",
@@ -264,16 +314,6 @@
     "sha": "94b2853"
    },
    {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:30:33Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47644172899",
-    "sha": "94b2853"
-   },
-   {
     "name": "Deploy Firestore Rules",
     "branch": "master",
     "event": "workflow_run",
@@ -281,46 +321,6 @@
     "conclusion": "success",
     "created_at": "2026-12-06T11:30:33Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47644172893",
-    "sha": "94b2853"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:29:10Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47644048585",
-    "sha": "94b2853"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:29:10Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47644048530",
-    "sha": "94b2853"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:29:10Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47644048514",
-    "sha": "94b2853"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T11:29:10Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47644048508",
     "sha": "94b2853"
    },
    {
