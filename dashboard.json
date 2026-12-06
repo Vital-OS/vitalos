@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T10:39:56+00:00",
+  "generated_at": "2026-12-06T10:48:53+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-06T10:39:33Z",
+   "pushed_at": "2026-12-06T10:48:34Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e82560c 2026-12-06T11:39:28+01:00"
+   "master_head": "f8da11f 2026-12-06T11:48:30+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e82560cc66770022d056aebfa84dfc9b4da62d62"
+   "sha": "f8da11fa4ebbdd9bfa3bc5dd5d87d83a3afb6282"
   },
   "commits": [
+   {
+    "sha": "f8da11f",
+    "date": "2026-12-06T11:48:30+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): relax-Pin auf 9705a2a — websocket-driver-Override + Dependabot-ignore-Pflege"
+   },
    {
     "sha": "e82560c",
     "date": "2026-12-06T11:39:28+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T16:59:23+01:00",
     "author": "nimmsel23",
     "subject": "chore(dependabot): monatlich, Sammel-PR, keine Major-Vorschläge, Cooldown 14 Tage (#137)"
-   },
-   {
-    "sha": "b3f74e9",
-    "date": "2026-12-05T16:57:41+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(deps): prod auf Vite 6.4.5 gezogen — vite-5-Linie aus"
    }
   ],
   "activity": [
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-12-06",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T10:39:35Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639619310",
-    "sha": "e82560c"
-   },
    {
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T10:39:35Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639619205",
-    "sha": "e82560c"
+    "created_at": "2026-12-06T10:48:36Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47640420302",
+    "sha": "f8da11f"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T10:48:36Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47640420285",
+    "sha": "f8da11f"
    },
    {
     "name": "Live Smoke (VitalOS)",
@@ -259,9 +259,19 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-06T10:36:47Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639380489",
-    "sha": "71668e9"
+    "created_at": "2026-12-06T10:41:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639774258",
+    "sha": "e82560c"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T10:41:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639774211",
+    "sha": "e82560c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -269,9 +279,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-06T10:35:59Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639308005",
-    "sha": "71668e9"
+    "created_at": "2026-12-06T10:40:07Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639666525",
+    "sha": "e82560c"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -281,16 +291,6 @@
     "conclusion": "success",
     "created_at": "2026-12-06T10:35:59Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639307958",
-    "sha": "71668e9"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:35:59Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47639307946",
     "sha": "71668e9"
    },
    {
