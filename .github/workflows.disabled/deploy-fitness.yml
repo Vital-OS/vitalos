@@ -1,0 +1,66 @@
+name: Deploy Fitness PWA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'fitness-app'
+      - 'fitness-app/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Private Skills submodule access
+        uses: ./.github/actions/skills-submodule-auth
+        with:
+          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
+
+      - name: Submodules via HTTPS + Token
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          git submodule update --init --recursive
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (Workspaces)
+        run: pnpm install --frozen-lockfile
+
+      - name: Firebase config schreiben
+        run: |
+          if [ -n "$FIREBASE_CONFIG" ]; then
+            echo "$FIREBASE_CONFIG" > fitness-app/firebase.config.js
+          fi
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+
+      - name: Build Fitness
+        run: pnpm --filter ./fitness-app run build:firebase
+
+      - name: Build Training and Atlas
+        run: |
+          pnpm --filter ./fitness-app run build:training
+          pnpm --filter ./fitness-app run build:atlas
+
+      # KEIN firestore:rules/indexes mehr: Rules-SSOT ist ~/vitalos/firestore.rules,
+      # deployed nur von deploy-shell.yml. Per-App-Rules haben sich gegenseitig
+      # überschrieben (letzter Deploy gewann → fitness/kb-Reads verweigert).
+      - name: Deploy Fitness to Firebase Hosting
+        run: |
+          cd fitness-app
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}' > /tmp/sa.json
+          GOOGLE_APPLICATION_CREDENTIALS=/tmp/sa.json \
+            npx firebase-tools@latest deploy --only hosting:client,hosting:training,hosting:atlas \
+            --project fitness-aos --non-interactive

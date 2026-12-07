@@ -1,0 +1,211 @@
+name: Product shared-source preparation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'prod/**'
+      # Pin-Bumps (Gitlinks) lösen den Product-Check mit aus — reine
+      # Submodule-Änderungen landen sonst ungetestet auf master.
+      - 'apps/fitness'
+      - 'apps/plan'
+      - 'apps/fuel'
+      - '.github/workflows/product-check.yml'
+      - '.github/workflows/deploy-product-hosting.yml'
+      - '.github/workflows/deploy-delete-own-account.yml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'package.json'
+      - 'firestore.rules'
+      - 'storage.rules'
+      - 'firebase.json'
+      - 'scripts/test-firestore-rules.mjs'
+  pull_request:
+    paths:
+      - 'firestore.rules'
+      - 'storage.rules'
+      - 'firebase.json'
+      - 'scripts/test-firestore-rules.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/product-check.yml'
+
+permissions:
+  contents: read
+
+# Dependabot-PRs ziehen transitive Pakete oft frisch; die pnpm-Alterssperre (24 h) ließ sie
+# dann rot werden. Für Dependabot aus, für alle anderen unverändert (Owner 2026-12-05).
+env:
+  pnpm_config_minimum_release_age: ${{ github.actor == 'dependabot[bot]' && '0' || '' }}
+
+jobs:
+  layout:
+    # Pull Requests führen nur den Rules-Emulator aus. Layout und Produkt-Build
+    # bleiben der Push auf master und workflow_dispatch.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Fetch exact app pins
+        env:
+          GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
+        run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
+          # und aos-voice außerhalb von src/. Der Produkt-Build importiert sie
+          # nicht, und das CI-Token kann die Repos nicht lesen.
+          git submodule update --init
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          # Layout-Job hat kein pnpm; ohne das greift der Auto-Cache über packageManager und scheitert.
+          package-manager-cache: false
+      - name: Check shared-source layout
+        run: node prod/scripts/check-shared-layout.mjs
+      - name: Check product Firebase boundaries
+        run: node prod/scripts/check-product-boundaries.mjs
+      - name: Test native health profile import
+        run: node --test prod/src/native/healthProfile.test.mjs
+      - name: Record source manifest
+        run: node prod/scripts/release-manifest.mjs > "$RUNNER_TEMP/product-source.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: product-source-manifest
+          path: ${{ runner.temp }}/product-source.json
+
+  product-build:
+    needs: layout
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gate on product build secrets
+        id: gate
+        env:
+          PID: ${{ secrets.VITE_VOS_FIREBASE_PROJECT_ID }}
+          WEB: ${{ secrets.VITE_VOS_FIREBASE_WEB_CONFIG }}
+          VAPID: ${{ secrets.VITE_VOS_FIREBASE_VAPID_KEY }}
+        run: |
+          if [ -z "$PID" ] || [ -z "$WEB" ] || [ -z "$VAPID" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "Produkt-Build-Secrets fehlen — Build übersprungen (Layout-Job bleibt der harte Gate)."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.gate.outputs.present == 'true'
+        with:
+          fetch-depth: 0
+      - name: Fetch exact app pins
+        if: steps.gate.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
+        run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
+          # und aos-voice außerhalb von src/. Der Produkt-Build importiert sie
+          # nicht, und das CI-Token kann die Repos nicht lesen.
+          git submodule update --init
+
+      # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
+      # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.
+      - name: Checkout fitness KB (SOT)
+        if: steps.gate.outputs.present == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: Vital-OS/fitness
+          ref: main
+          path: fitness-kb
+          submodules: recursive
+
+      - name: KB einhängen
+        if: steps.gate.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+
+      # apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
+      # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
+      # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
+      - name: App-Token für nimmsel23/backend
+        if: steps.gate.outputs.present == 'true'
+        id: backend-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
+      - name: Checkout backend (fuel shared SOT)
+        if: steps.gate.outputs.present == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: nimmsel23/backend
+          ref: dev
+          path: backend
+          token: ${{ steps.backend-token.outputs.token }}
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+        if: steps.gate.outputs.present == 'true'
+        with:
+          version: 11.3.0
+      - uses: actions/setup-node@v7
+        if: steps.gate.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install (Workspaces)
+        if: steps.gate.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Product store build + isolation
+        if: steps.gate.outputs.present == 'true'
+        env:
+          VITE_VOS_FIREBASE_PROJECT_ID: ${{ secrets.VITE_VOS_FIREBASE_PROJECT_ID }}
+          VITE_VOS_FIREBASE_WEB_CONFIG: ${{ secrets.VITE_VOS_FIREBASE_WEB_CONFIG }}
+          VITE_VOS_FIREBASE_VAPID_KEY: ${{ secrets.VITE_VOS_FIREBASE_VAPID_KEY }}
+        run: |
+          if [ "$VITE_VOS_FIREBASE_PROJECT_ID" != "vitalos-prod" ]; then
+            echo "::error::VITE_VOS_FIREBASE_PROJECT_ID must be vitalos-prod"
+            exit 1
+          fi
+          pnpm run product:build
+
+  # Pflicht: Root-firestore.rules gegen Kontogrenzen. Demo-Projekt, keine Credentials.
+  # Läuft bei jedem Product-Check und zusätzlich, wenn firestore.rules oder das
+  # Testskript einen Pull Request oder Master-Push auslösen.
+  firestore-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch exact app pins
+        env:
+          GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
+        run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          git submodule update --init
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.3.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Firestore rules emulator test
+        run: pnpm test:firestore-rules

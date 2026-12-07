@@ -1,0 +1,35 @@
+node_modules/
+dist/
+dist-firebase/
+.firebase/
+*.log
+.env
+.env.*
+*.bak
+*.bak*
+.cache/
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+serviceAccountKey.json
+
+# Local Firebase configuration for the independent Fuel OS copy.
+fuel-os/src/client/lib/firebase.config*.js
+*.pre3.bak
+*.bak[0-9]*
+
+# Shared-SOT nimmsel23/backend (CI checkt es hierhin aus, lokal Symlink → ~/dev/backend)
+/backend
+
+# Repo-local session log
+/RESULTS.md
+
+# Retired Habits checkout kept locally; sources live in apps/journal/apps/habits.
+/habit-app/
+.vercel
+
+# Retired integration checkouts retained locally, no longer build sources.
+/learn-app/
+/6pack-app/
+/skills-app/

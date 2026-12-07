@@ -1,0 +1,136 @@
+# Owner-only Hosting-Deploy der Store-Shell nach vitalos-prod.
+# Nie fitness-aos / FIREBASE_SERVICE_ACCOUNT (privat). Nur workflow_dispatch.
+
+name: Deploy Product Hosting
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout (ohne Submodules)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Require product service account
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VITALOS_PROD }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::error::Secret FIREBASE_SERVICE_ACCOUNT_VITALOS_PROD fehlt — kein Produkt-Deploy."
+            exit 1
+          fi
+
+      - name: Submodules via HTTPS + Token
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
+          # und aos-voice außerhalb von src/. Der Produkt-Build importiert sie
+          # nicht, und das CI-Token kann die Repos nicht lesen.
+          git submodule update --init
+
+      # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
+      # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.
+      - name: Checkout fitness KB (SOT)
+        uses: actions/checkout@v7
+        with:
+          repository: Vital-OS/fitness
+          ref: main
+          path: fitness-kb
+          submodules: recursive
+
+      - name: KB einhängen
+        run: |
+          set -euo pipefail
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+
+      # apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
+      # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
+      # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
+      - name: Checkout backend (fuel shared SOT)
+        uses: actions/checkout@v7
+        with:
+          repository: nimmsel23/backend
+          ref: dev
+          path: backend
+          token: ${{ steps.backend-token.outputs.token }}
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (Workspaces)
+        run: pnpm install --frozen-lockfile
+
+      - name: Boundary + layout checks
+        run: |
+          node prod/scripts/check-shared-layout.mjs
+          node prod/scripts/check-product-boundaries.mjs
+
+      - name: Build store (vitalos-prod)
+        env:
+          VITE_VOS_FIREBASE_PROJECT_ID: ${{ secrets.VITE_VOS_FIREBASE_PROJECT_ID }}
+          VITE_VOS_FIREBASE_WEB_CONFIG: ${{ secrets.VITE_VOS_FIREBASE_WEB_CONFIG }}
+          VITE_VOS_FIREBASE_VAPID_KEY: ${{ secrets.VITE_VOS_FIREBASE_VAPID_KEY }}
+        run: |
+          if [ -z "$VITE_VOS_FIREBASE_PROJECT_ID" ] || [ -z "$VITE_VOS_FIREBASE_WEB_CONFIG" ] || [ -z "$VITE_VOS_FIREBASE_VAPID_KEY" ]; then
+            echo "::error::Produkt-Build-Secrets fehlen (VITE_VOS_FIREBASE_*)."
+            exit 1
+          fi
+          if [ "$VITE_VOS_FIREBASE_PROJECT_ID" != "vitalos-prod" ]; then
+            echo "::error::VITE_VOS_FIREBASE_PROJECT_ID muss vitalos-prod sein."
+            exit 1
+          fi
+          pnpm run product:build
+
+      - name: Write product service account
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VITALOS_PROD }}
+        run: |
+          printf '%s\n' "$SA" > /tmp/sa-vitalos-prod.json
+          chmod 600 /tmp/sa-vitalos-prod.json
+
+      - name: Deploy Hosting (vitalos-prod / dist-store)
+        working-directory: prod
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa-vitalos-prod.json
+          GCLOUD_PROJECT: vitalos-prod
+          GOOGLE_CLOUD_PROJECT: vitalos-prod
+          VITE_VOS_FIREBASE_PROJECT_ID: vitalos-prod
+          VOS_PRODUCT_DEPLOY: '1'
+          VOS_PRODUCT_DEPLOY_SA: FIREBASE_SERVICE_ACCOUNT_VITALOS_PROD
+        run: |
+          # projectId: vitalos-prod — kein Fallback auf FIREBASE_SERVICE_ACCOUNT
+          pnpm dlx firebase-tools@latest deploy \
+            --only hosting:vitalos \
+            --project vitalos-prod \
+            --public dist-store \
+            --non-interactive

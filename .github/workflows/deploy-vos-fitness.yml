@@ -1,0 +1,122 @@
+name: Deploy VOS Fitness PWA
+
+# Ordner vos-fitness/ -> Hosting-Site `fitness-vos` (fitness-vos.web.app).
+# Baut aus dem Meta-Repo, weil vos-fitness per Vite-Alias Quellen aus
+# apps/fitness (Branch vitalos) und den Geschwister-Apps importiert.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'vos-fitness/**'
+      - 'apps/fitness'
+      - 'apps/fitness/**'
+      - 'firebase.config.js'
+      - '.github/workflows/deploy-vos-fitness.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Submodules via HTTPS + Token
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
+          # und aos-voice außerhalb von src/. Der VOS-Fitness-Build importiert sie
+          # nicht, und das CI-Token kann die Repos nicht lesen.
+          git submodule update --init
+
+      # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
+      # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.
+      - name: Checkout fitness KB (SOT)
+        uses: actions/checkout@v7
+        with:
+          repository: Vital-OS/fitness
+          ref: main
+          path: fitness-kb
+          submodules: recursive
+
+      - name: KB einhängen
+        run: |
+          set -euo pipefail
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (Workspaces)
+        run: pnpm install --frozen-lockfile
+
+      # Generierte Daten, die apps/fitness/6pack-Quellen beim Import erwarten
+      # (wie das prebuild der Shell) — lokal liegen sie schon, in der CI nicht.
+      - name: Generierte Daten (KB, 6pack)
+        run: |
+          pnpm run build:fitness-kb-data
+          pnpm run build:6pack-data
+
+      # vos-fitness ist kein Workspace-Mitglied -> vite aus dem Root-node_modules.
+      - name: Push-SW aus apps/fitness übernehmen (kein Drift der Kopie)
+        working-directory: vos-fitness
+        run: npm run sync:sw
+
+      # Submodul-Platzhalter apps/fitness/firebase.config.js hat apiKey:"".
+      # fitness-dev überschreibt die Datei in der eigenen CI aus FIREBASE_CONFIG.
+      # Hier liegt die öffentliche Web-Config schon in firebase.config.js (Client-Key).
+      # Pulse lenkt den relativen Import zusätzlich per Vite um; build:origin
+      # liest die Datei direkt, deshalb die Kopie vor beiden Builds.
+      - name: Öffentliche Firebase-Web-Config nach apps/fitness
+        run: cp firebase.config.js apps/fitness/firebase.config.js
+
+      - name: Build VOS Fitness
+        working-directory: vos-fitness
+        env:
+          VITE_APP_MODE: client
+        run: ../node_modules/.bin/vite build --config vite.config.cjs
+
+      # Mini-Apps (training, logbuch, review, atlas, touren, setup, anamnese, fokus) als Unterpfade DERSELBEN Origin
+      # (fitness-vos.web.app/<id>/): gleicher Login, gleiche IndexedDB/Cache wie Pulse, keine neue Site/Auth-Domain.
+      # Gebaut aus apps/fitness (scripts/build-miniapps-origin.mjs, Tabelle scripts/miniapps.json). Ein Hosting-Deploy
+      # ersetzt die ganze Site, deshalb gehört das in DIESEN Workflow und nicht in deploy-miniapps.yml (eigene Sites).
+      - name: Mini-Apps als Unterpfade bauen
+        working-directory: apps/fitness
+        run: pnpm run build:origin
+
+      - name: Mini-Apps in die Site übernehmen (+ Rewrites, sw.js no-cache)
+        run: |
+          set -euo pipefail
+          src=apps/fitness/dist-origin
+          dst=vos-fitness/dist-firebase
+          for d in "$src"/*/; do cp -r "$d" "$dst/$(basename "$d")"; done
+          # Rewrites VOR den "**"-Catch-all, sw.js je Unterpfad nie cachen
+          jq --slurpfile r "$src/_hosting-rewrites.json" \
+            '.hosting.rewrites = ($r[0] + [.hosting.rewrites[] | select(.source == "**")])
+             | .hosting.headers = ((.hosting.headers // []) + [{"source": "**/sw.js", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}])' \
+            vos-fitness/firebase.json > /tmp/firebase.merged.json
+          mv /tmp/firebase.merged.json vos-fitness/firebase.json
+          jq -c '.hosting' vos-fitness/firebase.json
+
+      - name: Bundle ohne leeren Firebase-apiKey
+        run: node scripts/check-bundle-apikey.mjs vos-fitness/dist-firebase
+
+      # Nur Hosting. Firestore-Rules-SSOT liegt im Root (deploy-shell.yml).
+      - name: Deploy VOS Fitness to Firebase Hosting
+        working-directory: vos-fitness
+        run: |
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}' > /tmp/sa.json
+          GOOGLE_APPLICATION_CREDENTIALS=/tmp/sa.json \
+            npx firebase-tools@latest deploy --only hosting \
+            --project fitness-aos --non-interactive

@@ -1,0 +1,47 @@
+# Meta-Workspace = nur die Shell. Jedes ~/dev/*-dev hat SEIN eigenes Workspace+Lockfile
+# für Standalone-CI. Niemals ~/dev zu einem Mega-Workspace machen — das kämpft mit
+# den Modul-Lockfiles und macht frozen-installs in CI rot.
+packages:
+  - "."
+  - "prod"
+  - "apps/fitness"
+  - "apps/plan/training/6pack"
+  - "apps/plan"
+  - "apps/fuel"
+  - "apps/journal"
+  - "apps/relax"
+  - "packages/cross-app-aliases"
+allowBuilds:
+  '@firebase/util': true
+  better-sqlite3: true
+  # core-js (via posthog-js, Shell-PR #120 + fitness-dev #183): Postinstall
+  # ist nur ein Funding-Banner, kein Build — explizit ignoriert statt blockiert.
+  core-js: false
+  esbuild: true
+  protobufjs: true
+overrides:
+  # cross-spawn 7.0.6 (via capacitor-cli, eslint u. a., Build/Dev-Tooling):
+  # CVE-2026-137199 (critical, ReDoS). Fix 7.1.1 liegt in ^7 — kein Major-Sprung.
+  cross-spawn: 7.1.1
+  # tar < 8 = 20x high (DoS via maxDecompressionRatio-Bypass), alles via
+  # @capacitor/cli. Scoped: capacitor nutzt einzig tar.extract({file, cwd})
+  # (SPM-/Plugin-Templates) — API in tar 8 unveraendert. Native-Lane validiert
+  # beim naechsten cap sync/build mit.
+  '@capacitor/cli>tar': 8.0.2
+  '@firebase/util': 1.12.1
+  '@grpc/grpc-js': 1.14.7
+  # Vite 8.3.x: rolldown 1.3.0 hängt xxhash an __VITE_PRELOAD__ → Blackscreen.
+  # Meta-Pin hält alle Submodule auf der sicheren Linie (fitness/6pack standalone
+  # dürfen zusätzlich den Marker-Fix haben).
+  rolldown: 1.2.16
+  'workbox-build>glob': ^14.0.7
+  'rimraf@6>glob': ^14.0.7
+  # firebase-admin optionalDep @google-cloud/firestore@9.4.0 pinnt
+  # firestore-api@^0.2 → google-gax@5 → rimraf@5 → glob@10 (CVE, kein
+  # Dependabot-Fix innerhalb ^10). 9.4.1 liegt in ^9.1.0 und nutzt
+  # firestore-api@^0.7 / google-gax@6 ohne rimraf@5.
+  'firebase-admin>@google-cloud/firestore': 9.4.1
+  'nodemon>minimatch': ^11.0.4
+  'brace-expansion@1': ^1.1.21
+  'pino-pretty>fast-copy': ^4.1.0
+shamefullyHoist: true

@@ -1,0 +1,746 @@
+#!/usr/bin/env python3
+"""vos-overview — Adlerblick über VitalOS und seine App-Checkouts (nur lesen, ändert nichts).
+
+Jede VOS-Mini-App existiert mehrfach:
+  standalone  ~/dev/<m>-dev         Arbeitsbranch `dev`
+  vitalos     ~/vitalos/<m>-app     Submodul-Pin auf origin/master (oft detached; .gitmodules branch=master)
+  nested      ~/dev/fitness-dev/<m> 6pack/plan ggf. zusätzlich nested (Altlast)
+
+Coach ist eigenständig in ~/dev/coach-dev. Dort liegt `vitalos` als Checkout des
+VitalOS-Branches `coach`; dieser Integrationspfad gehört nicht zu vos-release.
+
+Das Skript zeigt je Klon Branch/Stand/Sync/Dirty, ob Pointer auf lokal-only Commits zeigen (CI-Falle
+"fatal: not our ref"), wie dev/master und Pin gegeneinander stehen, Service Worker und Deploy-Läufe.
+Ausführen tut es nichts — dafür gibt es `vos-release` / `vos-ship`.
+
+Usage:
+    vos-overview                 alles
+    vos-overview --sw            nur Service-Worker-Inventar
+    vos-overview --plan          nur Push-Reihenfolge
+    vos-overview --coach         nur Coach- und VitalOS-Integration
+    vos-overview --deployments   nur letzte Deploy-Workflow-Läufe (GitHub-Zugriff nötig)
+    vos-overview --fetch         vorher `git fetch` in allen Klonen (aktualisiert nur Remote-Tracking-Refs)
+    vos-overview --json          maschinenlesbar
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+from zoneinfo import ZoneInfo
+
+import typer
+from loguru import logger
+from rich.console import Console
+from rich.table import Table
+
+app = typer.Typer(add_completion=False, no_args_is_help=False)
+console = Console(width=max(Console().width, 100))
+logger.remove()
+logger.add(sys.stderr, level="WARNING", format="<level>{message}</level>")
+
+HOME = Path.home()
+GIT = "/usr/bin/git"  # am ~/aos/bin/git-Wrapper vorbei (nur lesende Befehle)
+VITALOS = HOME / "vitalos"
+FITNESS_DEV = HOME / "dev" / "fitness-dev"
+COACH_DEV = HOME / "dev" / "coach-dev"
+SHELL_PKG = VITALOS / "packages" / "mini-app-shell"
+DEPLOY_WORKFLOWS = VITALOS / ".github" / "workflows"
+REPORT_TZ = ZoneInfo("Europe/Vienna")
+
+# Modul -> (standalone-Ordner, vitalos-Submodul, nested-Pfad in fitness-dev | None)
+MODULES: dict[str, tuple[str, str, Optional[str]]] = {
+    "fitness": ("fitness-dev", "apps/fitness", None),
+    "fuel": ("fuel-dev", "apps/fuel", None),
+    "journal": ("journal-dev", "apps/journal", None),
+    "relax": ("relax-dev", "apps/relax", None),
+    "plan": ("plan-dev", "apps/plan", None),
+}
+# Reihenfolge wie vos-release: Blätter vor fitness (das 6pack/plan als nested Submodule trägt)
+RELEASE_ORDER = ["plan", "fitness", "fuel", "journal", "relax"]
+NESTED_PARENT = "fitness"
+
+
+def git(repo: Path, *args: str) -> tuple[int, str]:
+    try:
+        p = subprocess.run([GIT, "-C", str(repo), *args], capture_output=True, text=True, timeout=30)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        return 1, str(e)
+    return p.returncode, p.stdout.strip()
+
+
+def is_repo(path: Path) -> bool:
+    return (path / ".git").exists()
+
+
+@dataclass
+class Clone:
+    module: str
+    role: str  # standalone | vitalos | nested
+    path: str
+    exists: bool = False
+    branch: str = ""
+    head: str = ""
+    upstream: str = ""
+    ahead: int = 0
+    behind: int = 0
+    tracked_changes: int = 0
+    untracked: int = 0
+    store: str = ""  # Objekt-DB-Kennung; gleiche Kennung = geteilte .git (Worktree-Familie)
+    unpushed: bool = False  # HEAD steckt in keinem Remote-Tracking-Branch
+    problems: list[str] = field(default_factory=list)
+
+
+def inspect_clone(module: str, role: str, path: Path, fetch: bool, expected_branch: str | None = None) -> Clone:
+    c = Clone(module=module, role=role, path=str(path).replace(str(HOME), "~"))
+    if not is_repo(path):
+        return c
+    c.exists = True
+    if fetch:
+        git(path, "fetch", "--quiet", "--prune")
+    _, c.branch = git(path, "branch", "--show-current")
+    c.branch = c.branch or "(detached)"
+    _, c.head = git(path, "rev-parse", "--short=7", "HEAD")
+    rc, up = git(path, "rev-parse", "--abbrev-ref", "@{u}")
+    c.upstream = up if rc == 0 else ""
+    if c.upstream:
+        _, counts = git(path, "rev-list", "--left-right", "--count", "@{u}...HEAD")
+        parts = counts.split()
+        if len(parts) == 2:
+            c.behind, c.ahead = int(parts[0]), int(parts[1])
+    _, st = git(path, "status", "--porcelain=v1")
+    for line in st.splitlines():
+        if line.startswith("??"):
+            c.untracked += 1
+        elif line.strip():
+            c.tracked_changes += 1
+    _, common = git(path, "rev-parse", "--git-common-dir")
+    c.store = hashlib.sha1(str((path / common).resolve()).encode()).hexdigest()[:4]
+    _, contains = git(path, "branch", "-r", "--contains", "HEAD")
+    c.unpushed = not contains.strip()
+    if expected_branch and c.branch not in (expected_branch, "(detached)"):
+        c.problems.append(f"Regel-Verstoß: {module} soll auf `{expected_branch}` stehen (steht auf `{c.branch}`)")
+    elif role == "standalone" and module in MODULES and c.branch not in ("dev", "(detached)"):
+        c.problems.append(f"Regel-Verstoß: ~/{MODULES[module][0]} gehört fest auf `dev` (steht auf `{c.branch}`) — Agent-/Feature-Branches als Worktree: "
+                          f"git -C ~/{MODULES[module][0]} worktree add .worktrees/<name> {c.branch}")
+    if role == "vitalos" and module in MODULES and c.branch not in ("master", "(detached)"):
+        c.problems.append(
+            f"Regel-Verstoß: ~/vitalos/{MODULES[module][1]} gehört auf `master`/detached Pin "
+            f"(steht auf `{c.branch}`)"
+        )
+    local_branch = role == "nested" and c.branch.startswith("lokal")
+    if role == "nested" and module in MODULES and not local_branch:
+        c.problems.append("Nebenlinie auf `" + c.branch + "` — soll ein lokaler Branch (`lokal`) sein; kanonisch ist ~/" + MODULES[module][0] + " (dev)")
+    if c.unpushed and not local_branch and role != "vitalos":
+        c.problems.append("HEAD in keinem Remote-Branch (nur lokal)")
+    # Detached am Shell-Pin ist Absicht (materialisierter Gitlink auf origin/master).
+    if c.branch == "(detached)" and role != "vitalos":
+        c.problems.append("detached HEAD")
+    if not c.upstream and c.branch != "(detached)" and not local_branch:
+        c.problems.append("kein Upstream")
+    return c
+
+
+def rel(repo: Path, a: str, b: str) -> str:
+    """a gegenüber b: '=' | '+n' (a voraus) | '-m' (a hinten) | '+n/-m' (divergiert) | '?' (Ref fehlt)."""
+    rc, out = git(repo, "rev-list", "--left-right", "--count", f"{b}...{a}")
+    if rc != 0:
+        return "?"
+    behind, ahead = (int(x) for x in out.split())
+    if not ahead and not behind:
+        return "="
+    return "/".join(x for x in (f"+{ahead}" if ahead else "", f"-{behind}" if behind else "") if x)
+
+
+def recorded_pointer(parent: Path, subpath: str) -> str:
+    rc, out = git(parent, "ls-tree", "HEAD", subpath)
+    return out.split()[2] if rc == 0 and out else ""
+
+
+def sha_in_remote(clone: Path, sha: str) -> bool:
+    if not sha:
+        return True
+    rc, out = git(clone, "branch", "-r", "--contains", sha)
+    return rc == 0 and bool(out.strip())
+
+
+@dataclass
+class Pointer:
+    parent: str
+    child: str
+    recorded: str
+    checked_out: str
+    state: str  # ok | stale | local-only | missing
+    detail: str = ""
+
+
+@dataclass
+class CoachOverview:
+    product: Clone
+    vitalos_checkout: Clone
+    pointer: Pointer
+
+
+@dataclass
+class DeployHistory:
+    workflow: str
+    file: str
+    last_run_at: str = ""
+    last_run_status: str = ""
+    last_run_branch: str = ""
+    last_run_sha: str = ""
+    last_run_url: str = ""
+    last_success_at: str = ""
+    last_success_branch: str = ""
+    last_success_sha: str = ""
+    last_success_url: str = ""
+    detail: str = ""
+
+
+def inspect_coach(fetch: bool) -> CoachOverview:
+    """Inspect Coach's owned dev repo and its pinned VitalOS `coach` checkout."""
+    product = inspect_clone("coach", "standalone", COACH_DEV, fetch, expected_branch="dev")
+    shell_path = COACH_DEV / "vitalos"
+    shell = inspect_clone("coach", "vitalos-consumer", shell_path, fetch, expected_branch="coach")
+    recorded = recorded_pointer(COACH_DEV, "vitalos") if is_repo(COACH_DEV) else ""
+    rc, checked = git(shell_path, "rev-parse", "HEAD") if is_repo(shell_path) else (1, "")
+    checked = checked if rc == 0 else ""
+
+    if not product.exists or not shell.exists or not recorded or not checked:
+        state, detail = "missing", "Coach-Repo, VitalOS-Checkout oder gespeicherter Gitlink fehlt"
+    elif not sha_in_remote(shell_path, recorded):
+        state, detail = "local-only", "Coach-Gitlink zeigt auf einen VitalOS-Commit ohne Remote-Branch"
+    elif recorded != checked:
+        state, detail = "stale", "VitalOS-Checkout weicht vom im Coach-Repo gespeicherten Gitlink ab"
+    else:
+        state, detail = "ok", ""
+    pointer = Pointer("coach-dev", "vitalos", recorded[:7], checked[:7], state, detail)
+    return CoachOverview(product, shell, pointer)
+
+
+def github_repo_from_remote(remote: str) -> str:
+    match = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?$", remote.strip(), re.IGNORECASE)
+    return match.group(1) if match else ""
+
+
+def workflow_title(path: Path) -> str:
+    content = path.read_text(errors="replace")
+    match = re.search(r"(?m)^name:\s*(.*?)\s*$", content)
+    if not match:
+        return path.stem.removeprefix("deploy-")
+    title = match.group(1).strip()
+    if len(title) >= 2 and title[0] == title[-1] and title[0] in "\"'":
+        title = title[1:-1]
+    return title
+
+
+def timestamp_key(value: str) -> float:
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+    except (ValueError, TypeError, AttributeError):
+        return 0.0
+
+
+def unavailable_deployment(path: Path, detail: str) -> DeployHistory:
+    return DeployHistory(workflow_title(path), path.name, detail=detail)
+
+
+def query_deployment(repo: str, path: Path) -> DeployHistory:
+    try:
+        proc = subprocess.run(
+            [
+                "gh", "run", "list", "--repo", repo, "--workflow", path.name, "--all",
+                "--limit", "100", "--json",
+                "workflowName,event,status,conclusion,headBranch,headSha,createdAt,updatedAt,url",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=12,
+        )
+    except subprocess.TimeoutExpired:
+        return unavailable_deployment(path, "GitHub Actions-Abfrage nach 12 Sekunden abgebrochen")
+    except OSError as exc:
+        return unavailable_deployment(path, f"GitHub CLI nicht verfügbar: {exc}")
+
+    if proc.returncode:
+        detail = (proc.stderr or proc.stdout).strip().replace("\n", " ")[:180]
+        return unavailable_deployment(path, detail or "GitHub Actions-Abfrage fehlgeschlagen")
+    try:
+        runs = json.loads(proc.stdout)
+        if not isinstance(runs, list):
+            raise ValueError("unerwartetes JSON-Format")
+    except (json.JSONDecodeError, ValueError) as exc:
+        return unavailable_deployment(path, f"Antwort von gh konnte nicht gelesen werden: {exc}")
+
+    runs.sort(key=lambda run: timestamp_key(run.get("createdAt", "")), reverse=True)
+    latest = runs[0] if runs else {}
+    successes = [r for r in runs if r.get("status") == "completed" and r.get("conclusion") == "success"]
+    success = max(successes, key=lambda run: timestamp_key(run.get("updatedAt") or run.get("createdAt", "")), default={})
+
+    latest_at = latest.get("updatedAt") if latest.get("status") == "completed" else latest.get("createdAt", "")
+    details: list[str] = []
+    if len(runs) >= 100 and not successes:
+        details.append("kein erfolgreicher Lauf unter den letzten 100; ältere Läufe nicht geprüft")
+    if path.name == "deploy-push-functions.yml":
+        details.append("verify_only kann erfolgreich enden, ohne Funktionen zu deployen")
+    return DeployHistory(
+        workflow=workflow_title(path),
+        file=path.name,
+        last_run_at=latest_at or "",
+        last_run_status=(latest.get("conclusion") or latest.get("status") or "") if latest else "",
+        last_run_branch=latest.get("headBranch", "") if latest else "",
+        last_run_sha=latest.get("headSha", "") if latest else "",
+        last_run_url=latest.get("url", "") if latest else "",
+        last_success_at=(success.get("updatedAt") or success.get("createdAt", "")) if success else "",
+        last_success_branch=success.get("headBranch", "") if success else "",
+        last_success_sha=success.get("headSha", "") if success else "",
+        last_success_url=success.get("url", "") if success else "",
+        detail="; ".join(details),
+    )
+
+
+def deployment_inventory() -> list[DeployHistory]:
+    """Read recent runs for VitalOS production deploy workflows via GitHub CLI."""
+    paths = sorted(DEPLOY_WORKFLOWS.glob("deploy-*.yml"), key=lambda p: p.name)
+    if not paths:
+        return []
+    if not shutil.which("gh"):
+        return [unavailable_deployment(p, "GitHub CLI gh nicht installiert") for p in paths]
+    _, remote = git(VITALOS, "remote", "get-url", "origin")
+    repo = github_repo_from_remote(remote)
+    if not repo:
+        return [unavailable_deployment(p, "GitHub-Repository konnte nicht aus origin ermittelt werden") for p in paths]
+
+    results: list[DeployHistory] = []
+    with ThreadPoolExecutor(max_workers=min(13, len(paths))) as pool:
+        futures = [pool.submit(query_deployment, repo, path) for path in paths]
+        for future in as_completed(futures):
+            results.append(future.result())
+    return sorted(results, key=lambda d: d.file)
+
+
+def inspect_pointers(clones: dict[tuple[str, str], Clone]) -> list[Pointer]:
+    out: list[Pointer] = []
+    for m, (_, sub, nested) in MODULES.items():
+        # vitalos -> Submodul
+        sp = VITALOS / sub
+        if is_repo(sp):
+            rec = recorded_pointer(VITALOS, sub)
+            _, cur = git(sp, "rev-parse", "HEAD")
+            state, detail = "ok", ""
+            if not sha_in_remote(sp, rec):
+                state, detail = "local-only", "Pointer zeigt auf Commit, der in keinem Remote-Branch liegt (CI: not our ref)"
+            elif rec != cur:
+                _, which = git(sp, "rev-list", "--left-right", "--count", f"{rec}...{cur}")
+                state, detail = "stale", f"Checkout ≠ Pointer (Pointer -{which.split()[0]}/+{which.split()[1]} gegenüber Checkout)"
+            out.append(Pointer("vitalos", sub, rec[:7], cur[:7], state, detail))
+        # fitness-dev -> nested Submodul
+        if nested:
+            np_ = FITNESS_DEV / nested
+            if is_repo(np_):
+                rec = recorded_pointer(FITNESS_DEV, nested)
+                _, cur = git(np_, "rev-parse", "HEAD")
+                state, detail = "ok", ""
+                _, nb = git(np_, "branch", "--show-current")
+                if nb.startswith("lokal"):
+                    detail = "nested auf lokalem Branch (gewollt, wird nicht gepusht)"
+                elif not sha_in_remote(np_, rec):
+                    state, detail = "local-only", "Pointer zeigt auf Commit, der in keinem Remote-Branch liegt"
+                elif rec != cur:
+                    state, detail = "stale", "nested Checkout ≠ Pointer in fitness-dev (Pointer-Commit nötig)"
+                out.append(Pointer("fitness-dev", nested, rec[:7], cur[:7], state, detail))
+    return out
+
+
+@dataclass
+class BranchRel:
+    module: str
+    repo: str
+    dev_vs_master: str  # origin/dev vs origin/master (+ = dev voraus)
+    pin_vs_master: str  # Pin im *-app vs origin/master (negativ = Pin hinten)
+
+
+def branch_relations() -> list[BranchRel]:
+    out = []
+    for m, (sa, sub, _) in MODULES.items():
+        repo = HOME / "dev" / sa
+        if not is_repo(repo):
+            continue
+        app = VITALOS / sub
+        pin_vs_master = "?"
+        if is_repo(app):
+            rc, pin = git(app, "rev-parse", "HEAD")
+            rc2, mst = git(repo, "rev-parse", "origin/master")
+            if rc == 0 and rc2 == 0 and pin and mst:
+                pin_vs_master = _pin_rel(repo, pin, mst)
+        out.append(
+            BranchRel(
+                module=m,
+                repo=str(repo).replace(str(HOME), "~"),
+                dev_vs_master=rel(repo, "origin/dev", "origin/master"),
+                pin_vs_master=pin_vs_master,
+            )
+        )
+    return out
+
+
+def _pin_rel(repo: Path, pin: str, master: str) -> str:
+    """pin gegenüber master: '=' | '+n' (pin voraus) | '-m' (pin hinten) | '+n/-m' | '?'."""
+    rc, out = git(repo, "rev-list", "--left-right", "--count", f"{master}...{pin}")
+    if rc != 0:
+        return "?"
+    behind, ahead = (int(x) for x in out.split())
+    if not ahead and not behind:
+        return "="
+    if ahead and not behind:
+        return f"+{ahead}"
+    if behind and not ahead:
+        return f"-{behind}"
+    return f"+{ahead}/-{behind}"
+
+
+# ---------------------------------------------------------------- Service Worker
+@dataclass
+class SwFile:
+    repo: str
+    file: str
+    kind: str
+    lines: int
+    sha: str
+    cache: str
+
+
+def classify_sw(text: str, name: str) -> str:
+    if "firebase-messaging" in text or "onBackgroundMessage" in text:
+        return "push (firebase-messaging)"
+    if "GENERIERT aus @vos/mini-app-shell" in text:
+        return "generiert (mini-app-shell)"
+    if "workbox" in text.lower():
+        return "workbox"
+    return "handgeschrieben"
+
+
+def sw_inventory() -> tuple[list[SwFile], list[dict]]:
+    files: list[SwFile] = []
+    shells: list[dict] = []
+    seen_stores: set[str] = set()
+    roots: list[Path] = []
+    for _, (sa, _, nested) in MODULES.items():
+        roots.append(HOME / "dev" / sa)
+        if nested:
+            roots.append(FITNESS_DEV / nested)
+    roots.append(VITALOS)  # Meta-Shell
+    for root in dict.fromkeys(roots):
+        if not is_repo(root):
+            continue
+        rc, tracked = git(root, "ls-files", "--", "*sw.js", "*-sw.js", "*sw-*.js")
+        for rel_path in tracked.splitlines():
+            base = rel_path.split("/")[-1]
+            if "sw-template" in base or "/mini-app-shell/" in rel_path or "/archive/" in rel_path or "/node_modules/" in rel_path:
+                continue
+            p = root / rel_path
+            if not p.is_file():
+                continue
+            text = p.read_text(errors="replace")
+            m = re.search(r"""const\s+CACHE\s*=\s*['"]([^'"]+)['"]""", text)
+            files.append(
+                SwFile(str(root).replace(str(HOME), "~"), rel_path, classify_sw(text, base), text.count("\n") + 1,
+                       hashlib.sha1(text.encode()).hexdigest()[:8], m.group(1) if m else "")
+            )
+        shell_dir = root / "scripts" / "mini-app-shell"
+        if shell_dir.is_dir() and SHELL_PKG.is_dir():
+            r = subprocess.run(["node", str(SHELL_PKG / "cli.mjs"), "vendor", str(shell_dir), "--check"], capture_output=True, text=True)
+            apps = []
+            cfg = root / "mini-app.json"
+            if cfg.is_file():
+                try:
+                    apps = list(json.loads(cfg.read_text()).get("apps", {}))
+                except json.JSONDecodeError:
+                    apps = ["(mini-app.json defekt)"]
+            shells.append({"repo": str(root).replace(str(HOME), "~"), "drift": r.returncode != 0, "apps": apps,
+                           "detail": (r.stderr or r.stdout).strip().split("—")[0].replace("❌", "").strip() if r.returncode else ""})
+    return files, shells
+
+
+# ---------------------------------------------------------------- Push-Plan
+@dataclass
+class Step:
+    n: int
+    where: str
+    action: str
+    cmd: str
+    blocked: str = ""
+
+
+def build_plan(clones: dict[tuple[str, str], Clone], pointers: list[Pointer], rels: list[BranchRel]) -> list[Step]:
+    steps: list[Step] = []
+    n = 0
+
+    def add(where: str, action: str, cmd: str, blocked: str = "") -> None:
+        nonlocal n
+        n += 1
+        steps.append(Step(n, where, action, cmd, blocked))
+
+    rel_by = {r.module: r for r in rels}
+
+    # 1) nested-Nebenlinien: NICHT pushen, Arbeit gehört nach ~/<m>-dev (dev)
+    for m in ("6pack", "plan"):
+        c = clones.get((m, "nested"))
+        if c and c.exists and not c.branch.startswith("lokal") and (c.ahead or c.unpushed):
+            add(c.path, f"{m}: nested `{c.branch}` hat {c.ahead} lokale Commit(s) — Nebenlinie",
+                f"nicht pushen. Prüfen, ob die Arbeit schon in ~/{m}-dev (dev) liegt; wenn ja nested zurücksetzen: git -C {c.path} reset --hard origin/{c.branch}",
+                "Entscheidung nötig (reset verwirft die lokalen Commits)")
+    # 2) standalone dev pushen (vos-release Schritt 1)
+    for m in RELEASE_ORDER:
+        c = clones.get((m, "standalone"))
+        if not (c and c.exists):
+            continue
+        if c.branch != "dev":
+            add(c.path, f"{m}: steht auf `{c.branch}` statt `dev`", f"vos-release {m}",
+                f"vos-release bricht ab (erwartet dev); Arbeit auf `{c.branch}` zuerst abschließen/mergen")
+        elif c.behind:
+            add(c.path, f"{m}: dev ist {c.behind} Commit(s) hinter origin/dev", f"git -C {c.path} pull --ff-only", "zuerst pullen")
+        elif c.ahead:
+            blocked = f"{c.tracked_changes} getrackte Änderungen offen" if c.tracked_changes else ""
+            add(c.path, f"{m}: dev ist {c.ahead} Commit(s) vor origin/dev", f"vos-release --dry-run {m}", blocked)
+    # 3) fitness-dev: nested-Pointer nachziehen, bevor fitness released wird
+    stale = [p for p in pointers if p.parent == "fitness-dev" and p.state in ("stale", "local-only")]
+    if stale:
+        names = " ".join(p.child for p in stale)
+        add("~/dev/fitness-dev", f"nested Pointer in fitness-dev ({names}) weichen ab — nur relevant, solange 6pack/plan dort Submodule bleiben",
+            "Strukturfrage: sind die nested Submodule neben ~/<m>-dev + vitalos/<m>-app überhaupt noch nötig?",
+            "Entscheidung nötig; kein Pointer-Commit auf lokal-only Commits (CI: not our ref)")
+    # 4) Shell-Pin hinter origin/master → vos-release
+    for m in RELEASE_ORDER:
+        r = rel_by.get(m)
+        # negativ = Pin hinter master
+        if r and r.pin_vs_master not in ("=", "?") and r.pin_vs_master.startswith("-"):
+            add(f"~/vitalos/{MODULES[m][1]}", f"{m}: Shell-Pin ist {r.pin_vs_master} hinter origin/master", f"vos-release {m}")
+    # 5) Meta: Pointer-Bump
+    vs = [p for p in pointers if p.parent == "vitalos" and p.state in ("stale", "local-only")]
+    if vs:
+        add("~/vitalos", "Meta-Repo: Submodul-Pointer bumpen (macht vos-release am Ende)",
+            "vos-release … (committet + pusht Meta master) — nie vorher manuell, sonst 'not our ref'",
+            "; ".join(f"{p.child}: {p.detail}" for p in vs if p.state == "local-only"))
+    v = clones.get(("vitalos-meta", "meta"))
+    if v and v.exists and v.ahead:
+        add("~/vitalos", f"vitalos master ist {v.ahead} Commit(s) vor origin/master", "git -C ~/vitalos push   # recurseSubmodules=on-demand pusht Submodule vorab")
+    return steps
+
+
+# ---------------------------------------------------------------- Ausgabe
+def short(path: str) -> str:
+    return path
+
+
+def local_timestamp(value: str) -> str:
+    if not value:
+        return "—"
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(REPORT_TZ).strftime("%d.%m.%Y %H:%M %Z")
+    except (ValueError, TypeError, AttributeError):
+        return value
+
+
+def render(clones, pointers, rels, sw_files, shells, plan, coach: CoachOverview | None, deployments: list[DeployHistory], parts: set[str]) -> None:
+    if "repos" in parts:
+        t = Table(title="Klone je Modul  (store = gleiche Kennung → geteilte .git / Worktree-Familie)", show_lines=False)
+        for col in ("Modul", "Rolle", "Branch", "HEAD", "Sync", "geänd.", "store"):
+            t.add_column(col)
+        notes: list[str] = []
+        for m in RELEASE_ORDER:
+            for role in ("standalone", "vitalos", "nested"):
+                c = clones.get((m, role))
+                if not c:
+                    continue
+                if not c.exists:
+                    t.add_row(m, role, "[red]fehlt[/]", "", "", "", "")
+                    continue
+                sync = f"↑{c.ahead} ↓{c.behind}" if c.upstream else "—"
+                if c.ahead:
+                    sync = f"[yellow]{sync}[/]"
+                dirty = (f"[red]{c.tracked_changes}[/]" if c.tracked_changes else "·") + (f" +{c.untracked}?" if c.untracked else "")
+                t.add_row(m, role, c.branch, c.head, sync, dirty, c.store)
+                for pr in c.problems:
+                    notes.append(f"[red]•[/] {m}/{role} ({c.path}): {pr}")
+        console.print(t)
+        for n in notes:
+            console.print(n)
+
+        t = Table(title="Pointer (Submodul-Verweise)")
+        for col in ("Eltern", "Kind", "Pointer", "Checkout", "Zustand"):
+            t.add_column(col)
+        for p in pointers:
+            color = {"ok": "green", "stale": "yellow", "local-only": "red"}.get(p.state, "white")
+            t.add_row(p.parent, p.child, p.recorded, p.checked_out, f"[{color}]{p.state}[/] {p.detail}")
+        console.print(t)
+
+        t = Table(title="Branch-Verhältnis je Modul (2 Branches: dev & master; + = links voraus)")
+        for col in ("Modul", "dev vs master", "Pin vs master"):
+            t.add_column(col)
+        for r in rels:
+            t.add_row(r.module, r.dev_vs_master, r.pin_vs_master)
+        console.print(t)
+
+    if "deployments" in parts:
+        t = Table(title="VitalOS-Deploy-Historie (GitHub Actions)")
+        for col in ("Workflow", "Letzter Lauf (Wien)", "Ergebnis / Branch / SHA", "Letzter Erfolg (Wien / SHA / Branch)"):
+            t.add_column(col)
+        status_colors = {
+            "success": "green", "failure": "red", "timed_out": "red", "startup_failure": "red",
+            "cancelled": "yellow", "skipped": "yellow", "neutral": "yellow",
+            "queued": "cyan", "in_progress": "cyan", "pending": "cyan", "requested": "cyan",
+        }
+        for d in deployments:
+            status = d.last_run_status or ("nicht verfügbar" if d.detail else "keine Läufe")
+            color = status_colors.get(status, "white")
+            status_cell = f"[{color}]{status}[/]"
+            if d.last_run_url and d.last_run_status:
+                status_cell = f"[link={d.last_run_url}]{status_cell}[/link]"
+            success = "—"
+            if d.last_success_at:
+                success = f"{local_timestamp(d.last_success_at)} · {d.last_success_sha[:7]} ({d.last_success_branch})"
+                if d.last_success_url:
+                    success = f"[link={d.last_success_url}]{success}[/link]"
+            last_run = local_timestamp(d.last_run_at)
+            if d.last_run_url and d.last_run_at:
+                last_run = f"[link={d.last_run_url}]{last_run}[/link]"
+            branch = d.last_run_branch or "—"
+            run_sha = f" · {d.last_run_sha[:7]}" if d.last_run_sha else ""
+            t.add_row(d.workflow, last_run, f"{status_cell} · {branch}{run_sha}", success)
+        console.print(t)
+        for d in deployments:
+            if d.detail:
+                console.print(f"[dim]{d.workflow}: {d.detail}[/]")
+        console.print("[dim]Der letzte erfolgreiche Workflow-Lauf ist der CI-Deploy-Nachweis; eine separate Live-URL-Prüfung ist hier nicht enthalten. Zeiten sind Europe/Vienna.[/]")
+
+    if "sw" in parts:
+        t = Table(title="Service Worker (getrackte Quellen)")
+        for col in ("Repo", "Datei", "Art", "Zeilen", "Hash", "CACHE"):
+            t.add_column(col)
+        by_hash: dict[str, list[SwFile]] = {}
+        for f in sw_files:
+            by_hash.setdefault(f.sha, []).append(f)
+        for f in sorted(sw_files, key=lambda x: (x.sha, x.repo)):
+            dup = len(by_hash[f.sha]) > 1
+            t.add_row(f.repo, f.file, f.kind, str(f.lines), f"[yellow]{f.sha}[/]" if dup else f.sha, f.cache)
+        console.print(t)
+        dups = [v for v in by_hash.values() if len(v) > 1]
+        if dups:
+            console.print(f"[yellow]⚠ {sum(len(v) - 1 for v in dups)} identische SW-Kopien (gleicher Hash) — Kandidaten für mini-app-shell[/]")
+        names: dict[str, list[str]] = {}
+        for f in sw_files:
+            if f.cache:
+                names.setdefault(re.sub(r"[-_]?v?\d+$", "", f.cache), []).append(f.repo + "/" + f.file)
+        for k, v in names.items():
+            if len({x.split("/")[0] for x in v}) > 1:
+                console.print(f"[yellow]⚠ gleicher Cache-Präfix \"{k}\" in: {', '.join(v)}[/]")
+        t = Table(title="@vos/mini-app-shell (vendored)")
+        for col in ("Repo", "Apps", "Zustand"):
+            t.add_column(col)
+        for s in shells:
+            t.add_row(s["repo"], ", ".join(s["apps"]) or "—", "[red]Drift[/] " + s["detail"] if s["drift"] else "[green]aktuell[/]")
+        console.print(t)
+
+    if "coach" in parts:
+        if coach is None:
+            raise ValueError("Coach-Daten fehlen für die ausgewählte Ausgabe")
+        t = Table(title="Coach (eigenständiges Repo; eigener Releaseweg)")
+        for col in ("Rolle", "Repo", "Branch", "HEAD", "Sync", "geänd."):
+            t.add_column(col)
+        for label, c in (("Produkt", coach.product), ("VitalOS-Integration", coach.vitalos_checkout)):
+            if not c.exists:
+                t.add_row(label, c.path, "[red]fehlt[/]", "", "", "")
+                continue
+            sync = f"↑{c.ahead} ↓{c.behind}" if c.upstream else "—"
+            if c.ahead or c.behind:
+                sync = f"[yellow]{sync}[/]"
+            dirty = (f"[red]{c.tracked_changes}[/]" if c.tracked_changes else "·") + (f" +{c.untracked}?" if c.untracked else "")
+            t.add_row(label, c.path, c.branch, c.head, sync, dirty)
+            for problem in c.problems:
+                console.print(f"[red]•[/] Coach ({label}, {c.path}): {problem}")
+        console.print(t)
+
+        p = coach.pointer
+        color = {"ok": "green", "stale": "yellow", "local-only": "red", "missing": "red"}.get(p.state, "white")
+        t = Table(title="Coach → VitalOS (gespeicherter Gitlink)")
+        for col in ("Eltern", "Kind", "Pointer", "Checkout", "Zustand"):
+            t.add_column(col)
+        t.add_row(p.parent, p.child, p.recorded or "—", p.checked_out or "—", f"[{color}]{p.state}[/] {p.detail}")
+        console.print(t)
+        console.print("[dim]Coach-Releases gehören zu ~/dev/coach-dev/bin/coach-release. Shell-Änderungen in den Branch coach werden bewusst integriert.[/]")
+
+    if "plan" in parts:
+        t = Table(title="Push-Reihenfolge (Blätter → Wurzel). Ausführen: vos-release; dieses Skript führt nichts aus.")
+        for col in ("#", "Wo", "Was", "Befehl", "Blockiert"):
+            t.add_column(col)
+        for s in plan:
+            t.add_row(str(s.n), s.where, s.action, s.cmd, f"[red]{s.blocked}[/]" if s.blocked else "")
+        if not plan:
+            console.print("[green]Nichts zu pushen — alles synchron.[/]")
+        else:
+            console.print(t)
+
+
+@app.command()
+def main(
+    sw: bool = typer.Option(False, "--sw", help="nur Service-Worker-Inventar"),
+    plan_only: bool = typer.Option(False, "--plan", help="nur Push-Reihenfolge"),
+    coach_only: bool = typer.Option(False, "--coach", help="nur Coach- und VitalOS-Integration"),
+    deployments_only: bool = typer.Option(False, "--deployments", help="nur letzte GitHub Actions Deploy-Läufe (gh-Zugriff nötig)"),
+    fetch: bool = typer.Option(False, "--fetch", help="vorher git fetch in allen Klonen"),
+    as_json: bool = typer.Option(False, "--json", help="JSON statt Tabellen"),
+) -> None:
+    if sum((sw, plan_only, coach_only, deployments_only)) > 1:
+        raise typer.BadParameter("--sw, --plan, --coach und --deployments sind Einzelauswahlen und können nicht kombiniert werden")
+    if coach_only and not as_json:
+        render({}, [], [], [], [], [], inspect_coach(fetch), [], {"coach"})
+        return
+    if deployments_only and not as_json:
+        render({}, [], [], [], [], [], None, deployment_inventory(), {"deployments"})
+        return
+
+    clones: dict[tuple[str, str], Clone] = {}
+    for m, (sa, sub, nested) in MODULES.items():
+        clones[(m, "standalone")] = inspect_clone(m, "standalone", HOME / "dev" / sa, fetch)
+        clones[(m, "vitalos")] = inspect_clone(m, "vitalos", VITALOS / sub, fetch)
+        if nested:
+            clones[(m, "nested")] = inspect_clone(m, "nested", FITNESS_DEV / nested, fetch)
+    clones[("vitalos-meta", "meta")] = inspect_clone("vitalos", "meta", VITALOS, fetch)
+    pointers = inspect_pointers(clones)
+    rels = branch_relations()
+    sw_files, shells = sw_inventory()
+    steps = build_plan(clones, pointers, rels)
+    coach = inspect_coach(fetch)
+    deployments = deployment_inventory() if as_json or not (sw or plan_only) else []
+
+    if as_json:
+        print(json.dumps({
+            "clones": [asdict(c) for c in clones.values()],
+            "pointers": [asdict(p) for p in pointers],
+            "branches": [asdict(r) for r in rels],
+            "service_workers": [asdict(f) for f in sw_files],
+            "mini_app_shell": shells,
+            "plan": [asdict(s) for s in steps],
+            "coach": asdict(coach),
+            "deployments": [asdict(d) for d in deployments],
+        }, indent=2, ensure_ascii=False))
+        return
+
+    parts = {"sw"} if sw else {"plan"} if plan_only else {"repos", "sw", "plan", "coach", "deployments"}
+    render(clones, pointers, rels, sw_files, shells, steps, coach, deployments, parts)
+
+
+if __name__ == "__main__":
+    app()

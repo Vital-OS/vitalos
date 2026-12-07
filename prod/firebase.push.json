@@ -1,0 +1,19 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "vitalos",
+      "runtime": "nodejs22"
+    },
+    {
+      "source": "../apps/fitness/functions",
+      "codebase": "fitness",
+      "runtime": "nodejs22"
+    },
+    {
+      "source": "../apps/journal/functions",
+      "codebase": "journal",
+      "runtime": "nodejs22"
+    }
+  ]
+}

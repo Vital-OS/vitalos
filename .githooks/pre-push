@@ -1,0 +1,34 @@
+#!/bin/bash
+# pre-push hook — vitalos
+# Stellt sicher dass pnpm-lock.yaml vor jedem Push nach master aktuell ist.
+# Läuft automatisch bei `git push` — kein manueller Schritt nötig.
+
+REMOTE_NAME="$1"
+REMOTE_URL="$2"
+
+# Lies alle zu pushenden Refs aus stdin
+PUSHING_MASTER=false
+while IFS=' ' read -r local_ref local_sha remote_ref remote_sha; do
+  if [[ "$remote_ref" == "refs/heads/master" ]]; then
+    PUSHING_MASTER=true
+  fi
+done
+
+if [ "$PUSHING_MASTER" = false ]; then
+  exit 0
+fi
+
+cd "$(git rev-parse --show-toplevel)"
+
+# Explicit owner-authorized escape hatch for a single release, never automatic.
+if [[ "${VOS_SKIP_LOCKFILE:-0}" == "1" ]]; then
+  echo "Lockfile check skipped for this push (VOS_SKIP_LOCKFILE=1)." >&2
+  exit 0
+fi
+
+# Validate only. A push hook must never amend commits or consume staged work.
+# Explicit lockfile updates belong in a reviewed commit before pushing.
+if ! pnpm install --frozen-lockfile --ignore-scripts --lockfile-only --offline; then
+  echo "Lockfile validation failed. No files were staged or committed by this hook." >&2
+  exit 1
+fi

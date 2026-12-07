@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "149035799731",
+    "project_id": "vitalos-prod",
+    "storage_bucket": "vitalos-prod.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149035799731:android:dbe70b98fd4a78f9d18cc6",
+        "android_client_info": {
+          "package_name": "com.vitalos.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149035799731-7pu3h5bgtnlkb9r9t0l4rht2j75gasib.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vitalos.app",
+            "certificate_hash": "8a07ccfaf63ec1094827522df02bde286f0d9e9d"
+          }
+        },
+        {
+          "client_id": "149035799731-8lov6cmm94cd28kntvjm4bh6lig2b3l0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vitalos.app",
+            "certificate_hash": "b26128daf89594a1eceab35a989c5d3118cea3ef"
+          }
+        },
+        {
+          "client_id": "149035799731-gjjmtqrisfhblsa4pl33es930sn5et3o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_eWB16QvE5RrGTYgmzGs6CbeYzbBBTws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149035799731-gjjmtqrisfhblsa4pl33es930sn5et3o.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "149035799731-siooss4cje2ap44rjrnq2ks0660m0cq5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.vitalos.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,124 @@
+# Deployt die VitalOS-Shell (vitalos.web.app) aus dem Meta-Repo.
+#
+# Warum hier und nicht in den Sub-Repos: Die Apps importieren sich gegenseitig
+# (Cross-Repo-Aliases). Nur ein Checkout MIT Submodules hat alle Quellen —
+# per-Repo-Workflows in fitness/fuel/journal/habits/learn können nie bauen
+# und wurden deshalb deaktiviert (2026-07-03).
+#
+# Fünf öffentliche Owner-Repos: Fitness, Fuel, Journal, Relax und Plan.
+
+name: Deploy VitalOS Shell
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_lockfile:
+        description: Temporarily resolve dependencies without the frozen-lockfile check
+        type: boolean
+        default: false
+  push:
+    branches: [master]
+    paths-ignore:
+      - '**/*.md'
+      - '**/*.mdx'
+      - '**/*.markdown'
+      - '**/*.txt'
+      - '**/AGENTS.md'
+      - '**/docs/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (ohne Submodules)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Submodules via HTTPS + Token
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
+          # und aos-voice außerhalb von src/. Der Shell-Build importiert sie
+          # nicht, und das CI-Token kann die Repos nicht lesen.
+          git submodule update --init
+
+      # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
+      # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.
+      - name: Checkout fitness KB (SOT)
+        uses: actions/checkout@v7
+        with:
+          repository: Vital-OS/fitness
+          ref: main
+          path: fitness-kb
+          submodules: recursive
+
+      - name: KB einhängen
+        run: |
+          set -euo pipefail
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+
+      # apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
+      # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
+      # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
+      - name: Checkout backend (fuel shared SOT)
+        uses: actions/checkout@v7
+        with:
+          repository: nimmsel23/backend
+          ref: dev
+          path: backend
+          token: ${{ steps.backend-token.outputs.token }}
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # pnpm-Workspace (fitness/fuel/journal/habits/learn/6pack/coach/plan) — ein install installiert alles.
+      # .npmrc: strict-peer-dependencies=false wegen eslint@10-Konflikt in apps/fitness.
+      - name: Install (Workspaces)
+        run: |
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.skip_lockfile }}" = "true" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
+
+      - name: Check Shell routing, accounts, auth and offline behavior
+        run: pnpm test
+
+      - name: Build (firebase mode)
+        env:
+          # apps/plan kb-dir: Meta-Layout hat apps/fitness, nicht fitness-dev
+          FITNESS_KB_DIR: ${{ github.workspace }}/apps/fitness/fitness/catalog/kb
+        run: pnpm run build:firebase
+
+      # Firestore-Rules werden hier bewusst NICHT deployt. Rules sind
+      # projekt-global und sicherheitskritisch — Deploy nur manuell über
+      # deploy-firestore-rules.yml (workflow_dispatch). SSOT: firestore.rules.
+      - name: Deploy Hosting (vitalos)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: fitness-aos
+          target: vitalos
+          channelId: live

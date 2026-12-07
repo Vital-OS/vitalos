@@ -1,0 +1,57 @@
+name: Deploy Habits PWA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'habit-app'
+      - 'habit-app/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Private Skills submodule access
+        uses: ./.github/actions/skills-submodule-auth
+        with:
+          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
+
+      - name: Submodules via HTTPS + Token
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          git submodule update --init --recursive
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (Workspaces)
+        run: pnpm install --frozen-lockfile
+
+      # habit-app importiert @db/@utils, die auf fuel-devs Wrapper zeigen,
+      # der wiederum @fitness-db komplett re-exportiert — zieht fitness-apps
+      # generierten KB-Layer mit. Gitignored, wird sonst nur von fitness-apps
+      # eigenem "prebuild"-Hook erzeugt.
+      - name: Generate fitness KB data (transitive dependency via @fitness-db)
+        run: pnpm --filter ./fitness-app run build:kb-data
+
+      - name: Build Habits
+        run: pnpm --filter ./habit-app run build:firebase
+
+      - name: Deploy Habits to Firebase Hosting
+        run: |
+          cd habit-app
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}' > /tmp/sa.json
+          GOOGLE_APPLICATION_CREDENTIALS=/tmp/sa.json \
+            npx firebase-tools@latest deploy --only hosting \
+            --project fitness-aos --non-interactive
