@@ -33,12 +33,11 @@ vitalos/shell/src/
 ├── cloud/              ← Firebase only (kein lokaler Code)
 │   ├── db.firestore.js
 │   └── firebase.js
-├── shell/              ← vitalorisierte App-Shell (SSOT)
-│   ├── layout/         Navigation, Sidebar, MobileShell
-│   ├── Settings/       Settings-Tab (vitalos-eigener SOT)
-│   ├── themes.js       Theme-Registry SSOT (bg/accent je Theme, 40 Themes)
-│   ├── *App.jsx        Pro Sub-Repo ein App-Wrapper
-│   └── VitalOSApps.js  Tab-Registry
+├── layout/             Navigation, Sidebar, MobileShell (vitalorisierte App-Shell, SSOT)
+├── Settings/           Settings-Tab (vitalos-eigener SOT)
+├── themes.js           Theme-Registry SSOT (bg/accent je Theme, 40 Themes)
+├── *App.jsx            Pro Sub-Repo ein App-Wrapper
+└── VitalOSApps.js      Tab-Registry
 ├── fitness/
 │   └── Dashboard.jsx   Einstiegs-Dashboard (@view/dashboard)
 ├── components/         vitalos-eigene UI (WeightChart, common/)
