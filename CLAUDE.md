@@ -23,10 +23,10 @@ VitalOS ist die übergreifende App-Shell die alle VOS-Module (apps/fitness, apps
 
 ## src/ Struktur
 
-`src/` ist der shared Layer — er kennt alle Sub-Repos und hält sie zusammen.
+`shell/src/` ist der shared Layer — er kennt alle Sub-Repos und hält sie zusammen. (Die frühere Kopie unter `src/shell/` wurde entfernt.)
 
 ```
-vitalos/src/
+vitalos/shell/src/
 ├── coach/              ← lokale DB + API (kein Firebase-Import)
 │   ├── db.js           → re-exportiert @fitness-db + @journal + @habits
 │   └── api.js
