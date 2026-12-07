@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T17:10:14+00:00",
+  "generated_at": "2026-12-07T23:00:40+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-07T17:09:55Z",
+   "pushed_at": "2026-12-07T23:00:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,37 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "072e630 2026-12-07T17:09:52Z"
+   "master_head": "dede4de 2026-12-08T00:00:11+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "072e630f1ed1f0176c19ee8b277897f252726269"
+   "sha": "dede4dea3b59b3e98e0b56b9cfdd9f57f9e2b974"
   },
   "commits": [
+   {
+    "sha": "dede4de",
+    "date": "2026-12-08T00:00:11+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge pull request #153 from Vital-OS/codex/merge-downstream-pilot"
+   },
+   {
+    "sha": "7114e0e",
+    "date": "2026-12-07T23:58:00+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge Relax downstream pilot with updated submodule pins"
+   },
+   {
+    "sha": "e13bfdd",
+    "date": "2026-12-07T22:09:05+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: auto-update NEXT.md"
+   },
+   {
+    "sha": "7979f14",
+    "date": "2026-12-07T22:09:02+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: auto-update NEXT.md"
+   },
    {
     "sha": "072e630",
     "date": "2026-12-07T17:09:52Z",
@@ -44,6 +68,18 @@
     "subject": "chore(submodules): Shell-Pins 2026-12-07 (#151)"
    },
    {
+    "sha": "f0abb5e",
+    "date": "2026-12-07T17:34:52+01:00",
+    "author": "nimmsel23",
+    "subject": "Pin Focus Pet downstream with Pip's loose pixels"
+   },
+   {
+    "sha": "f140e0b",
+    "date": "2026-12-07T17:31:35+01:00",
+    "author": "nimmsel23",
+    "subject": "Pin Focus Pet downstream with the streak icon"
+   },
+   {
     "sha": "439883a",
     "date": "2026-12-07T16:24:11Z",
     "author": "vitalos-org-bot[bot]",
@@ -56,94 +92,58 @@
     "subject": "chore(submodules): apps/relax auf 966c30a pinnen (Standalone-Workspace)"
    },
    {
-    "sha": "edd7124",
-    "date": "2026-12-07T00:08:26Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "org-bot: PR-Race beim Anlegen nicht rot werden lassen (#146)"
-   },
-   {
-    "sha": "775d7ae",
-    "date": "2026-12-06T22:06:28Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(submodules): Shell-Pins 2026-12-06 (#145)"
-   },
-   {
-    "sha": "50c775e",
-    "date": "2026-12-06T17:08:33+01:00",
+    "sha": "f9e202d",
+    "date": "2026-12-07T17:19:51+01:00",
     "author": "nimmsel23",
-    "subject": "fix(shell): Vendor-Submodule im KB-Checkout sicherstellen"
+    "subject": "Pin Focus Pet downstream with Pip's day of care"
    },
    {
-    "sha": "9880419",
-    "date": "2026-12-06T16:44:34+01:00",
+    "sha": "dd2a900",
+    "date": "2026-12-07T15:50:44+01:00",
     "author": "nimmsel23",
-    "subject": "fix(shell): Vercel-Build mit KB- und backend-Quellen versorgen"
+    "subject": "docs: auto-update TODO.md"
    },
    {
-    "sha": "94b2853",
-    "date": "2026-12-06T11:29:07Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(submodules): Shell-Pins 2026-12-06 (#143)"
-   },
-   {
-    "sha": "0b73d4e",
-    "date": "2026-12-06T12:25:31+01:00",
+    "sha": "d148b5a",
+    "date": "2026-12-07T15:50:42+01:00",
     "author": "nimmsel23",
-    "subject": "chore(submodules): relax/fitness-Pins — classify-Vorlagenstand + relax minor/patch-Updates"
+    "subject": "docs: auto-update NEXT.md"
    },
    {
-    "sha": "cf0a506",
-    "date": "2026-12-06T11:55:40+01:00",
+    "sha": "d4fca9f",
+    "date": "2026-12-07T14:08:07+01:00",
     "author": "nimmsel23",
-    "subject": "chore(submodules): relax-Pin — Actions-Bumps (#29) + Preview-Guard dependabot[bot]"
+    "subject": "Pin Focus Pet downstream with Pip in the interruption"
    },
    {
-    "sha": "f8da11f",
-    "date": "2026-12-06T11:48:30+01:00",
+    "sha": "8a6dfd9",
+    "date": "2026-12-07T13:52:41+01:00",
     "author": "nimmsel23",
-    "subject": "chore(submodules): relax-Pin auf 9705a2a — websocket-driver-Override + Dependabot-ignore-Pflege"
+    "subject": "Record Focus Pet as a downstream Gitlink"
    },
    {
-    "sha": "e82560c",
-    "date": "2026-12-06T11:39:28+01:00",
+    "sha": "8dc1566",
+    "date": "2026-12-07T13:52:27+01:00",
     "author": "nimmsel23",
-    "subject": "chore(submodules): relax-Pin auf 2d0a24a — Preview skippt Dependabot-Autoren"
+    "subject": "Pin VitalOS Focus Pet downstream"
    },
    {
-    "sha": "71668e9",
-    "date": "2026-12-06T11:33:52+01:00",
+    "sha": "e3e6eb3",
+    "date": "2026-12-07T13:49:39+01:00",
     "author": "nimmsel23",
-    "subject": "chore(submodules): Shell-Pins auf Dependabot-Politik-Stände"
+    "subject": "Position Focus Pet as a standalone product offer"
    },
    {
-    "sha": "0032077",
-    "date": "2026-12-06T00:22:20+01:00",
+    "sha": "0b44cac",
+    "date": "2026-12-07T13:49:15+01:00",
     "author": "nimmsel23",
-    "subject": "chore(submodules): Shell-Pins auf TWA-Alias-Commits (alle fünf Apps)"
+    "subject": "Document separate Focus Pet Android pilot"
    },
    {
-    "sha": "2f230be",
-    "date": "2026-12-06T00:12:55+01:00",
+    "sha": "dc1cdfc",
+    "date": "2026-12-07T13:44:59+01:00",
     "author": "nimmsel23",
-    "subject": "feat(twa): universelles twa-apk.sh für alle Apps + fuel-Pin df87645"
-   },
-   {
-    "sha": "b4dbcbd",
-    "date": "2026-12-06T00:12:16+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: auto-update NEXT.md (pre-compact)"
-   },
-   {
-    "sha": "7c9307e",
-    "date": "2026-12-05T22:04:04Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(submodules): Shell-Pins 2026-12-05 (#140)"
-   },
-   {
-    "sha": "ae47903",
-    "date": "2026-12-05T17:49:29+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(deps): Rest-Alerts geschlossen — tar 8.0.2, glob 14.0.7, esbuild 0.28.2"
+    "subject": "chore(relax): downstream import 09ee2e0 mit Lockfile-Update (Pilot, Schritt 2)"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-07",
-    "n": 6
+    "n": 27
    }
   ],
   "workflows": [
    {
-    "name": "Shell pin and lockfile guard",
+    "name": "Close superseded Dependabot PRs",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T17:09:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47875393399",
-    "sha": "072e630"
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:00:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939939428",
+    "sha": "dede4de"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -249,9 +249,79 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-07T17:09:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47875393149",
+    "created_at": "2026-12-07T23:00:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939939351",
+    "sha": "dede4de"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:00:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939939313",
+    "sha": "dede4de"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T23:00:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939939242",
+    "sha": "dede4de"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T22:59:43Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939848319",
     "sha": "072e630"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T22:59:43Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939848294",
+    "sha": "072e630"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "codex/merge-downstream-pilot",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T22:58:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939660643",
+    "sha": "7114e0e"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "codex/merge-downstream-pilot",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T22:58:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939660545",
+    "sha": "7114e0e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/merge-downstream-pilot",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T22:58:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47939659996",
+    "sha": "7114e0e"
    },
    {
     "name": "Live Smoke (VitalOS)",
@@ -259,19 +329,29 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-07T17:03:41Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47874086969",
-    "sha": "b713e76"
+    "created_at": "2026-12-07T17:11:51Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47875795259",
+    "sha": "072e630"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "feat/analytics-ga4-posthog",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T17:11:46Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47875776470",
+    "sha": "361c8d7"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
+    "branch": "feat/analytics-ga4-posthog",
+    "event": "pull_request_target",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-07T17:03:37Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47874071239",
-    "sha": "b713e76"
+    "created_at": "2026-12-07T17:11:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47875770094",
+    "sha": "361c8d7"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -281,16 +361,6 @@
     "conclusion": "success",
     "created_at": "2026-12-07T17:03:37Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47874070708",
-    "sha": "b713e76"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T17:03:37Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47874070627",
     "sha": "b713e76"
    },
    {
@@ -312,16 +382,6 @@
     "created_at": "2026-12-07T17:02:12Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47873779850",
     "sha": "baa54b6"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T17:01:35Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47873653020",
-    "sha": "b713e76"
    },
    {
     "name": "Deploy VOS Fitness PWA",
@@ -352,16 +412,6 @@
     "created_at": "2026-12-07T17:00:38Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47873445981",
     "sha": "990667e"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T16:55:51Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47872478014",
-    "sha": "439883a"
    },
    {
     "name": "Product shared-source preparation",
@@ -402,26 +452,6 @@
     "created_at": "2026-12-07T00:07:42Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720313519",
     "sha": "b905b13"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/shell-pins-2026-12-06",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:06:29Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47708014925",
-    "sha": "fee4f50"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/shell-pins-2026-12-06",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:05:54Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47707955008",
-    "sha": "fee4f50"
    }
   ],
   "issues": [
@@ -705,7 +735,7 @@
     "number": 120,
     "title": "feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
     "created_at": "2026-12-04T22:47:25Z",
-    "updated_at": "2026-12-05T12:59:40Z",
+    "updated_at": "2026-12-07T17:11:39Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/vitalos/pull/120",
     "author": "nimmsel23",
