@@ -1,0 +1,69 @@
+# Preview-Deploy für Relax: PR gegen master → eigener PR-Channel (24h).
+# Kein fester Kanal "dev", kein Push-Trigger auf dev (trunk-basiert, 30.11.2026).
+#
+# Relax baut standalone (pnpm laut packageManager, mit pnpm-lock.yaml), kein vitalos-Meta-Repo nötig.
+# Ersetzt firebase-hosting-dev-preview.yml (jetzt in workflows.disabled/): der alte Workflow
+# lief nur auf dev-Push, hatte keinen PR-Trigger und war beim letzten Lauf (2026-08-23) im
+# Firebase-Schritt rot. App-Target vos-relax; die alte Site ist nur ein Live-Redirect.
+# workflow_dispatch legt einen kurzlebigen Kanal "manual" an und deployt nicht live.
+
+name: Preview (Relax)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'vite.config.*'
+      - 'postcss.config.*'
+      - 'tailwind.config.*'
+      - 'firebase.json'
+      - 'package.json'
+      - 'scripts/ci-install.sh'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/preview-dev.yml'
+      - '!**/*.md'
+      - '!**/*.bak*'
+
+jobs:
+  preview:
+    # Dependabot-Bumps brauchen keinen Firebase-Preview — firebaseServiceAccount
+    # fehlt im PR-Kontext, sonst lägen alle Bump-PRs dauer-rot.
+    # Achtung: Der Workflow-Kontext liefert 'dependabot[bot]', nicht 'app/dependabot'.
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # Version kommt aus "packageManager" in package.json (pnpm@11.x)
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # scripts/ci-install.sh: pnpm 11 braucht freigegebene Build-Skripte (allowBuilds), siehe dort.
+      - name: Install
+        run: bash scripts/ci-install.sh
+
+      - name: Build Relax
+        run: pnpm run build
+
+      - name: Deploy Preview Channel
+        id: firebase_deploy
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: fitness-aos
+          target: vos-relax
+          channelId: ${{ github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'manual' }}
+          expires: 24h

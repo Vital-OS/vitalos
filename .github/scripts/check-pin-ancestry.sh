@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jeder Mini-App-Gitlink muss Vorfahre oder gleich des *-dev-master sein.
+# Jeder Gitlink muss auf dem in .gitmodules vorgesehenen Quellbranch liegen.
 # ahead/diverged ist der Zustand von ce2bd836 (6pack-app auf einem
 # vitalos-Zweig) und bricht hier mit einer eigenen Meldung ab.
 #
@@ -195,14 +195,15 @@ while read -r key path; do
   repo="${url#*github.com:}"
   repo="${repo#https://github.com/}"
   repo="${repo%.git}"
-  master="$(gh api "repos/${repo}/commits/master" -q .sha)"
-  relation="$(gh api "repos/${repo}/compare/${master}...${current}" -q .status)"
+  target="$(git config -f .gitmodules --get "submodule.${name}.branch" || printf '%s' master)"
+  source_head="$(gh api "repos/${repo}/commits/${target}" -q .sha)"
+  relation="$(gh api "repos/${repo}/compare/${source_head}...${current}" -q .status)"
   short_cur="${current:0:12}"
-  short_master="${master:0:12}"
+  short_head="${source_head:0:12}"
   if pin_relation_on_master "$relation"; then
-    echo "ok  ${path} ${short_cur} ist ${relation} von ${repo}@${short_master}"
+    echo "ok  ${path} ${short_cur} ist ${relation} von ${repo}/${target}@${short_head}"
   else
-    echo "::error title=Pin liegt nicht auf master::${path} (${repo}) ${short_cur} ist '${relation}' gegenüber master ${short_master}. Pin auf master zurücksetzen."
+    echo "::error title=Pin liegt nicht auf Quellbranch::${path} (${repo}) ist '${relation}' gegenüber ${target} ${short_head}."
     fail=1
   fi
 done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')

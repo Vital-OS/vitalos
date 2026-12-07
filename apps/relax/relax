@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""
+relax — Domain CLI für Relaxation Knowledge Base
+
+  relax substances           Alle Substanzen auflisten
+  relax molecules            Alle Moleküle auflisten
+  relax substance <key>      Substanz-Detail
+  relax molecule <key>       Molekül-Detail
+  relax interactions <key>   Molekül-Interaktionen
+  relax search <query>       KB durchsuchen
+  relax enrich <key>         Molekül via Gemini anreichern
+  relax enricher <sub>       KB Enricher steuern (start|stop|status|batch|list)
+  relax session <sub>        Session entries (today|get|list|add|remove)
+  relax journal <sub>        Journal queries (today|get|list)
+  relax stats                Aggregierte Stats
+  relax log <freitext>       Session loggen: relax Sauna 90 min am Freitagabend in Therme Oberlaa
+  relax <freitext>           Kurzform von `relax log` (erstes Wort ist kein Befehl)
+  relax migrate              YAML → SQLite neu importieren
+
+Server/Service-Control → use: relax-devctl
+"""
+
+import json
+import os
+import subprocess
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+import typer
+from wasabi import Printer
+
+msg = Printer()
+
+DEV_DIR = Path(__file__).resolve().parent
+
+# kb_enricher als Paket importierbar machen
+if str(DEV_DIR) not in sys.path:
+    sys.path.insert(0, str(DEV_DIR))
+
+app = typer.Typer(help="Relax — Knowledge Base Domain CLI", no_args_is_help=True)
+
+# ── DB direct access ──────────────────────────────────────────────────────────
+
+def _db():
+    from server.knowledge.kb_enricher.db import _connect
+    return _connect()
+
+def _try_http(fn_name: str, *args, **kwargs):
+    import server.knowledge.http as _http
+    return getattr(_http, fn_name)(*args, **kwargs)
+
+# ── KB Commands ───────────────────────────────────────────────────────────────
+
+@app.command()
+def substances(limit: int = typer.Option(50, "-n")):
+    """Alle Substanzen aus SQLite auflisten."""
+    try:
+        rows = _db().execute(
+            "SELECT key, name, category FROM substances ORDER BY name LIMIT ?", (limit,)
+        ).fetchall()
+        for r in rows:
+            print(f"  {r['key']:<24} {r['name']:<30} {r['category'] or ''}")
+    except Exception:
+        for s in _try_http("substances", limit):
+            print(f"  {s.get('key',''):<24} {s.get('name','')}")
+
+
+@app.command()
+def molecules(limit: int = typer.Option(100, "-n")):
+    """Alle Moleküle aus SQLite auflisten."""
+    try:
+        rows = _db().execute(
+            "SELECT key, name, formula FROM molecules ORDER BY name LIMIT ?", (limit,)
+        ).fetchall()
+        for r in rows:
+            print(f"  {r['key']:<24} {r['name']:<30} {r['formula'] or ''}")
+    except Exception:
+        for m in _try_http("molecules", limit):
+            print(f"  {m.get('key',''):<24} {m.get('name','')}")
+
+
+@app.command()
+def substance(key: str = typer.Argument(..., help="Substanz-Key (z.B. magnesium)")):
+    """Substanz-Detail aus SQLite."""
+    try:
+        row = _db().execute(
+            "SELECT key, name, category, description FROM substances WHERE key = ?", (key,)
+        ).fetchone()
+        if row:
+            print(json.dumps(dict(row), indent=2, ensure_ascii=False))
+            return
+        msg.warn(f"'{key}' nicht in DB — HTTP-Fallback...")
+    except Exception:
+        pass
+    print(json.dumps(_try_http("substance_detail", key), indent=2, ensure_ascii=False))
+
+
+@app.command()
+def molecule(key: str = typer.Argument(..., help="Molekül-Key (z.B. cortisol)")):
+    """Molekül-Detail aus SQLite."""
+    try:
+        row = _db().execute(
+            "SELECT key, name, formula, description, enriched_at FROM molecules WHERE key = ?", (key,)
+        ).fetchone()
+        if row:
+            print(json.dumps(dict(row), indent=2, ensure_ascii=False))
+            return
+        msg.warn(f"'{key}' nicht in DB — HTTP-Fallback...")
+    except Exception:
+        pass
+    print(json.dumps(_try_http("molecule_detail", key), indent=2, ensure_ascii=False))
+
+
+@app.command()
+def interactions(key: str = typer.Argument(..., help="Molekül-Key")):
+    """Interaktionen eines Moleküls aus SQLite."""
+    try:
+        rows = _db().execute(
+            """SELECT m2.key, m2.name, i.effect, i.direction
+               FROM interactions i
+               JOIN molecules m1 ON i.molecule_a = m1.key
+               JOIN molecules m2 ON i.molecule_b = m2.key
+               WHERE m1.key = ?
+               UNION
+               SELECT m1.key, m1.name, i.effect, i.direction
+               FROM interactions i
+               JOIN molecules m1 ON i.molecule_a = m1.key
+               JOIN molecules m2 ON i.molecule_b = m2.key
+               WHERE m2.key = ?""",
+            (key, key),
+        ).fetchall()
+        if rows:
+            for r in rows:
+                print(f"  {r['key']:<20} {r['name']:<24} {r['effect'] or ''} {r['direction'] or ''}")
+            return
+        msg.warn(f"Keine Interaktionen für '{key}' in DB — HTTP-Fallback...")
+    except Exception:
+        pass
+    for i in _try_http("interactions", key):
+        print(f"  {i.get('key',''):<20} {i.get('effect','')}")
+
+
+@app.command()
+def search(query: str = typer.Argument(..., help="Suchbegriff")):
+    """KB durchsuchen (Name, Beschreibung)."""
+    try:
+        q = f"%{query}%"
+        rows = _db().execute(
+            """SELECT 'substance' as type, key, name FROM substances
+               WHERE name LIKE ? OR description LIKE ?
+               UNION
+               SELECT 'molecule', key, name FROM molecules
+               WHERE name LIKE ? OR description LIKE ?
+               LIMIT 20""",
+            (q, q, q, q),
+        ).fetchall()
+        if rows:
+            for r in rows:
+                print(f"  [{r['type']:<10}] {r['key']:<24} {r['name']}")
+            return
+    except Exception:
+        pass
+    for r in _try_http("search", query):
+        print(f"  {r.get('key',''):<24} {r.get('name','')}")
+
+
+@app.command()
+def enrich(key: str = typer.Argument(..., help="Molekül-Key")):
+    """Molekül via Gemini anreichern (direkt via kb_enricher)."""
+    import asyncio
+    from server.knowledge.kb_enricher.enricher import enrich_molecule
+    try:
+        result = asyncio.run(enrich_molecule(key))
+        msg.good(f"Enriched: {key}")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    except Exception as e:
+        msg.fail(f"Enrichment failed: {e}")
+        raise typer.Exit(1)
+
+
+@app.command()
+def migrate(force: bool = typer.Option(False, "--force", help="Auch wenn DB nicht leer")):
+    """YAML → SQLite neu importieren."""
+    cmd = ["node", "scripts/migrate-yaml-to-sqlite.mjs"]
+    if force:
+        cmd.append("--force")
+    subprocess.run(cmd, cwd=DEV_DIR)
+
+
+# ── Enricher sub-app ──────────────────────────────────────────────────────────
+
+enricher_app = typer.Typer(help="KB Enricher steuern (start|stop|status|batch|list)")
+app.add_typer(enricher_app, name="enricher")
+
+@enricher_app.command("start")
+def enricher_start():
+    """KB Enricher Server starten."""
+    subprocess.run([str(DEV_DIR / "relax-devctl"), "enricher", "start"])
+
+@enricher_app.command("stop")
+def enricher_stop():
+    """KB Enricher Server stoppen."""
+    subprocess.run([str(DEV_DIR / "relax-devctl"), "enricher", "stop"])
+
+@enricher_app.command("status")
+def enricher_status():
+    """KB Enricher Status."""
+    subprocess.run([str(DEV_DIR / "relax-devctl"), "enricher", "status"])
+
+@enricher_app.command("batch")
+def enricher_batch(limit: int = typer.Option(0, "-n", help="Max Moleküle (0=alle)")):
+    """Alle unangereicherten Moleküle verarbeiten."""
+    import asyncio
+    from server.knowledge.kb_enricher.enricher import enrich_batch
+    asyncio.run(enrich_batch())
+
+@enricher_app.command("list")
+def enricher_list():
+    """Moleküle ohne enriched_at auflisten."""
+    rows = _db().execute(
+        "SELECT key, name FROM molecules WHERE enriched_at IS NULL ORDER BY name"
+    ).fetchall()
+    msg.info(f"{len(rows)} Moleküle noch nicht angereichert")
+    for r in rows:
+        print(f"  {r['key']:<24} {r['name']}")
+
+
+# ── Session sub-app ───────────────────────────────────────────────────────────
+
+_DATA_DIR = Path(os.environ.get("RELAX_DATA_DIR", DEV_DIR / "data")).expanduser()
+_SESSIONS_DIR = _DATA_DIR / "sessions"
+_JOURNAL_DIR  = _DATA_DIR / "journal"
+
+session_app = typer.Typer(help="Session entries (today | get DATE | list | add | remove)")
+app.add_typer(session_app, name="session")
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+def _empty_session(date_str: str) -> dict:
+    return {"date": date_str, "items": []}
+
+def _read_session(date_str: str) -> dict:
+    f = _SESSIONS_DIR / f"{date_str}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    try:
+        data = _try_http("session_get", date_str)
+        return data.get("data", data)
+    except Exception:
+        return _empty_session(date_str)
+
+def _write_session(date_str: str, data: dict) -> dict:
+    _SESSIONS_DIR.mkdir(parents=True, exist_ok=True)
+    clean = {
+        "date": date_str,
+        "items": list(data.get("items") or []),
+        "saved_at": _now_iso(),
+    }
+    f = _SESSIONS_DIR / f"{date_str}.json"
+    f.write_text(json.dumps(clean, indent=2, ensure_ascii=False) + "\n")
+    return clean
+
+@session_app.command("today")
+def session_today():
+    """Heutige Session direkt aus Datei."""
+    from datetime import date
+    print(json.dumps(_read_session(str(date.today())), indent=2, ensure_ascii=False))
+
+@session_app.command("get")
+def session_get(date: str = typer.Argument(..., help="YYYY-MM-DD")):
+    """Session für ein Datum direkt aus Datei."""
+    print(json.dumps(_read_session(date), indent=2, ensure_ascii=False))
+
+@session_app.command("list")
+def session_list(limit: int = typer.Option(10, "-n")):
+    """Letzte N Sessions direkt aus Dateien."""
+    files = sorted(_SESSIONS_DIR.glob("*.json"), reverse=True)[:limit]
+    sessions = [json.loads(f.read_text()) for f in files] if files else _try_http("session_list", limit)
+    print(json.dumps(sessions, indent=2, ensure_ascii=False))
+
+@session_app.command("add")
+def session_add(
+    technique: str = typer.Argument(..., help="Technik/Eintrag, z.B. Sauna"),
+    minutes: int = typer.Option(10, "--minutes", "-m", help="Dauer in Minuten"),
+    date_str: str = typer.Option(None, "--date", "-d", help="YYYY-MM-DD (Default: heute)"),
+    mood_before: int = typer.Option(3, "--before", help="Mood vorher 1-5"),
+    mood_after: int = typer.Option(4, "--after", help="Mood nachher 1-5"),
+    note: str = typer.Option("", "--note", help="Optionale Notiz"),
+):
+    """Session-Item an einen Tag anhängen."""
+    from datetime import date
+
+    d = date_str or str(date.today())
+    session = _read_session(d)
+    item = {
+        "id": str(uuid.uuid4()),
+        "technique": technique.strip(),
+        "minutes": max(0, min(int(minutes or 0), 240)),
+        "mood_before": max(1, min(int(mood_before or 3), 5)),
+        "mood_after": max(1, min(int(mood_after or 3), 5)),
+        "note": note[:2000],
+    }
+    session.setdefault("items", []).append(item)
+    saved = _write_session(d, session)
+    msg.good(f"{d}: {item['technique']} ({item['minutes']}min) gespeichert")
+    print(json.dumps(saved, indent=2, ensure_ascii=False))
+
+@session_app.command("remove")
+def session_remove(
+    date_str: str = typer.Argument(..., help="YYYY-MM-DD"),
+    item: str = typer.Argument(..., help="Item-ID oder 1-basiger Index aus `session get`"),
+):
+    """Session-Item per ID oder Index entfernen."""
+    session = _read_session(date_str)
+    items = list(session.get("items") or [])
+    if not items:
+        msg.warn(f"{date_str}: keine Session-Items")
+        raise typer.Exit(1)
+
+    remove_idx = None
+    if item.isdigit():
+        idx = int(item) - 1
+        if 0 <= idx < len(items):
+            remove_idx = idx
+    if remove_idx is None:
+        for idx, existing in enumerate(items):
+            if str(existing.get("id")) == item:
+                remove_idx = idx
+                break
+    if remove_idx is None:
+        msg.fail(f"Item nicht gefunden: {item}")
+        raise typer.Exit(1)
+
+    removed = items.pop(remove_idx)
+    session["items"] = items
+    _write_session(date_str, session)
+    msg.good(f"{date_str}: entfernt {removed.get('technique', '')} ({removed.get('minutes', 0)}min)")
+
+
+# ── Journal sub-app ───────────────────────────────────────────────────────────
+
+journal_app = typer.Typer(help="Journal queries (today | get DATE | list)")
+app.add_typer(journal_app, name="journal")
+
+def _read_journal(date_str: str) -> str:
+    f = _JOURNAL_DIR / f"{date_str}.md"
+    if f.exists():
+        return f.read_text()
+    data = _try_http("journal_get", date_str)
+    return data.get("content", json.dumps(data))
+
+@journal_app.command("today")
+def journal_today():
+    """Heutiger Journal-Eintrag direkt aus Datei."""
+    from datetime import date
+    print(_read_journal(str(date.today())))
+
+@journal_app.command("get")
+def journal_get(date: str = typer.Argument(..., help="YYYY-MM-DD")):
+    """Journal-Eintrag für ein Datum."""
+    print(_read_journal(date))
+
+@journal_app.command("list")
+def journal_list():
+    """Journal-Einträge auflisten."""
+    files = sorted(_JOURNAL_DIR.glob("*.md"), reverse=True)
+    if files:
+        for f in files:
+            print(f"  {f.stem}")
+    else:
+        for e in _try_http("journal_list"):
+            print(f"  {e.get('date','')}")
+
+
+# ── Stats ─────────────────────────────────────────────────────────────────────
+
+@app.command()
+def stats(days: int = typer.Option(14, "-d")):
+    """Aggregierte Session-Stats direkt aus Dateien."""
+    from datetime import date, timedelta
+    today = date.today()
+    total_min, count = 0, 0
+    for i in range(days):
+        f = _SESSIONS_DIR / f"{today - timedelta(days=i)}.json"
+        if f.exists():
+            d = json.loads(f.read_text())
+            for item in d.get("items", []):
+                total_min += item.get("minutes", 0)
+            count += 1
+    print(f"  Letzte {days} Tage: {count} Sessions, {total_min} Minuten")
+
+
+# ── Session loggen (Freitext) ─────────────────────────────────────────────────
+
+_WEEKDAYS = {"montag": 0, "dienstag": 1, "mittwoch": 2, "donnerstag": 3, "freitag": 4,
+             "samstag": 5, "sonnabend": 5, "sonntag": 6}
+_DAYTIME = ("vormittag", "nachmittag", "abend", "morgen", "mittag", "nacht")
+_MIN_RE = None  # lazy, siehe _parse_log
+
+
+def _parse_log(words: list[str], today):
+    """Freitext → (technique, minutes|None, date, note). Datum: heute/gestern/vorgestern/Wochentag."""
+    import re
+    from datetime import timedelta
+
+    text = " ".join(words)
+    minutes = None
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(h|std|stunden?|min|minuten?)\b", text, re.IGNORECASE)
+    if m:
+        val = float(m.group(1).replace(",", "."))
+        minutes = round(val * 60) if m.group(2).lower().startswith(("h", "std", "stunde")) else round(val)
+        text = (text[:m.start()] + text[m.end():]).strip()
+
+    day = today
+    tokens = text.split()
+    kept: list[str] = []
+    for i, tok in enumerate(tokens):
+        low = tok.lower().strip(",.")
+        base = low
+        for suffix in _DAYTIME:  # "freitagabend" → "freitag"
+            if low.endswith(suffix) and low[: -len(suffix)] in _WEEKDAYS:
+                base = low[: -len(suffix)]
+        if base in ("heute",):
+            continue
+        if base == "gestern":
+            day = today - timedelta(days=1)
+            continue
+        if base == "vorgestern":
+            day = today - timedelta(days=2)
+            continue
+        if base in _WEEKDAYS:
+            day = today - timedelta(days=(today.weekday() - _WEEKDAYS[base]) % 7)
+            if kept and kept[-1].lower() in ("am", "letzten", "letzter"):
+                kept.pop()
+            continue
+        if low in _DAYTIME and i > 0:  # "Freitag abend"
+            continue
+        kept.append(tok)
+
+    if not kept:
+        return None, minutes, day, ""
+    technique, note = kept[0], " ".join(kept[1:]).strip()
+    return technique, minutes, day, note
+
+
+@app.command("log")
+def log_session(
+    words: list[str] = typer.Argument(..., help="Freitext, z.B. Sauna 90 min am Freitagabend in Therme Oberlaa"),
+    minutes: int = typer.Option(None, "--min", "-m", help="Dauer in Minuten (sonst aus dem Text, sonst Rückfrage)"),
+    before: int = typer.Option(3, "--before", "-b", min=1, max=5),
+    after: int = typer.Option(4, "--after", "-a", min=1, max=5),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Nur anzeigen, nichts schreiben"),
+):
+    """Session aus Freitext loggen (Technik = erstes Wort, Rest = Notiz; Datum aus Wochentag/gestern)."""
+    from datetime import date as _date
+
+    technique, parsed_min, day, note = _parse_log(words, _date.today())
+    if not technique:
+        msg.fail("Keine Technik erkannt (erstes Wort, z.B. Sauna / Meditation / PMR).")
+        raise typer.Exit(1)
+    minutes = minutes or parsed_min
+    if not minutes:
+        if not sys.stdin.isatty():
+            msg.fail("Dauer fehlt: --min N oder '90 min' im Text angeben.")
+            raise typer.Exit(1)
+        minutes = typer.prompt(f"Wie viele Minuten {technique}?", type=int)
+    msg.info(f"{day.isoformat()} · {technique} · {minutes} min" + (f" · {note}" if note else ""))
+    if dry_run:
+        return
+    cmd = [str(DEV_DIR / "relax-add"), technique, str(minutes), "--date", day.isoformat(),
+           "--before", str(before), "--after", str(after)]
+    if note:
+        cmd += ["--note", note]
+    raise typer.Exit(subprocess.run(cmd).returncode)
+
+
+def _main() -> None:
+    """Erstes Wort kein Befehl/Option → Freitext, als `relax log …` behandeln."""
+    known = {c.name or c.callback.__name__.replace("_", "-") for c in app.registered_commands}
+    known |= {g.name for g in app.registered_groups}
+    if len(sys.argv) > 1 and not sys.argv[1].startswith("-") and sys.argv[1] not in known:
+        sys.argv.insert(1, "log")
+    app()
+
+
+if __name__ == "__main__":
+    _main()

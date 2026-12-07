@@ -119,8 +119,8 @@ api_get() {
 }
 
 # Neuester Check namens „check“ muss completed/success sein. Sonst weiter zurück.
-latest_green_master() {
-  local repo="$1"
+latest_green_source() {
+  local repo="$1" target="$2"
   local sha status conclusion payload
   while IFS= read -r sha; do
     [ -n "$sha" ] || continue
@@ -131,7 +131,7 @@ latest_green_master() {
       printf '%s' "$sha"
       return 0
     fi
-  done < <(api_get "repos/${repo}/commits?sha=master&per_page=${LOOKBACK}" | jq -r '.[].sha')
+  done < <(api_get "repos/${repo}/commits?sha=${target}&per_page=${LOOKBACK}" | jq -r '.[].sha')
   return 1
 }
 
@@ -216,14 +216,15 @@ while read -r key path; do
   repo="${repo#https://github.com/}"
   repo="${repo%.git}"
   current="$(git rev-parse "HEAD:${path}")"
-  master="$(api_get "repos/${repo}/commits/master" | jq -r .sha)"
-  relation="$(api_get "repos/${repo}/compare/${master}...${current}" | jq -r '.status // "unknown"')"
+  target="$(git config -f .gitmodules --get "submodule.${name}.branch" || printf '%s' master)"
+  source_head="$(api_get "repos/${repo}/commits/${target}" | jq -r .sha)"
+  relation="$(api_get "repos/${repo}/compare/${source_head}...${current}" | jq -r '.status // "unknown"')"
   note="\`check\` grün"
-  if ! green="$(latest_green_master "$repo")"; then
-    echo "::warning::${path}: kein grüner check in den letzten ${LOOKBACK} Commits auf master."
+  if ! green="$(latest_green_source "$repo" "$target")"; then
+    echo "::warning::${path}: kein grüner check in den letzten ${LOOKBACK} Commits auf ${target}."
     if pin_relation_needs_reset "$relation"; then
-      green="$master"
-      note="kein grüner \`check\`, Pin lag nicht auf master"
+      green="$source_head"
+      note="kein grüner \`check\`, Pin lag nicht auf ${target}"
     else
       rows="${rows}| ${path} | ${current:0:12} | unverändert | kein grüner \`check\` |"$'\n'
       continue
@@ -239,7 +240,7 @@ while read -r key path; do
   echo "${path}: ${short_cur} -> ${short_green} (${relation})"
   rows="${rows}| ${path} | ${short_cur} | ${short_green} | ${note} |"$'\n'
   if pin_relation_needs_reset "$relation"; then
-    only="$(api_get "repos/${repo}/compare/${master}...${current}" | jq -r '.commits[]? | "- \(.sha[0:12]) \(.commit.message | split("\n")[0] | .[0:120])"')"
+    only="$(api_get "repos/${repo}/compare/${source_head}...${current}" | jq -r '.commits[]? | "- \(.sha[0:12]) \(.commit.message | split("\n")[0] | .[0:120])"')"
     off_notes="${off_notes}"$'\n'"### ${path} (\`${repo}\`)"$'\n'"${only}"$'\n'
   fi
   if [ "$DRY_RUN" = 1 ]; then
@@ -314,9 +315,9 @@ Automatisch von Auto Shell Pins (vitalos-org-bot).
 ${rows}
 Lockfile: \`pnpm install --lockfile-only --no-frozen-lockfile\`, danach \`pnpm install --frozen-lockfile\`.
 ${off_notes:+
-## Nicht auf *-dev master
+## Nicht auf dem konfigurierten Quellbranch
 
-Diese Pins waren kein Vorfahre von \`master\` (ahead oder diverged). Der Pin geht auf den grünen master-HEAD. Die Commits bleiben in den Dev-Repos.
+Diese Pins waren keine Vorfahren ihres konfigurierten Quellbranches. Der Pin folgt dem veröffentlichten Branch. Die Commits bleiben in den Dev-Repos.
 
 ${off_notes}
 }

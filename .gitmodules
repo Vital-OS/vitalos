@@ -13,12 +13,12 @@
 	url = git@github.com:Vital-OS/journal-dev.git
 	ignore = untracked
 	branch = master
-[submodule "relax-dev"]
-	path = apps/relax
-	url = git@github.com:Vital-OS/relax-dev.git
-	branch = master
 [submodule "plan-dev"]
 	path = apps/plan
 	url = git@github.com:Vital-OS/plan-dev.git
 	ignore = untracked
 	branch = master
+[submodule "focus-pet"]
+	path = focus-pet
+	url = https://github.com/nimmsel23/vitalos-focus-pet.git
+	branch = downstream

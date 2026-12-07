@@ -50,3 +50,5 @@
 - [ ] Blocker: Function-Deploy nach `vitalos-prod` gehört nicht zum Shell-Auto-Deploy. Ohne ihn hat der In-App-Knopf keine Serverwirkung. Weg dafür ist `deploy-delete-own-account.yml` (`workflow_dispatch`, `dry_run` standardmäßig true, nur `functions:vitalos:deleteOwnAccount`). Lauf und Prüfung an einem neuen Wegwerfkonto sind offen. Nie bestehende Personenkonten.
 
 - [x] 2026-12-04: Repo-Anbindungen der Shell auf fünf Owner-Repos konsolidieren; Plan enthält Training/6Pack/Skills, Fitness enthält Learn, Journal enthält Habits. Alte lokale Checkouts erhalten.
+
+- [ ] Architektur: Git-Submodule und pnpm-Workspace in Einklang bringen. Apps als Downstream-Dateien statt Gitlinks (Dev-Repos bleiben Quelle), ein Lockfile, zentrale node_modules. Stand und Optionen in Issue #147 (Vital-OS/vitalos), Doku-Drift in #148.

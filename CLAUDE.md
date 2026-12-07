@@ -23,22 +23,21 @@ VitalOS ist die übergreifende App-Shell die alle VOS-Module (apps/fitness, apps
 
 ## src/ Struktur
 
-`src/` ist der shared Layer — er kennt alle Sub-Repos und hält sie zusammen.
+`shell/src/` ist der shared Layer — er kennt alle Sub-Repos und hält sie zusammen. (Die frühere Kopie unter `src/shell/` wurde entfernt.)
 
 ```
-vitalos/src/
+vitalos/shell/src/
 ├── coach/              ← lokale DB + API (kein Firebase-Import)
 │   ├── db.js           → re-exportiert @fitness-db + @journal + @habits
 │   └── api.js
 ├── cloud/              ← Firebase only (kein lokaler Code)
 │   ├── db.firestore.js
 │   └── firebase.js
-├── shell/              ← vitalorisierte App-Shell (SSOT)
-│   ├── layout/         Navigation, Sidebar, MobileShell
-│   ├── Settings/       Settings-Tab (vitalos-eigener SOT)
-│   ├── themes.js       Theme-Registry SSOT (bg/accent je Theme, 40 Themes)
-│   ├── *App.jsx        Pro Sub-Repo ein App-Wrapper
-│   └── VitalOSApps.js  Tab-Registry
+├── layout/             Navigation, Sidebar, MobileShell (vitalorisierte App-Shell, SSOT)
+├── Settings/           Settings-Tab (vitalos-eigener SOT)
+├── themes.js           Theme-Registry SSOT (bg/accent je Theme, 40 Themes)
+├── *App.jsx            Pro Sub-Repo ein App-Wrapper
+└── VitalOSApps.js      Tab-Registry
 ├── fitness/
 │   └── Dashboard.jsx   Einstiegs-Dashboard (@view/dashboard)
 ├── components/         vitalos-eigene UI (WeightChart, common/)
@@ -179,7 +178,7 @@ Regeln:
 - Neues geteiltes Feld → in allen drei Apps gleichzeitig aufnehmen
   (`fuel-dev/src/client/lib/db/firestore/profile.js`, `fitness-dev/src/lib/db/firestore/user.js`
   inkl. der Kopien in `frontend/`, `coach/`, `plan/`, `plan/coach-dev/`, und
-  `vitalos/src/shell/db/settings.js`).
+  `vitalos/shell/src/db/settings.js`).
 
 ---
 

@@ -1,0 +1,53 @@
+# Check für Relax: Build auf jedem PR gegen master und auf jedem Push auf master,
+# ohne Deploy und ohne Firebase-Secrets. Kein dev-Trigger (trunk-basiert, 30.11.2026).
+#
+# Gleicher Aufbau wie preview-dev.yml (standalone, pnpm), aber ohne Pfadfilter und ohne
+# Preview (Muster aus fitness-dev/check.yml).
+
+name: Check (Relax)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Version kommt aus "packageManager" in package.json (pnpm@11.x)
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # scripts/ci-install.sh: pnpm 11 braucht freigegebene Build-Skripte (allowBuilds), siehe dort.
+      - name: Install
+        run: bash scripts/ci-install.sh
+
+      - name: Tests
+        run: pnpm test
+
+      - name: Tooling (Biome format scripts/)
+        run: pnpm run tooling:biome
+
+      - name: Tooling (knip report)
+        continue-on-error: true
+        run: pnpm run tooling:knip
+
+      - name: Build Relax
+        run: pnpm run build

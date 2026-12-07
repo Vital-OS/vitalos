@@ -1,5 +1,15 @@
 # NEXT.md
 
+## Offen aus 2026-12-07 (Submodul/pnpm-Architektur, Issues #147/#148)
+
+- [ ] Architekturentscheidung (#147): Apps als Git-Submodule behalten oder als Downstream-Dateien importieren? Owner-Richtung: vitalos als Shell = Vereinigung der Apps, Dev-Repos bleiben Quelle. Entscheidung steht aus, bevor `bin/vos-release` oder die Pilot-Commits angefasst werden.
+- [ ] Branch `pilot/downstream-relax` (lokal, nicht gepusht): Entscheiden, ob er gepusht oder verworfen wird (Push = Owner). Commit `dc1cdfcb` (Lock-Update) ist nicht abschließend erklärt: pnpm meldete zwischenzeitlich „Already up to date“, obwohl die Manifeste abwichen. Der Branch enthält außerdem fremde Focus-Pet-Commits (u. a. `4bd98240`) aus parallelen Sitzungen; die gehören nicht zum Pilot.
+- [ ] `bin/vos-release` Lockfile-Lücke schließen: Bei veraltetem Lock soll das Skript das Lock nachziehen oder hart abbrechen, statt still durchzulaufen. Vorschlag steht in #147. Erst nach der Architekturentscheidung umsetzen.
+- [ ] node_modules zentralisieren (Owner-Auftrag, offen): `apps/*/node_modules` enthält echte `.pnpm`-Kopien (je ca. 350–600 MB). Node löst die Pakete aber über Symlinks in den Root-Store auf. `apps/journal/node_modules` ist ein echtes Verzeichnis mit 14 Symlinks, obwohl die Journal-CLAUDE.md einen Symlink auf Root behauptet. Vorher `/tmp` prüfen (war zwischenzeitlich voll).
+- [ ] Doku-Drift aus #148 abarbeiten: Historie-Abschnitte und Hooks-Tabelle in CLAUDE.md, `apps/journal/CLAUDE.md`. Fuel-Laufzeit klären: React 18.3.1 (Shell/Fuel) gegen framer-motion@14.10.1, das intern React 19.3.1 lädt. Wirkung im Shell-Bundle ist nicht abschließend belegt. Der Firebase-Build braucht einen Login, den der Owner selbst herstellen muss.
+- [ ] Nicht in RESULTS erfasst: `origin/master` enthält Commit `ec369177` (Relax-Gitlink auf `966c30a` = Merge von relax-dev PR #32, Root-`pnpm-lock.yaml` mitcommittet). Die Lock-Änderung ist groß (−2407 / +67 Zeilen) und nicht reviewt. CI auf dem Merge-Commit ist wegen Kontingent nicht grün bestätigt. Zuerst Lock-Diff prüfen und CI-Lauf nachholen, bevor sich darauf verlassen wird.
+- [ ] Letzter Owner-Auftrag der Session noch offen: Pilot-Branch `pilot/downstream-relax` pushen und mergen, danach Gitlinks lokal und remote (GitHub + GitLab) auf Downstream bzw. Upstream umstellen. Status: Pilot nicht gepusht, der `focus-pet`-Submodul-Stand ist dirty; Gitlinks `fitness`, `fuel`, `journal`, `plan` sind unverändert. Die Richtungsentscheidung steht in #147 aus.
+
 ## Offen aus 2026-12-05 (Lockfile/PR-Sweep)
 
 - [ ] Issue #139 (glob@14.0.3 / minimatch@3.1.5 im Root-Lockfile prüfen, `agent-ready`) bearbeiten; ob der Agent starten soll, war offen.
