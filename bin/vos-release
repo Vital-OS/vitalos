@@ -366,6 +366,11 @@ preflight_merge() {
     local module="$1"
     local checkout="${SUBMODULE_DIRS[$module]}"
     local source_branch="${SOURCE_BRANCHES[$module]}"
+    local relative="${checkout#"$VITALOS_DIR/"}"
+    if [[ "$("$REAL_GIT" -C "$VITALOS_DIR" ls-tree HEAD -- "$relative" | cut -d' ' -f1)" != 160000 ]]; then
+        error "[$module] $relative ist kein Git-Submodul. Der Pin-Release ist für diesen Pfad nicht anwendbar."
+        return 1
+    fi
     if ! "$REAL_GIT" -C "$checkout" fetch -q origin "$source_branch" 2>/dev/null; then
         error "[$module] fetch origin/$source_branch fehlgeschlagen"
         return 1

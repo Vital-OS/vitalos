@@ -1,0 +1,27 @@
+node_modules/
+dist/
+dist-firebase/
+.firebase/
+.firebase/hosting.*.cache
+*.log
+.env
+.env.*.local
+.DS_Store
+*.bak
+*.bak*
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Runtime data
+data/
+*.bak2
+# Backups und Archiv (lokal)
+archive/
+
+# flüchtig von scripts/ci-install.sh geschrieben
+pnpm-workspace.yaml
+.idea/
+
+/RESULTS.md
