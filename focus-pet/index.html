@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VitalOS Focus Pet</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 22px; background: #20243a; color: #242339; font: 1rem system-ui, sans-serif; }
+    main { width: min(100%, 410px); padding: clamp(18px, 5vw, 32px); background: #d3bee8; border: 2px solid #f1e4ff; border-radius: 26px 26px 60px 26px; box-shadow: 0 9px #8f76ac, 0 18px 34px #111424; }
+    header, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header { justify-content: space-between; margin-bottom: 14px; }
+    h1 { font-size: 1.15rem; margin: 0; }
+    small, .status { font-family: ui-monospace, monospace; }
+    .screen { background: #cde2a2; color: #273d2d; border: 8px solid #403853; border-radius: 12px; padding: 16px; }
+    .status { margin: 0; font-size: .8rem; }
+    canvas { display: block; width: min(100%, 230px); height: auto; margin: auto; image-rendering: pixelated; }
+    .speech { min-height: 3em; margin: 0; font-weight: 700; }
+    .actions { margin-top: 16px; }
+    button { font: inherit; font-size: .9rem; font-weight: 700; border: 0; border-radius: 9px; padding: 10px 12px; cursor: pointer; background: #403853; color: #fff; }
+    button.secondary { background: #f0e5fa; color: #242339; }
+    button:focus-visible { outline: 3px solid #242339; outline-offset: 3px; }
+    button[hidden] { display: none; }
+    .note { margin: 18px 0 0; font-size: .8rem; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Focus Pet</h1><small>VitalOS prototype</small></header>
+    <section class="screen" aria-label="Pip’s room">
+      <p class="status" id="status"></p>
+      <canvas id="pet" width="48" height="32" aria-hidden="true"></canvas>
+      <p class="speech" id="speech" role="status"></p>
+    </section>
+    <div class="actions">
+      <button id="open" type="button">Try opening Instagram</button>
+      <button id="workout" type="button" class="secondary">Start demo workout</button>
+      <button id="skip" type="button" class="secondary" hidden>Skip today</button>
+      <button id="reset" type="button" class="secondary">Reset demo</button>
+    </div>
+    <p class="note">Browser preview. Instagram access and workout completion are simulated.</p>
+  </main>
+  <script src="pet.js" defer></script>
+</body>
+</html>
