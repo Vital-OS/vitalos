@@ -1,8 +1,10 @@
 # Focus Pet
 
-Focus Pet gives VitalOS clients a small character that reacts to how they care for themselves. Pip lives in a handheld-style room and appears when the client reaches for a distracting app during a commitment they chose. A completed workout earns a victory hop. On a rest day, Pip can nap.
+Focus Pet is a standalone VitalOS product offer for people who want to spend less time scrolling and make more room for their wellbeing. It helps clients protect time for movement, nourishment, recovery, and prevention by turning a commitment they choose into a timely phone intervention.
 
-Brainrot inspired the combination of a pet and a timely interruption. In VitalOS, movement, food, relaxation, and reflection can eventually give the pet something to respond to. Start with training so the first decision is easy to understand and the pet can react to something the client already does.
+Pip is the character they care for. Pip lives in a handheld-style room, appears when the client opens an app they chose to pause, and reacts when they follow through. A completed workout earns a victory hop. On a rest day, Pip can nap. Brainrot inspired the combination of a pet and an interruption. Focus Pet connects that moment to an action the client can take for their own wellbeing.
+
+The initial offer is **Instagram after training**. Focus Pet owns the pet, the rule, and the interruption experience. The VitalOS Shell provides the existing workout flow and completion signal. Matthias’s sideloaded APK is the first device trial for this offer.
 
 ## First client trial
 
