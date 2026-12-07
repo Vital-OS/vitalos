@@ -14,7 +14,7 @@ vitalos/
   apps/fitness/             App-Submodul, besitzt auch Learn
   apps/fuel/                App-Submodul
   apps/journal/             App-Submodul, besitzt auch Habits
-  apps/relax/               App-Submodul
+  apps/relax/               Downstream-Quellordner (.vos-source), kein Gitlink
   apps/plan/                App-Submodul, besitzt training/6pack inkl. Skills
   prod/src/                 eigene Produkt-Shell
   packages/                 gemeinsame Meta-Pakete

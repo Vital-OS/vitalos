@@ -24,8 +24,23 @@ export function checkSharedLayout() {
   const pins = {};
   for (const app of apps) {
     const path = resolve(metaRoot, app);
-    assert(existsSync(resolve(path, '.git')), `${app} is not initialized`);
     const entry = git(metaRoot, ['ls-tree', 'HEAD', '--', app]).split(/\s+/);
+    const marker = resolve(path, '.vos-source');
+    // Downstream pilot: regular files in the meta repo, marked by .vos-source,
+    // instead of a gitlink. Absence of both the marker and a gitlink still fails.
+    if (entry[0] === '040000' && existsSync(marker)) {
+      assert(!existsSync(resolve(path, '.git')), `${app} downstream source is a separate checkout`);
+      assert.equal(
+        git(metaRoot, ['ls-tree', 'HEAD', '--', `${app}/.vos-source`]).split(/\s+/)[0],
+        '100644',
+        `${app} .vos-source is not committed`,
+      );
+      const sourceCommit = readFileSync(marker, 'utf8').match(/^source-commit:\s*(\S+)/m)?.[1];
+      assert(sourceCommit, `${app} .vos-source is missing source-commit`);
+      pins[app] = sourceCommit;
+      continue;
+    }
+    assert(existsSync(resolve(path, '.git')), `${app} is not initialized`);
     assert.equal(entry[0], '160000', `${app} is not a committed submodule`);
     assert.equal(git(path, ['rev-parse', 'HEAD']), entry[2], `${app} differs from its parent pin`);
     assert.equal(git(path, ['status', '--porcelain', '--untracked-files=no']), '', `${app} contains tracked edits`);
@@ -37,6 +52,6 @@ export function checkSharedLayout() {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const pins = checkSharedLayout();
-  console.log('PASS: tracked prod/ uses the five clean, committed sibling app pins');
+  console.log('PASS: tracked prod/ uses committed sibling app pins and downstream sources');
   for (const [app, sha] of Object.entries(pins)) console.log(`${app} ${sha}`);
 }
