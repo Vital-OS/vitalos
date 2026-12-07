@@ -1,5 +1,11 @@
 # NEXT.md
 
+## Offen aus 2026-12-05 (Lockfile/PR-Sweep)
+
+- [ ] Issue #139 (glob@14.0.3 / minimatch@3.1.5 im Root-Lockfile prüfen, `agent-ready`) bearbeiten; ob der Agent starten soll, war offen.
+- [ ] Dependabot-PR #123 (zod 4) schließen/rebasen, nachdem das Handupgrade `73b1b546` in `master` liegt; Drafts #120 (GA4/PostHog) und #81 (Dashboard-Cutover) unverändert offen.
+- [ ] Prüfen, ob die pnpm-Alterssperre ausnahmslos nur für Dependabot gelockert bleibt (Owner-Richtung zu „erweitern“ war nicht eindeutig; Stand: nur Dependabot-Bypass).
+
 ## Handoff 2026-11-28
 
 Ausführlicher Bericht: [Arbeitsstand](docs/ARBEITSSTAND-2026-11-28.md).

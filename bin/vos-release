@@ -482,8 +482,7 @@ merge_module() {
     local submodule="${SUBMODULE_DIRS[$module]}"
     local source_branch="${SOURCE_BRANCHES[$module]}"
     local target_branch="${TARGET_BRANCHES[$module]:-master}"
-    local submodule_name tip
-    submodule_name="$(basename "$submodule")"
+    local tip
 
     require_dir "$submodule"
 
@@ -507,7 +506,9 @@ merge_module() {
     run "$REAL_GIT" -C "$submodule" submodule sync --recursive
     run "$REAL_GIT" -C "$submodule" submodule update --init --recursive
 
-    PARENT_BUMPS+=("$submodule_name")
+    # Meta-relativer Pfad (apps/<name> seit dem Apps-Layout-Umbau) — basename allein
+    # trifft keine Pfadspezifikation mehr im Parent-Repo (fatal seit 2026-12-04).
+    PARENT_BUMPS+=("${submodule#"$VITALOS_DIR"/}")
 
 }
 

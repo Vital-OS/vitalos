@@ -25,7 +25,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Prepare deploy credentials
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}
@@ -54,7 +54,7 @@ jobs:
               target.write(f"repository={pin['repository']}\nref={pin['ref']}\n")
           PYCODE
       - name: Checkout pinned backend Functions
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: ${{ steps.backend_source.outputs.repository }}
           ref: ${{ steps.backend_source.outputs.ref }}
@@ -72,7 +72,7 @@ jobs:
           if [ -f apps/journal/functions/.env.fitness-aos ]; then
             cp apps/journal/functions/.env.fitness-aos backend/functions/journal/.env.fitness-aos
           fi
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           package-manager-cache: false

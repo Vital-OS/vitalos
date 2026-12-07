@@ -14,18 +14,28 @@ packages:
 allowBuilds:
   '@firebase/util': true
   better-sqlite3: true
+  # Diese Branch lässt den core-js-Postinstall laufen (Analytics-Build).
+  # Auf master bleibt er aus: dort ist es nur ein Funding-Banner.
   core-js: true
   esbuild: true
   protobufjs: true
 overrides:
+  # cross-spawn 7.0.6 (via capacitor-cli, eslint u. a., Build/Dev-Tooling):
+  # CVE-2026-137199 (critical, ReDoS). Fix 7.1.1 liegt in ^7 — kein Major-Sprung.
+  cross-spawn: 7.1.1
+  # tar < 8 = 20x high (DoS via maxDecompressionRatio-Bypass), alles via
+  # @capacitor/cli. Scoped: capacitor nutzt einzig tar.extract({file, cwd})
+  # (SPM-/Plugin-Templates) — API in tar 8 unveraendert. Native-Lane validiert
+  # beim naechsten cap sync/build mit.
+  '@capacitor/cli>tar': 8.0.2
   '@firebase/util': 1.12.1
   '@grpc/grpc-js': 1.14.7
   # Vite 8.3.x: rolldown 1.3.0 hängt xxhash an __VITE_PRELOAD__ → Blackscreen.
   # Meta-Pin hält alle Submodule auf der sicheren Linie (fitness/6pack standalone
   # dürfen zusätzlich den Marker-Fix haben).
   rolldown: 1.2.16
-  'workbox-build>glob': ^14.0.2
-  'rimraf@6>glob': ^14.0.2
+  'workbox-build>glob': ^14.0.7
+  'rimraf@6>glob': ^14.0.7
   # firebase-admin optionalDep @google-cloud/firestore@9.4.0 pinnt
   # firestore-api@^0.2 → google-gax@5 → rimraf@5 → glob@10 (CVE, kein
   # Dependabot-Fix innerhalb ^10). 9.4.1 liegt in ^9.1.0 und nutzt

@@ -27,11 +27,16 @@ on:
 permissions:
   contents: read
 
+# Dependabot-PRs ziehen transitive Pakete oft frisch; die pnpm-Alterssperre (24 h) ließ sie
+# dann rot werden. Für Dependabot aus, für alle anderen unverändert (Owner 2026-12-05).
+env:
+  pnpm_config_minimum_release_age: ${{ github.actor == 'dependabot[bot]' && '0' || '' }}
+
 jobs:
   pins-on-master:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: false
@@ -47,7 +52,7 @@ jobs:
   lockfile:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: false
@@ -58,10 +63,10 @@ jobs:
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
           git submodule sync
           git submodule update --init
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm

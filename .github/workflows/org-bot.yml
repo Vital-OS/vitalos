@@ -64,7 +64,7 @@ jobs:
     if: github.event_name == 'push' && vars.ORG_BOT_APP_ID != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
@@ -84,8 +84,19 @@ jobs:
           [ "$ahead" -gt 0 ] || { echo "Branch liegt nicht vor $BASE."; exit 0; }
           title=$(printf '%s\n' "$MSG" | sed -n '1p')
           [ -n "$title" ] || title="$BRANCH"
-          gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" \
-            --body "Automatisch vom Org-Bot angelegt (Branch \`$BRANCH\`). Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos."
+          # Zwischen der Liste und dem Anlegen kann ein zweiter Lauf oder ein
+          # Agent denselben PR öffnen. "already exists" ist dann Erfolg.
+          if out=$(gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" \
+            --body "Automatisch vom Org-Bot angelegt (Branch \`$BRANCH\`). Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos." 2>&1); then
+            printf '%s\n' "$out"
+          else
+            status=$?
+            printf '%s\n' "$out" >&2
+            case "$out" in
+              *"already exists"*) echo "PR existiert bereits."; exit 0 ;;
+            esac
+            exit "$status"
+          fi
 
   classify-merge:
     if: >-
@@ -115,13 +126,13 @@ jobs:
       checks: read
       statuses: read
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
       - name: Klassifikation aus dem Default-Branch
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
