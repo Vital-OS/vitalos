@@ -1,0 +1,12 @@
+#!/bin/bash
+# pre-push: Reminder-only. Standalone-Live = CI auf master; Shell-Pin = vos-release/vos-ship.
+# Kein lokaler Firebase-Deploy mehr (früher Branch vitalos).
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$local_ref" ] && continue
+  if [ "${local_ref#refs/heads/}" = "dev" ]; then
+    echo "💡 Release: dev → master (Auto-Promote / vos-release-pr relax); Shell-Pin mit relax-release / vos-ship. Doku: ~/vitalos/docs/DEPLOYMENT.md" >&2
+    break
+  fi
+done
+exit 0
