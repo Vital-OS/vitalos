@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T16:14:20+00:00",
+  "generated_at": "2026-12-07T16:21:05+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-07T00:08:52Z",
+   "pushed_at": "2026-12-07T16:20:41Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "edd7124 2026-12-07T00:08:26Z"
+   "master_head": "ec36917 2026-12-07T17:20:35+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "edd7124f37558cf9c392e36bfbfce537dd71cb06"
+   "sha": "ec369177954e82ff50a420542a43ecf883a5dab6"
   },
   "commits": [
+   {
+    "sha": "ec36917",
+    "date": "2026-12-07T17:20:35+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): apps/relax auf 966c30a pinnen (Standalone-Workspace)"
+   },
    {
     "sha": "edd7124",
     "date": "2026-12-07T00:08:26Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T17:31:20+01:00",
     "author": "dependabot[bot]",
     "subject": "ci: bump the actions group across 1 directory with 7 updates (#89)"
-   },
-   {
-    "sha": "44888e8",
-    "date": "2026-12-05T17:16:11+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(deps): websocket-driver 0.8.3 im Workspace-Lockfile (CVE-2026-140004)"
    }
   ],
   "activity": [
@@ -229,10 +229,50 @@
    },
    {
     "day": "2026-12-07",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-07T16:20:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47865265684",
+    "sha": "ec36917"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-07T16:20:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47865265624",
+    "sha": "ec36917"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T16:20:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47865265358",
+    "sha": "ec36917"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T16:20:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47865265354",
+    "sha": "ec36917"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -284,26 +324,6 @@
     "sha": "b905b13"
    },
    {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T00:08:29Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720398225",
-    "sha": "edd7124"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T00:08:29Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720398103",
-    "sha": "edd7124"
-   },
-   {
     "name": "Shell pin and lockfile guard",
     "branch": "codex/org-bot-pr-race",
     "event": "pull_request",
@@ -321,16 +341,6 @@
     "conclusion": "success",
     "created_at": "2026-12-06T22:07:47Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47708156076",
-    "sha": "775d7ae"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:06:31Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47708020348",
     "sha": "775d7ae"
    },
    {
@@ -352,16 +362,6 @@
     "created_at": "2026-12-06T22:05:54Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47707955008",
     "sha": "fee4f50"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:03:58Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47707736805",
-    "sha": "50c775e"
    },
    {
     "name": "Product shared-source preparation",
@@ -702,6 +702,12 @@
  "assessment": {
   "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Shell pin and lockfile guard:master",
+    "text": "„Shell pin and lockfile guard“ auf master ist rot (failure, ec36917)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47865265684"
+   },
    {
     "level": "red",
     "key": "ci:Deploy VOS Fitness PWA:master",
