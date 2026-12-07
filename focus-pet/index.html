@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 22px; background: #20243a; color: #242339; font: 1rem system-ui, sans-serif; }
-    main { width: min(100%, 410px); padding: clamp(18px, 5vw, 32px); background: #d3bee8; border: 2px solid #f1e4ff; border-radius: 26px 26px 60px 26px; box-shadow: 0 9px #8f76ac, 0 18px 34px #111424; }
+    main { width: min(100%, 410px); padding: clamp(18px, 5vw, 32px); background: #d3bee8; border: 2px solid #f1e4ff; border-radius: 18px 18px 38px 18px; box-shadow: 0 9px #8f76ac, 0 18px 34px #111424; }
     header, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
     header { justify-content: space-between; margin-bottom: 14px; }
     h1 { font-size: 1.15rem; margin: 0; }
@@ -21,6 +21,13 @@
     button.secondary { background: #f0e5fa; color: #242339; }
     button:focus-visible { outline: 3px solid #242339; outline-offset: 3px; }
     button[hidden] { display: none; }
+    dialog { width: min(400px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 18px; color: #242339; background: #d3bee8; border: 2px solid #f1e4ff; border-radius: 18px 18px 38px 18px; box-shadow: 0 8px #8f76ac; }
+    dialog::backdrop { background: #141629b8; backdrop-filter: blur(3px); }
+    dialog h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    dialog p { margin: 0; }
+    @keyframes gb-boot { from { transform: translateY(6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .gb-boot[open] { animation: gb-boot .35s ease-out both; }
+    @media (prefers-reduced-motion: reduce) { .gb-boot[open] { animation: none; } }
     .note { margin: 18px 0 0; font-size: .8rem; line-height: 1.45; }
   </style>
 </head>
@@ -35,11 +42,21 @@
     <div class="actions">
       <button id="open" type="button">Try opening Instagram</button>
       <button id="workout" type="button" class="secondary">Start demo workout</button>
-      <button id="skip" type="button" class="secondary" hidden>Skip today</button>
       <button id="reset" type="button" class="secondary">Reset demo</button>
     </div>
     <p class="note">Browser preview. Instagram access and workout completion are simulated.</p>
   </main>
+  <dialog id="gate" class="gb-boot" aria-labelledby="gate-title" aria-describedby="gate-speech">
+    <div class="screen">
+      <h2 id="gate-title">Instagram paused</h2>
+      <p id="gate-speech">Pip says: “We lifting or scrolling?”</p>
+    </div>
+    <div class="actions">
+      <button id="gate-workout" type="button" autofocus>Start demo workout</button>
+      <button id="skip" type="button" class="secondary">Skip today</button>
+      <form method="dialog"><button type="submit" class="secondary">Back</button></form>
+    </div>
+  </dialog>
   <script src="pet.js" defer></script>
 </body>
 </html>

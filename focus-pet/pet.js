@@ -2,6 +2,8 @@ const statusLine = document.querySelector('#status');
 const speech = document.querySelector('#speech');
 const openButton = document.querySelector('#open');
 const workoutButton = document.querySelector('#workout');
+const gate = document.querySelector('#gate');
+const gateWorkoutButton = document.querySelector('#gate-workout');
 const skipButton = document.querySelector('#skip');
 const resetButton = document.querySelector('#reset');
 const canvas = document.querySelector('#pet');
@@ -53,7 +55,6 @@ function drawPet() {
 function render() {
   const available = workout === 'complete' || workout === 'skipped';
   statusLine.textContent = available ? 'Instagram available' : 'Instagram paused until workout';
-  skipButton.hidden = !interrupted || available;
   workoutButton.hidden = available;
   workoutButton.textContent = workout === 'started' ? 'Finish demo workout' : 'Start demo workout';
 
@@ -61,8 +62,6 @@ function render() {
     speech.textContent = interrupted ? 'Instagram would open now.' : 'Workout done. Pip learned a victory hop!';
   } else if (workout === 'skipped') {
     speech.textContent = interrupted ? 'Instagram would open now.' : 'Taking a day off. See you tomorrow.';
-  } else if (interrupted) {
-    speech.textContent = 'Pip says: “We lifting or scrolling?”';
   } else {
     speech.textContent = workout === 'started' ? 'Pip is counting on its tiny fingers.' : 'Pip is warming up for your workout.';
   }
@@ -70,6 +69,11 @@ function render() {
 }
 
 openButton.addEventListener('click', () => {
+  if (workout === 'pending' || workout === 'started') {
+    gateWorkoutButton.textContent = workout === 'pending' ? 'Start demo workout' : 'Return to demo workout';
+    gate.showModal();
+    return;
+  }
   interrupted = true;
   render();
 });
@@ -81,8 +85,16 @@ workoutButton.addEventListener('click', () => {
   if (workout === 'complete') openButton.focus();
 });
 
+gateWorkoutButton.addEventListener('click', () => {
+  workout = 'started';
+  gate.close();
+  render();
+  workoutButton.focus();
+});
+
 skipButton.addEventListener('click', () => {
   workout = 'skipped';
+  gate.close();
   interrupted = false;
   render();
   openButton.focus();
