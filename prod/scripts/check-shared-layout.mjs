@@ -25,17 +25,18 @@ export function checkSharedLayout() {
   for (const app of apps) {
     const path = resolve(metaRoot, app);
     const entry = git(metaRoot, ['ls-tree', 'HEAD', '--', app]).split(/\s+/);
-    const marker = resolve(path, '.vos-source');
-    // Downstream pilot: regular files in the meta repo, marked by .vos-source,
-    // instead of a gitlink. Absence of both the marker and a gitlink still fails.
-    if (entry[0] === '040000' && existsSync(marker)) {
+    const markerMode = git(metaRoot, ['ls-tree', 'HEAD', '--', `${app}/.vos-source`]).split(/\s+/)[0];
+    // Downstream pilot: regular files in the meta repo, marked by a committed
+    // .vos-source, instead of a gitlink. The pin is that committed text.
+    if (entry[0] === '040000' && markerMode === '100644') {
       assert(!existsSync(resolve(path, '.git')), `${app} downstream source is a separate checkout`);
       assert.equal(
-        git(metaRoot, ['ls-tree', 'HEAD', '--', `${app}/.vos-source`]).split(/\s+/)[0],
-        '100644',
-        `${app} .vos-source is not committed`,
+        git(metaRoot, ['status', '--porcelain', '--untracked-files=no', '--', app]),
+        '',
+        `${app} contains tracked edits`,
       );
-      const sourceCommit = readFileSync(marker, 'utf8').match(/^source-commit:\s*(\S+)/m)?.[1];
+      const sourceCommit = git(metaRoot, ['show', `HEAD:${app}/.vos-source`])
+        .match(/^source-commit:\s*(\S+)/m)?.[1];
       assert(sourceCommit, `${app} .vos-source is missing source-commit`);
       pins[app] = sourceCommit;
       continue;
