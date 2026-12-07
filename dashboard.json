@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T00:08:46+00:00",
+  "generated_at": "2026-12-07T16:14:20+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-07T00:08:27Z",
+   "pushed_at": "2026-12-07T00:08:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -149,7 +149,7 @@
   "activity": [
    {
     "day": "2026-11-17",
-    "n": 2
+    "n": 0
    },
    {
     "day": "2026-11-18",
@@ -235,6 +235,46 @@
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T13:19:11Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47829257782",
+    "sha": "edd7124"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T11:28:01Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47810368221",
+    "sha": "edd7124"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:09:49Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720540431",
+    "sha": "edd7124"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:09:49Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720540362",
+    "sha": "edd7124"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/org-bot-pr-race",
     "event": "pull_request_target",
     "status": "completed",
@@ -247,8 +287,8 @@
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-07T00:08:29Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720398225",
     "sha": "edd7124"
@@ -257,21 +297,11 @@
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-07T00:08:29Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720398103",
     "sha": "edd7124"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T00:08:13Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720369858",
-    "sha": "775d7ae"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -282,26 +312,6 @@
     "created_at": "2026-12-07T00:07:42Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47720313519",
     "sha": "b905b13"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:07:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47708171264",
-    "sha": "775d7ae"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:07:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47708171245",
-    "sha": "775d7ae"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -354,16 +364,6 @@
     "sha": "50c775e"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T20:24:41Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47697468239",
-    "sha": "50c775e"
-   },
-   {
     "name": "Product shared-source preparation",
     "branch": "codex/shell-pins-2026-12-06",
     "event": "pull_request",
@@ -385,6 +385,24 @@
    }
   ],
   "issues": [
+   {
+    "number": 148,
+    "title": "Doku- und Struktur-Drift in CLAUDE.md und Hooks bereinigen",
+    "created_at": "2026-12-07T12:12:54Z",
+    "updated_at": "2026-12-07T12:36:19Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/vitalos/issues/148",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 147,
+    "title": "Architektur: Git-Submodule und pnpm-Workspace in Einklang bringen",
+    "created_at": "2026-12-07T12:12:43Z",
+    "updated_at": "2026-12-07T12:56:31Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/vitalos/issues/147",
+    "author": "nimmsel23"
+   },
    {
     "number": 144,
     "title": "Impeccable init: Root-PRODUCT.md für die VitalOS-Shell erstellen",
@@ -694,7 +712,11 @@
   "ai": null,
   "ai_at": null
  },
- "inventory": {},
+ "inventory": {
+  "status": "missing_secret",
+  "attempted_at": "2026-12-07T16:14:23Z",
+  "source_sha": "edd7124"
+ },
  "product": [],
  "view_audits": []
 }
