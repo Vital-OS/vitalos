@@ -1,7 +1,7 @@
 ## Pfadstand im Branch refactor/apps-layout (2026-12-04)
 
 - Private Shell: `shell/src/`, ohne weitere `shell/`-Ebene.
-- Fünf App-Submodule: `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/relax`, `apps/plan`.
+- App-Submodule: `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`. `apps/relax` ist der Downstream-Pilot (`.vos-source`, normale Dateien, kein Gitlink).
 - `prod/src/` bleibt die eigenständige Produkt-Shell; sie nutzt dieselben App-Submodule.
 - `master` ist der Hauptbranch; kein zusätzlicher `dev`-Integrationsschritt. Dieser Worktree ist ausdrücklich vom Owner für den mechanischen Pfadumbau beauftragt.
 - Historische Pfad-/Branchangaben weiter unten sind bei Widerspruch überholt.
@@ -168,7 +168,7 @@ ihren jeweiligen expliziten Veröffentlichungsauftrag.
 Plan besitzt `src/views/Plan` und `training/6pack` einschließlich Skills. Die Shells
 und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `apps/plan`.
 Learn kommt aus `apps/fitness/src/views/Learn`, Habits aus `apps/journal/apps/habits`.
-Die fünf Gitlinks sind `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/relax`, `apps/plan`.
+Die Gitlinks sind `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`. `apps/relax` ist Downstream-Quelle (`.vos-source`), kein Gitlink.
 `learn-app`, `6pack-app`, `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr;
 lokale Rest-Checkouts und deren Git-Stores bleiben als Arbeitsstände erhalten.
 Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.
