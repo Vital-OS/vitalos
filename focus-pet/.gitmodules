@@ -1,0 +1,4 @@
+[submodule "vitalos-upstream"]
+	path = upstream
+	url = https://github.com/Vital-OS/vitalos.git
+	branch = master

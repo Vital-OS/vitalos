@@ -18,3 +18,7 @@
 	url = git@github.com:Vital-OS/plan-dev.git
 	ignore = untracked
 	branch = master
+[submodule "focus-pet"]
+	path = focus-pet
+	url = https://github.com/nimmsel23/vitalos-focus-pet.git
+	branch = downstream
