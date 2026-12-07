@@ -1,0 +1,1183 @@
+{
+  "live_initial": [
+    {
+      "requested": "https://vos-plan.web.app/",
+      "url": "https://vos-plan.web.app/",
+      "title": "Plan - VitalOS",
+      "manifest": "https://vos-plan.web.app/plan-manifest.webmanifest",
+      "config": {
+        "id": "/",
+        "name": "VitalOS Plan",
+        "short_name": "Plan",
+        "description": "Trainingspläne bauen und verwalten",
+        "lang": "de",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "orientation": "portrait-primary",
+        "background_color": "#090b10",
+        "theme_color": "#090b10",
+        "icons": [
+          {
+            "src": "/plan-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/plan-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/plan-icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ],
+        "version": "mx8b3j9r"
+      },
+      "icons": [
+        {
+          "url": "https://vos-plan.web.app/plan-icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 5192,
+          "digest": "579e18532f1308d7b82894825124a21af00b9d5860556e0a6bb67ce02f903781"
+        },
+        {
+          "url": "https://vos-plan.web.app/plan-icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 14496,
+          "digest": "4bd9999557985313c1d27132118a0b7175ec90f119946b1ea9f5d57d1e97d1b8"
+        },
+        {
+          "url": "https://vos-plan.web.app/plan-icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 8649,
+          "digest": "9ad3e256c1079180ce35e828b2313760546c6a24331b9a82ccbe16b8c7ba8f01"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-plan.web.app/",
+          "script": "https://vos-plan.web.app/plan-sw.js"
+        }
+      ],
+      "controller": "https://vos-plan.web.app/plan-sw.js",
+      "errors": []
+    },
+    {
+      "requested": "https://vos-6pack.web.app/",
+      "error": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://vos-6pack.web.app/\", waiting until \"networkidle\"\u001b[22m\n"
+    },
+    {
+      "requested": "https://vos-skills.web.app/",
+      "url": "https://vos-skills.web.app/",
+      "title": "Core Skills - VitalOS",
+      "manifest": "https://vos-skills.web.app/manifest.webmanifest",
+      "config": {
+        "name": "Core Skills",
+        "short_name": "Core Skills",
+        "description": "Skills-Progression und vollständiges 6Pack-Training mit gemeinsamem Setup",
+        "lang": "de",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "portrait",
+        "background_color": "#0a0a0a",
+        "theme_color": "#0a0a0a",
+        "icons": [
+          {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ],
+        "id": "./",
+        "version": "mx84mxoy"
+      },
+      "icons": [
+        {
+          "url": "https://vos-skills.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 3789,
+          "digest": "1efbff374581eb88f1a0a2527f8374398bcdbdc554d3c0d492a38ccf8ffaf52b"
+        },
+        {
+          "url": "https://vos-skills.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 11157,
+          "digest": "2e2e81327d1b756b9f31832469503da87fa8fb3d623926259c27b039f93f1f22"
+        },
+        {
+          "url": "https://vos-skills.web.app/icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 5197,
+          "digest": "d2598f3b5b166c0ce40719411ed15619b46bc4f0d29f13350bc5630f1ba58b43"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-skills.web.app/",
+          "script": "https://vos-skills.web.app/sw.js"
+        }
+      ],
+      "controller": "https://vos-skills.web.app/sw.js",
+      "errors": []
+    },
+    {
+      "requested": "https://vos-fitness.web.app/",
+      "url": "https://vos-fitness.web.app/",
+      "title": "Site Not Found",
+      "config": null,
+      "icons": [],
+      "workers": [],
+      "errors": []
+    },
+    {
+      "requested": "https://learn-vos.web.app/",
+      "url": "https://learn-vos.web.app/",
+      "title": "Lernen — VitalOS",
+      "manifest": "https://learn-vos.web.app/manifest.json",
+      "config": {
+        "name": "Lernen",
+        "short_name": "Lernen",
+        "description": "VitalOS Anatomie-Lehre",
+        "theme_color": "#0a0a0f",
+        "background_color": "#0a0a0f",
+        "display": "standalone",
+        "start_url": "/",
+        "scope": "/",
+        "version": "1",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-192.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://learn-vos.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 5589,
+          "digest": "6e0404221f66f53e4cc632e5bcb01a12035f0b4ec029da69cfa4cd85b3cfd481"
+        },
+        {
+          "url": "https://learn-vos.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 15838,
+          "digest": "5cf81d27d9ac98db769c3ad9cd9e917dc01fdfdd9570148376881a7fece485ba"
+        },
+        {
+          "url": "https://learn-vos.web.app/icon-192.svg",
+          "status": 200,
+          "type": "image/svg+xml",
+          "size": 584,
+          "digest": "88599649cb2d99ce9be6c2248d35d1d6cf8e34e363aeaa422fe8035900514e98"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://learn-vos.web.app/",
+          "script": "https://learn-vos.web.app/sw.js"
+        }
+      ],
+      "controller": "https://learn-vos.web.app/sw.js",
+      "errors": [
+        "Cannot read properties of null (reading 'useCallback')"
+      ]
+    },
+    {
+      "requested": "https://habit-vos.web.app/",
+      "url": "https://vos-journal.web.app/mini/habits/#v2/today",
+      "title": "Journal v2 — VOS Journal",
+      "manifest": "https://vos-journal.web.app/mini/habits/manifest.webmanifest",
+      "config": {
+        "name": "Habits",
+        "short_name": "Habits",
+        "description": "Journal + Habits auf VitalOS-Stack",
+        "start_url": "/mini/habits/",
+        "display": "standalone",
+        "background_color": "#f6f6f2",
+        "theme_color": "#f6f6f2",
+        "lang": "en",
+        "scope": "/mini/habits/",
+        "icons": [
+          {
+            "src": "/mini/habits/icons-habits/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/mini/habits/icons-habits/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/mini/habits/icons-habits/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 1016,
+          "digest": "4ea8fedae814cb4660151427564655f079b99c515bd97e7f91e983c98b0adb36"
+        },
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2826,
+          "digest": "fe6fe3cf0f80cec9cbfa29372bd21bac8885b032f868dfc626f01bb116b855a1"
+        },
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2858,
+          "digest": "5e66ccdeeabbb563f78753b1a42a9a992c274e6069e092a21eea8fd621eacae0"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-journal.web.app/mini/habits/",
+          "installing": "https://vos-journal.web.app/mini/habits/sw.js"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "requested": "https://vos-journal.web.app/mini/habits/",
+      "url": "https://vos-journal.web.app/mini/habits/#v2/today",
+      "title": "Journal v2 — VOS Journal",
+      "manifest": "https://vos-journal.web.app/mini/habits/manifest.webmanifest",
+      "config": {
+        "name": "Habits",
+        "short_name": "Habits",
+        "description": "Journal + Habits auf VitalOS-Stack",
+        "start_url": "/mini/habits/",
+        "display": "standalone",
+        "background_color": "#f6f6f2",
+        "theme_color": "#f6f6f2",
+        "lang": "en",
+        "scope": "/mini/habits/",
+        "icons": [
+          {
+            "src": "/mini/habits/icons-habits/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/mini/habits/icons-habits/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/mini/habits/icons-habits/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 1016,
+          "digest": "4ea8fedae814cb4660151427564655f079b99c515bd97e7f91e983c98b0adb36"
+        },
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2826,
+          "digest": "fe6fe3cf0f80cec9cbfa29372bd21bac8885b032f868dfc626f01bb116b855a1"
+        },
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2858,
+          "digest": "5e66ccdeeabbb563f78753b1a42a9a992c274e6069e092a21eea8fd621eacae0"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-journal.web.app/mini/habits/",
+          "script": "https://vos-journal.web.app/mini/habits/sw.js"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "requested": "https://vitalos.web.app/",
+      "url": "https://vitalos.web.app/#home/hub",
+      "title": "VitalOS",
+      "manifest": "https://vitalos.web.app/manifest.json",
+      "config": {
+        "name": "VitalOS",
+        "short_name": "VitalOS",
+        "description": "VitalOS — Fitness, Ernährung, Entspannung",
+        "theme_color": "#0b0e14",
+        "background_color": "#0b0e14",
+        "display": "standalone",
+        "start_url": "/",
+        "scope": "/",
+        "gcm_sender_id": "103953800507",
+        "version": "mx8hic2h",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://vitalos.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 8991,
+          "digest": "214813e4174e7fef6afd69298f8867d8172e3740860442dde131ddc3289b427f"
+        },
+        {
+          "url": "https://vitalos.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 35728,
+          "digest": "d0176ed3c7950923b6b9523871fa6df45d5ebd0b19456d0adce845772f0d12ab"
+        },
+        {
+          "url": "https://vitalos.web.app/icon.svg",
+          "status": 200,
+          "type": "image/svg+xml",
+          "size": 2296,
+          "digest": "5775f70f83cd85789fd2dbd5af3577b620c9eaea01422144e36d8189292452cb"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vitalos.web.app/",
+          "installing": "https://vitalos.web.app/sw.js"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "live_routes": [
+    {
+      "requested": "https://vos-6pack.web.app/",
+      "url": "https://vos-6pack.web.app/",
+      "title": "6Pack - VitalOS",
+      "manifest": "https://vos-6pack.web.app/manifest.webmanifest",
+      "config": {
+        "name": "6Pack",
+        "short_name": "6Pack",
+        "description": "6-Pack-Programm mit Workout-Runner",
+        "lang": "de",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "portrait",
+        "background_color": "#0a0a0a",
+        "theme_color": "#0a0a0a",
+        "icons": [
+          {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ],
+        "id": "./",
+        "version": "mx84n0s0"
+      },
+      "icons": [
+        {
+          "url": "https://vos-6pack.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 4523,
+          "digest": "a57cc090967ac82b4d80e4f71002ec47a60c35a1e953d1c3494dc0c131a1109b"
+        },
+        {
+          "url": "https://vos-6pack.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 11228,
+          "digest": "784302bcc4e5dc8e8018265c9cd070a92cda6894a9a190c3536b8c3471074a0d"
+        },
+        {
+          "url": "https://vos-6pack.web.app/icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 5432,
+          "digest": "c65efb44241d04ae83201cd035f2462d2a9d734a059f537801be31a4dc98c0ec"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-6pack.web.app/",
+          "script": "https://vos-6pack.web.app/sw.js"
+        }
+      ],
+      "controller": "https://vos-6pack.web.app/sw.js",
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://fitness-aos.web.app/",
+      "url": "https://fitness-aos.web.app/#session/2026-12-04",
+      "title": "Fitness Centre",
+      "manifest": "https://fitness-aos.web.app/manifest.json",
+      "config": {
+        "name": "Fitness Centre",
+        "short_name": "Fitness",
+        "description": "Kraft-Trainings-Tracking — Diplom Präventiver Vitaltrainer",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#080b12",
+        "theme_color": "#0a0d14",
+        "orientation": "portrait-primary",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          }
+        ],
+        "version": "mx8az0it"
+      },
+      "icons": [
+        {
+          "url": "https://fitness-aos.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2897,
+          "digest": "a4ad6710838ada5b97cd1f7446f91e2c4534731c71042545781b89bc3b8c09b1"
+        },
+        {
+          "url": "https://fitness-aos.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 8303,
+          "digest": "1ed9a77d99d786094b143bc41d31d28c0cfc320ee33759781114d1636c61fad5"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://fitness-aos.web.app/",
+          "script": "https://fitness-aos.web.app/sw.js"
+        }
+      ],
+      "controller": "https://fitness-aos.web.app/sw.js",
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://learn-vos.web.app/",
+      "url": "https://learn-vos.web.app/",
+      "title": "Lernen — VitalOS",
+      "manifest": "https://learn-vos.web.app/manifest.json",
+      "config": {
+        "name": "Lernen",
+        "short_name": "Lernen",
+        "description": "VitalOS Anatomie-Lehre",
+        "theme_color": "#0a0a0f",
+        "background_color": "#0a0a0f",
+        "display": "standalone",
+        "start_url": "/",
+        "scope": "/",
+        "version": "1",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-192.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://learn-vos.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 5589,
+          "digest": "6e0404221f66f53e4cc632e5bcb01a12035f0b4ec029da69cfa4cd85b3cfd481"
+        },
+        {
+          "url": "https://learn-vos.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 15838,
+          "digest": "5cf81d27d9ac98db769c3ad9cd9e917dc01fdfdd9570148376881a7fece485ba"
+        },
+        {
+          "url": "https://learn-vos.web.app/icon-192.svg",
+          "status": 200,
+          "type": "image/svg+xml",
+          "size": 584,
+          "digest": "88599649cb2d99ce9be6c2248d35d1d6cf8e34e363aeaa422fe8035900514e98"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://learn-vos.web.app/",
+          "script": "https://learn-vos.web.app/sw.js"
+        }
+      ],
+      "controller": "https://learn-vos.web.app/sw.js",
+      "errors": [
+        "Cannot read properties of null (reading 'useCallback')"
+      ],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://vos-journal.web.app/",
+      "url": "https://vos-journal.web.app/#v2/today",
+      "title": "Journal v2 — VOS Journal",
+      "manifest": "https://vos-journal.web.app/manifest.webmanifest",
+      "config": {
+        "name": "Vital-Journal",
+        "short_name": "Vital-Journal",
+        "description": "Journal + Habits auf VitalOS-Stack",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0b1018",
+        "theme_color": "#f59e0b",
+        "lang": "en",
+        "scope": "/",
+        "icons": [
+          {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+          },
+          {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://vos-journal.web.app/icons/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 7224,
+          "digest": "39a5ca7fc209fb19108ec80e9a7dd07d95536e5591034b60b13613a3a3fd89f5"
+        },
+        {
+          "url": "https://vos-journal.web.app/icons/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 24237,
+          "digest": "3637b4a314bfaefb0b0aa5f6a2d2ec1008a5bb606a3a0b1654d95749c602e025"
+        },
+        {
+          "url": "https://vos-journal.web.app/icons/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 7224,
+          "digest": "39a5ca7fc209fb19108ec80e9a7dd07d95536e5591034b60b13613a3a3fd89f5"
+        },
+        {
+          "url": "https://vos-journal.web.app/icons/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 24237,
+          "digest": "3637b4a314bfaefb0b0aa5f6a2d2ec1008a5bb606a3a0b1654d95749c602e025"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-journal.web.app/",
+          "installing": "https://vos-journal.web.app/sw.js"
+        }
+      ],
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://vos-journal.web.app/mini/habits/",
+      "url": "https://vos-journal.web.app/mini/habits/#v2/today",
+      "title": "Journal v2 — VOS Journal",
+      "manifest": "https://vos-journal.web.app/mini/habits/manifest.webmanifest",
+      "config": {
+        "name": "Habits",
+        "short_name": "Habits",
+        "description": "Journal + Habits auf VitalOS-Stack",
+        "start_url": "/mini/habits/",
+        "display": "standalone",
+        "background_color": "#f6f6f2",
+        "theme_color": "#f6f6f2",
+        "lang": "en",
+        "scope": "/mini/habits/",
+        "icons": [
+          {
+            "src": "/mini/habits/icons-habits/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/mini/habits/icons-habits/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/mini/habits/icons-habits/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 1016,
+          "digest": "4ea8fedae814cb4660151427564655f079b99c515bd97e7f91e983c98b0adb36"
+        },
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2826,
+          "digest": "fe6fe3cf0f80cec9cbfa29372bd21bac8885b032f868dfc626f01bb116b855a1"
+        },
+        {
+          "url": "https://vos-journal.web.app/mini/habits/icons-habits/icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2858,
+          "digest": "5e66ccdeeabbb563f78753b1a42a9a992c274e6069e092a21eea8fd621eacae0"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-journal.web.app/",
+          "installing": "https://vos-journal.web.app/sw.js"
+        },
+        {
+          "scope": "https://vos-journal.web.app/mini/habits/",
+          "installing": "https://vos-journal.web.app/mini/habits/sw.js"
+        }
+      ],
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://vos-plan.web.app/6pack",
+      "url": "https://vos-plan.web.app/6pack",
+      "title": "Plan - VitalOS",
+      "manifest": "https://vos-plan.web.app/plan-manifest.webmanifest",
+      "config": {
+        "id": "/",
+        "name": "VitalOS Plan",
+        "short_name": "Plan",
+        "description": "Trainingspläne bauen und verwalten",
+        "lang": "de",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "orientation": "portrait-primary",
+        "background_color": "#090b10",
+        "theme_color": "#090b10",
+        "icons": [
+          {
+            "src": "/plan-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/plan-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/plan-icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ],
+        "version": "mx8b3j9r"
+      },
+      "icons": [
+        {
+          "url": "https://vos-plan.web.app/plan-icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 5192,
+          "digest": "579e18532f1308d7b82894825124a21af00b9d5860556e0a6bb67ce02f903781"
+        },
+        {
+          "url": "https://vos-plan.web.app/plan-icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 14496,
+          "digest": "4bd9999557985313c1d27132118a0b7175ec90f119946b1ea9f5d57d1e97d1b8"
+        },
+        {
+          "url": "https://vos-plan.web.app/plan-icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 8649,
+          "digest": "9ad3e256c1079180ce35e828b2313760546c6a24331b9a82ccbe16b8c7ba8f01"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-plan.web.app/",
+          "installing": "https://vos-plan.web.app/plan-sw.js"
+        }
+      ],
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://vos-plan.web.app/skills",
+      "url": "https://vos-plan.web.app/skills",
+      "title": "Plan - VitalOS",
+      "manifest": "https://vos-plan.web.app/plan-manifest.webmanifest",
+      "config": {
+        "id": "/",
+        "name": "VitalOS Plan",
+        "short_name": "Plan",
+        "description": "Trainingspläne bauen und verwalten",
+        "lang": "de",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "orientation": "portrait-primary",
+        "background_color": "#090b10",
+        "theme_color": "#090b10",
+        "icons": [
+          {
+            "src": "/plan-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/plan-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/plan-icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ],
+        "version": "mx8b3j9r"
+      },
+      "icons": [
+        {
+          "url": "https://vos-plan.web.app/plan-icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 5192,
+          "digest": "579e18532f1308d7b82894825124a21af00b9d5860556e0a6bb67ce02f903781"
+        },
+        {
+          "url": "https://vos-plan.web.app/plan-icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 14496,
+          "digest": "4bd9999557985313c1d27132118a0b7175ec90f119946b1ea9f5d57d1e97d1b8"
+        },
+        {
+          "url": "https://vos-plan.web.app/plan-icon-maskable-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 8649,
+          "digest": "9ad3e256c1079180ce35e828b2313760546c6a24331b9a82ccbe16b8c7ba8f01"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vos-plan.web.app/",
+          "script": "https://vos-plan.web.app/plan-sw.js"
+        }
+      ],
+      "controller": "https://vos-plan.web.app/plan-sw.js",
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://fitness-aos.web.app/learn",
+      "url": "https://fitness-aos.web.app/learn#session/2026-12-04",
+      "title": "Fitness Centre",
+      "manifest": "https://fitness-aos.web.app/manifest.json",
+      "config": {
+        "name": "Fitness Centre",
+        "short_name": "Fitness",
+        "description": "Kraft-Trainings-Tracking — Diplom Präventiver Vitaltrainer",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#080b12",
+        "theme_color": "#0a0d14",
+        "orientation": "portrait-primary",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          }
+        ],
+        "version": "mx8az0it"
+      },
+      "icons": [
+        {
+          "url": "https://fitness-aos.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 2897,
+          "digest": "a4ad6710838ada5b97cd1f7446f91e2c4534731c71042545781b89bc3b8c09b1"
+        },
+        {
+          "url": "https://fitness-aos.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 8303,
+          "digest": "1ed9a77d99d786094b143bc41d31d28c0cfc320ee33759781114d1636c61fad5"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://fitness-aos.web.app/",
+          "script": "https://fitness-aos.web.app/sw.js"
+        }
+      ],
+      "controller": "https://fitness-aos.web.app/sw.js",
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    },
+    {
+      "requested": "https://vitalos.web.app/skills",
+      "url": "https://vitalos.web.app/skills#home/hub",
+      "title": "VitalOS",
+      "manifest": "https://vitalos.web.app/manifest.json",
+      "config": {
+        "name": "VitalOS",
+        "short_name": "VitalOS",
+        "description": "VitalOS — Fitness, Ernährung, Entspannung",
+        "theme_color": "#0b0e14",
+        "background_color": "#0b0e14",
+        "display": "standalone",
+        "start_url": "/",
+        "scope": "/",
+        "gcm_sender_id": "103953800507",
+        "version": "mx8hic2h",
+        "icons": [
+          {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+          }
+        ]
+      },
+      "icons": [
+        {
+          "url": "https://vitalos.web.app/icon-192.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 8991,
+          "digest": "214813e4174e7fef6afd69298f8867d8172e3740860442dde131ddc3289b427f"
+        },
+        {
+          "url": "https://vitalos.web.app/icon-512.png",
+          "status": 200,
+          "type": "image/png",
+          "size": 35728,
+          "digest": "d0176ed3c7950923b6b9523871fa6df45d5ebd0b19456d0adce845772f0d12ab"
+        },
+        {
+          "url": "https://vitalos.web.app/icon.svg",
+          "status": 200,
+          "type": "image/svg+xml",
+          "size": 2296,
+          "digest": "5775f70f83cd85789fd2dbd5af3577b620c9eaea01422144e36d8189292452cb"
+        }
+      ],
+      "workers": [
+        {
+          "scope": "https://vitalos.web.app/",
+          "installing": "https://vitalos.web.app/sw.js"
+        }
+      ],
+      "errors": [],
+      "install": {
+        "installabilityErrors": [
+          {
+            "errorId": "in-incognito",
+            "errorArguments": []
+          }
+        ]
+      }
+    }
+  ],
+  "chrome_installation_criteria": [
+    {
+      "url": "https://vos-plan.web.app/",
+      "criteria": {
+        "installabilityErrors": []
+      },
+      "manifest": "./plan-manifest.webmanifest",
+      "errors": []
+    },
+    {
+      "url": "https://vos-6pack.web.app/",
+      "criteria": {
+        "installabilityErrors": []
+      },
+      "manifest": "./manifest.webmanifest",
+      "errors": []
+    },
+    {
+      "url": "https://vos-skills.web.app/",
+      "criteria": {
+        "installabilityErrors": []
+      },
+      "manifest": "./manifest.webmanifest",
+      "errors": []
+    },
+    {
+      "url": "https://learn-vos.web.app/",
+      "criteria": {
+        "installabilityErrors": []
+      },
+      "manifest": "./manifest.json",
+      "errors": [
+        "Cannot read properties of null (reading 'useCallback')"
+      ]
+    },
+    {
+      "url": "https://vos-journal.web.app/mini/habits/",
+      "criteria": {
+        "installabilityErrors": []
+      },
+      "manifest": "/mini/habits/manifest.webmanifest",
+      "errors": []
+    }
+  ],
+  "local_plan_workers": [
+    {
+      "url": "http://127.0.0.1:41701/",
+      "manifest": "http://127.0.0.1:41701/plan-manifest.webmanifest",
+      "controller": "http://127.0.0.1:41701/plan-sw.js"
+    },
+    {
+      "url": "http://127.0.0.1:41701/6pack/",
+      "manifest": "http://127.0.0.1:41701/6pack/manifest.webmanifest",
+      "controller": "http://127.0.0.1:41701/6pack/sw.js"
+    },
+    {
+      "url": "http://127.0.0.1:41701/skills/",
+      "manifest": "http://127.0.0.1:41701/skills/manifest.webmanifest",
+      "controller": "http://127.0.0.1:41701/skills/sw.js"
+    },
+    {
+      "offline": true,
+      "manifest": "http://127.0.0.1:41701/skills/manifest.webmanifest",
+      "controller": "http://127.0.0.1:41701/skills/sw.js"
+    }
+  ],
+  "local_learn_render": {
+    "errors": [],
+    "text": "Learn\nBitte anmelden um fortzufahren\nMit Google anmelden"
+  },
+  "local_habits_retirement": {
+    "url": "http://127.0.0.1:42199/#v2/habits/today",
+    "manifest": "http://127.0.0.1:42199/manifest.webmanifest",
+    "retiredWorkerAbsent": true
+  }
+}

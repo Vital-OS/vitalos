@@ -10,7 +10,7 @@ import NotificationsSection from "./NotificationsSection";
 import UpdateSection from "./UpdateSection";
 // Domain-Sektionen — fertig aus den Sub-Repos importiert (kein Doppel-Code)
 import TrainingSection from "@view/fitness-settings/TrainingSection.jsx";
-import AppSettingsSections from "../../../../src/shell/Settings/AppSettingsSections.jsx";
+import AppSettingsSections from "../../../../shell/src/Settings/AppSettingsSections.jsx";
 
 export default function Settings({ user, signOut }) {
   // Alle User-Settings kommen aus dem Shell-Store (SSOT) statt per Prop-Drilling.

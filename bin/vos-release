@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REAL_GIT="/usr/bin/git"
-VITALOS_DIR="/home/alpha/vitalos"
+VITALOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENSURE_LINKS_SCRIPT="$VITALOS_DIR/bin/ensure-node-modules-symlinks.sh"
 
 RED='\033[0;31m'
@@ -21,27 +21,25 @@ declare -A NOISE_PATTERNS
 
 STANDALONE_DIRS[fitness]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[fuel]="/home/alpha/dev/fuel-dev"
-STANDALONE_DIRS[habits]="/home/alpha/dev/habits-dev"
+STANDALONE_DIRS[habits]="/home/alpha/dev/journal-dev"
 STANDALONE_DIRS[journal]="/home/alpha/dev/journal-dev"
-STANDALONE_DIRS[learn]="/home/alpha/dev/learn-dev"
+STANDALONE_DIRS[learn]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[relax]="/home/alpha/dev/relax-dev"
-STANDALONE_DIRS[6pack]="/home/alpha/dev/6pack-dev"
+STANDALONE_DIRS[6pack]="/home/alpha/dev/plan-dev"
 STANDALONE_DIRS[plan]="/home/alpha/dev/plan-dev"
-STANDALONE_DIRS[skills]="/home/alpha/dev/skills-dev"
+STANDALONE_DIRS[skills]="/home/alpha/dev/plan-dev"
 
-SUBMODULE_DIRS[fitness]="/home/alpha/vitalos/fitness-app"
-SUBMODULE_DIRS[fuel]="/home/alpha/vitalos/fuel-app"
-SUBMODULE_DIRS[habits]="/home/alpha/vitalos/habit-app"
-SUBMODULE_DIRS[journal]="/home/alpha/vitalos/journal-app"
-SUBMODULE_DIRS[learn]="/home/alpha/vitalos/learn-app"
-SUBMODULE_DIRS[relax]="/home/alpha/vitalos/relax-app"
-SUBMODULE_DIRS[6pack]="/home/alpha/vitalos/6pack-app"
-SUBMODULE_DIRS[plan]="/home/alpha/vitalos/plan-app"
-SUBMODULE_DIRS[skills]="/home/alpha/vitalos/skills-app"
+SUBMODULE_DIRS[fitness]="$VITALOS_DIR/apps/fitness"
+SUBMODULE_DIRS[fuel]="$VITALOS_DIR/apps/fuel"
+SUBMODULE_DIRS[habits]="$VITALOS_DIR/apps/journal"
+SUBMODULE_DIRS[journal]="$VITALOS_DIR/apps/journal"
+SUBMODULE_DIRS[learn]="$VITALOS_DIR/apps/fitness"
+SUBMODULE_DIRS[relax]="$VITALOS_DIR/apps/relax"
+SUBMODULE_DIRS[6pack]="$VITALOS_DIR/apps/plan"
+SUBMODULE_DIRS[plan]="$VITALOS_DIR/apps/plan"
+SUBMODULE_DIRS[skills]="$VITALOS_DIR/apps/plan"
 
-# skills, plan und 6pack sind seit 2026-10-29 normale Module: fitness-dev trägt sie nicht mehr als
-# Gitlinks, der Fitness-Build löst sie über die Nachbar-Checkouts auf (plan-app|plan-dev usw.).
-# Ihr Release: Pin origin/master → Pointer-Bump im Meta-Repo.
+# Plan besitzt Training/6Pack/Skills; Fitness besitzt Learn. Alte Modulnamen bleiben Aliase.
 
 SOURCE_BRANCHES[fitness]="master"
 SOURCE_BRANCHES[fuel]="master"
@@ -103,7 +101,7 @@ CACHE_NOISE='^\?\? (\.firebase/.*|firebase-debug\.log|ui-debug\.log|\.worktrees/
 TOOLING_NOISE='^.{2} (\.claude/|(.*/)?\.gitignore$|(.*/)?\.gitattributes$|.*\.bak([.-].*)?$|.*\.sw[po]$|(.*/)?\.DS_Store$)'
 
 # Fuel mini-app submodules are stable fallbacks; fuel releases must not bump them.
-MODULE_ORDER=(skills fitness fuel habits journal learn relax 6pack plan)
+MODULE_ORDER=(fitness fuel journal relax plan)
 SELECTED_MODULES=()
 PARENT_BUMPS=()
 DRY_RUN=0
@@ -122,8 +120,7 @@ Usage:
 Modules:
   skills fitness fuel habits journal learn relax 6pack plan
 
-  skills, plan und 6pack sind eigenständige Module (fitness-dev trägt sie nicht mehr als Gitlinks;
-  der Fitness-Build nimmt die Nachbar-Checkouts). Jedes Modul wird einzeln ausgeliefert.
+  skills und 6pack sind Aliase für plan; learn für fitness; habits für journal.
 
 Behavior:
   - Weg: origin/dev wird per Fast-Forward nach master geschoben (kein PR), dann Shell-Pin.
@@ -279,7 +276,12 @@ resolve_modules() {
                 ;;
             *)
                 module_exists "$1" || { error "Unknown module: $1"; usage; exit 1; }
-                SELECTED_MODULES+=("$1")
+                case "$1" in
+                  habits) SELECTED_MODULES+=(journal) ;;
+                  learn) SELECTED_MODULES+=(fitness) ;;
+                  6pack|skills) SELECTED_MODULES+=(plan) ;;
+                  *) SELECTED_MODULES+=("$1") ;;
+                esac
                 ;;
         esac
         shift
@@ -480,8 +482,7 @@ merge_module() {
     local submodule="${SUBMODULE_DIRS[$module]}"
     local source_branch="${SOURCE_BRANCHES[$module]}"
     local target_branch="${TARGET_BRANCHES[$module]:-master}"
-    local submodule_name tip
-    submodule_name="$(basename "$submodule")"
+    local tip
 
     require_dir "$submodule"
 
@@ -505,7 +506,9 @@ merge_module() {
     run "$REAL_GIT" -C "$submodule" submodule sync --recursive
     run "$REAL_GIT" -C "$submodule" submodule update --init --recursive
 
-    PARENT_BUMPS+=("$submodule_name")
+    # Meta-relativer Pfad (apps/<name> seit dem Apps-Layout-Umbau) — basename allein
+    # trifft keine Pfadspezifikation mehr im Parent-Repo (fatal seit 2026-12-04).
+    PARENT_BUMPS+=("${submodule#"$VITALOS_DIR"/}")
 
 }
 
@@ -521,13 +524,13 @@ parent_status_filtered() {
     # Reine Doku-Änderungen (Markdown, docs/) und Firebase-Cache blockieren auch das Meta-Repo nie —
     # der Pointer-Commit läuft mit Pathspec (nur die Submodule), Doku bleibt unangetastet.
     "$REAL_GIT" -C "$VITALOS_DIR" status --short --untracked-files=all -- . "${DOC_EXCLUDES[@]}" 2>/dev/null \
-        | grep -vE '^( M|\?\?) (fitness-app|fuel-app|habit-app|journal-app|learn-app|relax-app|6pack-app|plan-app|skills-app)$' \
+        | grep -vE '^( M|\?\?) (apps/fitness|apps/fuel|apps/journal|apps/relax|apps/plan)$' \
         | grep -vE "$CACHE_NOISE" | grep -vE "$TOOLING_NOISE" || true
 }
 
 # Alle Submodule des Meta-Repos (Pfad relativ zu $VITALOS_DIR); gleiche Liste wie in parent_status_filtered
 # und bin/vos-sync-submodule-pointers.
-PARENT_SUBMODULES=(fitness-app fuel-app habit-app journal-app learn-app relax-app 6pack-app plan-app skills-app)
+PARENT_SUBMODULES=(apps/fitness apps/fuel apps/journal apps/relax apps/plan)
 
 # Der pre-commit-Hook (vos-sync-submodule-pointers --stage) stagt beim `commit -- <pathspec>` weitere Pointer.
 # Git übernimmt sie in den Commit, lässt im echten Index aber den alten Stand zurück ("MM <submodul>"), und der
@@ -661,7 +664,7 @@ check_lockfile() {
     info "Lockfile-Check: pnpm-lock.yaml ist aktuell"
     # Der Check läuft gegen den Arbeitsbaum. Hat pnpm das Lockfile dabei (oder zuvor) geändert, ist es
     # grün, obwohl das gepushte Lockfile veraltet wäre — genau das hat am 2026-10-29 sechs Deploys
-    # (frozen-lockfile, fuel-app pino) rot gemacht. Deshalb die Änderung mitcommitten.
+    # (frozen-lockfile, apps/fuel pino) rot gemacht. Deshalb die Änderung mitcommitten.
     if ! "$REAL_GIT" -C "$VITALOS_DIR" diff --quiet -- pnpm-lock.yaml; then
         info "pnpm-lock.yaml hat uncommittete Änderungen — wird mitcommittet"
         run "$REAL_GIT" -C "$VITALOS_DIR" add pnpm-lock.yaml

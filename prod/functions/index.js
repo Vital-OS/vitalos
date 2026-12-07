@@ -1,5 +1,8 @@
-const functions = require("firebase-functions");
+const functions = require("firebase-functions/v1");
 const admin = require("firebase-admin");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { getAuth } = require("firebase-admin/auth");
+const { getMessaging } = require("firebase-admin/messaging");
 const { handleDeleteOwnAccount, callableFailure } = require("./deleteOwnAccount");
 
 admin.initializeApp();
@@ -179,7 +182,7 @@ async function sendReminder(pushRef, tokens, payload) {
     },
   };
 
-  const response = await admin.messaging().sendEachForMulticast(message);
+  const response = await getMessaging().sendEachForMulticast(message);
   const invalidTokens = response.responses
     .map((item, index) => ({ item, token: tokens[index] }))
     .filter(({ item }) => !item.success)
@@ -207,8 +210,7 @@ exports.scheduledVitalosPushReminders = functions
     const now = getLocalDateParts();
     functions.logger.info("Push check started", { date: now.date, time: now.time });
 
-    const pushDocs = await admin
-      .firestore()
+    const pushDocs = await getFirestore()
       .collectionGroup("settings")
       .where("apps.vitalos.enabled", "==", true)
       .get();
@@ -252,7 +254,7 @@ exports.scheduledVitalosPushReminders = functions
       const response = await sendReminder(pushDoc.ref, tokens, reminder);
       await pushDoc.ref.set({
         apps: { vitalos: {
-          last_sent_at: admin.firestore.FieldValue.serverTimestamp(),
+          last_sent_at: FieldValue.serverTimestamp(),
           last_sent_date: now.date,
           last_sent_kind: reminder.kind,
           token: tokens[0] || null,
@@ -279,8 +281,8 @@ exports.deleteOwnAccount = functions
   .https.onCall(async (data, context) => {
     try {
       const result = await handleDeleteOwnAccount(data, context, {
-        firestore: admin.firestore(),
-        auth: admin.auth(),
+        firestore: getFirestore(),
+        auth: getAuth(),
         nowSeconds: () => Math.floor(Date.now() / 1000),
       });
       functions.logger.info("deleteOwnAccount abgeschlossen", {

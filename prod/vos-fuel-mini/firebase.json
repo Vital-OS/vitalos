@@ -1,5 +1,5 @@
 {
-  "_note": "Hosting-Wrapper der Fuel-Mini-Apps. Code kommt aus ../fuel-app (VITE_SOLO), Firestore-Rules NIE von hier deployen.",
+  "_note": "Hosting-Wrapper der Fuel-Mini-Apps. Code kommt aus ../apps/fuel (VITE_SOLO), Firestore-Rules NIE von hier deployen.",
   "hosting": [
     {
       "public": "dist-log",

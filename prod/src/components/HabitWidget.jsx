@@ -1,1 +1,1 @@
-../../../habit-app/src/components/HabitWidget.jsx
+../../../apps/journal/apps/habits/src/components/HabitWidget.jsx

@@ -7,7 +7,7 @@ Subject: [PATCH] Reject future habit completion in smart logs
  src/db/index.js                         | 2 ++
  src/lib/smartJournalApplyCore.js        | 8 +++++++-
  src/views/v2/JournalV2View.jsx          | 1 +
- tests/smart-journal-apply-core.test.mjs | 7 +++++++
+ tests/smart-apps/journally-core.test.mjs | 7 +++++++
  4 files changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/src/db/index.js b/src/db/index.js
@@ -68,10 +68,10 @@ index 4b0e831..9babbd2 100644
    if (message.includes("smart_local_time_invalid")) return "Eine Mahlzeit oder Trainingseinheit hat eine Uhrzeit, die an diesem Tag in deiner Zeitzone nicht existiert. Bitte ändere oder entferne die Uhrzeit.";
    if (message.includes("smart_retry_tracker_changed") || message.includes("smart_retry_planner_order_changed") || message.includes("smart_retry_planner_already_applied")) return "Ein Teil wurde bereits gespeichert. Bitte ändere gespeicherte Tracker-Einträge direkt im jeweiligen Tracker; offene Kalender-Vorschläge kannst du an derselben Stelle ergänzen.";
    if (message.includes("smart_retry_source_changed") || message.includes("smart_retry_payload_unavailable")) return "Der Journaleintrag wurde geändert oder die gespeicherten Vorschläge fehlen. Bitte öffne den Journaleintrag erneut; vorhandene Daten bleiben erhalten.";
-diff --git a/tests/smart-journal-apply-core.test.mjs b/tests/smart-journal-apply-core.test.mjs
+diff --git a/tests/smart-apps/journally-core.test.mjs b/tests/smart-apps/journally-core.test.mjs
 index 40ae2df..a3fe627 100644
---- a/tests/smart-journal-apply-core.test.mjs
-+++ b/tests/smart-journal-apply-core.test.mjs
+--- a/tests/smart-apps/journally-core.test.mjs
++++ b/tests/smart-apps/journally-core.test.mjs
 @@ -291,3 +291,10 @@ test('rejects nonexistent local tracker times before any write', async () => {
      assert.equal(writes, 0);
    } finally { if (old === undefined) delete process.env.TZ; else process.env.TZ = old; }

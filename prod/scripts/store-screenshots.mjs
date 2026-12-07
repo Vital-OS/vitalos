@@ -48,20 +48,20 @@ function ensureDirLink(path, target) {
 }
 
 async function ensureFitnessKb() {
-  const exercises = resolve(REPO, 'fitness-app/fitness/catalog/kb/exercises/6pack')
+  const exercises = resolve(REPO, 'apps/fitness/fitness/catalog/kb/exercises/6pack')
   const created = []
   if (!existsSync(exercises)) {
     const kb = '/tmp/vitalos-fitness-kb'
     if (!existsSync(resolve(kb, 'exercises/6pack'))) {
       await run('git', ['clone', '--depth', '1', '--branch', 'main', 'https://github.com/nimmsel23/fitness.git', kb])
     }
-    if (ensureDirLink(resolve(REPO, 'fitness-app/fitness/catalog/kb'), kb)) {
-      created.push(resolve(REPO, 'fitness-app/fitness/catalog/kb'))
+    if (ensureDirLink(resolve(REPO, 'apps/fitness/fitness/catalog/kb'), kb)) {
+      created.push(resolve(REPO, 'apps/fitness/fitness/catalog/kb'))
     }
   }
-  const yuhonas = resolve(REPO, 'fitness-app/fitness/catalog/kb/vendor/free-exercise-db/dist/exercises.json')
+  const yuhonas = resolve(REPO, 'apps/fitness/fitness/catalog/kb/vendor/free-exercise-db/dist/exercises.json')
   if (!existsSync(yuhonas)) {
-    const kbDir = resolve(REPO, 'fitness-app/fitness/catalog/kb')
+    const kbDir = resolve(REPO, 'apps/fitness/fitness/catalog/kb')
     await run('git', ['-C', kbDir, 'submodule', 'update', '--init', 'vendor/free-exercise-db'])
   }
   return created
@@ -71,7 +71,7 @@ async function ensureFuelShared() {
   const utils = resolve(REPO, 'backend/fuel/src/shared/utils/utils.js')
   if (existsSync(utils)) return null
   const destRoot = '/tmp/vitalos-fuel-shared'
-  const list = spawn('git', ['-C', resolve(REPO, 'fuel-app'), 'ls-tree', '-r', '--name-only', FUEL_SHARED_COMMIT, 'src/shared'], { cwd: REPO })
+  const list = spawn('git', ['-C', resolve(REPO, 'apps/fuel'), 'ls-tree', '-r', '--name-only', FUEL_SHARED_COMMIT, 'src/shared'], { cwd: REPO })
   let names = ''
   list.stdout.on('data', (chunk) => { names += chunk })
   await new Promise((resolvePromise, reject) => {
@@ -81,7 +81,7 @@ async function ensureFuelShared() {
     const dest = resolve(destRoot, 'fuel', rel)
     mkdirSync(dirname(dest), { recursive: true })
     await new Promise((resolvePromise, reject) => {
-      const child = spawn('git', ['-C', resolve(REPO, 'fuel-app'), 'show', `${FUEL_SHARED_COMMIT}:${rel}`], { cwd: REPO })
+      const child = spawn('git', ['-C', resolve(REPO, 'apps/fuel'), 'show', `${FUEL_SHARED_COMMIT}:${rel}`], { cwd: REPO })
       const chunks = []
       child.stdout.on('data', (chunk) => chunks.push(chunk))
       child.on('exit', (code) => {
@@ -160,11 +160,11 @@ function withDemoFirebaseConfig(fn, file = resolve(PROD, '.product-config/fireba
 }
 
 async function generateData() {
-  await run(process.execPath, [resolve(REPO, 'fitness-app/scripts/build-sixpack-data.mjs')])
-  await run(process.execPath, [resolve(REPO, 'fitness-app/scripts/exercise-data.mjs')])
-  await run(process.execPath, [resolve(REPO, 'fitness-app/scripts/build-coaching-notes.mjs')])
-  await run(process.execPath, [resolve(REPO, 'fitness-app/scripts/build-bp3d-map.mjs')])
-  await run(process.execPath, [resolve(REPO, '6pack-app/build-data.mjs')])
+  await run(process.execPath, [resolve(REPO, 'apps/fitness/scripts/build-sixpack-data.mjs')])
+  await run(process.execPath, [resolve(REPO, 'apps/fitness/scripts/exercise-data.mjs')])
+  await run(process.execPath, [resolve(REPO, 'apps/fitness/scripts/build-coaching-notes.mjs')])
+  await run(process.execPath, [resolve(REPO, 'apps/fitness/scripts/build-bp3d-map.mjs')])
+  await run(process.execPath, [resolve(REPO, 'apps/plan/training/6pack/build-data.mjs')])
 }
 
 function productEnv() {
@@ -385,7 +385,7 @@ async function writeReadme(sha) {
     '```',
     '',
     'Das Skript braucht Google Chrome, Python 3 mit Pillow (`python3 -m pip install pillow`) und Netz für den öffentlichen Fitness-Katalog `nimmsel23/fitness` (Übungsdaten, nicht im App-Submodul).',
-    `Die Fuel-Shared-Module liegen im privaten Repo \`nimmsel23/backend\`. Fehlt das Checkout, stellt das Skript die letzte im \`fuel-app\`-Commit \`${FUEL_SHARED_COMMIT}\` enthaltene Fassung nur lokal für den Build bereit und verlinkt sie nicht ins Git.`,
+    `Die Fuel-Shared-Module liegen im privaten Repo \`nimmsel23/backend\`. Fehlt das Checkout, stellt das Skript die letzte im \`apps/fuel\`-Commit \`${FUEL_SHARED_COMMIT}\` enthaltene Fassung nur lokal für den Build bereit und verlinkt sie nicht ins Git.`,
     'Die Firebase-Datei `prod/.product-config/firebase.config.js` wird für den Lauf durch eine Demo-Konfiguration ersetzt. Lag sie schon vor, schreibt das Skript sie danach zurück, sonst löscht es sie. Es wird nirgends angemeldet.',
     'Fuel-Screenshots fehlen bewusst: ohne den Fuel-Server bleibt die Ansicht auf „FUEL LÄDT…“.',
     'Journal und Habits zeigen ohne Cloud-Anmeldung Fehler- oder Login-Hinweise und werden nicht aufgenommen.',

@@ -161,3 +161,26 @@ test('a release merge keeps product commits from dev and drops the merge wrapper
   git('merge', '--no-ff', '-qm', 'Merge dev for release', 'dev');
   assert.deepEqual(readVosReleaseInfo({ root, env: {} }).commits.map(c => c.message), ['Improved training overview']);
 });
+
+test('nested apps/journal gitlink reports only changes since its previous pin', t => {
+  const { root, git } = fixture(t);
+  const appRoot = join(root, 'apps/journal');
+  mkdirSync(join(appRoot, 'src/views'), { recursive: true });
+  const appGit = (...args) => execFileSync('git', ['-C', appRoot, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  appGit('init', '-q');
+  appGit('config', 'user.email', 'test@example.invalid');
+  appGit('config', 'user.name', 'Release Test');
+  appGit('remote', 'add', 'origin', 'https://github.com/example/journal.git');
+  for (const [content, message] of [['first', 'feat: Old journal view'], ['second', 'fix: Earlier correction']]) {
+    writeFileSync(join(appRoot, 'src/views/Journal.jsx'), content);
+    appGit('add', 'src'); appGit('commit', '-qm', message);
+  }
+  git('add', 'apps/journal'); git('commit', '-qm', 'chore: initial journal pin');
+  for (const [content, message] of [['third', 'feat: New journal view'], ['fourth', 'fix: Latest journal correction']]) {
+    writeFileSync(join(appRoot, 'src/views/Journal.jsx'), content);
+    appGit('add', 'src'); appGit('commit', '-qm', message);
+  }
+  git('add', 'apps/journal'); git('commit', '-qm', 'chore: update journal pin');
+  const release = readVosShellReleaseInfo({ root, apps: [{ path: 'apps/journal', name: 'Journal' }], env: {} });
+  assert.deepEqual(release.sections[0].commits.map(commit => commit.message), ['New journal view', 'Latest journal correction']);
+});

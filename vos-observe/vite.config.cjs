@@ -3,7 +3,7 @@ const react = require('@vitejs/plugin-react')
 const { VitePWA } = require('vite-plugin-pwa')
 const path = require('path')
 const ROOT = path.resolve(__dirname, '..')
-const FITNESS = path.join(ROOT, 'fitness-app')
+const FITNESS = path.join(ROOT, 'apps/fitness')
 
 module.exports = defineConfig({
   base: '/',

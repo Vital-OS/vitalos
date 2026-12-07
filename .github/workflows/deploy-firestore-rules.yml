@@ -42,26 +42,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (ohne Submodules)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # workflow_run: genau den geprüften Commit deployen, nicht master-HEAD.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: inputs.seed_skills_catalog
         with:
           node-version: 22
-      - name: Skills submodule (public)
-        if: inputs.seed_skills_catalog
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
       - name: Checkout pinned Skills catalogue
         if: inputs.seed_skills_catalog
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
-          git submodule update --init fitness-app
-          git -C fitness-app submodule update --init Skills
+          git submodule update --init apps/plan
       - name: Deploy Firestore Rules & Indexes + Storage Rules
         run: |
           echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}' > /tmp/sa.json
@@ -77,8 +71,8 @@ jobs:
           seed_dir="$RUNNER_TEMP/skills-catalog-seed"
           mkdir -p "$seed_dir"
           npm install --prefix "$seed_dir" --ignore-scripts --no-audit --no-fund firebase-admin@14.5.0
-          cp skills-app/scripts/seed-skills-catalog.mjs "$seed_dir/seed.mjs"
+          cp apps/plan/training/6pack/skills/scripts/seed-skills-catalog.mjs "$seed_dir/seed.mjs"
           printf '%s' "$FIREBASE_SA" > "$seed_dir/credentials.json"
-          SKILLS_CATALOG_FILE="$GITHUB_WORKSPACE/skills-app/public/skills-catalog.v1.json" \
+          SKILLS_CATALOG_FILE="$GITHUB_WORKSPACE/apps/plan/training/6pack/skills/public/skills-catalog.v1.json" \
             GOOGLE_APPLICATION_CREDENTIALS="$seed_dir/credentials.json" \
             GCLOUD_PROJECT=fitness-aos node "$seed_dir/seed.mjs" --apply

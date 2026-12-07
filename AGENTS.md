@@ -1,3 +1,12 @@
+## Pfadstand im Branch refactor/apps-layout (2026-12-04)
+
+- Private Shell: `shell/src/`, ohne weitere `shell/`-Ebene.
+- Fünf App-Submodule: `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/relax`, `apps/plan`.
+- `prod/src/` bleibt die eigenständige Produkt-Shell; sie nutzt dieselben App-Submodule.
+- `master` ist der Hauptbranch; kein zusätzlicher `dev`-Integrationsschritt. Dieser Worktree ist ausdrücklich vom Owner für den mechanischen Pfadumbau beauftragt.
+- Historische Pfad-/Branchangaben weiter unten sind bei Widerspruch überholt.
+- Übergabe, Source-Fix und Integrationsgrenzen: `docs/APPS-LAYOUT.md`.
+
 # AGENTS.md — gemeinsames VitalOS-Meta-Repo
 
 ## Simplicity (Owner 2026-11-11)
@@ -37,7 +46,7 @@ Sicherheitsvorgaben in diesem Repository.
 
 `~/vitalos` enthält private PWA und Store-Produkt. Die private Shell liegt in
 `src/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
-kein eigenes Git-Repo und keine App-Submodule. Beide Shells verwenden die neun
+kein eigenes Git-Repo und keine App-Submodule. Beide Shells verwenden die fünf
 App-Submodule im Root und das gemeinsame `pnpm-lock.yaml`.
 
 Owner-Metapher (2026-11-11): `src/` = Shell-Quellcode; `prod/` = Play-/App-
@@ -60,8 +69,9 @@ Standard: direkt auf `master` arbeiten, committen, pushen.
 `~/vitalos/prod` ist die kanonische Produktquelle. Der frühere lokale Checkout
 ist unter `~/vitalos-prod-legacy-2026-11-07` archiviert; lokale Änderungen,
 Konfiguration, native Artefakte und Worktrees bleiben dort erhalten.
-`~/vitalos-prod` ist ein lokaler Symlink auf `~/vitalos/prod`. Das private
-GitHub-Repo gleichen Namens bleibt ein separates mögliches Release-Ziel.
+`~/vitalos-prod` ist ein lokaler Symlink auf `~/vitalos/prod`. Das frühere
+GitHub-Repo `vitalos-prod` ist obsolet und wurde beim Org-Umzug
+(2026-11-29) gelöscht; Produktquelle ist ausschließlich `vitalos/prod`.
 
 Einstieg: `README.md`, `docs/UNIFIED-PRODUCT.md`,
 `prod/docs/PRODUCT-CHECKOUT.md`, `prod/docs/FIREBASE.md` und
@@ -109,12 +119,12 @@ Hooks können Pointer zusätzlich stagen oder beim Push Lockfiles ändern;
 ihren tatsächlichen Inhalt prüfen und nicht als Freigabeersatz behandeln.
 Meta-Repo-Push nur nach ausdrücklichem Auftrag. Grundlage dafür
 (verifiziert 2026-11-06): `origin` ist das öffentliche Repo
-`nimmsel23/vitalos`, und `prod/android/app/google-services.json` ist hier
+`Vital-OS/vitalos` (Org-Umzug von `nimmsel23` am 2026-11-29), und
+`prod/android/app/google-services.json` ist hier
 getrackt — jedes Pushen ohne gelöste Spiegelstrategie würde Firebase- und
-Produktwerte in den öffentlichen Ast bringen. Remote `product`
-(nimmsel23/vitalos-prod) existiert nur als Definition und braucht für
-jede Nutzung einen eigenen Auftrag; `product-*`-Tags nur nach
-freigegebenem, dokumentiertem Release.
+Produktwerte in den öffentlichen Ast bringen. Das frühere Repo
+`vitalos-prod` samt Remote `product` ist entfernt; `product-*`-Tags nur
+nach freigegebenem, dokumentiertem Release.
 
 ## Paketmanager und Build-Ziele
 
@@ -131,7 +141,7 @@ Umgebung. Nichts davon ausgeben, kopieren in Doku oder committen.
 **Owner 2026-11-11:** Wenn Produkt-CI Secrets in GitHub fehlen und lokal
 `prod/.product-config/product.env` plus
 `vos-product-firebase-service-account.json` vorliegen, setzt der Agent sie
-selbst per `gh secret set` auf `nimmsel23/vitalos` (Namen:
+selbst per `gh secret set` auf `Vital-OS/vitalos` (Namen:
 `VITE_VOS_FIREBASE_*`, `FIREBASE_SERVICE_ACCOUNT_VITALOS_PROD`) — Werte nie
 loggen oder committen. Das private Secret `FIREBASE_SERVICE_ACCOUNT`
 (`fitness-aos`) nicht überschreiben.
@@ -149,17 +159,21 @@ von Meta-`master` löst die Shell-CI aus. Ein App-Push verschiebt den Parent-
 Gitlink nicht automatisch.
 
 Produkt-Releases pinnen den gesamten Meta-Repo-Stand, optional mit `product-*`-
-Tag. Der Remote `product` ist nur eine Verbindung, keine automatische
-Synchronisierung oder Push-Freigabe. Kein Force-Push zur Ablösung der alten
-Produkt-Historie. Produkt-Hosting, Rules, Functions und Store-Uploads benötigen
+Tag. Der frühere Remote `product` ist entfernt (Repo gelöscht, 2026-11-29).
+Produkt-Hosting, Rules, Functions und Store-Uploads benötigen
 ihren jeweiligen expliziten Veröffentlichungsauftrag.
 
 ## Plan, Mini-Apps und Coach
 
-Plan-Quellen liegen in `~/dev/plan-dev`, 6Pack und Skills in ihren eigenen
-Dev-Repos. Fitness löst diese über Nachbar-Checkouts (`*-app` / `*-dev`) auf;
-es besitzt keine eigenen verschachtelten Gitlinks dafür. Keine alten
-Anweisungen zum Kopieren nach `fitness/src/views/Plan` übernehmen.
+Plan besitzt `src/views/Plan` und `training/6pack` einschließlich Skills. Die Shells
+und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `apps/plan`.
+Learn kommt aus `apps/fitness/src/views/Learn`, Habits aus `apps/journal/apps/habits`.
+Die fünf Gitlinks sind `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/relax`, `apps/plan`.
+`learn-app`, `6pack-app`, `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr;
+lokale Rest-Checkouts und deren Git-Stores bleiben als Arbeitsstände erhalten.
+Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.
+Release-Aliase: `learn` → Fitness, `6pack`/`skills` → Plan, `habits` → Journal.
+Keine Standalone-Einstiege oder Hosting-Sites dadurch entfernen.
 
 Coach ist unabhängig in `~/dev/coach-dev`, kein VitalOS-App-Submodul.
 Coach besitzt `firestore.rules.part`; nur veröffentlichte Quellen importieren
@@ -197,3 +211,9 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 8. Uebersicht/Rang: `TASKRC=~/.local/state/vitalos-org/taskrc \
    ~/.org/venv/bin/python ~/aos/bin/aos door plan quadrants --json`
    (Eisenhower-Sicht Q1–Q4).
+
+## Habits gehört zu Journal (2026-12-01)
+
+`habit-app` ist kein Submodul/Workspace-Paket mehr. Habits-v1-Quellen liegen unter `apps/journal/apps/habits/src`, die gemeinsame Aktivitätsprojektion unter `apps/journal/src/lib/habitEvidence.js`. Die private Shell behält Journal v1. V2/Mini-Habits bleiben Standalone-Einstiege. `vos-release habits` und `vos-ship habits` sind kompatible Aliase für Journal. Ein alter lokaler Habits-Checkout mit eigenen Änderungen darf erhalten bleiben; er ist keine Entwicklungs- oder Build-Quelle.
+
+Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf veröffentlichten Journal-Stand pinnen. Kein unveröffentlichter lokaler Commit im Meta-Gitlink. Verifikation und offene Account-Abnahme: `apps/journal/docs/CONSOLIDATION.md` bzw. `~/dev/journal-dev/docs/CONSOLIDATION.md`.

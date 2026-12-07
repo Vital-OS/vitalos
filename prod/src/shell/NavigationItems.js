@@ -25,10 +25,13 @@ export const FUEL_AI_TABS = new Set(['shutter', 'tagesfaden'])
 const storeLabel = (store, owner) => (STORE_BUILD ? store : owner)
 export const RELAX_OWNER_TABS = new Set(['ausbildung', 'physio', 'catalog'])
 
+// Desktop-Sidebar: Journal/Fitness/Fuel/Relax/Habits/Door/Game/Setup.
+// Fitness-Klick → SessionGate (`skills`); Journal→Fitness bleibt Direkt-Session.
+// Door/Game bleiben eigene Top-Level-Tabs.
 export const NAV_ITEMS = [
   { id: 'home',     label: 'Journal', Icon: NotebookPen },
-  { id: 'fitness',  label: 'Fitness', Icon: Dumbbell, standaloneUrl: 'https://fitness-vos.web.app' },
-  { id: 'skills',   label: 'Core Skills',  Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app' },
+  { id: 'fitness',  label: 'Fitness', Icon: Dumbbell, standaloneUrl: 'https://fitness-vos.web.app', sidebarTab: 'skills' },
+  { id: 'skills',   label: 'Fitness', Icon: Trophy, standaloneUrl: 'https://vos-skills.web.app', hideInSidebar: true },
   { id: 'fuel',     label: 'Fuel',    Icon: Flame, standaloneUrl: 'https://fuel-vos.web.app' },
   { id: 'relax',    label: 'Relax',   Icon: MoonStar, standaloneUrl: 'https://relax-vos.web.app' },
   { id: 'habits',   label: 'Habits',  Icon: CheckSquare },
@@ -52,7 +55,7 @@ const SHELL_FITNESS_NAV_ITEMS = FITNESS_NAV_ITEMS.map((item) => (
     : item
 ))
 
-// Die Shell nutzt dieselbe Fitness-Subnav-Struktur wie fitness-app selbst,
+// Die Shell nutzt dieselbe Fitness-Subnav-Struktur wie apps/fitness selbst,
 // abgesehen von Unterbereichen, die als eigene Shell-Apps gerendert werden.
 const FITNESS_SIDEBAR_NAV = SHELL_FITNESS_NAV_ITEMS
   .filter(({ id }) => id === 'session' || id === 'review' || id === 'learn')
@@ -67,7 +70,7 @@ export const SUB_NAV = {
   fitness: [{ id: 'pulse', label: 'Pulse', Icon: Zap }, ...FITNESS_SIDEBAR_NAV],
   fuel: [
     { id: 'log',           label: 'Log',           Icon: NotebookPen },
-    // Schnelleinstiege (fuel-app Frontdoors) und Log-Ansichten als eigene Untertabs;
+    // Schnelleinstiege (apps/fuel Frontdoors) und Log-Ansichten als eigene Untertabs;
     // tapboard/shutter/tagesfaden rendert ShellAppRouter über FuelFrontdoors.jsx.
     // Store-Build: deutsche Labels; Shutter/Tagesfaden (KI) sind dort aus (fuel-dev d02cf0b).
     { id: 'tapboard',      label: storeLabel('Schnellwahl', 'Tap Board'),          Icon: Grid3x3 },
@@ -81,21 +84,21 @@ export const SUB_NAV = {
     { id: 'supplements',   label: storeLabel('Nahrungsergänzung', 'Supps'),       Icon: Pill },
     { id: 'micros',        label: storeLabel('Mikronährstoffe', 'Mikros'),        Icon: Microscope },
   ].filter(({ id }) => !(STORE_BUILD && FUEL_AI_TABS.has(id))),
-  // Die 4 P's des Door-Frameworks (Door v1: journal-app/src/views/door/DoorView.jsx)
+  // Die 4 P's des Door-Frameworks (Door v1: apps/journal/src/views/door/DoorView.jsx)
   door: [
     { id: 'potential',  label: 'Potential',  Icon: Flame },
     { id: 'plan',       label: 'Plan',       Icon: LayoutGrid },
     { id: 'production', label: 'Production', Icon: Hammer },
     { id: 'profit',     label: 'Profit',     Icon: Trophy },
   ],
-  // Game-Maps (journal-app/src/views/game/GameV2View.jsx)
+  // Game-Maps (apps/journal/src/views/game/GameV2View.jsx)
   game: [
     { id: 'fire',    label: 'Fire',    Icon: Flame },
     { id: 'focus',   label: 'Focus',   Icon: Target },
     { id: 'freedom', label: 'Freedom', Icon: Landmark },
     { id: 'frame',   label: 'Frame',   Icon: LayoutGrid },
     { id: 'voice',   label: 'Voice',   Icon: Mic },
-    // Door v2 (journal-app/src/views/door/v2/DoorV2View.jsx) als Gruppe unter Game: #game/door/<phase>
+    // Door v2 (apps/journal/src/views/door/v2/DoorV2View.jsx) als Gruppe unter Game: #game/door/<phase>
     { id: 'door', label: 'Door', Icon: DoorOpen, noDefaultSub: true, sub: [
       { id: 'door/potential',  label: 'Potential',  Icon: Flame },
       { id: 'door/plan',       label: 'Plan',       Icon: LayoutGrid },
@@ -149,6 +152,26 @@ export function buildFitnessGateItems() {
       items: learn?.sub ?? [],
     },
   ]
+}
+
+/** Aktive Sidebar-Sektion aus dem Shell-Tab (Drilldown mit Subtabs). */
+export function resolveSidebarSection(tab) {
+  if (tab === 'home' || tab === 'journal') return 'home'
+  if (tab === 'fitness' || tab === 'skills' || tab === 'sixpack') return 'fitness'
+  if (tab === 'fuel') return 'fuel'
+  if (tab === 'relax') return 'relax'
+  if (tab === 'door') return 'door'
+  if (tab === 'game') return 'game'
+  return null
+}
+
+export const SIDEBAR_SECTION_META = {
+  home: { label: 'Journal', entryTab: 'home' },
+  fitness: { label: 'Fitness', entryTab: 'skills' },
+  fuel: { label: 'Fuel', entryTab: 'fuel' },
+  relax: { label: 'Relax', entryTab: 'relax' },
+  door: { label: 'Door', entryTab: 'door' },
+  game: { label: 'Game', entryTab: 'game' },
 }
 
 // Flache Menüliste für Kontextmenüs: Gruppen mit `sub` werden zu "Gruppe · Eintrag".

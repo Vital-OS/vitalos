@@ -11,6 +11,8 @@ import { useSheetFocus } from '../useSheetFocus.js'
 // Unterbereichen (statt der früheren, horizontal scrollenden Pill-Leiste
 // in der Bar selbst — die Sub-Tabs leben jetzt im ShellHeader).
 const PRIMARY_IDS = ['home', 'fitness', 'fuel', 'relax']
+// skills absichtlich nicht hier: Primary-Slot ist schon Fitness; Skills/6Pack
+// kommen über das Fitness-Sheet-Hub. Sidebar-„Fitness“ = skills-Tab (Desktop).
 const MORE_IDS = ['sixpack', 'habits', 'door', 'game', 'settings']
 
 function flattenSubNav(subNav = []) {
@@ -71,7 +73,13 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
   const gestureRef = useRef(null)
   const suppressClickRef = useRef(false)
   const panelGroups = useMemo(() => getPanelGroups(panelId), [panelId])
-  const activeSlot = PRIMARY_IDS.includes(tab) ? tab : (tab === 'journal' ? 'home' : 'more')
+  const activeSlot = PRIMARY_IDS.includes(tab)
+    ? tab
+    : tab === 'journal'
+      ? 'home'
+      : (tab === 'skills' || tab === 'sixpack')
+        ? 'fitness'
+        : 'more'
   const hubOpen = tab === 'home' && homeGate === 'hub'
 
   function close() { setPanelId(null) }
@@ -141,7 +149,8 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
       setPanelId(id)
       return
     }
-    navigate(id)
+    // Fitness-Slot → SessionGate; Journal-Crossover bleibt Direkt-Session.
+    navigate(id === 'fitness' ? 'skills' : id)
   }
 
   const slots = [

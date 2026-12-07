@@ -3,10 +3,10 @@ import { useEffect } from 'react'
 /**
  * useEscapeKey — schließt ein Modal/Overlay/Sheet/Gate per ESC-Taste.
  *
- * 1:1 aus fitness-app/src/hooks/useEscapeKey.js übernommen, damit die
+ * 1:1 aus apps/fitness/src/hooks/useEscapeKey.js übernommen, damit die
  * VitalOS-Shell dasselbe Tastatur-Verhalten hat wie die Standalone-App
  * (fitness-dev 3d501d2 "feat(keyboard): Tastaturnavigation für Modals,
- * Tabs und Set-Grid"). Die Shell mountet fitness-apps App.jsx nie, sondern
+ * Tabs und Set-Grid"). Die Shell mountet apps/fitnesss App.jsx nie, sondern
  * rendert Session/WeeklyReview/… direkt über @view/* — die dortigen
  * useEscapeKey-Aufrufe greifen also nur für Session-lokale Modals. Alles,
  * was die Shell selbst aufspannt (Home-Gate, Hub-Gate, Fitness-Menü-Sheet),

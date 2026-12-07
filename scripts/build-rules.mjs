@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // build-rules.mjs — bettet Modul-Fragmente (<app>/firestore.rules.part) in firestore.rules ein.
-// Marker im Root-Ruleset:  // >>> module: journal-app/firestore.rules.part  …  // <<< module
+// Marker im Root-Ruleset:  // >>> module: apps/journal/firestore.rules.part  …  // <<< module
 // Aufruf: node scripts/build-rules.mjs [--check]   (--check: Exit 1, wenn firestore.rules veraltet ist)
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";

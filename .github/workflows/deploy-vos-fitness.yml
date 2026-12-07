@@ -2,7 +2,7 @@ name: Deploy VOS Fitness PWA
 
 # Ordner vos-fitness/ -> Hosting-Site `fitness-vos` (fitness-vos.web.app).
 # Baut aus dem Meta-Repo, weil vos-fitness per Vite-Alias Quellen aus
-# fitness-app (Branch vitalos) und den Geschwister-Apps importiert.
+# apps/fitness (Branch vitalos) und den Geschwister-Apps importiert.
 
 on:
   workflow_dispatch:
@@ -10,8 +10,8 @@ on:
     branches: [master]
     paths:
       - 'vos-fitness/**'
-      - 'fitness-app'
-      - 'fitness-app/**'
+      - 'apps/fitness'
+      - 'apps/fitness/**'
       - 'firebase.config.js'
       - '.github/workflows/deploy-vos-fitness.yml'
 
@@ -20,28 +20,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Skills submodule (public)
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
+        uses: actions/checkout@v7
 
       - name: Submodules via HTTPS + Token
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
           git submodule sync
-          # Kein --recursive: journal-app pinnt aos-core4, aos-door, aos-game
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
           # und aos-voice außerhalb von src/. Der VOS-Fitness-Build importiert sie
           # nicht, und das CI-Token kann die Repos nicht lesen.
           git submodule update --init
 
-      # KB-SOT ist nimmsel23/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
+      # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
       # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.
       - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          repository: nimmsel23/fitness
+          repository: Vital-OS/fitness
           ref: main
           path: fitness-kb
           submodules: recursive
@@ -49,16 +44,16 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          mkdir -p fitness-app/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-app/fitness/catalog/kb
-          test -d fitness-app/fitness/catalog/kb/exercises/6pack
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -66,7 +61,7 @@ jobs:
       - name: Install (Workspaces)
         run: pnpm install --frozen-lockfile
 
-      # Generierte Daten, die fitness-app/6pack-Quellen beim Import erwarten
+      # Generierte Daten, die apps/fitness/6pack-Quellen beim Import erwarten
       # (wie das prebuild der Shell) — lokal liegen sie schon, in der CI nicht.
       - name: Generierte Daten (KB, 6pack)
         run: |
@@ -74,17 +69,17 @@ jobs:
           pnpm run build:6pack-data
 
       # vos-fitness ist kein Workspace-Mitglied -> vite aus dem Root-node_modules.
-      - name: Push-SW aus fitness-app übernehmen (kein Drift der Kopie)
+      - name: Push-SW aus apps/fitness übernehmen (kein Drift der Kopie)
         working-directory: vos-fitness
         run: npm run sync:sw
 
-      # Submodul-Platzhalter fitness-app/firebase.config.js hat apiKey:"".
+      # Submodul-Platzhalter apps/fitness/firebase.config.js hat apiKey:"".
       # fitness-dev überschreibt die Datei in der eigenen CI aus FIREBASE_CONFIG.
       # Hier liegt die öffentliche Web-Config schon in firebase.config.js (Client-Key).
       # Pulse lenkt den relativen Import zusätzlich per Vite um; build:origin
       # liest die Datei direkt, deshalb die Kopie vor beiden Builds.
-      - name: Öffentliche Firebase-Web-Config nach fitness-app
-        run: cp firebase.config.js fitness-app/firebase.config.js
+      - name: Öffentliche Firebase-Web-Config nach apps/fitness
+        run: cp firebase.config.js apps/fitness/firebase.config.js
 
       - name: Build VOS Fitness
         working-directory: vos-fitness
@@ -94,16 +89,16 @@ jobs:
 
       # Mini-Apps (training, logbuch, review, atlas, touren, setup, anamnese, fokus) als Unterpfade DERSELBEN Origin
       # (fitness-vos.web.app/<id>/): gleicher Login, gleiche IndexedDB/Cache wie Pulse, keine neue Site/Auth-Domain.
-      # Gebaut aus fitness-app (scripts/build-miniapps-origin.mjs, Tabelle scripts/miniapps.json). Ein Hosting-Deploy
+      # Gebaut aus apps/fitness (scripts/build-miniapps-origin.mjs, Tabelle scripts/miniapps.json). Ein Hosting-Deploy
       # ersetzt die ganze Site, deshalb gehört das in DIESEN Workflow und nicht in deploy-miniapps.yml (eigene Sites).
       - name: Mini-Apps als Unterpfade bauen
-        working-directory: fitness-app
+        working-directory: apps/fitness
         run: pnpm run build:origin
 
       - name: Mini-Apps in die Site übernehmen (+ Rewrites, sw.js no-cache)
         run: |
           set -euo pipefail
-          src=fitness-app/dist-origin
+          src=apps/fitness/dist-origin
           dst=vos-fitness/dist-firebase
           for d in "$src"/*/; do cp -r "$d" "$dst/$(basename "$d")"; done
           # Rewrites VOR den "**"-Catch-all, sw.js je Unterpfad nie cachen

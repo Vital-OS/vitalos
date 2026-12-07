@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
 // The workspace already installs the rules testing SDK for Plan.
-const require = createRequire(resolve('plan-app/package.json'));
+const require = createRequire(resolve('apps/plan/package.json'));
 const { initializeTestEnvironment, assertSucceeds, assertFails } = require('@firebase/rules-unit-testing');
 const { doc, getDoc, setDoc } = require('firebase/firestore');
 const env = await initializeTestEnvironment({

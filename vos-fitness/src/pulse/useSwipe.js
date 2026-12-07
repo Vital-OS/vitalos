@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 // Horizontales Wischen für ganze Seiten. Bewusst konservativ, damit es nicht in
 // Eingaben, Slider oder horizontal scrollende Bereiche der eingebetteten
-// fitness-app-Views greift: nur klar waagrechte, schnelle Gesten zählen.
+// apps/fitness-Views greift: nur klar waagrechte, schnelle Gesten zählen.
 const MIN_DX = 70
 const MAX_MS = 600
 

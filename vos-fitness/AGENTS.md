@@ -2,7 +2,7 @@
 
 ## Status: Grobe Variante
 
-Dies ist die **grobe Variante**: ein schlanker Wrapper, der bewusst vieles aus `fitness-app`
+Dies ist die **grobe Variante**: ein schlanker Wrapper, der bewusst vieles aus `apps/fitness`
 importiert und nur das Nötigste lokal hält. Sie wird **im Nachhinein** (nachträglich) verfeinert
 und aufgeräumt — nicht jetzt. Bis dahin gilt: lieber schnell und funktionierend als perfekt,
 keine Polierarbeit und keine größeren Umbauten vorziehen.
@@ -15,7 +15,7 @@ Einstellungen öffnet man bewusst als eigene Seite.
 Pulse-Aufbau: `src/pulse/PulseLog.jsx` ist der Kern (Feed, Ein-Zeilen-Eingabe, Speichern) ohne Login,
 Seiten und Wischen. `PulseApp.jsx` ist die vos-fitness-Hülle darum (Login, Hash-Seiten, Wischen). Die
 VitalOS-Shell bindet denselben Kern über den Alias `@pulse` als Fitness-Untertab `pulse` ein
-(`src/shell/FitnessApp.jsx`, `#fitness/pulse`). Änderungen am Kern wirken damit in beiden.
+(`shell/src/FitnessApp.jsx`, `#fitness/pulse`). Änderungen am Kern wirken damit in beiden.
 
 ## Project Structure & Module Organization
 
@@ -24,9 +24,9 @@ Local source lives in `src/`: `main.jsx` wires React providers, `AppWrapper.jsx`
 renders the "Pulse" UI (`src/pulse/`, look in `src/styles/vos-pulse.css`), and
 `styles.css` contains VOS-local CSS. The old tab shell (`App.jsx`) and the
 `NavigationItems.js` override were removed; navigation constants come straight
-from `fitness-app`. Most runtime UI is imported from sibling
+from `apps/fitness`. Most runtime UI is imported from sibling
 VitalOS modules through aliases in `vite.config.cjs`, especially
-`../fitness-app/src`. Static assets and PWA files live in `public/`; production
+`../apps/fitness/src`. Static assets and PWA files live in `public/`; production
 Firebase output is `dist-firebase/`. Do not edit generated `dist*` files by
 hand.
 
@@ -69,7 +69,7 @@ commands run, and include screenshots for UI/layout changes.
 
 `vite.config.cjs` enthält `fixRolldownPreloadMarker`. Aktuell baut vos-fitness
 über Parent-Vite **6.4.5** (kein Rolldown-Bug). Plugin trotzdem behalten: bei
-Vite-8-Bump oder Capacitor-Lazy-`import('./web')` aus `fitness-app` sonst
+Vite-8-Bump oder Capacitor-Lazy-`import('./web')` aus `apps/fitness` sonst
 `__VITE_PRELOAD__<hash>` → SyntaxError → Blackscreen auf `fitness-vos.web.app`
 (wie `vos-6pack`). Entspricht dem Guard in 6pack/skills/relax.
 

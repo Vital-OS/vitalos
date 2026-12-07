@@ -24,3 +24,12 @@ fuel-os/src/client/lib/firebase.config*.js
 
 # Repo-local session log
 /RESULTS.md
+
+# Retired Habits checkout kept locally; sources live in apps/journal/apps/habits.
+/habit-app/
+.vercel
+
+# Retired integration checkouts retained locally, no longer build sources.
+/learn-app/
+/6pack-app/
+/skills-app/

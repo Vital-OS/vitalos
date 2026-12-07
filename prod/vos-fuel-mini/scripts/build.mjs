@@ -1,15 +1,15 @@
-// Baut eine oder alle Fuel-Mini-Apps aus ../fuel-app und stempelt sie als eigene PWA.
+// Baut eine oder alle Fuel-Mini-Apps aus ../apps/fuel und stempelt sie als eigene PWA.
 // Aufruf: node scripts/build.mjs [log|supplements|micros|report]   (ohne Argument: alle vier)
-//  1. vite build  (cwd = fuel-app, Config = ./vite.config.cjs → Output ./dist-<app>/)
-//  2. mini-app-shell sw + stamp (Cache-Version, Icons, Manifest, Splash) — Konfiguration mini-app.json in fuel-app
-//  3. Aufräumen — Icon-Links auf App-Icons, Haupt-App-Icons und *.bak raus (wie fuel-app/scripts/stamp-solo.mjs)
+//  1. vite build  (cwd = apps/fuel, Config = ./vite.config.cjs → Output ./dist-<app>/)
+//  2. mini-app-shell sw + stamp (Cache-Version, Icons, Manifest, Splash) — Konfiguration mini-app.json in apps/fuel
+//  3. Aufräumen — Icon-Links auf App-Icons, Haupt-App-Icons und *.bak raus (wie apps/fuel/scripts/stamp-solo.mjs)
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const fuel = resolve(here, "..", "fuel-app");
+const fuel = resolve(here, "..", "apps/fuel");
 const all = ["log", "supplements", "micros", "report"];
 const apps = process.argv[2] ? [process.argv[2]] : all;
 

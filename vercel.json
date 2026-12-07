@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "master": true,
+      "*": false,
+      "**": false
+    }
+  },
+  "ignoreCommand": "node scripts/vos-vercel-ignore.mjs",
+  "framework": null,
+  "installCommand": "bash scripts/vos-vercel-install.sh",
+  "buildCommand": "pnpm run build:firebase",
+  "outputDirectory": "dist-firebase",
+  "rewrites": [
+    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+  ]
+}

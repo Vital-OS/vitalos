@@ -17,7 +17,7 @@ jobs:
         working-directory: .
     steps:
       - name: Checkout (ohne Submodules)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -30,26 +30,21 @@ jobs:
             exit 1
           fi
 
-      - name: Skills submodule (public)
-        uses: ./.github/actions/skills-submodule-auth
-        with:
-          deploy-key: ${{ secrets.SKILLS_DEPLOY_KEY }}
-
       - name: Submodules via HTTPS + Token
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
           git submodule sync
-          # Kein --recursive: journal-app pinnt aos-core4, aos-door, aos-game
+          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
           # und aos-voice außerhalb von src/. Der Produkt-Build importiert sie
           # nicht, und das CI-Token kann die Repos nicht lesen.
           git submodule update --init
 
-      # KB-SOT ist nimmsel23/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
+      # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
       # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.
       - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
-          repository: nimmsel23/fitness
+          repository: Vital-OS/fitness
           ref: main
           path: fitness-kb
           submodules: recursive
@@ -57,27 +52,37 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          mkdir -p fitness-app/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-app/fitness/catalog/kb
-          test -d fitness-app/fitness/catalog/kb/exercises/6pack
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      # fuel-app src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
+      # apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
       # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
+      # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
       - name: Checkout backend (fuel shared SOT)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: nimmsel23/backend
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm

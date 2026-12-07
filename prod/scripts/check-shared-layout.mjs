@@ -9,8 +9,8 @@ export const metaRoot = resolve(productRoot, '..');
 export const git = (cwd, args) => execFileSync('git', args, {
   cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
 }).trim();
-export const apps = ['fitness-app', 'fuel-app', 'journal-app', 'habit-app',
-  'learn-app', 'relax-app', '6pack-app', 'plan-app', 'skills-app'];
+export const apps = ['apps/fitness', 'apps/fuel', 'apps/journal',
+  'apps/relax', 'apps/plan'];
 
 export function checkSharedLayout() {
   assert.equal(realpathSync(git(productRoot, ['rev-parse', '--show-toplevel'])), realpathSync(metaRoot));
@@ -37,6 +37,6 @@ export function checkSharedLayout() {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const pins = checkSharedLayout();
-  console.log('PASS: tracked prod/ uses the nine clean, committed sibling app pins');
+  console.log('PASS: tracked prod/ uses the five clean, committed sibling app pins');
   for (const [app, sha] of Object.entries(pins)) console.log(`${app} ${sha}`);
 }

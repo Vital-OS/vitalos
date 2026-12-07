@@ -6,7 +6,7 @@
 // auf v151 und verwarf das danach. Die Live-Site blieb so für immer bei
 // v151 hängen. Ein Zeitstempel macht jeden Build automatisch eindeutig —
 // kein persistenter Zähler und kein Rückschreiben ins Repo nötig.
-// Gleiches Muster wie fitness-app/scripts/stamp-sw.mjs.
+// Gleiches Muster wie apps/fitness/scripts/stamp-sw.mjs.
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";

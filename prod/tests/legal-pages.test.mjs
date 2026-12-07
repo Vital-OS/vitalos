@@ -86,7 +86,7 @@ test("Service Worker leitet die Rechtsseiten nicht auf die App-Shell um", () => 
 });
 
 test("Login und Registrierung verlinken die Datenschutzerklärung und setzen das Passwort zurück", () => {
-  const shell = read("src/App.jsx");
+  const shell = read("shell/src/App.jsx");
   const product = read("prod/src/App.jsx");
   assert.match(shell, /href=\{PRIVACY_URL\}/);
   assert.match(shell, /Passwort vergessen/);

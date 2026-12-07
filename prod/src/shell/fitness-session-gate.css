@@ -1,0 +1,62 @@
+/* Classic: etwas klarere Hierarchie am Gate-Sheet. */
+[data-skills-design="classic"] .vos-session-gate-sheet {
+  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.35);
+}
+[data-skills-design="classic"] .vos-session-gate-card h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Design-Tokens für SessionGate im skills→Fitness-Wrapper (kein Shadow-DOM). */
+[data-skills-design]:not([data-skills-design="classic"]) .vos-session-gate-sheet {
+  background: var(--skills-design-bg, var(--card));
+  color: var(--skills-design-ink, var(--ink));
+  border-color: color-mix(in srgb, var(--skills-design-accent, var(--accent)) 35%, transparent);
+  box-shadow:
+    0 -20px 60px color-mix(in srgb, var(--skills-design-bg, #000) 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--skills-design-accent, var(--accent)) 25%, transparent);
+}
+
+[data-skills-design]:not([data-skills-design="classic"]) .vos-session-gate-sheet-header {
+  background: color-mix(in srgb, var(--skills-design-bg, var(--card)) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+[data-skills-design]:not([data-skills-design="classic"]) .vos-session-gate-card {
+  background: color-mix(in srgb, var(--skills-design-bg, var(--card)) 80%, #000 8%) !important;
+  border-color: color-mix(in srgb, var(--skills-design-accent, var(--line)) 40%, transparent) !important;
+}
+
+[data-skills-design]:not([data-skills-design="classic"]) .vos-session-gate-card h3 {
+  color: var(--skills-design-ink, var(--ink)) !important;
+  letter-spacing: -0.02em;
+}
+
+[data-skills-design="a"] .vos-session-gate-card h3,
+[data-skills-design="b"] .vos-session-gate-card h3 {
+  font-family: Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-skills-design="c"] .vos-session-gate-card h3 {
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  font-weight: 800;
+}
+
+[data-skills-design]:not([data-skills-design="classic"]) .vos-session-gate-accent-btn {
+  background: var(--skills-design-accent, var(--accent)) !important;
+  color: #0b0e14 !important;
+}
+
+[data-skills-design]:not([data-skills-design="classic"]) .vos-session-gate-hub-bar {
+  background: color-mix(in srgb, var(--skills-design-bg, var(--card)) 94%, transparent) !important;
+  border-color: color-mix(in srgb, var(--skills-design-accent, var(--line)) 30%, transparent) !important;
+}
+
+.vos-fitness-session-gate {
+  min-height: 100dvh;
+}
+
+.vos-fitness-session-gate[data-skills-design]:not([data-skills-design="classic"]) {
+  background: var(--skills-design-bg);
+}

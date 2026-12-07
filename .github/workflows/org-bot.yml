@@ -11,13 +11,21 @@ name: Org-Bot (PR anlegen & mergen)
 # Optional: Repo-Variable ORG_BOT_MODE = docs (Default) | code.
 # Ohne ORG_BOT_APP_ID tut der Workflow nichts.
 #
-# Sicherheit: pull_request_target läuft in der Version des Default-Branches.
-# Der PR-Code wird nie ausgecheckt oder ausgeführt; gelesen wird nur die
-# Dateiliste über die API. Das Klassifikationsskript kommt aus dem Default-Branch.
+# Sicherheit: pull_request_target und workflow_run laufen in der Version des
+# Default-Branches. Der PR-Code wird nie ausgecheckt oder ausgeführt; gelesen
+# wird nur die Dateiliste über die API. workflow_run übergibt nur head_sha an
+# die bestehende Suche commits/<sha>/pulls und nur für pull_request-Läufe aus
+# dem eigenen Repo. Das Klassifikationsskript kommt aus dem Default-Branch.
 #
-# Sweep zweimal stündlich (:17, :47) und per repository_dispatch vom Org-Sweep: jeder offene Agenten-PR wird neu bewertet. So
-# bleibt kein grüner PR liegen, nur weil ein Event gefehlt hat, und PRs hinter
-# der Basis bekommen die Basis nachgezogen.
+# pull_request_target feuert beim Öffnen, bevor die Checks fertig sind.
+# check_suite/check_run von github-actions sind kein Abschluss-Signal (Filter
+# app.slug != 'github-actions'; GitHub stellt Actions-eigene Suites hier nicht
+# als Workflow-Trigger zu). Der Cron "17,47 * * * *" wird oft verworfen.
+# workflow_run (completed) der pull_request-Workflows dieses Repos bewertet
+# den PR neu, sobald einer dieser Checks fertig ist. Die Namen unten sind die
+# `name:`-Zeilen der Workflows mit Trigger pull_request; pro Repo anpassen.
+# Sweep (:17, :47) und repository_dispatch vom Org-Sweep bleiben der Fallback,
+# falls ein Event fehlt. PRs hinter der Basis bekommen die Basis nachgezogen.
 
 on:
   push:
@@ -35,13 +43,20 @@ on:
   # Der Org-Sweep in vos stößt hier an, falls ein Zeitplan-Slot ausfällt.
   repository_dispatch:
     types: [org-bot-sweep]
+  # Abschluss der pull_request-Workflows dieses Repos (exakte `name:`-Zeilen).
+  workflow_run:
+    workflows:
+      - "Shell pin and lockfile guard"
+      - "Product shared-source preparation"
+      - "PR Preview (VitalOS Shell)"
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: org-bot-${{ github.event.pull_request.number || github.event.check_suite.head_sha || github.event.check_run.head_sha || github.ref }}
+  group: org-bot-${{ github.event.pull_request.number || github.event.check_suite.head_sha || github.event.check_run.head_sha || github.event.workflow_run.head_sha || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -49,7 +64,7 @@ jobs:
     if: github.event_name == 'push' && vars.ORG_BOT_APP_ID != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
@@ -69,8 +84,19 @@ jobs:
           [ "$ahead" -gt 0 ] || { echo "Branch liegt nicht vor $BASE."; exit 0; }
           title=$(printf '%s\n' "$MSG" | sed -n '1p')
           [ -n "$title" ] || title="$BRANCH"
-          gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" \
-            --body "Automatisch vom Org-Bot angelegt (Branch \`$BRANCH\`). Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos."
+          # Zwischen der Liste und dem Anlegen kann ein zweiter Lauf oder ein
+          # Agent denselben PR öffnen. "already exists" ist dann Erfolg.
+          if out=$(gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" \
+            --body "Automatisch vom Org-Bot angelegt (Branch \`$BRANCH\`). Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos." 2>&1); then
+            printf '%s\n' "$out"
+          else
+            status=$?
+            printf '%s\n' "$out" >&2
+            case "$out" in
+              *"already exists"*) echo "PR existiert bereits."; exit 0 ;;
+            esac
+            exit "$status"
+          fi
 
   classify-merge:
     if: >-
@@ -83,19 +109,30 @@ jobs:
          github.event.check_suite.head_branch != github.event.repository.default_branch) ||
         (github.event_name == 'check_run' && github.event.check_run.app.slug != 'github-actions' &&
          github.event.check_run.check_suite.head_branch != github.event.repository.default_branch) ||
+        (github.event_name == 'workflow_run' &&
+         github.event.workflow_run.event == 'pull_request' &&
+         github.event.workflow_run.head_repository.full_name == github.repository) ||
         github.event_name == 'schedule' ||
         github.event_name == 'repository_dispatch' ||
         github.event_name == 'workflow_dispatch'
       )
     runs-on: ubuntu-latest
+    # Check-Runs und Commit-Status liest das Skript mit dem Workflow-Token
+    # (CHECKS_TOKEN). Merge und Update-Branch bleiben beim App-Token.
+    # Job-Rechte ersetzen die Workflow-Rechte, deshalb contents: read hier wiederholen.
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
       - name: Klassifikation aus dem Default-Branch
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
@@ -103,11 +140,12 @@ jobs:
       - name: Klasse bestimmen und handeln
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
+          CHECKS_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           MODE: ${{ vars.ORG_BOT_MODE || 'docs' }}
           EVENT: ${{ github.event_name }}
           ONE_PR: ${{ github.event.pull_request.number || '' }}
-          HEAD_SHA: ${{ github.event.check_suite.head_sha || github.event.check_run.head_sha || '' }}
+          HEAD_SHA: ${{ github.event.check_suite.head_sha || github.event.check_run.head_sha || github.event.workflow_run.head_sha || '' }}
         run: |
           set -euo pipefail
           if [ -n "$ONE_PR" ]; then

@@ -7,7 +7,7 @@
   ],
   "project": [
     "scripts/**/*.{js,mjs,cjs}",
-    "src/**/*.{js,jsx,mjs,cjs}"
+    "shell/src/**/*.{js,jsx,mjs,cjs}"
   ],
   "ignore": [
     "**/dist/**",

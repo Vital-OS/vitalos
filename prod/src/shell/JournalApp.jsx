@@ -6,7 +6,7 @@ import * as habitsDb from '@habits-db'
 import { PRODUCT_EDITION, usesClaritySwitch } from './productEdition.js'
 
 // Die Shell hat keinen globalen QueryClientProvider (Fuel/Door haben eigene) —
-// Journal v1 und v2 (journal-app) nutzen useQuery/useMutation, daher eigener Client.
+// Journal v1 und v2 (apps/journal) nutzen useQuery/useMutation, daher eigener Client.
 const qc = new QueryClient({
   defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
 })
@@ -18,6 +18,15 @@ export default function JournalApp({ user, onOpenSession, onNavigateShell, runti
   // halten, sonst sind die Modus-Buttons wirkungslose No-Ops (Abnahme-Befund).
   const [jv2Mode, setJv2Mode] = useState('tag')
   const productEdition = edition !== 'core' || PRODUCT_EDITION.id === 'store'
+
+  // Journal→Fitness: immer Direkt-Session (ohne Sidebar-SessionGate).
+  function navigateFromJournal(id, subTab = null) {
+    if (id === 'fitness' && !subTab) {
+      onOpenSession?.(runtimeDate)
+      return
+    }
+    onNavigateShell?.(id, subTab)
+  }
 
   return (
     <QueryClientProvider client={qc}>
@@ -56,7 +65,7 @@ export default function JournalApp({ user, onOpenSession, onNavigateShell, runti
             <Journal
               embedded
               onOpenSession={onOpenSession}
-              onNavigateShell={onNavigateShell}
+              onNavigateShell={navigateFromJournal}
               date={runtimeDate}
               onDateChange={onRuntimeDateChange}
             />

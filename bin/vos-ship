@@ -22,15 +22,15 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Modul -> Repo | lokaler Klon (identisch zu vos-release-pr)
 declare -A CFG=(
   [coach]="nimmsel23/coach-dev|$HOME/dev/coach-dev"
-  [fitness]="nimmsel23/fitness-dev|$HOME/dev/fitness-dev"
-  [fuel]="nimmsel23/fuel-dev|$HOME/dev/fuel-dev"
-  [habits]="nimmsel23/habits-dev|$HOME/dev/habits-dev"
-  [journal]="nimmsel23/journal-dev|$HOME/dev/journal-dev"
-  [learn]="nimmsel23/learn-dev|$HOME/dev/learn-dev"
-  [relax]="nimmsel23/relax-dev|$HOME/dev/relax-dev"
-  [plan]="nimmsel23/plan-dev|$HOME/dev/plan-dev"
-  [6pack]="nimmsel23/6pack-dev|$HOME/dev/6pack-dev"
-  [skills]="nimmsel23/skills-dev|$HOME/dev/skills-dev"
+  [fitness]="Vital-OS/fitness-dev|$HOME/dev/fitness-dev"
+  [fuel]="Vital-OS/fuel-dev|$HOME/dev/fuel-dev"
+  [habits]="Vital-OS/journal-dev|$HOME/dev/journal-dev"
+  [journal]="Vital-OS/journal-dev|$HOME/dev/journal-dev"
+  [learn]="Vital-OS/fitness-dev|$HOME/dev/fitness-dev"
+  [relax]="Vital-OS/relax-dev|$HOME/dev/relax-dev"
+  [plan]="Vital-OS/plan-dev|$HOME/dev/plan-dev"
+  [6pack]="Vital-OS/plan-dev|$HOME/dev/plan-dev"
+  [skills]="Vital-OS/plan-dev|$HOME/dev/plan-dev"
 )
 
 CHECK_TIMEOUT=1200     # Sekunden für CI-Checks
@@ -78,9 +78,10 @@ master_sha="$(git -C "$dir" rev-parse origin/master)"
 info "origin/master=${master_sha:0:7}"
 
 case "$module" in
-  habits) app_dir="$HOME/vitalos/habit-app" ;;
-  6pack) app_dir="$HOME/vitalos/6pack-app" ;;
-  *) app_dir="$HOME/vitalos/${module}-app" ;;
+  habits) app_dir="$HOME/vitalos/apps/journal" ;;
+  6pack|skills) app_dir="$HOME/vitalos/apps/plan" ;;
+  learn) app_dir="$HOME/vitalos/apps/fitness" ;;
+  *) app_dir="$HOME/vitalos/apps/${module}" ;;
 esac
 if [[ -e "$app_dir/.git" || -f "$app_dir/.git" ]]; then
   pin_sha="$(git -C "$app_dir" rev-parse HEAD 2>/dev/null || true)"

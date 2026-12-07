@@ -91,7 +91,7 @@ export default function FuelApp() {
   );
 }
 
-// Seiten = die Tabs aus fuel-app (routes.js), unverändert, nur in neuer Hülle.
+// Seiten = die Tabs aus apps/fuel (routes.js), unverändert, nur in neuer Hülle.
 function Page({ route, date, setDate }) {
   const tab = TAB_CONFIG.find((t) => t.key === route);
   const data = useAppData(date);

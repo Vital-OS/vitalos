@@ -4,8 +4,11 @@
 # .github/scripts/org-bot-classify.sh). Doku: vos cto/ORG-BOT.md und
 # cto/wissen/merge-und-pin-automatik.md.
 #
-# Läuft nur mit dem Org-Bot-Token und nur gegen Code aus dem Default-Branch
-# (pull_request_target checkt den PR nicht aus).
+# PR-Metadaten, Update-Branch und Merge laufen mit dem Org-Bot-Token, und nur
+# gegen Code aus dem Default-Branch (pull_request_target checkt den PR nicht
+# aus). Check-Runs und Commit-Status liest das Skript zuerst mit CHECKS_TOKEN
+# (Workflow-GITHUB_TOKEN, Rechte checks: read und statuses: read) und bei
+# Fehler mit dem App-Token. Beide Fehler -> unknown, kein Merge.
 #
 # Regel seit 24.11.2026 (Owner Daniel, 10:33 Wien): keine Zweitfreigabe mehr,
 # kein peer-ok, kein Approval-Agent-Ersatz. Agenten-PRs auf erlaubten Branches
@@ -16,7 +19,12 @@
 #                                                für Label merge:B und Protokoll
 #   owner-gate (Label)                        -> nie
 #   Grün = mindestens ein lesbarer, erfolgreicher Check, keiner rot/offen
-#   (fail-closed). Basis mit Branch-Schutz/Rulesets -> Auto-Merge, GitHub
+#   (fail-closed). Commit-Statuses mit Context-Präfix "Vercel" zählen nicht:
+#   Vercel ist kein produktiver Deploy-Pfad (Deploys über Firebase und GitHub
+#   Actions). Der Status ist auf jedem Commit rot, weil apps/fitness
+#   vendor/free-exercise-db/dist/exercises.json nicht mitbringt — auch auf den
+#   Master-Deploys fa1c99d und 324b185. Echte GitHub-Checks bleiben blockierend.
+#   Basis mit Branch-Schutz/Rulesets -> Auto-Merge, GitHub
 #   erzwingt die Pflicht-Checks; sonst direkter Squash.
 #   Jeder Merge mit --match-head-commit <geprüfter Head>: ein neuerer,
 #   ungeprüfter Head wird nie gemergt.
@@ -100,8 +108,9 @@ gitlink_ok() {
   typ="$(gh api "repos/${REPO}/contents/${path}?ref=${sha}" -q .type 2>/dev/null || echo missing)"
   [ "$typ" = "submodule" ] || return 1
   url="$(gh api "repos/${REPO}/contents/${path}?ref=${sha}" -q .submodule_git_url)"
-  # Exakt die GitHub-Organisation nimmsel23, kein Teilstring.
-  [[ "$url" =~ ^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)nimmsel23/[A-Za-z0-9._-]+$ ]]
+  # Exakt eine der beiden Org-Grenzen, kein Teilstring: nimmsel23 (privat)
+  # oder Vital-OS (Umzug der Shell- und *-dev-Repos am 29.11.2026).
+  [[ "$url" =~ ^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)(nimmsel23|Vital-OS)/[A-Za-z0-9._-]+$ ]]
 }
 
 pin_gitlinks_ok() {
@@ -118,9 +127,23 @@ pin_gitlinks_ok() {
 # Ausgabe: green | pending | failure | none | unknown
 # Fail-closed: API-Fehler -> unknown (kein Merge). green nur mit mindestens
 # einem echten erfolgreichen Check (skipped/neutral allein reicht nicht).
+# Lesen: CHECKS_TOKEN (Workflow-GITHUB_TOKEN), sonst App-Token (GH_TOKEN).
+gh_checks() {
+  local detail
+  if [ -n "${CHECKS_TOKEN:-}" ]; then
+    if GH_TOKEN="$CHECKS_TOKEN" gh "$@" >/tmp/org-checks-read.out 2>/tmp/org-checks-read.err; then
+      cat /tmp/org-checks-read.out
+      return 0
+    fi
+    detail="$(tr '\n' ' ' </tmp/org-checks-read.err || true)"
+    echo "CHECKS_TOKEN: Checks/Status nicht lesbar (${detail}), Fallback auf App-Token." >&2
+  fi
+  gh "$@"
+}
+
 checks_state() {
   local sha="$1" pending=0 failed=0 seen=0 ok=0 names="" name status conclusion app rows
-  if ! rows="$(gh api --paginate "repos/${REPO}/commits/${sha}/check-runs?per_page=100" \
+  if ! rows="$(gh_checks api --paginate "repos/${REPO}/commits/${sha}/check-runs?per_page=100" \
     -q '.check_runs | sort_by(.started_at) | reverse | .[] | [.name, .status, (.conclusion // ""), (.app.slug // "")] | @tsv')"; then
     echo "Checks nicht lesbar (API-Fehler)." >&2; echo unknown; return 0
   fi
@@ -140,14 +163,40 @@ checks_state() {
     esac
   done <<< "$rows"
 
-  local status_json count commit_state
-  if ! status_json="$(gh api "repos/${REPO}/commits/${sha}/status")"; then
+  local status_pages blocking_json ignored count commit_state total got
+  # .statuses ist seitenweise (Default 30, hier 100). Der kombinierte .state
+  # deckt jeden Context ab, eine einzelne Seite nicht. Alle Seiten lesen;
+  # fehlt eine, fail-closed (unknown), sonst kann ein roter Nicht-Vercel-
+  # Context hinter der ersten Seite einen Merge durchlassen.
+  if ! status_pages="$(gh_checks api --paginate --slurp "repos/${REPO}/commits/${sha}/status?per_page=100")"; then
     echo "Commit-Status nicht lesbar (API-Fehler)." >&2; echo unknown; return 0
   fi
-  count="$(printf '%s' "$status_json" | jq -r '.total_count // 0')"
+  # Vercel (Context-Präfix "Vercel") ist kein produktiver Deploy-Pfad; Deploys
+  # laufen über Firebase und GitHub Actions. Der Status ist auf jedem Commit
+  # rot, weil apps/fitness vendor/free-exercise-db/dist/exercises.json nicht
+  # mitbringt — auch auf den Master-Deploys fa1c99d und 324b185. Der Build
+  # bleibt unangetastet. Der Status bleibt auf dem Commit sichtbar, ist aber
+  # kein Merge-Signal: failure und pending blockieren nicht, success allein
+  # reicht nicht. GitHub-Check-Runs oben bleiben unverändert blockierend.
+  # Der kombinierte .state wird nicht übernommen, sonst färbt ein roter
+  # Vercel-Eintrag die ganze Kombination rot, auch wenn die GitHub-Checks
+  # grün sind.
+  total="$(printf '%s' "$status_pages" | jq -r '.[0].total_count // 0')"
+  got="$(printf '%s' "$status_pages" | jq -r '[.[] | .statuses[]?] | length')"
+  if [ "$got" -lt "$total" ]; then
+    echo "Commit-Status unvollständig (${got} von ${total})." >&2
+    echo unknown
+    return 0
+  fi
+  blocking_json="$(printf '%s' "$status_pages" | jq -c '[.[] | .statuses[]? | select(((.context // "") | startswith("Vercel")) | not)]')"
+  ignored="$(printf '%s' "$status_pages" | jq -r '[.[] | .statuses[]? | select((.context // "") | startswith("Vercel")) | "\(.context)=\(.state)"] | join(", ")')"
+  if [ -n "$ignored" ]; then
+    echo "Vercel-Commit-Status nicht blockierend (kein produktiver Deploy-Pfad): ${ignored}" >&2
+  fi
+  count="$(printf '%s' "$blocking_json" | jq -r 'length')"
   if [ "$count" != "0" ]; then
     seen=1
-    commit_state="$(printf '%s' "$status_json" | jq -r .state)"
+    commit_state="$(printf '%s' "$blocking_json" | jq -r 'if any(.state == "failure" or .state == "error") then "failure" elif any(.state == "pending") then "pending" elif any(.state == "success") then "success" else "pending" end')"
     case "$commit_state" in failure | error) failed=1 ;; pending) pending=1 ;; success) ok=1 ;; esac
   fi
   if [ "$failed" = 1 ]; then echo failure

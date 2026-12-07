@@ -1,1 +1,1 @@
-../../../fitness-app/src/components/TabSettingsModal.jsx
+../../../apps/fitness/src/components/TabSettingsModal.jsx

@@ -116,7 +116,7 @@ tragen bewusst keine eigene Dependency-Landschaft:
   Standalone-Relikt und pinnt nichts — im nächsten produktseitigen Pflegeschritt
   entfernen.
 - `prod/fuel-os` ist die unabhängige Fuel-OS-Kopie und liegt NICHT im
-  Produkt-Shell-Buildpfad (die Shell bezieht Fuel über `fuel-app` aus dem
+  Produkt-Shell-Buildpfad (die Shell bezieht Fuel über `apps/fuel` aus dem
   Parent). Sein `package.json` hat Abhängigkeiten, aber kein Lockfile; ein
   späterer Fuel-OS-Standalone-Build braucht dann eine eigene Pinning-Entscheidung
   (Workspace-Mitgliedschaft oder eigenes Lockfile).
@@ -143,14 +143,14 @@ Functions-Deploy und bleibt bewusst dabei:
   nur Reminders enthält, ist korrekt, keine Lücke: Smart-Log gehört nicht in
   die Shell-Codebase. Von der Zurueckstellung UNBERUEHRT.
 - **`journal`-Codebase** (`prod/firebase.product-journal.json`): seit PR #28
-  (`e6e3170`) enthaelt das journal-app-Submodule KEINE Functions-Quellen mehr
+  (`e6e3170`) enthaelt das apps/journal-Submodule KEINE Functions-Quellen mehr
   (`functions/` nur noch `MIGRATED.md`, Lockfiles, .env-Referenz); Quellen-SOT
   fuer die Journal-Callables ist `~/dev/backend/functions/journal`. Die
   Journal-Functions laufen NUR im privaten Projekt (laufende Deploys der
   privaten Linie aus dem Backend-SOT, inkl. Tagesbudget `213d5c9`). Die
   Konfiguration bleibt als Operate-Vorausarbeitung im Repo (Vermerk:
   „Functions-Deploy zurueckgestellt bis Operate“), ebenso die Predeploy-Guards;
-  bei Nicht-Deploy werden sie nicht ausgefuehrt — ein journal-app-Gitlink-Bump
+  bei Nicht-Deploy werden sie nicht ausgefuehrt — ein apps/journal-Gitlink-Bump
   bricht dadurch nichts. Die Kompositionsfrage fuer die spaetere
   Operate-Aufnahme (vos-backend-Submodule o. ae.) ist als Blocker aufgeloest
   und als spaetere Entscheidung in die Phase-06-Liste gewandert.

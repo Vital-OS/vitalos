@@ -97,18 +97,20 @@ function treeEntry(root, treeish, name) {
 }
 
 // Resolve a path that can cross one or more submodule boundaries, for example
-// fitness-app/Skills, at a particular VitalOS tree revision.
+// apps/fitness/Skills, at a particular VitalOS tree revision.
 function pathRevision(root, revision, relativePath) {
   let repo = root;
+  let checkout = root;
   let treeish = revision;
   const parts = relativePath.split('/').filter(Boolean);
   for (let index = 0; index < parts.length; index += 1) {
     const part = parts[index];
+    checkout = resolve(checkout, part);
     const entry = treeEntry(repo, treeish, part);
     if (!entry) return null;
     if (entry.type === 'commit') {
       treeish = entry.sha;
-      repo = resolve(repo, part);
+      repo = checkout;
     } else if (entry.type === 'tree') {
       treeish = entry.sha;
     } else if (index < parts.length - 1) {

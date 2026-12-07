@@ -1,1 +1,1 @@
-../../../fitness-app/src/components/ExerciseInsightModal.jsx
+../../../apps/fitness/src/components/ExerciseInsightModal.jsx

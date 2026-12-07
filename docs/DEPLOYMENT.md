@@ -1,5 +1,16 @@
 # Deployment — private PWA und gemeinsamer Produktquellstand
 
+## Quellenkonsolidierung 2026-12-04
+
+Die Shell und das Produkt verwenden fünf App-Gitlinks: Fitness, Fuel, Journal,
+Relax und Plan. Plan enthält Training, 6Pack und Skills; Fitness enthält Learn;
+Journal enthält Habits. Alte lokale `learn-app`-/`6pack-app`-/`skills-app`-Checkouts
+bleiben erhalten, werden aber weder installiert noch gebaut. Standalone-URLs
+bleiben unverändert. Details: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
+`vos-release`/`vos-ship`/`vos-release-pr` akzeptieren die alten Modulnamen weiter:
+`skills` und `6pack` führen zu Plan, `learn` zu Fitness, `habits` zu Journal.
+Die folgenden älteren Abschnittstabellen beschreiben den früheren Stand.
+
 Stand der gemeinsamen Struktur: 2026-11-09. Die private Shell im Root und das
 Store-Produkt unter `prod/` verwenden dieselben App-Gitlinks. App-Releases:
 `dev → master` (Standalone) + Shell-Pin auf `origin/master` (kein `vitalos`-
@@ -120,7 +131,7 @@ Das Meta-Repo deployt nur noch: Shell (`deploy-shell.yml`), Firestore-Rules (man
 ## Fitness, Plan, 6Pack, Skills
 
 `fitness-dev` trägt Plan, 6Pack und Skills **nicht mehr als Gitlinks**. Der Fitness-Build (und Shell, Habits, Learn,
-vos-fitness) löst sie über die Nachbar-Checkouts auf: `../plan-app` | `../plan-dev`, `../6pack-app` | `../6pack-dev`,
+vos-fitness) löst sie über die Nachbar-Checkouts auf: `../apps/plan` | `../plan-dev`, `../6pack-app` | `../6pack-dev`,
 `../skills-app` | `../skills-dev` (Resolver `vite-miniapp-submodules.mjs`; CSS-Importe über die Aliase
 `@vos-6pack/…` und `@vos-skills/…`; Tailwind-Quellen und `build:plan-data` ebenso). Die drei sind normale Module
 wie die anderen. Alte verschachtelte Checkouts: `~/.bak-nest-submodules/`.
@@ -148,7 +159,7 @@ Checks: `vos-workspace-check`, `bash ~/dev/bin/lockfile-drift-check.sh`. Rolldow
 ## Fehlerbilder
 
 - **Alle Deploys rot im Schritt „Install“:** `ERR_PNPM_OUTDATED_LOCKFILE` — `pnpm-lock.yaml` im Meta-Repo passt nicht
-  zu einer `package.json` eines Moduls (2026-10-29: `pino` in `fuel-app`). Der Lockfile-Check in `vos-release`
+  zu einer `package.json` eines Moduls (2026-10-29: `pino` in `apps/fuel`). Der Lockfile-Check in `vos-release`
   committet das Lockfile jetzt mit; manuell: `pnpm install --no-frozen-lockfile`, committen, pushen. Meta-Workflows
   haben keinen Pfadfilter auf das Lockfile — nach dem Fix den Shell-Push abwarten bzw. betroffene Workflows per
   `gh workflow run` starten.
@@ -156,13 +167,13 @@ Checks: `vos-workspace-check`, `bash ~/dev/bin/lockfile-drift-check.sh`. Rolldow
   (Reihenfolge, siehe „Stand 2026-11-01"). `vos-ship` zieht den Root-Lockfile nach und startet den Run neu; manuell:
   `pnpm install --lockfile-only --no-frozen-lockfile` in `~/vitalos`, nur `pnpm-lock.yaml` committen, `vos-release`
   wiederholen, dann `gh workflow run "Live Deploy (<App> master)" -R nimmsel23/<repo> --ref master`.
-- **`Deploy VitalOS Shell` rot mit `Could not resolve "../../<app>/…" from "src/shell/…"`:** Ein Modul hat eine von der Shell
+- **`Deploy VitalOS Shell` rot mit `Could not resolve "../../<app>/…" from "shell/src/…"`:** Ein Modul hat eine von der Shell
   importierte Datei entfernt oder verschoben. Shell-Import anpassen (Beispiel 2026-11-01 oben). Prüfen, bevor man pusht:
   alle `../../<x>-app/…`-Importe unter `src/` und `vos-fitness/` müssen am neuen Pointer existieren.
 - **Fitness-Dependabot scheitert beim Skills-Checkout:** `fitness-dev` braucht `SKILLS_DEPLOY_KEY` als Dependabot-Secret; der passende öffentliche Schlüssel muss in `skills-dev` als read-only Deploy Key hinterlegt sein. `Permission denied (publickey)` bedeutet meist, dass beide Schlüssel nicht zusammenpassen.
 - **Firebase-Preview für Dependabot:** Der Preview-Deploy benötigt einen Firebase-Service-Account. Diesen nicht als Dependabot-Secret freigeben; Fitness-PR [#15](https://github.com/nimmsel23/fitness-dev/pull/15) überspringt den Preview-Deploy für Dependabot, während der separate Check Lint und Build ausführt. Bis PR #15 gemergt ist, ist diese Ausnahme noch nicht aktiv.
 - **Habits-/Learn-Build findet `views/SixPack/workoutDoc.js` nicht:** Der Resolver `miniAppSubmodulePlugin` fehlt oder
-  zeigt auf einen Quellbaum ohne Nachbar-Checkout. Habits bindet ihn zusätzlich für `~/vitalos/fitness-app` ein.
+  zeigt auf einen Quellbaum ohne Nachbar-Checkout. Habits bindet ihn zusätzlich für `~/vitalos/apps/fitness` ein.
 - **Logs:** `gh run list -R nimmsel23/<repo>`, `gh run view <id> --log-failed`; Stand der Live-Sites am
   `Last-Modified` von `https://<site>.web.app/sw.js` (Build-Stempel `vos-<app>-v<build>`).
 
@@ -198,7 +209,7 @@ Wartepunkte (Schritte 2–5, 7), Lockfile-Wiederholung und Functions-End-to-End-
   Dependencies, solange der Pointer noch auf das alte Modul zeigt, macht ihn rot → **Lockfile und Pointer gehören in einen
   Push** (so arbeitet `vos-release`).
 - `deploy-vos-fitness.yml`: laut Daniel Altlast aus der Zeit vor den Master-Checkouts der Standalone-Apps. Läuft nur bei
-  `vos-fitness/**`, dem `fitness-app`-Pointer, `firebase.config.js` oder der Workflow-Datei. Noch nicht abgeschaltet.
+  `vos-fitness/**`, dem `apps/fitness`-Pointer, `firebase.config.js` oder der Workflow-Datei. Noch nicht abgeschaltet.
 - Die Standalone-Live-Deploys (`Live Deploy (<App> master)`) checken **heute noch dieses Meta-Repo** aus und installieren
   gegen den Root-Lockfile — der PR-Merge löst sie vor dem Lockfile-Sync aus. Folge: bei geänderten Dependencies ist der
   erste Run einmal rot (`vos-ship` startet ihn nach dem Sync neu).
@@ -217,9 +228,9 @@ Lockfile abhängig vom Installationsort und lässt sich außerhalb dieses Worksp
 `vite.config.js` auf.
 
 **Shell-Kopplung:** Die Shell importiert alle Apps als Submodule auf ihrem `vitalos`-Branch (stabiler Stand nach `master`).
-Shell-Code im Meta-Repo verweist mit Pfaden wie `../../fitness-app/src/lib/…` in die Apps. Entfernt ein Modul eine dort
+Shell-Code im Meta-Repo verweist mit Pfaden wie `../../apps/fitness/src/lib/…` in die Apps. Entfernt ein Modul eine dort
 importierte Datei, bricht der Shell-Build erst nach dem Push — obwohl das Modul-Release grün ist. Vorfall 2026-11-01:
-`fitness-dev` entfernte `src/lib/sixpackPush.js` (6Pack-Push gehört nur der 6Pack-App), `src/shell/SixPackApp.jsx`
+`fitness-dev` entfernte `src/lib/sixpackPush.js` (6Pack-Push gehört nur der 6Pack-App), `shell/src/SixPackApp.jsx`
 importierte sie weiter → `Could not resolve …`, `Deploy VitalOS Shell` rot (Live-Shell blieb auf dem letzten grünen
 Stand). Der Shell-Wrapper mountet seitdem `6pack-app/embed.jsx` (`SixPackEmbed`) und übergibt die Shell-Firebase-App
 an `enableSixpackPush` (`6pack-app/push.js`, keine zweite `initializeApp`). Der Messaging-Service-Worker liegt unter
@@ -273,7 +284,7 @@ Relax, Plan, Habits, Journal, Fuel und Skills deployen wie Fitness: `deploy-mast
 Repo** (`fetch-depth: 0`, damit der Changelog bei `workflow_dispatch` `git log <parent>..HEAD` lesen kann) und die
 benötigten Nachbarn als `master`-Klone daneben, jeweils mit eigenem Lockfile (`--frozen-lockfile --ignore-scripts`),
 baut und deployt im eigenen Ordner. Das Meta-Repo `vitalos` wird für Standalone-Deploys nicht mehr ausgecheckt;
-Submodul-Pfade (`fitness-app`, `plan-app`, …) bleiben der Shell-Weg; Pin-Quelle ist `origin/master`.
+Submodul-Pfade (`apps/fitness`, `apps/plan`, …) bleiben der Shell-Weg; Pin-Quelle ist `origin/master`.
 
 | App | Nachbarn (master) | Besonderheit |
 |---|---|---|
@@ -285,3 +296,23 @@ Submodul-Pfade (`fitness-app`, `plan-app`, …) bleiben der Shell-Weg; Pin-Quell
 
 Build-Test vor dem Merge: `git push origin dev:ci-test/<name>` (Nachbarn von `dev`, kein Deploy). Der frühere
 Meta-Repo-Workflow liegt je Repo als `deploy-master.yml.bak-meta` daneben.
+
+## Firebase Auth: Domain-Freigaben und gemeinsame Anmeldung (2026-12-01)
+
+`authDomain` benennt den OAuth-Helfer, `authorizedDomains` erlaubt die tatsächlichen App-Origins. Eine gemeinsame `authDomain` ersetzt diese Freigaben nicht und teilt keinen Browser-Speicher zwischen verschiedenen Domains. Firebase Auth mit LOCAL-Persistenz teilt eine Sitzung auf demselben Origin und mit derselben Firebase-App-Identität; keine eigene Anmeldung im Offline-Service-Worker einführen.
+
+Die bestehenden gemeinsamen Fuel-Adressen sind `https://vos-fuel.web.app/{log,supplements,micros,report}/`, Journal-Minis liegen unter `https://vos-journal.web.app/mini/`. Die Rollen in `vitalos-prod` können unter `https://vos-zentrale.web.app/{ceo,coo,cpo,cto}/` dieselbe Zentrale-Anmeldung verwenden. Separate Vercel-Origins brauchen weiterhin eigene Firebase-Domain-Freigaben. Die Firebase-Projekte `fitness-aos` und `vitalos-prod` bleiben getrennt. Bestehende alte Domains werden nicht blind gelöscht oder umgeleitet.
+
+App-spezifische Manifest-/Offline-SW-Scopes unter einem gemeinsamen Origin sind mit einer gemeinsamen Firebase-Anmeldung vereinbar. Push ist davon getrennt: FCM-Registrierung gehört zum Origin/Browser/Service-Worker; ein gemeinsames Firebase-Projekt teilt keine Notification-Permission über Domains. Änderungen an Push-Registrierung müssen Token-Wechsel, Abmeldung und die bereits vorhandenen Supplement-Aktionen erhalten.
+
+Domain-Pflege mit dem vorhandenen Firebase-CLI-Login (keine Tokens in Argumenten/Logs):
+
+```sh
+node scripts/auth-domains.mjs --project fitness-aos --prune-expired-previews
+node scripts/auth-domains.mjs --project fitness-aos --prune-expired-previews --apply
+node scripts/auth-domains.mjs --project vitalos-prod --add vos-coo.vercel.app --add vos-zentrale.vercel.app --apply
+```
+
+Ohne `--apply` nur Prüfung. Bereinigt werden ausschließlich Preview-Origins, für die nach vollständig erfolgreicher Hosting-Channel-Abfrage kein aktiver Channel existiert. Produktions-, Vercel- und aktive Preview-Domains bleiben erhalten. Am 2026-12-01 wurden 12 abgelaufene Previews entfernt (123 → 111) und die beiden genannten Org-Vercel-Domains in `vitalos-prod` ergänzt (12 → 14). Die Zentrale-Deploy-Quelle in `vos/zentrale/deploy.py` erhält diese Freigaben ebenfalls.
+
+Referenz: https://firebase.google.com/docs/auth/web/auth-state-persistence und https://firebase.google.com/docs/auth/web/redirect-best-practices

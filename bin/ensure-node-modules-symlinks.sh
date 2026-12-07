@@ -22,11 +22,10 @@ log_warn() { have_gum && gum log --level warn "$1" || echo "[warn] $1" >&2; }
 
 # dev-repo-name:vitalos-app-pfad
 PAIRS=(
-  "fitness-dev:fitness-app"
-  "fuel-dev:fuel-app"
-  "journal-dev:journal-app"
-  "habits-dev:habit-app"
-  "learn-dev:learn-app"
+  "fitness-dev:apps/fitness"
+  "fuel-dev:apps/fuel"
+  "journal-dev:apps/journal"
+  "plan-dev:apps/plan"
 )
 
 only="${1:-}"
@@ -64,7 +63,7 @@ for pair in "${PAIRS[@]}"; do
   [ -d "$devroot" ] || continue
   [ -d "$approot" ] || continue
 
-  if [[ -f "$approot/../pnpm-workspace.yaml" && -f "$approot/../pnpm-lock.yaml" ]]; then
+  if [[ -f "$approot/../../pnpm-workspace.yaml" && -f "$approot/../../pnpm-lock.yaml" ]]; then
     log_info "$app/node_modules wird vom pnpm-Workspace verwaltet — kein Dev-Symlink nötig"
   else
     ensure_link "$devroot/node_modules" "$approot/node_modules"

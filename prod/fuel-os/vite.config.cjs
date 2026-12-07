@@ -5,10 +5,10 @@ const path = require("path");
 
 const VITALOS = path.resolve(__dirname, "..");
 const FUEL = __dirname;
-const FITNESS = path.resolve(VITALOS, "fitness-app");
-const JOURNAL = path.resolve(VITALOS, "journal-app");
-const HABITS = path.resolve(VITALOS, "habit-app");
-const RELAX = path.resolve(VITALOS, "relax-app");
+const FITNESS = path.resolve(VITALOS, "apps/fitness");
+const JOURNAL = path.resolve(VITALOS, "apps/journal");
+const HABITS = path.resolve(JOURNAL, "apps/habits");
+const RELAX = path.resolve(VITALOS, "apps/relax");
 
 function resolvePackageEntry(specifier) {
   return require.resolve(specifier, { paths: [FUEL, VITALOS, __dirname] });

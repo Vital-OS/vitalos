@@ -11,7 +11,7 @@
       "register": {
         "expose": true
       },
-      "sw": {
+      "sw": { "extra": "importScripts('./video-offline-sw.js');",
         "prefix": "vitalos-",
         "shell": [
           "./",
@@ -20,7 +20,8 @@
         ],
         "cacheAllSameOrigin": true,
         "navTimeoutMs": null,
-        "navPassthrough": ["/datenschutz", "/konto-loeschen"],
+        "navPassthroughExact": ["/plan", "/plan/"],
+        "navPassthrough": ["/datenschutz", "/konto-loeschen", "/6pack", "/sixpack", "/skills", "/learn", "/habits"],
         "api": {
           "swr": [
             "/session",
