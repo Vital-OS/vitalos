@@ -178,7 +178,7 @@ Regeln:
 - Neues geteiltes Feld → in allen drei Apps gleichzeitig aufnehmen
   (`fuel-dev/src/client/lib/db/firestore/profile.js`, `fitness-dev/src/lib/db/firestore/user.js`
   inkl. der Kopien in `frontend/`, `coach/`, `plan/`, `plan/coach-dev/`, und
-  `vitalos/src/shell/db/settings.js`).
+  `vitalos/shell/src/db/settings.js`).
 
 ---
 
