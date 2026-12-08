@@ -21,6 +21,12 @@ vitalos/
   backend/                  ignorierte externe Backend-Quelle für Fuel
 ```
 
+## Pins und Install
+
+Fitness, Fuel, Journal und Plan sind Gitlinks auf den veröffentlichten `master` ihres App-Repos. Relax ist eine Downstream-Dateikopie; `.vos-source` nennt `source-repo` und `source-commit`. `~/dev/<modul>-dev` ist die Arbeitskopie. Commits dort, die noch nicht auf diesem `master` sind, sind nicht der Pin.
+
+Es gibt einen pnpm-Workspace. `prod` ist ein Paket darin, neben der Shell und den Apps. `~/dev` steht nicht in `pnpm-workspace.yaml`. Der Paketbaum des Root-Locks liegt in `vitalos/node_modules/.pnpm`. Die `node_modules` unter `apps/` und `prod/` sind Symlinks dorthin. Die Arbeitskopie hat daneben einen eigenen Install, weil sie ein eigenes Lock hat. `~/.local/share/pnpm/store` ist der Download-Cache. Checkouts und `node_modules/.pnpm` liegen nicht dort. Ausführlich: [Deployment](DEPLOYMENT.md).
+
 Das bisherige `src/shell/` wurde direkt nach `shell/src/` verschoben.
 Die übrigen bisherigen `src/`-Inhalte wurden daneben einsortiert.
 Es gibt kein `shell/src/shell/`. Root-package.json, Vite-Konfiguration,

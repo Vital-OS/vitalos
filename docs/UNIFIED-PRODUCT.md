@@ -4,11 +4,11 @@
 
 | Ort | Inhalt / Rolle |
 | --- | --- |
-| `~/vitalos/src` | private Shell |
-| `~/vitalos/prod` | getrackte Produkt-Shell, native Projekte, Produkt-Runbooks |
-| `~/vitalos/*-app` | einmalige, gepinnte App-Integration für beide Shells |
-| `~/dev/*-dev` | eigentliche App-Entwicklung; teilweise Worktrees der App-Repos |
-| Root `pnpm-workspace.yaml`, `pnpm-lock.yaml` | gemeinsamer Workspace und Abhängigkeitsstand |
+| `~/vitalos/shell/src` | private Shell |
+| `~/vitalos/prod` | Produkt-Shell, native Projekte, Produkt-Runbooks; ein Paket im selben Workspace |
+| `~/vitalos/apps/<modul>` | Pin auf den veröffentlichten `master` der App, für beide Shells |
+| `~/dev/<modul>-dev` | Arbeitskopie und Standalone-CI; eigenes Lock, kein zweiter VitalOS-Workspace |
+| Root `pnpm-workspace.yaml`, `pnpm-lock.yaml` | der eine Workspace und die Summe aus Shell, `prod` und den Pins |
 | `~/vitalos-prod` | lokaler Symlink auf `~/vitalos/prod` (kein eigener Checkout) |
 | `~/vitalos-prod-legacy-2026-11-07` | archivierter Alt-Checkout; keine Quelle der Produkt-Builds |
 
@@ -28,11 +28,11 @@ Betriebsgrenzen). Operative Details zu Firebase bleiben in
 
 | Schicht | Fitness | VitalOS-Shell |
 | --- | --- | --- |
-| Quellcode | `fitness-dev` | private Shell `src/` + Subapps (`~/dev/*-dev` → Root-Pins `*-app`) |
+| Quellcode | `fitness-dev` | private Shell `shell/src/` + App-Pins unter `apps/` |
 | Auslieferung im schönen Gewand | `vos-fitness` („vos-app“ / „vitalos-app“) | `prod/` — Play-/App-Store-Vertreter derselben Shell |
 | Zweck | dem Klienten zur Unterstützung mitgegeben | dieselbe Kombi auch als Verkaufsprodukt |
 
-`src/` ist der Shell-Quellcode der herkömmlichen/privaten VitalOS-Shell.
+`shell/src/` ist der Shell-Quellcode der herkömmlichen/privaten VitalOS-Shell.
 `prod/` ist nicht ein zweites App-Ökosystem mit eigenen Submodule-Pins, sondern
 der Store- und Klienten-Vertreter derselben Quellkombi.
 

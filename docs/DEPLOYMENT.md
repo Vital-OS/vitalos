@@ -118,10 +118,12 @@ vos-overview                  # vorher: Klone, Sync, Pointer (nur lesen)
 Pro Modul:
 
 1. Preflight: `origin/master` im Modul-Repo erreichbar.
-2. Im `-app`-Checkout (`~/vitalos/<x>-app`): `fetch` + `checkout --detach origin/master`
-   (kein Merge, kein Push ins Modul-Repo). Detached Pin ist Absicht.
+2. Pin unter `apps/<modul>` auf den veröffentlichten `origin/master` des App-Repos.
+   Gitlinks (Fitness, Fuel, Journal, Plan): `fetch`, Checkout detached auf diesen Commit.
+   Relax: Dateikopie dieses Commits plus `.vos-source`, kein Gitlink.
+   Kein Merge und kein Push ins Modul-Repo.
 3. Am Ende: Lockfile-Check (`pnpm install --frozen-lockfile --lockfile-only`); hat sich `pnpm-lock.yaml`
-   geändert, wird es **mitcommittet**. Dann Pointer-Bump der geänderten `-app`-Ordner und Push
+   geändert, wird es **mitcommittet**. Dann Pin-Bump der geänderten `apps/`-Ordner und Push
    von Meta-`master` → `deploy-shell.yml` baut die Shell.
 
 Das Meta-Repo deployt nur noch: Shell (`deploy-shell.yml`), Firestore-Rules (manuell), Push-Functions,
@@ -138,23 +140,37 @@ wie die anderen. Alte verschachtelte Checkouts: `~/.bak-nest-submodules/`.
 
 ## Regeln
 
-- `~/dev/<modul>-dev` fest auf `dev`; `~/vitalos/<x>-app` = Pin auf `origin/master` (oft detached).
+- Der Pin unter `apps/<modul>` ist der veröffentlichte `master` des App-Repos. `~/dev/<modul>-dev` ist die Arbeitskopie; lokale Commits dort werden erst Pin, wenn sie auf diesem `master` sind.
 - Agent-/Feature-Branches als Worktree nur mit Owner-Ausnahme (sonst auf `dev`/`master` bleiben).
 - Vor jedem Release `vos-overview`. Beim Shell-Release gehen alle lokal unpushed Commits im Meta-Repo mit raus.
 - Firestore-Rules nur aus `~/vitalos` (`deploy-firestore-rules.yml` oder lokal), nie aus einem App-Repo.
 - Fuel-Mini-Apps (`vos-fuel-*`) laufen nie per CI, nur manuell.
 
-## pnpm-Workspaces (Stand 2026-11-10)
+## pnpm-Workspace
 
-Zwei Ebenen, absichtlich getrennt — **`~/dev` ist kein Workspace**:
+Ein Workspace, `~/vitalos`. `prod` ist darin ein Paket neben der privaten Shell, keine zweite Installation und nicht das Gegenstück zu `~/dev`.
 
-| Ort | Rolle | Lockfile |
+| Ort | Rolle | Lock |
 |---|---|---|
-| `~/vitalos` | Shell-Meta (`packages:` = `*-app` Submodule + `prod`) | Root `pnpm-lock.yaml` |
-| `~/dev/<modul>-dev` | Standalone-CI / tägliche Arbeit | eigenes Lockfile |
+| `~/vitalos` | Shell, `prod`, App-Pins unter `apps/` | Root `pnpm-lock.yaml` |
+| `~/dev/<modul>-dev` | Arbeitskopie und Standalone-CI dieser einen App | eigenes Lockfile |
 
-Nach Dependency-Änderung im Modul: Lockfile dort committen → Promote → `vos-release` (zieht Meta-Lockfile mit Pointer).
-Checks: `vos-workspace-check`, `bash ~/dev/bin/lockfile-drift-check.sh`. Rolldown-Pin Meta: `1.2.16` (nicht `1.3.0`).
+Mitglieder stehen in `pnpm-workspace.yaml`: `.`, `prod`, `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`, `apps/plan/training/6pack`, `apps/relax`, `packages/cross-app-aliases`. `~/dev` gehört nicht in diese Liste.
+
+Der Pin unter `apps/` ist der veröffentlichte `master`. Fitness, Fuel, Journal und Plan sind Gitlinks. Relax ist eine Downstream-Dateikopie; `.vos-source` nennt Repo und Commit. Das Root-Lock ist die Summe aus Shell, `prod` und diesen gepinnten `package.json`. Was in `~/dev` noch nicht auf `master` liegt, ist nicht Teil dieser Summe.
+
+Install:
+
+| Pfad | Inhalt |
+|---|---|
+| `vitalos/node_modules/.pnpm` | der eine Paketbaum des Meta-Locks |
+| `apps/*/node_modules`, `prod/node_modules` | Symlinks in diesen Baum |
+| `~/dev/<modul>-dev/node_modules/.pnpm` | zweiter Install, weil die Arbeitskopie ein eigenes Lock hat |
+| `~/.local/share/pnpm/store` | Download-Cache |
+
+Node sucht Pakete vom Quellfile aus nach oben durch `node_modules`. Deshalb bleibt `.pnpm` beim Checkout. Checkouts und `.pnpm` liegen nicht unter `~/.local`.
+
+Nach einer Dependency-Änderung im App-Repo: dort committen und auf `master` veröffentlichen, den Pin nachziehen, im Root `pnpm install --lockfile-only`, dann `pnpm install --frozen-lockfile --lockfile-only`. Checks: `vos-workspace-check`, `bash ~/dev/bin/lockfile-drift-check.sh`.
 
 ## Fehlerbilder
 

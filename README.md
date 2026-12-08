@@ -5,13 +5,14 @@ Beide verwenden dieselben gepinnten App-Submodule. Produkt-Firebase und native
 Paketierung bleiben eigene Build- und Release-Ziele.
 
 ```text
-src/                       private Shell
-apps/fitness/, apps/fuel/…    gemeinsame App-Submodule
-prod/src/                  Store-Shell: Observe / Operate
+shell/src/                 private Shell
+apps/fitness|fuel|journal|plan   Gitlink-Pins auf den veröffentlichten master
+apps/relax                 Downstream-Dateikopie, Stempel .vos-source
+prod/src/                  Store-Shell: Observe / Operate, Paket im selben Workspace
 prod/android/, prod/ios/    gemeinsames natives Produkt
 prod/platforms/fitness-twa/ TWA-Familie: VitalOS/Fitness/6Pack/Fuel/Skills
-pnpm-workspace.yaml        gemeinsamer Workspace einschließlich prod
-pnpm-lock.yaml             gemeinsamer Abhängigkeitsstand
+pnpm-workspace.yaml        ein Workspace: Shell, prod, App-Pins
+pnpm-lock.yaml             ein Lock für diese Summe
 ```
 
 ## Einstieg
@@ -39,9 +40,11 @@ kein neuer Android-Build oder Store-Release.
 
 ## Quellstruktur
 
-Die private Shell liegt in `shell/src/`. Die fünf eigenständigen App-Repos
-werden als Submodule unter `apps/{fitness,fuel,journal,relax,plan}` eingebunden.
-6Pack/Skills gehören zu Plan, Habits zu Journal und Learn zu Fitness;
-ihre Standalone-Einstiege bleiben erhalten. `prod/` verwendet dieselben
-App-Pins und behält seine eigenen Produkt-, Firebase- und Native-Konfigurationen.
-Details und Integrationscheckliste: [apps-Layout](docs/APPS-LAYOUT.md).
+Die private Shell liegt in `shell/src/`. Fitness, Fuel, Journal und Plan sind
+Gitlinks unter `apps/`, jeweils auf dem veröffentlichten `master`. Relax ist
+dort eine Downstream-Dateikopie mit `.vos-source`. 6Pack/Skills gehören zu Plan,
+Habits zu Journal und Learn zu Fitness; ihre Standalone-Einstiege bleiben
+erhalten. `prod/` ist ein Paket im selben pnpm-Workspace und verwendet dieselben
+App-Pins. Der Paketbaum liegt in `node_modules/.pnpm`; `~/dev` und
+`~/.local/share/pnpm/store` sind nicht dieser Baum.
+Details: [apps-Layout](docs/APPS-LAYOUT.md), [Deployment](docs/DEPLOYMENT.md).

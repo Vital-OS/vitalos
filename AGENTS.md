@@ -45,11 +45,13 @@ Sicherheitsvorgaben in diesem Repository.
 ## Architektur und Zuständigkeit
 
 `~/vitalos` enthält private PWA und Store-Produkt. Die private Shell liegt in
-`src/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
-kein eigenes Git-Repo und keine App-Submodule. Beide Shells verwenden die fünf
-App-Submodule im Root und das gemeinsame `pnpm-lock.yaml`.
+`shell/src/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
+kein eigenes Git-Repo und ist ein Paket im selben pnpm-Workspace, kein zweiter
+Workspace. Beide Shells verwenden die App-Pins unter `apps/` und das gemeinsame
+`pnpm-lock.yaml`. Fitness, Fuel, Journal und Plan sind Gitlinks. Relax ist eine
+Downstream-Dateikopie mit `.vos-source`.
 
-Owner-Metapher (2026-11-11): `src/` = Shell-Quellcode; `prod/` = Play-/App-
+Owner-Metapher (2026-11-11): `shell/src/` = Shell-Quellcode; `prod/` = Play-/App-
 Store- und Klienten-Gewand derselben Kombi (Analogie `fitness-dev` →
 `vos-fitness`). Store-User und private Klienten teilen Quellcode, nicht
 Firebase-Projekt/Account — Details und Account-Trennung in
@@ -87,11 +89,10 @@ ist Planung, kein Nachweis eines Builds oder Releases.
 
 ## Edit-Orte und Zusammenarbeit
 
-- Private Shell: `~/vitalos/src`; Produkt-Shell und native Produktkonfiguration:
+- Private Shell: `~/vitalos/shell/src`; Produkt-Shell und native Produktkonfiguration:
   `~/vitalos/prod`. Quelländerungen standardmäßig auf `master`.
-- App-Quellcode: jeweiliges `~/dev/*-dev`-Repository (dort der jeweilige
-  Integrationsbranch, i. d. R. `dev`). Die `*-app`-Ordner sind
-  Merge-/Integrations-Checkouts, keine zweiten Entwicklungsquellen.
+- App-Quellcode: jeweiliges `~/dev/<modul>-dev`. Der Pin unter `apps/<modul>`
+  zeigt auf den veröffentlichten `master` und ist keine zweite Entwicklungsquelle.
 - Keine `.bak`-Dateien anlegen (Git ist die Historie; `*.bak*` ist gitignored).
   Nur eigene Pfade committen. Fremde uncommitted Arbeit nicht anfassen — aber
   dafür keine neuen Worktrees anlegen.
@@ -127,6 +128,11 @@ Produktwerte in den öffentlichen Ast bringen. Das frühere Repo
 nach freigegebenem, dokumentiertem Release.
 
 ## Paketmanager und Build-Ziele
+
+Ein Workspace unter `~/vitalos`: Shell, `prod` und die Pins unter `apps/`.
+`~/dev` nicht in `pnpm-workspace.yaml` aufnehmen. Der Paketbaum liegt in
+`node_modules/.pnpm`; `~/.local/share/pnpm/store` ist nur der Download-Cache.
+Layout und Pin-Regel: `docs/DEPLOYMENT.md`.
 
 Pin `pnpm@11.3.0` beibehalten. Bei
 `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK` den pnpm-Schreibzugriff in der

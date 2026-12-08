@@ -1,6 +1,8 @@
-# Meta-Workspace = nur die Shell. Jedes ~/dev/*-dev hat SEIN eigenes Workspace+Lockfile
-# für Standalone-CI. Niemals ~/dev zu einem Mega-Workspace machen — das kämpft mit
-# den Modul-Lockfiles und macht frozen-installs in CI rot.
+# Ein Workspace: Shell (.), prod und die App-Pins unter apps/.
+# ~/dev/*-dev bleibt draußen, mit eigenem Lock für die Standalone-CI.
+# Pfade aus ~/dev hier einzutragen mischt beide Lockfiles und macht CI rot.
+# Der Paketbaum dieses Locks liegt in node_modules/.pnpm.
+# ~/.local/share/pnpm/store ist nur der Download-Cache, kein Checkout.
 packages:
   - "."
   - "prod"
