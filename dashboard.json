@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-08T14:23:15+00:00",
+  "generated_at": "2026-12-08T15:52:04+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-08T14:22:54Z",
+   "pushed_at": "2026-12-08T14:23:25Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -234,6 +234,46 @@
   ],
   "workflows": [
    {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T14:24:36Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48081059387",
+    "sha": "17063b5"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T14:24:36Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48081059385",
+    "sha": "17063b5"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T14:24:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48080997301",
+    "sha": "17063b5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-08T14:24:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48080997108",
+    "sha": "17063b5"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "cursor/downstream-pin-from-head-fb58",
     "event": "pull_request_target",
@@ -247,8 +287,8 @@
     "name": "Product shared-source preparation",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-08T14:22:55Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48080729144",
     "sha": "17063b5"
@@ -257,8 +297,8 @@
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-08T14:22:55Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48080729132",
     "sha": "17063b5"
@@ -267,21 +307,11 @@
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-08T14:22:55Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48080729030",
     "sha": "17063b5"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T14:22:36Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48080666305",
-    "sha": "88ddf24"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -291,26 +321,6 @@
     "conclusion": "success",
     "created_at": "2026-12-08T11:49:38Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48053507742",
-    "sha": "88ddf24"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T07:48:43Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48013856780",
-    "sha": "88ddf24"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T07:48:43Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48013856660",
     "sha": "88ddf24"
    },
    {
@@ -341,16 +351,6 @@
     "conclusion": "success",
     "created_at": "2026-12-08T05:40:21Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47996080957",
-    "sha": "b8bb3ca"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T00:55:25Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47958097770",
     "sha": "b8bb3ca"
    },
    {
