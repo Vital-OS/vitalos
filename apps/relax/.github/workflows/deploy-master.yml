@@ -53,10 +53,8 @@ jobs:
       - name: Install (relax-dev, eigener Lockfile)
         working-directory: relax-dev
         run: |
-          # overrides-Block des Lockfiles (z. B. @grpc/grpc-js) auch in die Konfiguration; pnpm 11 liest overrides nur aus pnpm-workspace.yaml.
-          if grep -q '^overrides:' pnpm-lock.yaml && [ ! -f pnpm-workspace.yaml ]; then
-            sed -n '/^overrides:/,/^$/p' pnpm-lock.yaml > pnpm-workspace.yaml
-          fi
+          # Standalone-Konfiguration aus dem Repo (Kopie, nicht committet). Kein sed auf das Lock.
+          if [ ! -f pnpm-workspace.yaml ]; then cp pnpm-workspace.standalone.yaml pnpm-workspace.yaml; fi
           pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Build Relax
