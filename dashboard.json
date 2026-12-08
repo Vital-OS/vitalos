@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T23:16:16+00:00",
+  "generated_at": "2026-12-08T00:00:41+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-07T23:15:58Z",
+   "pushed_at": "2026-12-08T00:00:12Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "08ae79f 2026-12-07T23:15:55Z"
+   "master_head": "84eff40 2026-12-08T00:59:38+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "08ae79f283c33403a142c17ea0b374069f58a3d0"
+   "sha": "84eff409d77d944924735a608894cf8bf89cf2c2"
   },
   "commits": [
+   {
+    "sha": "84eff40",
+    "date": "2026-12-08T00:59:38+01:00",
+    "author": "nimmsel23",
+    "subject": "Pin Focus Pet downstream to the published Pip tip"
+   },
    {
     "sha": "08ae79f",
     "date": "2026-12-07T23:15:55Z",
@@ -138,19 +144,9 @@
     "date": "2026-12-07T13:49:39+01:00",
     "author": "nimmsel23",
     "subject": "Position Focus Pet as a standalone product offer"
-   },
-   {
-    "sha": "0b44cac",
-    "date": "2026-12-07T13:49:15+01:00",
-    "author": "nimmsel23",
-    "subject": "Document separate Focus Pet Android pilot"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-17",
-    "n": 0
-   },
    {
     "day": "2026-11-18",
     "n": 1
@@ -230,9 +226,93 @@
    {
     "day": "2026-12-07",
     "n": 28
+   },
+   {
+    "day": "2026-12-08",
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T00:00:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47949687784",
+    "sha": "84eff40"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T00:00:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47949687476",
+    "sha": "84eff40"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:21:55Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47943629789",
+    "sha": "08ae79f"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-07T23:17:47Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942943063",
+    "sha": "08ae79f"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:17:47Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942943057",
+    "sha": "08ae79f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "cursor/downstream-pin-from-head-fb58",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:17:42Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942927255",
+    "sha": "cd19cd4"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "cursor/downstream-pin-from-head-fb58",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:17:42Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942927247",
+    "sha": "cd19cd4"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:17:22Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942872678",
+    "sha": "08ae79f"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-vitalos-relax-downstream",
@@ -244,44 +324,14 @@
     "sha": "d0e4fcc"
    },
    {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T23:15:59Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942643114",
-    "sha": "08ae79f"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T23:15:59Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942643102",
-    "sha": "08ae79f"
-   },
-   {
     "name": "Product shared-source preparation",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-07T23:15:59Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942642986",
     "sha": "08ae79f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T23:15:46Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942603179",
-    "sha": "dede4de"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -292,36 +342,6 @@
     "created_at": "2026-12-07T23:09:00Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47941441644",
     "sha": "d0e4fcc"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-07T23:01:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47940144543",
-    "sha": "dede4de"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T23:01:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47940144521",
-    "sha": "dede4de"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-07T23:01:00Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47940072417",
-    "sha": "dede4de"
    },
    {
     "name": "Close superseded Dependabot PRs",
@@ -432,16 +452,6 @@
     "created_at": "2026-12-07T17:00:38Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/47873445981",
     "sha": "990667e"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "codex/shell-pins-2026-12-07",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T16:22:57Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47865728842",
-    "sha": "26a1812"
    }
   ],
   "issues": [
@@ -722,6 +732,18 @@
   ],
   "pulls": [
    {
+    "number": 155,
+    "title": "CI: Downstream-Pin aus dem committeten Marker lesen",
+    "created_at": "2026-12-07T23:17:37Z",
+    "updated_at": "2026-12-07T23:17:51Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/vitalos/pull/155",
+    "author": "nimmsel23",
+    "head": "cursor/downstream-pin-from-head-fb58",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 120,
     "title": "feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
     "created_at": "2026-12-04T22:47:25Z",
@@ -749,8 +771,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Auto Shell Pins:master",
+    "text": "„Auto Shell Pins“ auf master ist rot (failure, 08ae79f)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/47942943063"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
