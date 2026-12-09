@@ -5,6 +5,60 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
+# Vercel stellt den Build-Cache vor dem Install wieder her. Darin liegen die
+# node_modules der Workspace-Pakete (apps/fitness, apps/fuel, …) ohne .git.
+# `git submodule update --init` klont nur, wenn <path>/.git fehlt, und
+# `git clone` bricht bei einem nicht-leeren Ziel ab. Der eingebaute Retry
+# löscht das Verzeichnis nicht. Initialisierte Checkouts (lokal, GitHub
+# Actions) bleiben unangetastet; leere Platzhalter ebenfalls.
+clear_stale_submodule_worktrees() {
+  local toplevel line key name path dir git_top dir_phys top_phys modules
+  toplevel=$(git rev-parse --show-toplevel)
+  if [[ ! -f "$toplevel/.gitmodules" ]]; then
+    return 0
+  fi
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    [[ -z "${line}" ]] && continue
+    key=${line%% *}
+    path=${line#"${key}" }
+    path=${path#"${path%%[![:space:]]*}"}
+    name=${key#submodule.}
+    name=${name%.path}
+    case "${path}" in
+      ''|/*|..|../*|*/..|*/../*) continue ;;
+    esac
+    case "${name}" in
+      ''|.*|*/*|*..*) continue ;;
+    esac
+    dir="${toplevel}/${path}"
+    if [[ ! -d "${dir}" || -L "${dir}" ]]; then
+      continue
+    fi
+    dir_phys=$(cd "${dir}" && pwd -P)
+    git_top=$(git -C "${dir}" rev-parse --show-toplevel 2>/dev/null || true)
+    if [[ -n "${git_top}" ]]; then
+      top_phys=$(cd "${git_top}" && pwd -P)
+      if [[ "${top_phys}" == "${dir_phys}" ]]; then
+        continue
+      fi
+    fi
+    if [[ -z $(find "${dir}" -mindepth 1 -print -quit) ]]; then
+      continue
+    fi
+    echo "vos-vercel-install: removing uninitialized submodule directory ${path}" >&2
+    rm -rf "${dir}"
+    modules="${toplevel}/.git/modules/${name}"
+    if [[ -e "${modules}" && ! -L "${modules}" ]]; then
+      rm -rf "${modules}"
+    fi
+  done < <(git config -f "${toplevel}/.gitmodules" --get-regexp '^submodule\..*\.path$' || true)
+}
+
+if [[ "${1:-}" == "--clear-stale-submodules" ]]; then
+  clear_stale_submodule_worktrees
+  exit 0
+fi
+
 TOKEN="${GH_SUBMODULE_TOKEN:-${GITHUB_REPO_CLONE_TOKEN:-}}"
 if [[ -n "${TOKEN}" ]]; then
   GH_BASE="https://x-access-token:${TOKEN}@github.com/"
@@ -21,6 +75,7 @@ if [[ -f .gitmodules ]]; then
 fi
 
 git submodule sync
+clear_stale_submodule_worktrees
 # Kein --recursive: journal pinnt private aos-* außerhalb von src/.
 git submodule update --init
 
