@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T07:59:13+00:00",
+  "generated_at": "2026-12-09T18:20:50+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-09T07:58:53Z",
+   "pushed_at": "2026-12-09T07:59:20Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -235,10 +235,40 @@
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T12:45:17Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48304878104",
+    "sha": "918bd38"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T08:00:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48256904673",
+    "sha": "918bd38"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T08:00:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48256904563",
+    "sha": "918bd38"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/vercel-stale-submodule-dirs",
     "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T07:58:59Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48256637148",
     "sha": "f285a74"
@@ -247,8 +277,8 @@
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T07:58:55Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48256629543",
     "sha": "918bd38"
@@ -257,21 +287,11 @@
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T07:58:55Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48256629394",
     "sha": "918bd38"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T07:58:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48256594348",
-    "sha": "f9dad6f"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -292,26 +312,6 @@
     "created_at": "2026-12-09T07:47:14Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48254965171",
     "sha": "f285a74"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T02:42:02Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48215168594",
-    "sha": "f9dad6f"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T02:41:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48215121551",
-    "sha": "f9dad6f"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -425,6 +425,42 @@
    }
   ],
   "issues": [
+   {
+    "number": 163,
+    "title": "Repo-Hygiene dokumentieren: upstream-Remotes, tote Lokal-Remotes, stale Checkouts",
+    "created_at": "2026-12-09T11:52:26Z",
+    "updated_at": "2026-12-09T11:52:26Z",
+    "labels": [
+     "documentation",
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/163",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 162,
+    "title": "Shell-Layout: vitalos/shell/apps/*/src neben shell/src + App-Module als Submodules einbetten (fitness, fuel, relax, 6pack, skills)",
+    "created_at": "2026-12-09T11:52:12Z",
+    "updated_at": "2026-12-09T11:52:12Z",
+    "labels": [
+     "enhancement",
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/162",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 161,
+    "title": "Epic: VitalOS App-Shell — alles unter einen App-Zugang (Architektur-Track 2026-12-09)",
+    "created_at": "2026-12-09T11:51:32Z",
+    "updated_at": "2026-12-09T11:53:16Z",
+    "labels": [
+     "enhancement",
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/vitalos/issues/161",
+    "author": "nimmdaniel"
+   },
    {
     "number": 148,
     "title": "Doku- und Struktur-Drift in CLAUDE.md und Hooks bereinigen",
