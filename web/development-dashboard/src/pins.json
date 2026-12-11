@@ -1,0 +1,42 @@
+[
+  {
+    "path": "apps/fitness",
+    "repo": "Vital-OS/fitness-dev",
+    "pin": "e13412f638fc044cf6cc8421e9707b3bab5e6513",
+    "upstream": "ed7ebbd3e2d5137da2f4b8b2f2c269511fc62cdd",
+    "dev": "ed7ebbd3e2d5137da2f4b8b2f2c269511fc62cdd",
+    "ahead": 1
+  },
+  {
+    "path": "apps/fuel",
+    "repo": "Vital-OS/fuel-dev",
+    "pin": "015855f1db6f1cbc05d817a443277228fff09384",
+    "upstream": "015855f1db6f1cbc05d817a443277228fff09384",
+    "dev": "6234bb453a58aec5bf1c1d4dd5ea5f17958ae38c",
+    "ahead": 0
+  },
+  {
+    "path": "apps/journal",
+    "repo": "Vital-OS/journal-dev",
+    "pin": "d0a00cbd11e28b4a03c0658225ebb7836dbef4b3",
+    "upstream": "d0a00cbd11e28b4a03c0658225ebb7836dbef4b3",
+    "dev": "d0a00cbd11e28b4a03c0658225ebb7836dbef4b3",
+    "ahead": 0
+  },
+  {
+    "path": "apps/plan",
+    "repo": "Vital-OS/plan-dev",
+    "pin": "3545cb1f5d378fcf470369fd2c1f2c4a5d79ed19",
+    "upstream": "3a0047feb2a5073b14f0276f97bd36c557eedcff",
+    "dev": "b54fd842a4b80006d886f0b944ef1d3536389862",
+    "ahead": 2
+  },
+  {
+    "path": "apps/relax",
+    "repo": "Vital-OS/relax-dev",
+    "pin": "66685e49125d2719df8edd8a5f734c10ba8b06c3",
+    "upstream": "66685e49125d2719df8edd8a5f734c10ba8b06c3",
+    "dev": "66685e49125d2719df8edd8a5f734c10ba8b06c3",
+    "ahead": 0
+  }
+]
