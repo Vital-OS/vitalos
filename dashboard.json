@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T21:20:23+00:00",
+  "generated_at": "2026-12-12T20:00:53+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-11T08:44:42Z",
+   "pushed_at": "2026-12-11T21:20:32Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-21",
-    "n": 1
-   },
-   {
     "day": "2026-11-22",
-    "n": 2
+    "n": 0
    },
    {
     "day": "2026-11-23",
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-11",
     "n": 1
+   },
+   {
+    "day": "2026-12-12",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,38 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-11T09:43:37Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48756806445",
+    "created_at": "2026-12-12T18:07:38Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49007984128",
+    "sha": "0eb1129"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T11:50:03Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48970726895",
+    "sha": "0eb1129"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T21:58:11Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48884392480",
+    "sha": "0eb1129"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T21:55:28Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48883974040",
     "sha": "0eb1129"
    },
    {
@@ -252,16 +282,6 @@
     "created_at": "2026-12-11T08:44:48Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48747607548",
     "sha": "fe6af09"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-11T08:44:48Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48747607306",
-    "sha": "0eb1129"
    },
    {
     "name": "Live Smoke (VitalOS)",
@@ -302,26 +322,6 @@
     "created_at": "2026-12-11T08:43:08Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48747353944",
     "sha": "0eb1129"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-11T08:43:08Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48747353923",
-    "sha": "0eb1129"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-11T04:45:14Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48715581157",
-    "sha": "93068b8"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -441,16 +441,6 @@
     "conclusion": "success",
     "created_at": "2026-12-09T07:58:59Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48256637148",
-    "sha": "f285a74"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "codex/vercel-stale-submodule-dirs",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T07:47:14Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/48254965171",
     "sha": "f285a74"
    }
   ],
@@ -858,6 +848,12 @@
     "key": "ci:Deploy VOS Fitness PWA:master",
     "text": "„Deploy VOS Fitness PWA“ auf master ist rot (failure, 1596263)",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/48380714090"
+   },
+   {
+    "level": "yellow",
+    "key": "pr:120",
+    "text": "PR #120 seit 8 Tagen offen: feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
+    "url": "https://github.com/Vital-OS/vitalos/pull/120"
    }
   ],
   "ai": null,
