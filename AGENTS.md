@@ -223,3 +223,13 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 `habit-app` ist kein Submodul/Workspace-Paket mehr. Habits-v1-Quellen liegen unter `apps/journal/apps/habits/src`, die gemeinsame Aktivitätsprojektion unter `apps/journal/src/lib/habitEvidence.js`. Die private Shell behält Journal v1. V2/Mini-Habits bleiben Standalone-Einstiege. `vos-release habits` und `vos-ship habits` sind kompatible Aliase für Journal. Ein alter lokaler Habits-Checkout mit eigenen Änderungen darf erhalten bleiben; er ist keine Entwicklungs- oder Build-Quelle.
 
 Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf veröffentlichten Journal-Stand pinnen. Kein unveröffentlichter lokaler Commit im Meta-Gitlink. Verifikation und offene Account-Abnahme: `apps/journal/docs/CONSOLIDATION.md` bzw. `~/dev/journal-dev/docs/CONSOLIDATION.md`.
+
+## Commit-Nachrichten für das VOS-Changelog
+
+- Formuliere den Titel so, dass Nutzer die sichtbare Änderung ohne Commit-Diff verstehen. Nenne die betroffene Ansicht oder Aktion und das konkrete Ergebnis, etwa `fix(workout): Trainingsentwurf nach Reload wiederherstellen`.
+- Verwende `feat` für neue Funktionen und `fix` für Fehlerkorrekturen. Kennzeichne reine Technik- oder Doku-Änderungen entsprechend, damit sie aus dem Changelog herausgefiltert werden können.
+- Prüfe bei einem Squash den endgültigen Commit-Titel auf `master`. Der Changelog übernimmt die Titel der dort veröffentlichten Änderungen.
+
+## App-Checkouts
+
+- App-Quellen unter `apps/<app>` als Git-Submodule führen. Der zugehörige Gitlink und die URL in `.gitmodules` definieren den Checkout. App-Quellbäume dort nicht als Kopie einchecken.
