@@ -2,8 +2,8 @@
 # apps/plan/training/6pack ist seit plan-dev 0f8fb0da ein Gitlink auf
 # Vital-OS/6pack-dev. Die Shell-CI bleibt ohne --recursive, weil
 # apps/journal private aos-* Submodule pinnt, die das CI-Token nicht liest.
-# Eingehängt wird nur dieser eine Gitlink. Danach müssen die Dateien da
-# sein, die Smoke-Test und Produkt-Build importieren.
+# Eingehängt werden die Plan-Gitlinks, die der Shell-Build liest.
+# Danach müssen die Dateien da sein, die Smoke-Test und Produkt-Build importieren.
 #
 # Liegt der Katalog nur noch unter kb/ (6pack-dev) und nicht unter catalog/
 # (ältere Plan-Bäume), zeigt catalog auf kb. Der gepinnte fitness-dev liest
@@ -37,5 +37,17 @@ if [[ -d "$root/kb/6pack" && ! -e "$root/catalog" ]]; then
 fi
 if [[ ! -d "$root/kb/6pack" && ! -d "$root/catalog/6pack" ]]; then
   echo "::error::${root} hat weder kb/6pack noch catalog/6pack." >&2
+  exit 1
+fi
+
+# Plan-Datenbau (build-exercise-bulk-data) liest den Yuhonas-Katalog.
+# Ebenfalls ein Gitlink, öffentlich, flach — der Baum enthält Medien.
+vendor_mode="$(git -C "$plan" ls-tree HEAD vendor/free-exercise-db | awk '{print $1}')"
+if [[ "$vendor_mode" == "160000" ]]; then
+  git -C "$plan" -c http.https://github.com/.extraheader= submodule update --init --depth 1 -- vendor/free-exercise-db
+fi
+vendor_json="$plan/vendor/free-exercise-db/dist/exercises.json"
+if [[ ! -f "$vendor_json" ]]; then
+  echo "::error::${vendor_json} fehlt. Plan-Pin braucht vendor/free-exercise-db für den Datenbau." >&2
   exit 1
 fi
