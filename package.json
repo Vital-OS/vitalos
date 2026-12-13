@@ -7,7 +7,7 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "dev": "vite",
-    "build:fitness-kb-data": "pnpm --filter fitness-dev run build:kb-data",
+    "build:fitness-kb-data": "pnpm --filter fitness-dev run build:kb-data && node scripts/ensure-expert-exercises.mjs",
     "build:6pack-data": "pnpm --filter 6pack run build:data",
     "prebuild": "bash scripts/shell-sources.sh && pnpm run build:fitness-kb-data && pnpm run build:6pack-data",
     "build": "vite build && node packages/mini-app-shell/cli.mjs sw dist --app vitalos && node packages/mini-app-shell/cli.mjs splash dist --app vitalos",
