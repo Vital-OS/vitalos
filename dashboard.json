@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T19:38:50+00:00",
+  "generated_at": "2026-12-13T19:45:03+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-13T19:33:20Z",
+   "pushed_at": "2026-12-13T19:43:14Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "f2ddab4 2026-12-13T19:33:18Z"
+   "master_head": "b81b02a 2026-12-13T19:43:13Z"
   },
   "work": {
    "branch": "master",
-   "sha": "f2ddab4710fc29a33729bd74c176c861ce316f64"
+   "sha": "b81b02a9ae1587f058ab626b37b47b8f90dbf008"
   },
   "commits": [
+   {
+    "sha": "b81b02a",
+    "date": "2026-12-13T19:43:13Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): checkout nimmsel23/backend at main (#177)"
+   },
    {
     "sha": "f2ddab4",
     "date": "2026-12-13T19:33:18Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-08T01:53:12+01:00",
     "author": "nimmsel23",
     "subject": "Document the one workspace, master pins, and install layout"
-   },
-   {
-    "sha": "b1ff60d",
-    "date": "2026-12-08T01:19:02+01:00",
-    "author": "nimmsel23",
-    "subject": "Bump relax downstream to published 966c30af"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-13",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T19:34:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154082892",
-    "sha": "f2ddab4"
-   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-13T19:34:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154082885",
-    "sha": "f2ddab4"
+    "created_at": "2026-12-13T19:44:13Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49155084458",
+    "sha": "b81b02a"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T19:44:13Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49155084435",
+    "sha": "b81b02a"
    },
    {
     "name": "Auto Shell Pins",
     "branch": "master",
     "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T19:34:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154082863",
-    "sha": "f2ddab4"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T19:44:13Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49155084366",
+    "sha": "b81b02a"
    },
    {
     "name": "Live Smoke (VitalOS)",
@@ -269,9 +269,19 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-13T19:34:17Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154043468",
-    "sha": "f2ddab4"
+    "created_at": "2026-12-13T19:44:06Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49155071658",
+    "sha": "b81b02a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-vitalos-backend-main",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T19:43:19Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154993901",
+    "sha": "9f9bdae"
    },
    {
     "name": "Product shared-source preparation",
@@ -279,9 +289,9 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-13T19:33:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49153946475",
-    "sha": "f2ddab4"
+    "created_at": "2026-12-13T19:43:16Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154989317",
+    "sha": "b81b02a"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -289,9 +299,39 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-13T19:33:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49153946438",
-    "sha": "f2ddab4"
+    "created_at": "2026-12-13T19:43:16Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154989310",
+    "sha": "b81b02a"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T19:43:16Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154989307",
+    "sha": "b81b02a"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "codex/ci-fix-vitalos-backend-main",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T19:41:35Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154814876",
+    "sha": "9f9bdae"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "codex/ci-fix-vitalos-backend-main",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T19:41:35Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154814748",
+    "sha": "9f9bdae"
    },
    {
     "name": "Close superseded Dependabot PRs",
@@ -301,16 +341,6 @@
     "conclusion": "success",
     "created_at": "2026-12-13T19:33:21Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/49153946423",
-    "sha": "f2ddab4"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T19:33:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49153946400",
     "sha": "f2ddab4"
    },
    {
@@ -379,7 +409,7 @@
     "number": 175,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:52:32Z",
-    "updated_at": "2026-12-12T20:52:32Z",
+    "updated_at": "2026-12-13T19:38:56Z",
     "labels": [
      "dashboard"
     ],
@@ -785,14 +815,14 @@
    {
     "level": "red",
     "key": "ci:Product shared-source preparation:master",
-    "text": "„Product shared-source preparation“ auf master ist rot (failure, f2ddab4)",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49153946475"
+    "text": "„Product shared-source preparation“ auf master ist rot (failure, b81b02a)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154989317"
    },
    {
     "level": "red",
     "key": "ci:Deploy VitalOS Shell:master",
-    "text": "„Deploy VitalOS Shell“ auf master ist rot (failure, f2ddab4)",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49153946438"
+    "text": "„Deploy VitalOS Shell“ auf master ist rot (failure, b81b02a)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49154989310"
    },
    {
     "level": "yellow",
