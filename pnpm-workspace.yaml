@@ -16,9 +16,9 @@ packages:
 allowBuilds:
   '@firebase/util': true
   better-sqlite3: true
-  # core-js (via posthog-js, Shell-PR #120 + fitness-dev #183): Postinstall
-  # ist nur ein Funding-Banner, kein Build — explizit ignoriert statt blockiert.
-  core-js: false
+  # Diese Branch lässt den core-js-Postinstall laufen (Analytics-Build).
+  # Auf master bleibt er aus: dort ist es nur ein Funding-Banner.
+  core-js: true
   esbuild: true
   protobufjs: true
 overrides:
