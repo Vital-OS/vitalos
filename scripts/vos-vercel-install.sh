@@ -78,6 +78,7 @@ git submodule sync
 clear_stale_submodule_worktrees
 # Kein --recursive: journal pinnt private aos-* außerhalb von src/.
 git submodule update --init
+bash .github/scripts/init-nested-sixpack.sh
 
 # KB-SOT (öffentlich), gleiches Muster wie deploy-shell.yml
 if [[ ! -d fitness-kb/.git ]]; then
