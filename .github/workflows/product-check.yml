@@ -13,6 +13,7 @@ on:
       - 'apps/fuel'
       - '.github/workflows/product-check.yml'
       - '.github/workflows/deploy-product-hosting.yml'
+      - '.github/scripts/init-nested-sixpack.sh'
       - '.github/workflows/deploy-delete-own-account.yml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
