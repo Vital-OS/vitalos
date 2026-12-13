@@ -19,6 +19,10 @@ if (readFileSync(out, 'utf8').includes('export const EXPERT_EXERCISES')) {
   console.log('ensure-expert-exercises: Export ist schon da')
   process.exit(0)
 }
+if (!existsSync(exercisesDir)) {
+  console.error(`ensure-expert-exercises: KB fehlt: ${exercisesDir}`)
+  process.exit(1)
+}
 
 function readReviewed(directory) {
   const reviewed = new Map()
