@@ -179,6 +179,44 @@ if ! event_checks_all_pins "$event"; then
   changed="$(gitlinks_changed_since_merge_base "$base" "$head")"
 fi
 
+# GitHub compare rendert den ganzen Diff. Nach dem 6pack-Gitlink in plan-dev
+# antwortet das mit HTTP 422 ("taking too long"). Abstammung braucht den Diff nicht.
+relation_via_git() {
+  local repo="$1" base="$2" head="$3" tmp
+  tmp="$(mktemp -d)"
+  git -C "$tmp" init -q
+  git -C "$tmp" remote add origin "https://github.com/${repo}.git"
+  git -C "$tmp" fetch --filter=blob:none --no-tags origin "$base"
+  git -C "$tmp" cat-file -e "${head}^{commit}" 2>/dev/null || git -C "$tmp" fetch --filter=blob:none --no-tags origin "$head"
+  if git -C "$tmp" merge-base --is-ancestor "$head" "$base"; then
+    if [ "$head" = "$base" ]; then printf 'identical'; else printf 'behind'; fi
+  elif git -C "$tmp" merge-base --is-ancestor "$base" "$head"; then
+    printf 'ahead'
+  else
+    printf 'diverged'
+  fi
+  rm -rf "$tmp"
+}
+
+compare_status() {
+  local repo="$1" base="$2" head="$3" err relation
+  err="$(mktemp)"
+  if relation="$(gh api "repos/${repo}/compare/${base}...${head}" -q .status 2>"$err")"; then
+    rm -f "$err"
+    printf '%s' "$relation"
+    return 0
+  fi
+  if grep -Eq 'taking too long|HTTP 422' "$err"; then
+    echo "compare ${repo} zu groß, Ancestry per git" >&2
+    rm -f "$err"
+    relation_via_git "$repo" "$base" "$head"
+    return 0
+  fi
+  cat "$err" >&2
+  rm -f "$err"
+  return 1
+}
+
 while read -r key path; do
   if ! event_checks_all_pins "$event"; then
     path_in_list "$path" "$changed" || continue
@@ -197,7 +235,7 @@ while read -r key path; do
   repo="${repo%.git}"
   target="$(git config -f .gitmodules --get "submodule.${name}.branch" || printf '%s' master)"
   source_head="$(gh api "repos/${repo}/commits/${target}" -q .sha)"
-  relation="$(gh api "repos/${repo}/compare/${source_head}...${current}" -q .status)"
+  relation="$(compare_status "$repo" "$source_head" "$current")"
   short_cur="${current:0:12}"
   short_head="${source_head:0:12}"
   if pin_relation_on_master "$relation"; then
