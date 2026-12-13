@@ -150,7 +150,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: nimmsel23/backend
-          ref: dev
+          ref: main
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
           persist-credentials: false
