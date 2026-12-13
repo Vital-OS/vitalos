@@ -96,7 +96,7 @@ if [[ ! -d backend/fuel ]]; then
     exit 1
   fi
   rm -rf backend
-  git clone --depth 1 --branch dev "${GH_BASE}nimmsel23/backend.git" backend
+  git clone --depth 1 --branch main "${GH_BASE}nimmsel23/backend.git" backend
 fi
 
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
