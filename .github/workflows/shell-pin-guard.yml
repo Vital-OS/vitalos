@@ -63,6 +63,10 @@ jobs:
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
           git submodule sync
           git submodule update --init
+          # Vor dem Lockfile: sonst sieht pnpm die package.json von
+          # apps/plan/training/6pack nicht und ein Pin-PR bleibt grün,
+          # obwohl der Shell-Build die Dateien braucht.
+          bash .github/scripts/init-nested-sixpack.sh
       - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0

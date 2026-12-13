@@ -30,6 +30,7 @@ jobs:
           # und aos-voice außerhalb von src/. Der VOS-Fitness-Build importiert sie
           # nicht, und das CI-Token kann die Repos nicht lesen.
           git submodule update --init
+          bash .github/scripts/init-nested-sixpack.sh
 
       # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
       # Gleiches Muster wie fitness-dev check.yml / deploy-master.yml / preview-dev.yml.

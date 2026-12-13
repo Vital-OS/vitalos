@@ -78,6 +78,7 @@ git submodule sync
 clear_stale_submodule_worktrees
 # Kein --recursive: journal pinnt private aos-* außerhalb von src/.
 git submodule update --init
+bash .github/scripts/init-nested-sixpack.sh
 
 # KB-SOT (öffentlich), gleiches Muster wie deploy-shell.yml
 if [[ ! -d fitness-kb/.git ]]; then
@@ -96,7 +97,7 @@ if [[ ! -d backend/fuel ]]; then
     exit 1
   fi
   rm -rf backend
-  git clone --depth 1 --branch dev "${GH_BASE}nimmsel23/backend.git" backend
+  git clone --depth 1 --branch main "${GH_BASE}nimmsel23/backend.git" backend
 fi
 
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
