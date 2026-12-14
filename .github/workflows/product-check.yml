@@ -6,13 +6,14 @@ on:
     branches: [master]
     paths:
       - 'prod/**'
-      # Pin-Bumps (Gitlinks) lösen den Product-Check mit aus — reine
+      # Gitlink-Snapshot-Bumps lösen den Product-Check mit aus — reine
       # Submodule-Änderungen landen sonst ungetestet auf master.
       - 'apps/fitness'
       - 'apps/plan'
       - 'apps/fuel'
       - '.github/workflows/product-check.yml'
       - '.github/workflows/deploy-product-hosting.yml'
+      - '.github/scripts/update-apps-master.sh'
       - '.github/scripts/init-nested-sixpack.sh'
       - '.github/workflows/deploy-delete-own-account.yml'
       - 'pnpm-lock.yaml'
@@ -31,6 +32,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/product-check.yml'
+      - '.github/scripts/update-apps-master.sh'
 
 permissions:
   contents: read
@@ -50,16 +52,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Fetch exact app pins
+      - name: Fetch app master heads
         env:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
         run: |
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
-          git submodule sync
-          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
-          # und aos-voice außerhalb von src/. Der Produkt-Build importiert sie
-          # nicht, und das CI-Token kann die Repos nicht lesen.
-          git submodule update --init
+          bash .github/scripts/update-apps-master.sh
           bash .github/scripts/init-nested-sixpack.sh
       - uses: actions/setup-node@v7
         with:
@@ -102,17 +100,13 @@ jobs:
         if: steps.gate.outputs.present == 'true'
         with:
           fetch-depth: 0
-      - name: Fetch exact app pins
+      - name: Fetch app master heads
         if: steps.gate.outputs.present == 'true'
         env:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
         run: |
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
-          git submodule sync
-          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
-          # und aos-voice außerhalb von src/. Der Produkt-Build importiert sie
-          # nicht, und das CI-Token kann die Repos nicht lesen.
-          git submodule update --init
+          bash .github/scripts/update-apps-master.sh
           bash .github/scripts/init-nested-sixpack.sh
 
       # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
@@ -169,7 +163,7 @@ jobs:
           cache: pnpm
       - name: Install (Workspaces)
         if: steps.gate.outputs.present == 'true'
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
       - name: Product store build + isolation
         if: steps.gate.outputs.present == 'true'
         env:
@@ -190,13 +184,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Fetch exact app pins
+      - name: Fetch Plan master for rules
         env:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
         run: |
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
-          git submodule sync
-          git submodule update --init
+          bash .github/scripts/update-apps-master.sh apps/plan
+          bash .github/scripts/init-nested-sixpack.sh
       - uses: pnpm/action-setup@v6
         with:
           version: 11.3.0
@@ -209,6 +203,6 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
       - name: Firestore rules emulator test
         run: pnpm test:firestore-rules

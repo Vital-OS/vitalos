@@ -14,7 +14,7 @@ vitalos/
   apps/fitness/             App-Submodul, besitzt auch Learn
   apps/fuel/                App-Submodul
   apps/journal/             App-Submodul, besitzt auch Habits
-  apps/relax/               Downstream-Quellordner (.vos-source), kein Gitlink
+  apps/relax/               App-Submodul auf relax-dev/master
   apps/plan/                App-Submodul, besitzt training/6pack inkl. Skills
   prod/src/                 eigene Produkt-Shell
   packages/                 gemeinsame Meta-Pakete
@@ -23,7 +23,7 @@ vitalos/
 
 ## Pins und Install
 
-Fitness, Fuel, Journal und Plan sind Gitlinks auf den veröffentlichten `master` ihres App-Repos. Relax ist eine Downstream-Dateikopie; `.vos-source` nennt `source-repo` und `source-commit`. `~/dev/<modul>-dev` ist die Arbeitskopie. Commits dort, die noch nicht auf diesem `master` sind, sind nicht der Pin.
+Alle fünf `apps/*`-Pfade sind Gitlinks; der Parent-Commit enthält dafür jeweils einen Snapshot. CI-Builds überschreiben diesen Snapshot zur Build-Zeit mit dem aktuellen `master` des App-Repos (Skript `.github/scripts/update-apps-master.sh`). `apps/plan/training/6pack` folgt ebenfalls `master`. Die App-Quellen bearbeitest du nur in `~/dev/<modul>-dev`; `apps/*` sind materialisierte Build-Checkouts. CI aktualisiert den Workspace-Lock während des Builds ohne ihn in den Parent zurückzuschreiben.
 
 Es gibt einen pnpm-Workspace. `prod` ist ein Paket darin, neben der Shell und den Apps. `~/dev` steht nicht in `pnpm-workspace.yaml`. Der Paketbaum des Root-Locks liegt in `vitalos/node_modules/.pnpm`. Die `node_modules` unter `apps/` und `prod/` sind Symlinks dorthin. Die Arbeitskopie hat daneben einen eigenen Install, weil sie ein eigenes Lock hat. `~/.local/share/pnpm/store` ist der Download-Cache. Checkouts und `node_modules/.pnpm` liegen nicht dort. Ausführlich: [Deployment](DEPLOYMENT.md).
 

@@ -9,13 +9,16 @@ bleiben erhalten, werden aber weder installiert noch gebaut. Standalone-URLs
 bleiben unverändert. Details: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
 `vos-release`/`vos-ship`/`vos-release-pr` akzeptieren die alten Modulnamen weiter:
 `skills` und `6pack` führen zu Plan, `learn` zu Fitness, `habits` zu Journal.
-Die folgenden älteren Abschnittstabellen beschreiben den früheren Stand.
+CI-Builds lesen bei jedem Lauf die aktuellen `master`-Heads der fünf App-Repos
+über `.github/scripts/update-apps-master.sh`; der verschachtelte Plan/6Pack-
+Gitlink wird ebenso aktualisiert. Gespeicherte Parent-Gitlinks bleiben
+Git-Snapshots für normale Checkouts, steuern aber den CI-Build nicht. pnpm
+gleicht das Lockfile während des Builds gegen die aktuellen App-Manifeste ab.
 
-Stand der gemeinsamen Struktur: 2026-11-09. Die private Shell im Root und das
-Store-Produkt unter `prod/` verwenden dieselben App-Gitlinks. App-Releases:
-`dev → master` (Standalone) + Shell-Pin auf `origin/master` (kein `vitalos`-
-Branch mehr als Pin-Ziel). Store-Paketierung und Produkt-Firebase sind damit
-nicht veröffentlicht.
+Die private Shell im Root und das Store-Produkt unter `prod/` verwenden dieselben
+App-Gitlinks. App-Releases laufen `dev → master`; bei jedem VitalOS-Build holt
+die CI den aktuellen `master` der App-Repos. Gitlink-Snapshots bleiben Metadaten.
+Store-Paketierung und Produkt-Firebase sind damit nicht veröffentlicht.
 
 | Aufgabe | Zuständigkeit |
 | --- | --- |
@@ -55,25 +58,24 @@ Stand: 2026-10-30. Löst die Beschreibung in `CLAUDE.md` („Deploy-Flow Gesamtb
 ist die CI im Meta-Repo“) für die App-Repos ab; die Shell bleibt beim Meta-Repo. Historie und Befund des
 PR-Umbaus: `CI-DEPLOY-PR-FLOW.md`.
 
-## Release-Weg: dev → master (+ Shell-Pin)
+## Release-Weg: dev → master, CI holt App-master
 
 ```
-dev ──(Auto-Promote / vos-release-pr)──▶ master ──(vos-release / vos-ship)──▶ Meta-Pointer ──▶ Shell
- │                                        │
- Edits, Previews                         Standalone-Live (CI) + Pin-Quelle für *-app
+dev ──(Auto-Promote / vos-release-pr)──▶ master ──▶ Standalone-Live
+                                             └──▶ VitalOS-Build-CI holt aktuellen HEAD
 ```
 
 | Branch | Rolle | Lokal? | Deploy |
 |---|---|---|---|
 | `dev` | Edits und Previews | ja (`~/dev/<modul>-dev`, fest auf `dev`) | Push → Preview-Channel `dev` (24 h), PR → PR-Channel; `Check (<App>)` auf PRs |
-| `master` | **Standalone-Prod** und **Shell-Pin-Quelle** | nein, lokal nicht nötig | Push → `Live Deploy (<App> master)`; Meta pinnt denselben Tip in `*-app` |
+| `master` | **Standalone-Prod** und **VitalOS-Build-Quelle** | nein, lokal nicht nötig | Push → `Live Deploy (<App> master)`; VitalOS-CI holt aktuellen HEAD |
 | `vitalos` | **Legacy** (existiert ggf. noch remote) | nicht mehr Pin-Ziel | nicht mehr mergen/pushen für Shell; `.gitmodules` hat `branch = master` |
 
 `master` ist der Default-Branch aller neun Repos (journal, fuel, habits, learn, relax, plan, 6pack, skills, fitness).
 
-Die Shell (`vitalos.web.app`) nimmt `origin/master` erst mit dem bewussten Pointer-Bump auf
-(`vos-release` / `vos-ship`). Standalone darf dem Shell-Pin vorauslaufen — das Adoptions-Gate
-bleibt der Meta-Bump, nicht ein dritter Dauer-Branch.
+Die Shell (`vitalos.web.app`) löst ihre App-Gitlinks während des Builds auf
+Remote-`master` auf. Der Auto-Shell-Pin-Workflow pflegt Parent-Snapshots separat;
+der Snapshot-Bump ist für den Build nicht erforderlich.
 
 ## 1. dev → master (Standalone-Prod)
 
@@ -107,7 +109,7 @@ fitness → `fitness-aos` (+ Training/Atlas); plan → `vos-plan`; 6pack → `vo
 learn/relax je eigene Site. `fuel-os.web.app` hat weiterhin einen eigenen Standalone-Weg.
 Details: `docs/HOSTING-TARGETS.md`, `portal/hosting-targets.json`.
 
-## 2. Shell-Promotion (Pin origin/master)
+## 2. Shell-Promotion (Gitlink-Snapshot)
 
 ```bash
 vos-release [modul ...]       # oder --all; --dry-run; --yes
@@ -118,13 +120,11 @@ vos-overview                  # vorher: Klone, Sync, Pointer (nur lesen)
 Pro Modul:
 
 1. Preflight: `origin/master` im Modul-Repo erreichbar.
-2. Pin unter `apps/<modul>` auf den veröffentlichten `origin/master` des App-Repos.
-   Gitlinks (Fitness, Fuel, Journal, Plan): `fetch`, Checkout detached auf diesen Commit.
-   Relax: Dateikopie dieses Commits plus `.vos-source`, kein Gitlink.
-   Kein Merge und kein Push ins Modul-Repo.
-3. Am Ende: Lockfile-Check (`pnpm install --frozen-lockfile --lockfile-only`); hat sich `pnpm-lock.yaml`
-   geändert, wird es **mitcommittet**. Dann Pin-Bump der geänderten `apps/`-Ordner und Push
-   von Meta-`master` → `deploy-shell.yml` baut die Shell.
+2. `vos-release` kann den Gitlink-Snapshot unter `apps/<modul>` auf `origin/master`
+   setzen. Das ist Metadatenpflege und kein notwendiger Build-Schritt.
+3. Shell- und Produkt-CI lösen die App-Gitlinks beim Build selbst mit
+   `.github/scripts/update-apps-master.sh` auf `master` auf; Plan/6Pack wird
+   ebenfalls aufgelöst. pnpm aktualisiert den Lockfile-Abgleich im Build.
 
 Das Meta-Repo deployt nur noch: Shell (`deploy-shell.yml`), Firestore-Rules (manuell), Push-Functions,
 `vos-fitness`. Die früheren App-Deploys (`deploy-fitness/fuel/habits/journal/learn/relax/plan/skills.yml`) liegen in
@@ -157,7 +157,11 @@ Ein Workspace, `~/vitalos`. `prod` ist darin ein Paket neben der privaten Shell,
 
 Mitglieder stehen in `pnpm-workspace.yaml`: `.`, `prod`, `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`, `apps/plan/training/6pack`, `apps/relax`, `packages/cross-app-aliases`. `~/dev` gehört nicht in diese Liste.
 
-Der Pin unter `apps/` ist der veröffentlichte `master`. Fitness, Fuel, Journal und Plan sind Gitlinks. Relax ist eine Downstream-Dateikopie; `.vos-source` nennt Repo und Commit. Das Root-Lock ist die Summe aus Shell, `prod` und diesen gepinnten `package.json`. Was in `~/dev` noch nicht auf `master` liegt, ist nicht Teil dieser Summe.
+Alle fünf `apps/*`-Pfade sind Gitlinks. Normale Checkouts materialisieren den
+gespeicherten Snapshot; Build-CI überschreibt ihn auf den aktuellen Remote-
+`master`-HEAD. `~/dev/<modul>-dev` bleibt die Arbeitskopie. Der CI-Lockfile-
+Abgleich wird gegen die gerade geholten App-Manifeste aktualisiert und nicht
+zurück in den Parent committet.
 
 Install:
 
@@ -170,7 +174,9 @@ Install:
 
 Node sucht Pakete vom Quellfile aus nach oben durch `node_modules`. Deshalb bleibt `.pnpm` beim Checkout. Checkouts und `.pnpm` liegen nicht unter `~/.local`.
 
-Nach einer Dependency-Änderung im App-Repo: dort committen und auf `master` veröffentlichen, den Pin nachziehen, im Root `pnpm install --lockfile-only`, dann `pnpm install --frozen-lockfile --lockfile-only`. Checks: `vos-workspace-check`, `bash ~/dev/bin/lockfile-drift-check.sh`.
+Nach einer Dependency-Änderung im App-Repo: dort committen und auf `master`
+veröffentlichen. Der nächste Build holt diesen Stand und löst den Workspace-
+Lockfile-Abgleich selbst.
 
 ## Fehlerbilder
 
@@ -254,9 +260,9 @@ an `enableSixpackPush` (`6pack-app/push.js`, keine zweite `initializeApp`). Der 
 
 ## Hook-Tipps
 
-Die Pre-Push-Hooks (journal, fuel, habits, fitness, relax) zeigen beim Push von `dev` den Weg: `vos-release-pr <modul>`
-(dev → master) und `<modul>-release` (Shell-Pin). Die `*-release`-Wrapper in `~/vitalos/bin` rufen
-`vos-release <modul>` auf — Pointer-Bump, nicht der Weg nach `master`.
+Die Pre-Push-Hooks (journal, fuel, habits, fitness, relax) zeigen beim Push von `dev` den Weg:
+`vos-release-pr <modul>` (dev → master). Danach holt VitalOS-CI den App-`master`.
+`<modul>-release` / `vos-release <modul>` pflegen nur den Gitlink-Snapshot.
 
 ## Branch-Schutz (seit 2026-10-29)
 

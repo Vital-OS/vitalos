@@ -24,14 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Submodules via HTTPS + Token
+      - name: App-Masterstände via HTTPS + Token
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
-          git submodule sync
-          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
-          # und aos-voice außerhalb von src/. Der VOS-Fuel-Build importiert sie
-          # nicht, und das CI-Token kann die Repos nicht lesen.
-          git submodule update --init
+          bash .github/scripts/update-apps-master.sh
 
       - uses: pnpm/action-setup@v6
         with:

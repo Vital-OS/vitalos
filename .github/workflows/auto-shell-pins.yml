@@ -1,7 +1,9 @@
 name: Auto Shell Pins
 
-# Mini-App-Gitlinks (Fuel eingeschlossen) auf den neuesten origin/master
-# mit grünem Check-Job „check“ ziehen. Identität ist die bestehende GitHub
+# Gitlink-Snapshots (Fuel eingeschlossen) auf den neuesten origin/master
+# mit grünem Check-Job „check“ ziehen. Builds fetchen unabhängig davon den
+# aktuellen master-HEAD der App-Repos; diese Snapshots sind Metadaten. Die
+# Identität ist die bestehende GitHub
 # App vitalos-org-bot (Variable ORG_BOT_APP_ID, Secret ORG_BOT_PRIVATE_KEY).
 # Keine neuen Secrets. Code, der schon auf einem Dev-master liegt, wird hier
 # nicht erneut gegen den Feature-Freeze geprüft.

@@ -30,14 +30,10 @@ jobs:
             exit 1
           fi
 
-      - name: Submodules via HTTPS + Token
+      - name: App-Masterstände via HTTPS + Token
         run: |
           git config --global url."https://x-access-token:${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
-          git submodule sync
-          # Kein --recursive: apps/journal pinnt aos-core4, aos-door, aos-game
-          # und aos-voice außerhalb von src/. Der Produkt-Build importiert sie
-          # nicht, und das CI-Token kann die Repos nicht lesen.
-          git submodule update --init
+          bash .github/scripts/update-apps-master.sh
           bash .github/scripts/init-nested-sixpack.sh
 
       # KB-SOT ist Vital-OS/fitness (öffentlich); fitness-dev hat fitness/catalog/kb seit 710fd66 nicht mehr.
@@ -89,7 +85,7 @@ jobs:
           cache: pnpm
 
       - name: Install (Workspaces)
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: Boundary + layout checks
         run: |

@@ -1,7 +1,7 @@
 ## Pfadstand im Branch refactor/apps-layout (2026-12-04)
 
 - Private Shell: `shell/src/`, ohne weitere `shell/`-Ebene.
-- App-Submodule: `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`. `apps/relax` ist der Downstream-Pilot (`.vos-source`, normale Dateien, kein Gitlink).
+- App-Submodule: `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`, `apps/relax`.
 - `prod/src/` bleibt die eigenständige Produkt-Shell; sie nutzt dieselben App-Submodule.
 - `master` ist der Hauptbranch; kein zusätzlicher `dev`-Integrationsschritt. Dieser Worktree ist ausdrücklich vom Owner für den mechanischen Pfadumbau beauftragt.
 - Historische Pfad-/Branchangaben weiter unten sind bei Widerspruch überholt.
@@ -47,9 +47,9 @@ Sicherheitsvorgaben in diesem Repository.
 `~/vitalos` enthält private PWA und Store-Produkt. Die private Shell liegt in
 `shell/src/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
 kein eigenes Git-Repo und ist ein Paket im selben pnpm-Workspace, kein zweiter
-Workspace. Beide Shells verwenden die App-Pins unter `apps/` und das gemeinsame
-`pnpm-lock.yaml`. Fitness, Fuel, Journal und Plan sind Gitlinks. Relax ist eine
-Downstream-Dateikopie mit `.vos-source`.
+Workspace. Beide Shells verwenden die App-Gitlinks unter `apps/` und das gemeinsame
+`pnpm-lock.yaml`. CI löst die fünf App-Gitlinks während des Builds auf ihren
+aktuellen Remote-`master` auf; Gitlink-SHAs im Parent sind lokale Snapshots.
 
 Owner-Metapher (2026-11-11): `shell/src/` = Shell-Quellcode; `prod/` = Play-/App-
 Store- und Klienten-Gewand derselben Kombi (Analogie `fitness-dev` →
@@ -104,20 +104,21 @@ ist Planung, kein Nachweis eines Builds oder Releases.
 **Funktionierende Zwischen- und Endstände sofort committen, ohne nachzufragen.**
 Thematisch passende Doku gehört in denselben Commit.
 
-Ein Parent-Commit speichert die App-Commits als Gitlinks. `branch =` in
-`.gitmodules` steuert nur Updates mit `--remote`; es ersetzt keinen Gitlink.
-Lokaler Branchname, konfigurierter Integrationsbranch und gespeicherter Commit
-sind getrennte Angaben. Detached HEAD ist bei gepinnten Checkouts zulässig.
+Der Parent speichert App-Gitlinks als Commit-Snapshots. Für Builds sind diese
+Snapshots nicht die Quelle: `.github/scripts/update-apps-master.sh` löst die
+fünf App-Gitlinks während des CI-Builds auf den aktuellen `master`-HEAD auf;
+der verschachtelte Plan/6Pack-Gitlink folgt ebenfalls `master`. Die Checkouts
+liegen dann im üblichen detached HEAD. App-Quellen nur in `~/dev/<modul>-dev`
+bearbeiten, nie in den materialisierten `apps/*`-Build-Checkouts.
 
-App-Änderungen zuerst im zuständigen Quellrepo committen und den benötigten
-App-Stand veröffentlichen, bevor ein neuer Parent-Gitlink darauf zeigt.
-Ein lokal-only Commit darf kein CI-Gitlink werden. Quellveröffentlichung und
-Parent-Push bleiben bewusste Schritte im autorisierten Release-Auftrag.
+CI installiert mit dem Lockfile-Abgleich gegen die aktuellen App-Manifeste
+(`pnpm install --no-frozen-lockfile`); eine App-Änderung braucht keinen
+manuellen Parent-Pin oder Lockfile-Commit. Der Auto-Shell-Pin-Workflow pflegt
+Gitlink-Snapshots als Metadaten, nicht als Build-Quelle. `.gitmodules`
+`branch = master` steuert das CI-Fetch-Ziel.
 
-Bei geänderten App-Abhängigkeiten das gemeinsame Lockfile im Root mit pnpm
-aktualisieren und mit dem Gitlink committen. Kein zweites Produkt-Lockfile.
-Hooks können Pointer zusätzlich stagen oder beim Push Lockfiles ändern;
-ihren tatsächlichen Inhalt prüfen und nicht als Freigabeersatz behandeln.
+Hooks können beim Commit/Push Pointer oder Lockfiles berühren; ihren tatsächlichen
+Inhalt prüfen. Kein zweites Produkt-Lockfile.
 Meta-Repo-Push nur nach ausdrücklichem Auftrag. Grundlage dafür
 (verifiziert 2026-11-06): `origin` ist das öffentliche Repo
 `Vital-OS/vitalos` (Org-Umzug von `nimmsel23` am 2026-11-29), und
@@ -129,10 +130,10 @@ nach freigegebenem, dokumentiertem Release.
 
 ## Paketmanager und Build-Ziele
 
-Ein Workspace unter `~/vitalos`: Shell, `prod` und die Pins unter `apps/`.
+Ein Workspace unter `~/vitalos`: Shell, `prod` und die App-Checkouts unter `apps/`.
 `~/dev` nicht in `pnpm-workspace.yaml` aufnehmen. Der Paketbaum liegt in
 `node_modules/.pnpm`; `~/.local/share/pnpm/store` ist nur der Download-Cache.
-Layout und Pin-Regel: `docs/DEPLOYMENT.md`.
+Layout und CI-Quellauflösung: `docs/DEPLOYMENT.md`.
 
 Pin `pnpm@11.3.0` beibehalten. Bei
 `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK` den pnpm-Schreibzugriff in der
@@ -157,12 +158,11 @@ Veröffentlichung sind getrennte Nachweise. Kein erfolgreicher Teil ersetzt die
 
 ## Private App-/Shell-Releases
 
-App-Weg: `dev → master` (Standalone-Live) und Shell-Pin auf `origin/master`
-via `vos-release` / `vos-ship` (kein `vitalos`-Branch als Pin-Ziel; `.gitmodules`
-`branch = master`). `vos-release-pr`, `vos-ship` und `vos-release` gehören zum
-privaten Release-Weg, nicht zur Store-Veröffentlichung. Ein autorisierter Push
-von Meta-`master` löst die Shell-CI aus. Ein App-Push verschiebt den Parent-
-Gitlink nicht automatisch.
+App-Weg: `dev → master` (Standalone-Live). Shell- und Produkt-CI lösen die
+App-Gitlinks beim Build jeweils auf den aktuellen `master`-HEAD auf. `.gitlink`
+Snapshots können separat aktualisiert werden, sind aber kein Freigabeschritt
+für den Build. `vos-release-pr`, `vos-ship` und `vos-release` gehören zum
+privaten Release-Weg, nicht zur Store-Veröffentlichung.
 
 Produkt-Releases pinnen den gesamten Meta-Repo-Stand, optional mit `product-*`-
 Tag. Der frühere Remote `product` ist entfernt (Repo gelöscht, 2026-11-29).
@@ -174,7 +174,8 @@ ihren jeweiligen expliziten Veröffentlichungsauftrag.
 Plan besitzt `src/views/Plan` und `training/6pack` einschließlich Skills. Die Shells
 und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `apps/plan`.
 Learn kommt aus `apps/fitness/src/views/Learn`, Habits aus `apps/journal/apps/habits`.
-Die Gitlinks sind `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`. `apps/relax` ist Downstream-Quelle (`.vos-source`), kein Gitlink.
+Die App-Gitlinks sind `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`
+und `apps/relax`. `apps/relax` verfolgt ebenfalls `master`.
 `learn-app`, `6pack-app`, `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr;
 lokale Rest-Checkouts und deren Git-Stores bleiben als Arbeitsstände erhalten.
 Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.

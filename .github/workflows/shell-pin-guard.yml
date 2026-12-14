@@ -1,16 +1,7 @@
 name: Shell pin and lockfile guard
 
-# Direkt nach einem Push auf master: ein Pin, der nicht auf dem
-# *-dev-master liegt, und ein veraltetes pnpm-lock.yaml werden als eigene
-# Meldung rot, bevor der Deploy-Install an ERR_PNPM_OUTDATED_LOCKFILE
-# scheitert. Auf pull_request prüft pins-on-master nur Gitlinks, die der
-# PR gegenüber seiner Base ändert. Der Lockfile-Job bleibt vollständig:
-# er gleicht pnpm-lock.yaml mit den package.json der ausgecheckten Pins
-# ab und hängt nicht an der Ancestry.
-#
-# Der Install-Schritt von Deploy VitalOS Shell bleibt pnpm install
-# --frozen-lockfile. Hier reicht --lockfile-only: derselbe Abgleich der
-# Specifier, ohne node_modules.
+# Prüft Parent-Gitlinks und löst die App-Quellen für den Lockfile-Abgleich
+# jeweils auf den aktuellen master-HEAD der Dev-Repos auf.
 
 on:
   push:
@@ -56,16 +47,12 @@ jobs:
         with:
           fetch-depth: 0
           submodules: false
-      - name: Submodules per HTTPS
+      - name: App-Masterstände per HTTPS
         env:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
         run: |
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
-          git submodule sync
-          git submodule update --init
-          # Vor dem Lockfile: sonst sieht pnpm die package.json von
-          # apps/plan/training/6pack nicht und ein Pin-PR bleibt grün,
-          # obwohl der Shell-Build die Dateien braucht.
+          bash .github/scripts/update-apps-master.sh
           bash .github/scripts/init-nested-sixpack.sh
       - uses: pnpm/action-setup@v6
         with:
@@ -78,14 +65,10 @@ jobs:
         run: |
           set -euo pipefail
           log="$(mktemp)"
-          if pnpm install --lockfile-only --frozen-lockfile >"$log" 2>&1; then
+          if pnpm install --lockfile-only --no-frozen-lockfile >"$log" 2>&1; then
             cat "$log"
             exit 0
           fi
           cat "$log"
-          if grep -q 'ERR_PNPM_OUTDATED_LOCKFILE' "$log"; then
-            echo "::error title=ERR_PNPM_OUTDATED_LOCKFILE::pnpm-lock.yaml passt nicht zu den package.json der gepinnten Submodule. Ein Pin-Bump muss das Lockfile im selben Commit neu schreiben (pnpm install --lockfile-only --no-frozen-lockfile)."
-          else
-            echo "::error title=Lockfile-Prüfung rot::pnpm install --lockfile-only --frozen-lockfile ist fehlgeschlagen. Log oben."
-          fi
+          echo "::error title=Lockfile-Auflösung fehlgeschlagen::pnpm-lock.yaml ließ sich mit den aktuellen master-Arbeitsständen nicht aktualisieren."
           exit 1

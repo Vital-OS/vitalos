@@ -7,10 +7,11 @@ cd "$(git rev-parse --show-toplevel)"
 
 # Vercel stellt den Build-Cache vor dem Install wieder her. Darin liegen die
 # node_modules der Workspace-Pakete (apps/fitness, apps/fuel, …) ohne .git.
-# `git submodule update --init` klont nur, wenn <path>/.git fehlt, und
-# `git clone` bricht bei einem nicht-leeren Ziel ab. Der eingebaute Retry
-# löscht das Verzeichnis nicht. Initialisierte Checkouts (lokal, GitHub
-# Actions) bleiben unangetastet; leere Platzhalter ebenfalls.
+# Der CI-Checkout folgt beim Build dem aktuellen master-HEAD der App-Repos.
+# Beim Wiederherstellen eines Vercel-Caches können unter apps/* alte
+# node_modules ohne Git-Metadaten liegen. Nur solche veralteten Arbeitsordner
+# werden entfernt; initialisierte Submodule bleiben erhalten und folgen danach
+# für den Build dem aktuellen master-HEAD.
 clear_stale_submodule_worktrees() {
   local toplevel line key name path dir git_top dir_phys top_phys modules
   toplevel=$(git rev-parse --show-toplevel)
@@ -74,10 +75,8 @@ if [[ -f .gitmodules ]]; then
   sed -i "s|https://github.com/|${GH_BASE}|g" .gitmodules
 fi
 
-git submodule sync
 clear_stale_submodule_worktrees
-# Kein --recursive: journal pinnt private aos-* außerhalb von src/.
-git submodule update --init
+bash .github/scripts/update-apps-master.sh
 bash .github/scripts/init-nested-sixpack.sh
 
 # KB-SOT (öffentlich), gleiches Muster wie deploy-shell.yml
@@ -103,4 +102,4 @@ fi
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 corepack enable
 corepack prepare pnpm@11.3.0 --activate
-pnpm install --frozen-lockfile
+pnpm install --no-frozen-lockfile

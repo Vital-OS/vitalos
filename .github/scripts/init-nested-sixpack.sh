@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# apps/plan/training/6pack ist seit plan-dev 0f8fb0da ein Gitlink auf
-# Vital-OS/6pack-dev. Die Shell-CI bleibt ohne --recursive, weil
+# apps/plan/training/6pack ist ein Gitlink auf Vital-OS/6pack-dev. Die
+# CI löst ihn auf den aktuellen master-HEAD auf. Die Shell-CI bleibt ohne --recursive, weil
 # apps/journal private aos-* Submodule pinnt, die das CI-Token nicht liest.
 # Eingehängt werden die Plan-Gitlinks, die der Shell-Build liest.
 # Danach müssen die Dateien da sein, die Smoke-Test und Produkt-Build importieren.
@@ -21,7 +21,7 @@ mode="$(git -C "$plan" ls-tree HEAD training/6pack | awk '{print $1}')"
 if [[ "$mode" == "160000" ]]; then
   # extraheader des vitalos-Checkouts ist auf dieses Repo beschränkt und
   # liefert auf öffentlichen *-dev-Repos 404. 6pack-dev ist öffentlich.
-  git -C "$plan" -c http.https://github.com/.extraheader= submodule update --init -- training/6pack
+  git -C "$plan" -c http.https://github.com/.extraheader= submodule update --init --remote --checkout -- training/6pack
 fi
 
 root="$plan/training/6pack"
