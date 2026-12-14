@@ -50,8 +50,8 @@ module.exports = defineConfig(async ({ mode }) => {
     path.resolve(HABITS, "src/lib/firebase.config.js"),
     path.resolve(RELAX, "firebase.config.js"),
     path.resolve(APP_ROOT, "src/apps/plan/firebase.config.js"),
-    path.resolve(APP_ROOT, "src/apps/plan/training/6pack/firebaseConfig.js"),
-    path.resolve(APP_ROOT, "src/apps/plan/training/6pack/skills/firebase.config.js"),
+    path.resolve(APP_ROOT, "src/apps/6pack/firebaseConfig.js"),
+    path.resolve(APP_ROOT, "src/apps/6pack/skills/firebase.config.js"),
   ]);
   const productFirebaseConfig = {
     name: "vos-fitness:product-firebase-config",

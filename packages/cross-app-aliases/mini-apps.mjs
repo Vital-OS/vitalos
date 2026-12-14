@@ -1,8 +1,8 @@
-// Shell integration: Plan owns Training, 6Pack and Skills; Fitness owns shared runtime/context.
+// Shell integration: Plan and 6Pack own their app sources; Fitness owns shared runtime/context.
 import { dirname, isAbsolute, relative, resolve, sep } from 'path'
 import { existsSync, statSync, readFileSync } from 'fs'
 
-// Root is the pinned Fitness checkout. Plan is its sibling owner of all training sources.
+// Root is the pinned Fitness checkout. Plan and 6Pack are sibling app pins.
 function firstExisting(root, siblings) {
   for (const name of siblings) {
     const dir = resolve(root, '..', name)
@@ -13,7 +13,7 @@ function firstExisting(root, siblings) {
 
 export function miniAppSubmodulePlugin(root) {
   const planRoot = firstExisting(root, ['plan', 'plan-app', 'plan-dev'])
-  const sixpackRoot = planRoot && resolve(planRoot, 'training/6pack')
+  const sixpackRoot = firstExisting(root, ['6pack', '6pack-dev'])
   // Skills is owned by the shared 6Pack source, never the legacy Skills repo.
   const skillsRoot = sixpackRoot ? resolve(sixpackRoot, 'skills') : null
 
@@ -36,7 +36,7 @@ export function miniAppSubmodulePlugin(root) {
   const neighborRoots = [planRoot, sixpackRoot, skillsRoot].filter(Boolean)
 
   return {
-    name: 'vitalos-plan-training-source',
+    name: 'vitalos-app-submodule-sources',
     enforce: 'pre',
     // CSS-/Asset-Importe der Mini-Apps ohne feste Relativpfade: `@import "@vos-6pack/sixpack.css"`
     // (postcss-import löst sie über resolve.alias auf, resolveId-Hooks sehen sie nicht).

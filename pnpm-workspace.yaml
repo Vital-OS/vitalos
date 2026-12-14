@@ -7,7 +7,7 @@ packages:
   - "."
   - "prod"
   - "src/apps/fitness"
-  - "src/apps/plan/training/6pack"
+  - "src/apps/6pack"
   - "src/apps/plan"
   - "src/apps/fuel"
   - "src/apps/journal"

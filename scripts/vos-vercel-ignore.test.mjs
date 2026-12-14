@@ -32,7 +32,7 @@ test('shell sources build, docs and CI do not', () => {
   assert.equal(fileAffectsShell('ios/App/App.xcodeproj'), false)
 })
 
-test('only the five app gitlinks count as a pin-only parent diff', () => {
+test('only app gitlinks count as a pin-only parent diff', () => {
   assert.equal(parentDiffIsPinOnly(['src/apps/relax']), true)
   assert.equal(parentDiffIsPinOnly(['src/apps/fitness', 'src/apps/plan']), true)
   assert.equal(parentDiffIsPinOnly(['src/apps/relax', 'pnpm-lock.yaml']), false)

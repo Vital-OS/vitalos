@@ -19,7 +19,7 @@ module.exports = {
     siblingGlob("journal-dev", "src/apps/journal"),
     siblingGlob("journal-dev/apps/habits", "src/apps/journal/apps/habits"),
     siblingGlob("plan-dev", "src/apps/plan"),
-    "../src/apps/plan/training/6pack/**/*.{js,jsx,ts,tsx}",
+    "../src/apps/6pack/**/*.{js,jsx,ts,tsx}",
     "../src/shell/**/*.{js,jsx,ts,tsx}",
   ],
   safelist: [

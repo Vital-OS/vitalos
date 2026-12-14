@@ -2,16 +2,15 @@
 
 ## Quellenkonsolidierung 2026-12-04
 
-Die Shell und das Produkt verwenden fünf App-Gitlinks: Fitness, Fuel, Journal,
-Relax und Plan. Plan enthält Training, 6Pack und Skills; Fitness enthält Learn;
+Die Shell und das Produkt verwenden App-Gitlinks für Fitness, Fuel, Journal,
+Relax, Plan und 6Pack. 6Pack besitzt auch Skills; Fitness enthält Learn;
 Journal enthält Habits. Alte lokale `learn-app`-/`6pack-app`-/`skills-app`-Checkouts
 bleiben erhalten, werden aber weder installiert noch gebaut. Standalone-URLs
 bleiben unverändert. Details: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
 `vos-release`/`vos-ship`/`vos-release-pr` akzeptieren die alten Modulnamen weiter:
-`skills` und `6pack` führen zu Plan, `learn` zu Fitness, `habits` zu Journal.
-CI-Builds lesen bei jedem Lauf die aktuellen `master`-Heads der fünf App-Repos
-über `.github/scripts/update-apps-master.sh`; der verschachtelte Plan/6Pack-
-Gitlink wird ebenso aktualisiert. Gespeicherte Parent-Gitlinks bleiben
+`skills` und `6pack` führen zu 6Pack, `learn` zu Fitness, `habits` zu Journal.
+CI-Builds lesen bei jedem Lauf die aktuellen `master`-Heads der sechs App-Repos
+über `.github/scripts/update-apps-master.sh`. Gespeicherte Parent-Gitlinks bleiben
 Git-Snapshots für normale Checkouts, steuern aber den CI-Build nicht.
 `check-shared-layout` vergleicht Checkout und Parent-Snapshot nur ohne
 `VITALOS_CI_APP_MASTER_HEADS=1`. Die Produkt-Workflows setzen die Variable nach
@@ -127,8 +126,8 @@ Pro Modul:
 2. `vos-release` kann den Gitlink-Snapshot unter `apps/<modul>` auf `origin/master`
    setzen. Das ist Metadatenpflege und kein notwendiger Build-Schritt.
 3. Shell- und Produkt-CI lösen die App-Gitlinks beim Build selbst mit
-   `.github/scripts/update-apps-master.sh` auf `master` auf; Plan/6Pack wird
-   ebenfalls aufgelöst. pnpm aktualisiert den Lockfile-Abgleich im Build.
+   `.github/scripts/update-apps-master.sh` auf `master` auf; Plan und 6Pack werden
+   als direkte App-Pins aufgelöst. pnpm aktualisiert den Lockfile-Abgleich im Build.
 
 Das Meta-Repo deployt nur noch: Shell (`deploy-shell.yml`), Firestore-Rules (manuell), Push-Functions,
 `vos-fitness`. Die früheren App-Deploys (`deploy-fitness/fuel/habits/journal/learn/relax/plan/skills.yml`) liegen in
@@ -136,7 +135,7 @@ Das Meta-Repo deployt nur noch: Shell (`deploy-shell.yml`), Firestore-Rules (man
 
 ## Fitness, Plan, 6Pack, Skills
 
-`fitness-dev` trägt Plan, 6Pack und Skills **nicht mehr als Gitlinks**. Der Fitness-Build (und Shell, Habits, Learn,
+`fitness-dev` trägt Plan, 6Pack und Skills **nicht mehr als Gitlinks**; VitalOS führt diese Pins eigenständig unter `src/apps/`. Der Fitness-Build (und Shell, Habits, Learn,
 vos-fitness) löst sie über die Nachbar-Checkouts auf: `../src/apps/plan` | `../plan-dev`, `../6pack-app` | `../6pack-dev`,
 `../skills-app` | `../skills-dev` (Resolver `vite-miniapp-submodules.mjs`; CSS-Importe über die Aliase
 `@vos-6pack/…` und `@vos-skills/…`; Tailwind-Quellen und `build:plan-data` ebenso). Die drei sind normale Module
@@ -159,9 +158,9 @@ Ein Workspace, `~/vitalos`. `prod` ist darin ein Paket neben der privaten Shell,
 | `~/vitalos` | Shell, `prod`, App-Pins unter `apps/` | Root `pnpm-lock.yaml` |
 | `~/dev/<modul>-dev` | Arbeitskopie und Standalone-CI dieser einen App | eigenes Lockfile |
 
-Mitglieder stehen in `pnpm-workspace.yaml`: `.`, `prod`, `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`, `src/apps/plan/training/6pack`, `src/apps/relax`, `packages/cross-app-aliases`. `~/dev` gehört nicht in diese Liste.
+Mitglieder stehen in `pnpm-workspace.yaml`: `.`, `prod`, `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`, `src/apps/6pack`, `src/apps/relax`, `packages/cross-app-aliases`. `~/dev` gehört nicht in diese Liste.
 
-Alle fünf `apps/*`-Pfade sind Gitlinks. Normale Checkouts materialisieren den
+Alle sechs `src/apps/*`-Pfade sind Gitlinks. Normale Checkouts materialisieren den
 gespeicherten Snapshot; Build-CI überschreibt ihn auf den aktuellen Remote-
 `master`-HEAD. `~/dev/<modul>-dev` bleibt die Arbeitskopie. Der CI-Lockfile-
 Abgleich wird gegen die gerade geholten App-Manifeste aktualisiert und nicht

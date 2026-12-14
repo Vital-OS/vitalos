@@ -47,7 +47,7 @@ const pushModule = await readFile(new URL('../../src/shell/sixpackPush.js', impo
 assert.match(pushModule, /serviceWorkerUrl: SIXPACK_PUSH_SW_URL/, 'shell push uses its own messaging service worker');
 assert.match(pushModule, /'\/sixpack-push\/'/, 'shell push scope stays separate from the shell SW');
 // Execute the real photo auth adapter against an existing shell Firebase session.
-const authSource = await readFile(new URL('../../src/apps/plan/training/6pack/photoAuth.js', import.meta.url), 'utf8');
+const authSource = await readFile(new URL('../../src/apps/6pack/photoAuth.js', import.meta.url), 'utf8');
 const stripped = authSource.replace(/^import .*;\n/gm, '');
 const authCode = await esbuild.transform(stripped, { format: 'cjs' });
 const shellApp = { name: '[DEFAULT]', options: { projectId: 'fitness-aos' } };

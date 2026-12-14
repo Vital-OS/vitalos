@@ -47,8 +47,8 @@ Sicherheitsvorgaben in diesem Repository.
 `~/vitalos` enthält private PWA und Store-Produkt. Die private Shell liegt in
 `src/shell/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
 kein eigenes Git-Repo und ist ein Paket im selben pnpm-Workspace, kein zweiter
-Workspace. Beide Shells verwenden die App-Gitlinks unter `apps/` und das gemeinsame
-`pnpm-lock.yaml`. CI löst die fünf App-Gitlinks während des Builds auf ihren
+Workspace. Beide Shells verwenden die App-Gitlinks unter `src/apps/` und das gemeinsame
+`pnpm-lock.yaml`. CI löst die sechs App-Gitlinks während des Builds auf ihren
 aktuellen Remote-`master` auf; Gitlink-SHAs im Parent sind lokale Snapshots.
 
 Owner-Metapher (2026-11-11): `src/shell/` = Shell-Quellcode; `prod/` = Play-/App-
@@ -91,7 +91,7 @@ ist Planung, kein Nachweis eines Builds oder Releases.
 
 - Private Shell: `~/vitalos/src/shell`; Produkt-Shell und native Produktkonfiguration:
   `~/vitalos/prod`. Quelländerungen standardmäßig auf `master`.
-- App-Quellcode: jeweiliges `~/dev/<modul>-dev`. Der Pin unter `apps/<modul>`
+- App-Quellcode: jeweiliges `~/dev/<modul>-dev`. Der Pin unter `src/apps/<modul>`
   zeigt auf den veröffentlichten `master` und ist keine zweite Entwicklungsquelle.
 - Keine `.bak`-Dateien anlegen (Git ist die Historie; `*.bak*` ist gitignored).
   Nur eigene Pfade committen. Fremde uncommitted Arbeit nicht anfassen — aber
@@ -106,8 +106,7 @@ Thematisch passende Doku gehört in denselben Commit.
 
 Der Parent speichert App-Gitlinks als Commit-Snapshots. Für Builds sind diese
 Snapshots nicht die Quelle: `.github/scripts/update-apps-master.sh` löst die
-fünf App-Gitlinks während des CI-Builds auf den aktuellen `master`-HEAD auf;
-der verschachtelte Plan/6Pack-Gitlink folgt ebenfalls `master`. Die Checkouts
+sechs App-Gitlinks während des CI-Builds auf den aktuellen `master`-HEAD auf. Die Checkouts
 liegen dann im üblichen detached HEAD. App-Quellen nur in `~/dev/<modul>-dev`
 bearbeiten, nie in den materialisierten `apps/*`-Build-Checkouts.
 
@@ -171,15 +170,14 @@ ihren jeweiligen expliziten Veröffentlichungsauftrag.
 
 ## Plan, Mini-Apps und Coach
 
-Plan besitzt `src/views/Plan` und `training/6pack` einschließlich Skills. Die Shells
-und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `src/apps/plan`.
+Plan besitzt `src/views/Plan`; 6Pack einschließlich Skills kommt eigenständig aus `src/apps/6pack`. Die Shells
+und Fitness-Wrapper beziehen Plan aus `src/apps/plan` und 6Pack/Skills aus `src/apps/6pack`.
 Learn kommt aus `src/apps/fitness/src/views/Learn`, Habits aus `src/apps/journal/apps/habits`.
-Die App-Gitlinks sind `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`
-und `src/apps/relax`. `src/apps/relax` verfolgt ebenfalls `master`.
-`learn-app`, `6pack-app`, `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr;
-lokale Rest-Checkouts und deren Git-Stores bleiben als Arbeitsstände erhalten.
+Die App-Gitlinks sind `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`,
+`src/apps/6pack` und `src/apps/relax`. `src/apps/relax` verfolgt ebenfalls `master`.
+`learn-app` und `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr. Der frühere Root-Altcheckout `6pack-app` mit lokalen Änderungen liegt außerhalb des Repos im Legacy-Archiv. 6Pack/Skills kommen aus dem Gitlink `src/apps/6pack`.
 Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.
-Release-Aliase: `learn` → Fitness, `6pack`/`skills` → Plan, `habits` → Journal.
+Release-Aliase: `learn` → Fitness, `6pack`/`skills` → 6Pack, `habits` → Journal.
 Keine Standalone-Einstiege oder Hosting-Sites dadurch entfernen.
 
 Coach ist unabhängig in `~/dev/coach-dev`, kein VitalOS-App-Submodul.

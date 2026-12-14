@@ -10,7 +10,7 @@ cd "$(git rev-parse --show-toplevel)"
 # Apps-Layout (2026-12-14): Submodule unter src/apps/ (habits gehört zu journal,
 # learn zu fitness). diff-tree statt --cached: nach dem Commit ist der Staging-
 # Bereich leer, der Commit selbst ist die Quelle.
-SUBMODULE_CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -E '^src/apps/(fitness|fuel|journal|relax|plan)$' || true)
+SUBMODULE_CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -E '^src/apps/(fitness|fuel|journal|relax|plan|6pack)$' || true)
 if [ -n "$SUBMODULE_CHANGED" ]; then
   echo "ℹ️  Submodule-Pointer geändert: $SUBMODULE_CHANGED"
   echo "   Nach Push: Deploy VitalOS Shell (CI) baut und deployed die Shell mit den gepinnten App-Ständen."

@@ -25,9 +25,9 @@ STANDALONE_DIRS[habits]="/home/alpha/dev/journal-dev"
 STANDALONE_DIRS[journal]="/home/alpha/dev/journal-dev"
 STANDALONE_DIRS[learn]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[relax]="/home/alpha/dev/relax-dev"
-STANDALONE_DIRS[6pack]="/home/alpha/dev/plan-dev"
+STANDALONE_DIRS[6pack]="/home/alpha/dev/6pack-dev"
 STANDALONE_DIRS[plan]="/home/alpha/dev/plan-dev"
-STANDALONE_DIRS[skills]="/home/alpha/dev/plan-dev"
+STANDALONE_DIRS[skills]="/home/alpha/dev/6pack-dev"
 
 SUBMODULE_DIRS[fitness]="$VITALOS_DIR/src/apps/fitness"
 SUBMODULE_DIRS[fuel]="$VITALOS_DIR/src/apps/fuel"
@@ -35,11 +35,11 @@ SUBMODULE_DIRS[habits]="$VITALOS_DIR/src/apps/journal"
 SUBMODULE_DIRS[journal]="$VITALOS_DIR/src/apps/journal"
 SUBMODULE_DIRS[learn]="$VITALOS_DIR/src/apps/fitness"
 SUBMODULE_DIRS[relax]="$VITALOS_DIR/src/apps/relax"
-SUBMODULE_DIRS[6pack]="$VITALOS_DIR/src/apps/plan"
+SUBMODULE_DIRS[6pack]="$VITALOS_DIR/src/apps/6pack"
 SUBMODULE_DIRS[plan]="$VITALOS_DIR/src/apps/plan"
-SUBMODULE_DIRS[skills]="$VITALOS_DIR/src/apps/plan"
+SUBMODULE_DIRS[skills]="$VITALOS_DIR/src/apps/6pack"
 
-# Plan besitzt Training/6Pack/Skills; Fitness besitzt Learn. Alte Modulnamen bleiben Aliase.
+# Plan besitzt Plan, 6Pack besitzt 6Pack/Skills; Fitness besitzt Learn. Alte Modulnamen bleiben Aliase.
 
 SOURCE_BRANCHES[fitness]="master"
 SOURCE_BRANCHES[fuel]="master"
@@ -118,9 +118,9 @@ Usage:
   vos-release --help
 
 Modules:
-  skills fitness fuel habits journal learn relax 6pack plan
+  fitness fuel journal relax plan 6pack
 
-  skills und 6pack sind Aliase für plan; learn für fitness; habits für journal.
+  skills ist Alias für 6pack; learn für fitness; habits für journal.
 
 Behavior:
   - Weg: origin/dev wird per Fast-Forward nach master geschoben (kein PR), dann Shell-Pin.
@@ -279,7 +279,7 @@ resolve_modules() {
                 case "$1" in
                   habits) SELECTED_MODULES+=(journal) ;;
                   learn) SELECTED_MODULES+=(fitness) ;;
-                  6pack|skills) SELECTED_MODULES+=(plan) ;;
+                  6pack|skills) SELECTED_MODULES+=(6pack) ;;
                   *) SELECTED_MODULES+=("$1") ;;
                 esac
                 ;;

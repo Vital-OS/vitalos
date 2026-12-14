@@ -5,7 +5,7 @@ import { miniAppSubmodulePlugin } from '../packages/cross-app-aliases/mini-apps.
 import { crossAppAliases } from '../packages/cross-app-aliases/index.mjs'
 
 const fitness = resolve('src/apps/fitness')
-const plan = resolve('src/apps/plan')
+const sixpack = resolve('src/apps/6pack')
 const plugin = miniAppSubmodulePlugin(fitness)
 const context = { resolve: async () => null }
 for (const source of [
@@ -16,12 +16,12 @@ for (const source of [
 ]) {
   const expected =
     source.endsWith('Skills/embed.jsx') || source.includes('/skills/')
-      ? resolve(plan, 'training/6pack/skills/embed.jsx')
-      : resolve(plan, 'training/6pack/embed.jsx')
+      ? resolve(sixpack, 'skills/embed.jsx')
+      : resolve(sixpack, 'embed.jsx')
   assert.equal(await plugin.resolveId.call(context, resolve(fitness, source), resolve('src/App.jsx')), expected)
 }
 const aliases = plugin.config().resolve.alias
-assert.equal(aliases.find((a) => a.find.test('@vos-skills/embed.jsx')).replacement, `${plan}/training/6pack/skills/`)
+assert.equal(aliases.find((a) => a.find.test('@vos-skills/embed.jsx')).replacement, `${sixpack}/skills/`)
 assert.equal(resolve(crossAppAliases()['@learn']), resolve(fitness, 'src'))
 const modules = readFileSync('.gitmodules', 'utf8')
 const workspace = readFileSync('pnpm-workspace.yaml', 'utf8')
@@ -29,9 +29,9 @@ for (const retired of ['learn-app', '6pack-app', 'skills-app']) {
   assert(!modules.includes(retired))
   assert(!workspace.includes(retired))
 }
-assert(workspace.includes('src/apps/plan/training/6pack'))
+assert(workspace.includes('src/apps/6pack'))
 const wrapper = readFileSync('prod/src/shell/CoreSkillsApp.jsx', 'utf8')
-assert(wrapper.includes('src/apps/plan/training/6pack/skills/embed.jsx'))
+assert(wrapper.includes('src/apps/6pack/skills/embed.jsx'))
 assert(existsSync(resolve(fitness, 'src/views/Learn/index.jsx')))
 assert(existsSync(resolve('src/apps/journal/apps/habits/src')))
 // The production build must reject a hidden dependency on a retired checkout.
@@ -45,4 +45,4 @@ assert.throws(
     }),
   /Retired app source/,
 )
-console.log('Consolidated sources: Plan embeds, Learn/Fitness, Habits/Journal and retired-source guard passed.')
+console.log('Consolidated sources: Plan, 6Pack/Skills, Learn/Fitness, Habits/Journal and retired-source guard passed.')

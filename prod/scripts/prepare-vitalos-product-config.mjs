@@ -41,7 +41,7 @@ function writeServiceWorkers(outDir) {
   if (!outDir) throw new Error("Pass the built output directory after --write-service-workers");
   const serializedConfig = JSON.stringify(product.config);
   for (const name of ["firebase-messaging-sw.js", "vitalos-messaging-sw.js", "sixpack-messaging-sw.js", "journal-messaging-sw.js"]) {
-    const sourcePath = name === "sixpack-messaging-sw.js" ? path.join(ROOT, "../src/apps/plan/training/6pack/public", name)
+    const sourcePath = name === "sixpack-messaging-sw.js" ? path.join(ROOT, "../src/apps/6pack/public", name)
       : name === "journal-messaging-sw.js" ? path.join(ROOT, "../src/apps/journal/public", name)
       : path.join(ROOT, "public", name);
     const source = fs.readFileSync(sourcePath, "utf8");

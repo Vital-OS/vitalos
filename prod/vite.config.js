@@ -14,7 +14,7 @@ const VITALOS_SRC  = resolve(__dirname, 'src')
 const FITNESS_DEV  = resolve(APP_ROOT, 'src/apps/fitness')
 const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 
-// Plan, 6Pack und Skills kommen aus src/apps/plan; Learn kommt aus src/apps/fitness
+// Plan kommt aus src/apps/plan; 6Pack und Skills aus src/apps/6pack; Learn aus src/apps/fitness
 // (nicht aus der eingebetteten Kopie unter src/apps/fitness/src/views bzw. dem verschachtelten
 // src/apps/fitness/plan und src/apps/fitness/Skills). Die Views in src/apps/fitness importieren weiterhin
 // ihre alten Pfade; dieser Resolver biegt sie auf die Submodule um (Muster wie
@@ -25,8 +25,8 @@ const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 // zurückgeleitet, sofern es existiert — sonst entstünde z. B. ein zweiter UserContext,
 // zu dem der Provider der Shell nicht passt.
 const PLAN_APP     = resolve(APP_ROOT, 'src/apps/plan')
-const SKILLS_APP   = resolve(APP_ROOT, 'src/apps/plan/training/6pack/skills')
-const SIXPACK_APP  = resolve(APP_ROOT, 'src/apps/plan/training/6pack')
+const SKILLS_APP   = resolve(APP_ROOT, 'src/apps/6pack/skills')
+const SIXPACK_APP  = resolve(APP_ROOT, 'src/apps/6pack')
 const PLAN_VIEWS   = resolve(PLAN_APP, 'src/views/Plan')
 const MINIAPP_MAPS = [
   { local: resolve(FITNESS_SRC, 'views/Plan'),   source: PLAN_VIEWS },
@@ -220,9 +220,9 @@ export default defineConfig(({ mode }) => {
           { path: '../src/apps/journal', name: 'Journal' },
           { path: '../src/apps/fitness/src/views/Learn', name: 'Learn' },
           { path: '../src/apps/relax', name: 'Relax' },
-          { path: '../src/apps/plan/training/6pack', name: '6Pack' },
+          { path: '../src/apps/6pack', name: '6Pack' },
           { path: '../src/apps/plan', name: 'Plan' },
-          { path: '../src/apps/plan/training/6pack/skills', name: 'Skills' },
+          { path: '../src/apps/6pack/skills', name: 'Skills' },
         ],
       }),
       react(),

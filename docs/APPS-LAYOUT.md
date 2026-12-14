@@ -12,19 +12,20 @@ vitalos/
   src/apps/fuel/             Gitlink auf fuel-dev/master
   src/apps/journal/          Gitlink auf journal-dev/master; besitzt auch Habits
   src/apps/relax/            Gitlink auf relax-dev/master
-  src/apps/plan/             Gitlink auf plan-dev/master; besitzt training/6pack inkl. Skills
-  prod/src/                 eigene Produkt-Shell
+  src/apps/plan/             Gitlink auf plan-dev/master; besitzt Plan
+  src/apps/6pack/            Gitlink auf 6pack-dev/master; besitzt 6Pack inkl. Skills
+  prod/src/                  eigene Produkt-Shell
   packages/                 gemeinsame Meta-Pakete
   backend/                  ignorierte externe Backend-Quelle für Fuel
 ```
 
 ## Pins und Install
 
-Alle fünf `src/apps/*`-Pfade sind Gitlinks, keine vendorten Kopien der `*-dev`-Checkouts. Der Parent speichert einen reproduzierbaren Commit-Pin; CI aktualisiert die Checkouts für Builds auf den jeweiligen `master` (Skript `.github/scripts/update-apps-master.sh`). `src/apps/plan/training/6pack` folgt ebenfalls `master`. Die App-Quellen bearbeitest du nur in `~/dev/<modul>-dev`.
+Alle sechs App-Pfade unter `src/apps/` sind Gitlinks, keine vendorten Kopien der `*-dev`-Checkouts. Der Parent speichert einen reproduzierbaren Commit-Pin; CI aktualisiert die Checkouts für Builds auf den jeweiligen `master` (Skript `.github/scripts/update-apps-master.sh`). `src/apps/6pack` folgt `master` als eigenständiger Pin. Die App-Quellen bearbeitest du nur in `~/dev/<modul>-dev`.
 
-Es gibt einen pnpm-Workspace. `prod` ist ein Paket darin, neben `src/shell` und den Apps. `~/dev` steht nicht in `pnpm-workspace.yaml`. Der Paketbaum des Root-Locks liegt in `vitalos/node_modules/.pnpm`; `~/.local/share/pnpm/store` ist nur der Download-Cache. Ausführlich: [Deployment](DEPLOYMENT.md).
+Es gibt einen pnpm-Workspace. `prod` ist ein Paket darin, neben `src/shell` und den sechs App-Pins. `~/dev` steht nicht in `pnpm-workspace.yaml`. Der Paketbaum des Root-Locks liegt in `vitalos/node_modules/.pnpm`; `~/.local/share/pnpm/store` ist nur der Download-Cache. Ausführlich: [Deployment](DEPLOYMENT.md).
 
-Die Shell-Quellen liegen flach unter `src/shell/`; die fünf App-Gitlinks liegen
+Die Shell-Quellen liegen flach unter `src/shell/`; die sechs App-Gitlinks liegen
 daneben unter `src/apps/`. Root-`package.json`, Vite-Konfiguration, Workspace,
 gemeinsames Lockfile, `public/` und Build-Ausgaben bleiben im Meta-Root.
 GitHub-Repo-Namen und Submodule-IDs bleiben von lokalen Pfadnamen unabhängig.
@@ -34,8 +35,8 @@ GitHub-Repo-Namen und Submodule-IDs bleiben von lokalen Pfadnamen unabhängig.
 - Gitlinks mittels `git mv` nach `src/apps/` verschoben; `.gitmodules`, pnpm-Importer,
   relative Imports, Stylesheets und gemeinsame Komponenten-Symlinks angepasst.
 - Private Shell-Aliase zeigen auf die flache Quelle. Produkt-Aliase zu
-  `prod/src/` bleiben separat; beide Shells verwenden dieselben fünf Apps.
-- Vite-Wrapper für Fitness/Fuel, Tailwind-Scans, Rules-Generator,
+  `prod/src/` bleiben separat; beide Shells verwenden dieselben sechs App-Pins.
+- Vite-Wrapper für Fitness/Fuel/6Pack, Tailwind-Scans, Rules-Generator,
   Hosting-/Produkt-CI, Pin-Prüfungen und Release-Skripte auf neue Pfade gebracht.
 - Fuel behält seine eigenständigen relativen Backend-Reexports. Die Meta-
   Auflösung korrigiert die zusätzliche App-Verzeichnistiefe zum Root-backend.
@@ -99,7 +100,7 @@ Auf ausdrücklichen Owner-Auftrag am 2026-12-04 per GitHub-Transfer-API
 von `nimmsel23/fitness` nach `Vital-OS/fitness` übertragen und anschließend
 über `gh api repos/Vital-OS/fitness` verifiziert: öffentlich, main, nicht archiviert.
 Der lokale Remote von `~/dev/fitness` zeigt auf `git@github.com:Vital-OS/fitness.git`.
-Vorhandene uncommittete KB-Arbeit wurde nicht verändert. Die fünf betroffenen
+Vorhandene uncommittete KB-Arbeit wurde nicht verändert. Die betroffenen
 Meta-Hosting-/Produkt-/Preview-Workflows beziehen die KB jetzt aus `Vital-OS/fitness`.
 Andere bereits veröffentlichte Consumer können vorerst GitHubs alten Repository-
 Redirect nutzen; deren Umstellung erfolgt im jeweiligen Owner-Repo. Die KB bleibt GitHub-SSOT.
