@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import pins from './pins.json';
 
-export const revision = 'edd7124f37558cf9c392e36bfbfce537dd71cb06';
+export const revision = '67fab60e3a2dce140cfd1ca5ac382700f11f4a50';
 const meta = 'https://github.com/Vital-OS/vitalos';
 const docs = meta + '/blob/' + revision + '/prod/docs/';
 const apps: Record<string, string> = {
-  '6pack-app':'6Pack', 'fitness-app':'Fitness', 'fuel-app':'Fuel', 'habit-app':'Habits',
-  'journal-app':'Journal', 'learn-app':'Learn', 'plan-app':'Plan', 'relax-app':'Relax', 'skills-app':'Skills'
+  '6pack-app':'6Pack', 'fitness-app':'Fitness', 'fitness':'Fitness', 'fuel-app':'Fuel', 'fuel':'Fuel', 'habit-app':'Habits',
+  'journal-app':'Journal', 'journal':'Journal', 'learn-app':'Learn', 'plan-app':'Plan', 'plan':'Plan', 'relax-app':'Relax', 'relax':'Relax', 'skills-app':'Skills'
 };
 const stages = ['Sub-Apps', 'Shell', 'Store-Produkt'] as const;
 type Stage = typeof stages[number];
@@ -35,9 +35,9 @@ export default function ProductDelivery({productUrl,openWeek}:{productUrl?:strin
     <div className="delivery-links">{productUrl && <a href={productUrl}>Zur Produktakte im CPO-Dashboard</a>}<button onClick={openWeek}>Änderungen dieser Woche</button></div></div>
     <div className="delivery-stages" aria-label="Entwicklungsebene">{stages.map((name,i)=><button key={name} aria-pressed={stage===name} onClick={()=>setStage(name)}><strong>{name}</strong><span>{[identical+' von '+pins.length+' auf master-Stand','Private PWA und Store-Shell','Android und iOS'][i]}</span></button>)}</div>
     <section className="delivery-panel" aria-label={stage}>
-    {stage==='Sub-Apps' && <><h2>Welche Entwicklung ist eingebunden?</h2><p>Die Gitlinks in VitalOS legen den gemeinsamen Quellstand fest. Der Vergleich zeigt die am 07.12. gelesenen Branches.</p>
+    {stage==='Sub-Apps' && <><h2>Welche Entwicklung ist eingebunden?</h2><p>Die Gitlinks in VitalOS legen den gemeinsamen Quellstand fest. Der Vergleich zeigt die am 14.12. gelesenen Branches.</p>
     <label className="delta-toggle"><input type="checkbox" checked={onlyDifferent} onChange={e=>setOnlyDifferent(e.target.checked)} />Nur Abweichungen ({different.length})</label>
-    {visible.map(p=><details key={p.path}><summary><strong>{apps[p.path.split('/')[1]+'-app']}</strong><span>{p.ahead ? p.ahead+' Commits voraus' : 'Stand identisch'}</span></summary>
+    {visible.map(p=><details key={p.path}><summary><strong>{apps[p.path.split('/')[1]]}</strong><span>{p.ahead ? 'Neuerer master-Stand' : 'Stand identisch'}</span></summary>
     <div className="delivery-detail"><code>{p.path}</code><dl>{[['In VitalOS',p.pin],['master',p.upstream],['dev',p.dev]].map(([label,sha])=><div key={label}><dt>{label}</dt><dd><a href={'https://github.com/'+p.repo+'/commit/'+sha}>{sha.slice(0,8)}</a></dd></div>)}</dl>
     <a href={'https://github.com/'+p.repo+(p.ahead ? '/compare/'+p.pin+'...'+p.upstream : '')}>{p.ahead ? 'Änderungen seit Integration ansehen' : 'Entwicklungsrepository öffnen'}</a></div></details>)}
     <a className="source-link" href={meta+'/blob/'+revision+'/.gitmodules'}>Submodul-Ursprünge prüfen</a></>}
