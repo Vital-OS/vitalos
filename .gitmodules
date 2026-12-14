@@ -25,6 +25,5 @@
 [submodule "apps/relax"]
 	path = apps/relax
 	url = git@github.com:Vital-OS/relax-dev.git
-[submodule "relax-dev"]
 	ignore = untracked
 	branch = master
