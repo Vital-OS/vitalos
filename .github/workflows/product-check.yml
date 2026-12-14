@@ -33,6 +33,9 @@ on:
       - 'pnpm-lock.yaml'
       - '.github/workflows/product-check.yml'
       - '.github/scripts/update-apps-master.sh'
+      - 'prod/scripts/check-shared-layout.mjs'
+      - 'prod/scripts/check-shared-layout.test.mjs'
+      - 'prod/scripts/release-manifest.mjs'
 
 permissions:
   contents: read
@@ -44,9 +47,9 @@ env:
 
 jobs:
   layout:
-    # Pull Requests führen nur den Rules-Emulator aus. Layout und Produkt-Build
-    # bleiben der Push auf master und workflow_dispatch.
-    if: github.event_name != 'pull_request'
+    # Auch auf Pull Requests: der Check läuft gegen App-master-HEADs, ein
+    # Pin-Mismatch darf nicht erst nach dem Merge auf master rot werden.
+    # Produkt-Build bleibt Push und workflow_dispatch.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -65,12 +68,16 @@ jobs:
           # Layout-Job hat kein pnpm; ohne das greift der Auto-Cache über packageManager und scheitert.
           package-manager-cache: false
       - name: Check shared-source layout
+        env:
+          VITALOS_CI_APP_MASTER_HEADS: '1'
         run: node prod/scripts/check-shared-layout.mjs
       - name: Check product Firebase boundaries
         run: node prod/scripts/check-product-boundaries.mjs
       - name: Test native health profile import
-        run: node --test prod/src/native/healthProfile.test.mjs
+        run: node --test prod/src/native/healthProfile.test.mjs prod/scripts/check-shared-layout.test.mjs
       - name: Record source manifest
+        env:
+          VITALOS_CI_APP_MASTER_HEADS: '1'
         run: node prod/scripts/release-manifest.mjs > "$RUNNER_TEMP/product-source.json"
       - uses: actions/upload-artifact@v7
         with:

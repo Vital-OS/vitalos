@@ -12,7 +12,11 @@ bleiben unverändert. Details: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
 CI-Builds lesen bei jedem Lauf die aktuellen `master`-Heads der fünf App-Repos
 über `.github/scripts/update-apps-master.sh`; der verschachtelte Plan/6Pack-
 Gitlink wird ebenso aktualisiert. Gespeicherte Parent-Gitlinks bleiben
-Git-Snapshots für normale Checkouts, steuern aber den CI-Build nicht. pnpm
+Git-Snapshots für normale Checkouts, steuern aber den CI-Build nicht.
+`check-shared-layout` vergleicht Checkout und Parent-Snapshot nur ohne
+`VITALOS_CI_APP_MASTER_HEADS=1`. Die Produkt-Workflows setzen die Variable nach
+dem Master-Fetch; Gitlink-Drift zählt dann nicht als lokale Änderung,
+Dateiänderungen in den Apps bleiben ein Fehler. pnpm
 gleicht das Lockfile während des Builds gegen die aktuellen App-Manifeste ab.
 
 Die private Shell im Root und das Store-Produkt unter `prod/` verwenden dieselben
