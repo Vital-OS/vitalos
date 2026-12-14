@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
-import { checkSharedLayout, git, metaRoot } from './check-shared-layout.mjs';
+import {
+  checkSharedLayout, git, metaRoot, porcelainStatusArgs, usesAppMasterHeads,
+} from './check-shared-layout.mjs';
 
 const pins = checkSharedLayout();
-if (git(metaRoot, ['status', '--porcelain', '--untracked-files=normal'])) {
+const masterHeads = usesAppMasterHeads();
+if (git(metaRoot, porcelainStatusArgs({ masterHeads, untrackedFiles: 'normal' }))) {
   throw new Error('Release manifest requires a clean meta-repository');
 }
 const tag = process.argv[2] || null;

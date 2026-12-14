@@ -30,3 +30,9 @@ git submodule update --init --remote --checkout -- "${paths[@]}"
 for path in "${paths[@]}"; do
   printf '%s -> %s (master HEAD for this CI run)\n' "$path" "$(git -C "$path" rev-parse HEAD)"
 done
+
+# Later steps (check-shared-layout, release-manifest) accept gitlink drift
+# against the parent snapshot. Unset locally, the same checks stay strict.
+if [[ -n "${GITHUB_ENV:-}" ]]; then
+  echo 'VITALOS_CI_APP_MASTER_HEADS=1' >> "$GITHUB_ENV"
+fi
