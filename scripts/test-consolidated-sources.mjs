@@ -20,6 +20,14 @@ for (const source of [
       : resolve(plan, 'training/6pack/embed.jsx')
   assert.equal(await plugin.resolveId.call(context, resolve(fitness, source), resolve('src/App.jsx')), expected)
 }
+assert.equal(
+  await plugin.resolveId.call(
+    context,
+    '../../../../backend/fuel/src/shared/utils/utils.js',
+    resolve(fitness, '../fuel/src/shared/utils/utils.js'),
+  ),
+  resolve('backend/fuel/src/shared/utils/utils.js'),
+)
 const aliases = plugin.config().resolve.alias
 assert.equal(aliases.find((a) => a.find.test('@vos-skills/embed.jsx')).replacement, `${plan}/training/6pack/skills/`)
 assert.equal(resolve(crossAppAliases()['@learn']), resolve(fitness, 'src'))
