@@ -1,1 +1,1 @@
-../../../apps/fitness/src/components/MuscleHighlightMap.jsx
+../../../src/apps/fitness/src/components/MuscleHighlightMap.jsx

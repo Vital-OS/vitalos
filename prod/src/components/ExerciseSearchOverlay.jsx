@@ -1,1 +1,1 @@
-../../../apps/fitness/src/components/ExerciseSearchOverlay.jsx
+../../../src/apps/fitness/src/components/ExerciseSearchOverlay.jsx

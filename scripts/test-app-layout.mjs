@@ -19,13 +19,13 @@ function treeMode(path) {
   return line ? line.split(/\s+/)[0] : ''
 }
 
-test('app gitlinks and downstream sources stay directly under apps/', async () => {
+test('app gitlinks and downstream sources stay directly under src/apps/', async () => {
   const paths = submodulePaths()
   const workspace = readFileSync('pnpm-workspace.yaml', 'utf8')
   const lock = readFileSync('pnpm-lock.yaml', 'utf8')
   for (const path of paths) {
-    if (!path.startsWith('apps/')) continue
-    assert.match(path, /^apps\/[^/]+$/, 'App gitlinks belong directly under apps/ without suffixes')
+    if (!path.startsWith('src/apps/')) continue
+    assert.match(path, /^src\/apps\/[^/]+$/, 'App gitlinks belong directly under src/apps/ without suffixes')
     assert(!/-app$|-dev$/.test(path), `Unexpected checkout suffix: ${path}`)
     assert.equal(treeMode(path), '160000', `${path} is not a committed gitlink`)
     assert(existsSync(resolve(path, '.git')), `Uninitialized app: ${path}`)
@@ -33,8 +33,8 @@ test('app gitlinks and downstream sources stay directly under apps/', async () =
     assert(lock.includes(`  ${path}:`), `Missing lockfile importer: ${path}`)
   }
 
-  for (const name of readdirSync('apps')) {
-    const path = `apps/${name}`
+  for (const name of readdirSync('src/apps')) {
+    const path = `src/apps/${name}`
     if (!existsSync(resolve(path, '.vos-source'))) continue
     assert(!paths.includes(path), `${path} is both a downstream source and a gitlink`)
     assert.equal(treeMode(path), '040000', `${path} downstream source must be a regular tree`)
@@ -51,8 +51,8 @@ test('app gitlinks and downstream sources stay directly under apps/', async () =
   for (const entry of entries) {
     if (!entry.startsWith('120000 ')) continue
     const file = entry.split('\t')[1]
-    if (!/^(shell|prod)\/src\/components\//.test(file)) continue
+    if (!/^(src\/shell|prod\/src)\/components\//.test(file)) continue
     const target = realpathSync(file) // Throws for broken old-checkout symlinks.
-    assert(target.startsWith(`${resolve('apps')}/`), `Shared component escapes app owners: ${file}`)
+    assert(target.startsWith(`${resolve('src/apps')}/`), `Shared component escapes app owners: ${file}`)
   }
 })
