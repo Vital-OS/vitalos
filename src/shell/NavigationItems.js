@@ -28,7 +28,7 @@ export const NAV_ITEMS = [
 // aber trotzdem als gültiger Tab gelten, sonst verwirft navigate() den Klick.
 export const VALID_TABS = new Set(['hub', 'journal', 'sixpack', ...NAV_ITEMS.map(i => i.id), 'coach'])
 
-// Die Shell nutzt dieselbe Fitness-Subnav-Struktur wie apps/fitness selbst,
+// Die Shell nutzt dieselbe Fitness-Subnav-Struktur wie src/apps/fitness selbst,
 // damit neue Untertabs nicht erneut manuell nachgezogen werden muessen.
 const FITNESS_SIDEBAR_NAV = FITNESS_NAV_ITEMS
   .filter(({ id }) => id === 'session' || id === 'review' || id === 'learn')

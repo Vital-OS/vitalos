@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 # Vercel stellt den Build-Cache vor dem Install wieder her. Darin liegen die
-# node_modules der Workspace-Pakete (apps/fitness, apps/fuel, …) ohne .git.
+# node_modules der Workspace-Pakete (src/apps/fitness, src/apps/fuel, …) ohne .git.
 # Der CI-Checkout folgt beim Build dem aktuellen master-HEAD der App-Repos.
 # Beim Wiederherstellen eines Vercel-Caches können unter apps/* alte
 # node_modules ohne Git-Metadaten liegen. Nur solche veralteten Arbeitsordner
@@ -85,9 +85,9 @@ if [[ ! -d fitness-kb/.git ]]; then
   git clone --depth 1 --branch main --recurse-submodules --shallow-submodules \
     https://github.com/Vital-OS/fitness.git fitness-kb
 fi
-mkdir -p apps/fitness/fitness/catalog
-ln -sfn "$(pwd)/fitness-kb" apps/fitness/fitness/catalog/kb
-test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+mkdir -p src/apps/fitness/fitness/catalog
+ln -sfn "$(pwd)/fitness-kb" src/apps/fitness/fitness/catalog/kb
+test -d src/apps/fitness/fitness/catalog/kb/exercises/6pack
 
 # fuel shared SOT (privat)
 if [[ ! -d backend/fuel ]]; then

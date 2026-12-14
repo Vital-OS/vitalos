@@ -1,9 +1,9 @@
-// Wrapper-Config der Fuel-Mini-Apps: nutzt die Vite-Config von ../apps/fuel unverändert
+// Wrapper-Config der Fuel-Mini-Apps: nutzt die Vite-Config von ../../src/apps/fuel unverändert
 // (Aliase, Plugins, VITE_SOLO-Logik) und biegt nur root + outDir um, damit der Build-Output
-// hier im Wrapper liegt (dist-<app>/) und nicht im apps/fuel-Checkout.
+// hier im Wrapper liegt (dist-<app>/) und nicht im src/apps/fuel-Checkout.
 const path = require("path");
 
-const FUEL = path.resolve(__dirname, "..", "apps/fuel");
+const FUEL = path.resolve(__dirname, "..", "..", "src/apps/fuel");
 const base = require(path.join(FUEL, "vite.config.cjs"));
 
 module.exports = async (env) => {

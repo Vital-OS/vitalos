@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# Owner-Regel: apps/fuel wird IMMER auf fuel-dev origin/master gepinnt — nie auf
+# Owner-Regel: src/apps/fuel wird IMMER auf fuel-dev origin/master gepinnt — nie auf
 # dev- oder Feature-Branches. Nach jedem fuel-dev-Push auf master gehört der
 # Shell-Pin per `fuel-release` (vos-release fuel) nachgezogen.
 exec "$SCRIPT_DIR/vos-release" fuel "$@"

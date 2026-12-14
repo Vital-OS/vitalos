@@ -5,9 +5,9 @@ Beide verwenden dieselben gepinnten App-Submodule. Produkt-Firebase und native
 Paketierung bleiben eigene Build- und Release-Ziele.
 
 ```text
-shell/src/                 private Shell
-apps/fitness|fuel|journal|plan   Gitlink-Pins auf den veröffentlichten master
-apps/relax                 Downstream-Dateikopie, Stempel .vos-source
+src/shell/                 private Shell
+src/apps/fitness|fuel|journal|plan   Gitlink-Pins auf den veröffentlichten master
+src/apps/relax                 Downstream-Dateikopie, Stempel .vos-source
 prod/src/                  Store-Shell: Observe / Operate, Paket im selben Workspace
 prod/android/, prod/ios/    gemeinsames natives Produkt
 prod/platforms/fitness-twa/ TWA-Familie: VitalOS/Fitness/6Pack/Fuel/Skills
@@ -40,7 +40,7 @@ kein neuer Android-Build oder Store-Release.
 
 ## Quellstruktur
 
-Die private Shell liegt in `shell/src/`. Fitness, Fuel, Journal und Plan sind
+Die private Shell liegt in `src/shell/`. Fitness, Fuel, Journal und Plan sind
 Gitlinks unter `apps/`, jeweils auf dem veröffentlichten `master`. Relax ist
 dort eine Downstream-Dateikopie mit `.vos-source`. 6Pack/Skills gehören zu Plan,
 Habits zu Journal und Learn zu Fitness; ihre Standalone-Einstiege bleiben

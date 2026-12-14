@@ -5,12 +5,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const VITALOS_ROOT = `${__dirname}/../..`
 
 // The Meta repo owns the layout; standalone app repos retain their own paths.
-const FITNESS = `${VITALOS_ROOT}/apps/fitness`
-const FUEL = `${VITALOS_ROOT}/apps/fuel`
-const JOURNAL = `${VITALOS_ROOT}/apps/journal`
+const FITNESS = `${VITALOS_ROOT}/src/apps/fitness`
+const FUEL = `${VITALOS_ROOT}/src/apps/fuel`
+const JOURNAL = `${VITALOS_ROOT}/src/apps/journal`
 const HABITS  = `${JOURNAL}/apps/habits`
 const LEARN   = FITNESS
-const RELAX = `${VITALOS_ROOT}/apps/relax`
+const RELAX = `${VITALOS_ROOT}/src/apps/relax`
 
 // SSOT für alle Cross-App-Aliase (Sub-Repo A importiert Code aus Sub-Repo B).
 // Wird als npm-Workspace-Package in ~/vitalos symlinked — nur erreichbar,

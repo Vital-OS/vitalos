@@ -15,12 +15,12 @@ module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,jsx,ts,tsx}",
-    siblingGlob("fitness-dev", "apps/fitness"),
-    siblingGlob("journal-dev", "apps/journal"),
-    siblingGlob("journal-dev/apps/habits", "apps/journal/apps/habits"),
-    siblingGlob("plan-dev", "apps/plan"),
-    "../apps/plan/training/6pack/**/*.{js,jsx,ts,tsx}",
-    "../shell/src/**/*.{js,jsx,ts,tsx}",
+    siblingGlob("fitness-dev", "src/apps/fitness"),
+    siblingGlob("journal-dev", "src/apps/journal"),
+    siblingGlob("journal-dev/apps/habits", "src/apps/journal/apps/habits"),
+    siblingGlob("plan-dev", "src/apps/plan"),
+    "../src/apps/plan/training/6pack/**/*.{js,jsx,ts,tsx}",
+    "../src/shell/**/*.{js,jsx,ts,tsx}",
   ],
   safelist: [
     'lg:flex',

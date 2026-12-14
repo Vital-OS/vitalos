@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url'
 import { load as yamlLoad } from 'js-yaml'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const out = join(root, 'apps/fitness/src/lib/db/firestore/exerciseBulkData.generated.js')
-const exercisesDir = join(root, 'apps/fitness/fitness/catalog/kb/exercises')
+const out = join(root, 'src/apps/fitness/src/lib/db/firestore/exerciseBulkData.generated.js')
+const exercisesDir = join(root, 'src/apps/fitness/fitness/catalog/kb/exercises')
 
 if (!existsSync(out)) {
   console.error(`ensure-expert-exercises: ${out} fehlt`)

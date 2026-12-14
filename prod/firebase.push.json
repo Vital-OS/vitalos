@@ -6,12 +6,12 @@
       "runtime": "nodejs22"
     },
     {
-      "source": "../apps/fitness/functions",
+      "source": "../src/apps/fitness/functions",
       "codebase": "fitness",
       "runtime": "nodejs22"
     },
     {
-      "source": "../apps/journal/functions",
+      "source": "../src/apps/journal/functions",
       "codebase": "journal",
       "runtime": "nodejs22"
     }

@@ -15,7 +15,7 @@ und Capacitor behalten die Projekt-Domain. Der Shell-Service-Worker fasst
 ## db.firestore.js — ABGELÖST (2026-07-09)
 
 Der Monolith ist **nicht mehr im Build**: `@db` (firebase) zeigt jetzt auf
-`shell/src/db/index.js`, das die modularen Firestore-Layer der Sub-Repos
+`src/shell/db/index.js`, das die modularen Firestore-Layer der Sub-Repos
 re-exportiert (fitness-dev `lib/db/firestore/*`, fuel-dev
 `lib/db/firestore/*`) plus Shell-eigene Module (`profile.js`, `push.js`).
 Die Datei liegt nur noch als Referenz hier, bis sie archiviert wird.
@@ -25,5 +25,5 @@ Die Datei liegt nur noch als Referenz hier, bis sie archiviert wird.
 - Nur noch `firebase.js` (Init) lebt hier.
 - Neue Firestore-Funktionen → in das jeweilige Sub-Repo-Modul
   (`fitness-dev/src/lib/db/firestore/`, `fuel-dev/src/client/lib/db/firestore/`)
-  oder, wenn Shell-eigen, nach `shell/src/db/`.
+  oder, wenn Shell-eigen, nach `src/shell/db/`.
 - Immer prüfen ob die Funktion auch in `coach/db.js` vorhanden ist (API-Parität).

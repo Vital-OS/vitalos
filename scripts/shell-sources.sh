@@ -3,7 +3,7 @@
 # Muster wie .github/workflows/deploy-shell.yml; idempotent:
 # existierende Checkouts (Actions liefert beide selbst) bleiben unberuehrt.
 #   1. Fitness-KB (SOT: Vital-OS/fitness@main, inkl. vendor/free-exercise-db, oeffentlich)
-#   2. backend-SOT (nimmsel23/backend@main, privat) fuer apps/fuel src/shared-Re-Exports
+#   2. backend-SOT (nimmsel23/backend@main, privat) fuer src/apps/fuel src/shared-Re-Exports
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -20,9 +20,9 @@ else
     git -C "$ROOT/fitness-kb" submodule update --init --recursive
   fi
 fi
-mkdir -p "$ROOT/apps/fitness/fitness/catalog"
-ln -sfn "$ROOT/fitness-kb" "$ROOT/apps/fitness/fitness/catalog/kb"
-test -d "$ROOT/apps/fitness/fitness/catalog/kb/exercises/6pack" \
+mkdir -p "$ROOT/src/apps/fitness/fitness/catalog"
+ln -sfn "$ROOT/fitness-kb" "$ROOT/src/apps/fitness/fitness/catalog/kb"
+test -d "$ROOT/src/apps/fitness/fitness/catalog/kb/exercises/6pack" \
   || { echo "shell-sources: KB-Check fehlgeschlagen" >&2; exit 1; }
 
 if [ ! -d "$ROOT/backend/fuel" ]; then

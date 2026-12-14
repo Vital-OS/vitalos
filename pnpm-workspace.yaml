@@ -6,12 +6,12 @@
 packages:
   - "."
   - "prod"
-  - "apps/fitness"
-  - "apps/plan/training/6pack"
-  - "apps/plan"
-  - "apps/fuel"
-  - "apps/journal"
-  - "apps/relax"
+  - "src/apps/fitness"
+  - "src/apps/plan/training/6pack"
+  - "src/apps/plan"
+  - "src/apps/fuel"
+  - "src/apps/journal"
+  - "src/apps/relax"
   - "packages/cross-app-aliases"
 allowBuilds:
   '@firebase/util': true

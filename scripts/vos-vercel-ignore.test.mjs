@@ -33,9 +33,9 @@ test('shell sources build, docs and CI do not', () => {
 })
 
 test('only the five app gitlinks count as a pin-only parent diff', () => {
-  assert.equal(parentDiffIsPinOnly(['apps/relax']), true)
-  assert.equal(parentDiffIsPinOnly(['apps/fitness', 'apps/plan']), true)
-  assert.equal(parentDiffIsPinOnly(['apps/relax', 'pnpm-lock.yaml']), false)
+  assert.equal(parentDiffIsPinOnly(['src/apps/relax']), true)
+  assert.equal(parentDiffIsPinOnly(['src/apps/fitness', 'src/apps/plan']), true)
+  assert.equal(parentDiffIsPinOnly(['src/apps/relax', 'pnpm-lock.yaml']), false)
   assert.equal(parentDiffIsPinOnly(['vercel.json']), false)
   assert.equal(parentDiffIsPinOnly([]), false)
 })
@@ -57,56 +57,56 @@ test('compare payloads that are not a fast-forward stay on the build path', () =
 test('skip only when every pin diff stays off the shell', () => {
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/relax'],
+      parentFiles: ['src/apps/relax'],
       submoduleFiles: [['.github/workflows/preview.yml', 'docs/note.md']],
     }),
     true,
   )
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/fitness', 'apps/journal'],
+      parentFiles: ['src/apps/fitness', 'src/apps/journal'],
       submoduleFiles: [['android/app/src/main/AndroidManifest.xml'], ['README.md']],
     }),
     true,
   )
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/relax'],
+      parentFiles: ['src/apps/relax'],
       submoduleFiles: [['.github/workflows/preview.yml', 'package.json']],
     }),
     false,
   )
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/fitness'],
+      parentFiles: ['src/apps/fitness'],
       submoduleFiles: [['src/views/Session/index.jsx']],
     }),
     false,
   )
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/plan'],
+      parentFiles: ['src/apps/plan'],
       submoduleFiles: [['training/6pack/catalog/6pack/workout.yml']],
     }),
     false,
   )
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/relax', 'pnpm-lock.yaml'],
+      parentFiles: ['src/apps/relax', 'pnpm-lock.yaml'],
       submoduleFiles: [['.github/workflows/preview.yml']],
     }),
     false,
   )
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/relax'],
+      parentFiles: ['src/apps/relax'],
       submoduleFiles: [null],
     }),
     false,
   )
   assert.equal(
     shouldSkipBuild({
-      parentFiles: ['apps/fitness'],
+      parentFiles: ['src/apps/fitness'],
       submoduleFiles: [Array.from({ length: 300 }, (_, i) => `.github/file-${i}.yml`)],
     }),
     false,

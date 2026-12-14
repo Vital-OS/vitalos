@@ -29,15 +29,15 @@ STANDALONE_DIRS[6pack]="/home/alpha/dev/plan-dev"
 STANDALONE_DIRS[plan]="/home/alpha/dev/plan-dev"
 STANDALONE_DIRS[skills]="/home/alpha/dev/plan-dev"
 
-SUBMODULE_DIRS[fitness]="$VITALOS_DIR/apps/fitness"
-SUBMODULE_DIRS[fuel]="$VITALOS_DIR/apps/fuel"
-SUBMODULE_DIRS[habits]="$VITALOS_DIR/apps/journal"
-SUBMODULE_DIRS[journal]="$VITALOS_DIR/apps/journal"
-SUBMODULE_DIRS[learn]="$VITALOS_DIR/apps/fitness"
-SUBMODULE_DIRS[relax]="$VITALOS_DIR/apps/relax"
-SUBMODULE_DIRS[6pack]="$VITALOS_DIR/apps/plan"
-SUBMODULE_DIRS[plan]="$VITALOS_DIR/apps/plan"
-SUBMODULE_DIRS[skills]="$VITALOS_DIR/apps/plan"
+SUBMODULE_DIRS[fitness]="$VITALOS_DIR/src/apps/fitness"
+SUBMODULE_DIRS[fuel]="$VITALOS_DIR/src/apps/fuel"
+SUBMODULE_DIRS[habits]="$VITALOS_DIR/src/apps/journal"
+SUBMODULE_DIRS[journal]="$VITALOS_DIR/src/apps/journal"
+SUBMODULE_DIRS[learn]="$VITALOS_DIR/src/apps/fitness"
+SUBMODULE_DIRS[relax]="$VITALOS_DIR/src/apps/relax"
+SUBMODULE_DIRS[6pack]="$VITALOS_DIR/src/apps/plan"
+SUBMODULE_DIRS[plan]="$VITALOS_DIR/src/apps/plan"
+SUBMODULE_DIRS[skills]="$VITALOS_DIR/src/apps/plan"
 
 # Plan besitzt Training/6Pack/Skills; Fitness besitzt Learn. Alte Modulnamen bleiben Aliase.
 
@@ -529,13 +529,13 @@ parent_status_filtered() {
     # Reine Doku-Änderungen (Markdown, docs/) und Firebase-Cache blockieren auch das Meta-Repo nie —
     # der Pointer-Commit läuft mit Pathspec (nur die Submodule), Doku bleibt unangetastet.
     "$REAL_GIT" -C "$VITALOS_DIR" status --short --untracked-files=all -- . "${DOC_EXCLUDES[@]}" 2>/dev/null \
-        | grep -vE '^( M|\?\?) (apps/fitness|apps/fuel|apps/journal|apps/relax|apps/plan)$' \
+        | grep -vE '^( M|\?\?) (src/apps/fitness|src/apps/fuel|src/apps/journal|src/apps/relax|src/apps/plan)$' \
         | grep -vE "$CACHE_NOISE" | grep -vE "$TOOLING_NOISE" || true
 }
 
 # Alle Submodule des Meta-Repos (Pfad relativ zu $VITALOS_DIR); gleiche Liste wie in parent_status_filtered
 # und bin/vos-sync-submodule-pointers.
-PARENT_SUBMODULES=(apps/fitness apps/fuel apps/journal apps/relax apps/plan)
+PARENT_SUBMODULES=(src/apps/fitness src/apps/fuel src/apps/journal src/apps/relax src/apps/plan)
 
 # Der pre-commit-Hook (vos-sync-submodule-pointers --stage) stagt beim `commit -- <pathspec>` weitere Pointer.
 # Git übernimmt sie in den Commit, lässt im echten Index aber den alten Stand zurück ("MM <submodul>"), und der
@@ -669,7 +669,7 @@ check_lockfile() {
     info "Lockfile-Check: pnpm-lock.yaml ist aktuell"
     # Der Check läuft gegen den Arbeitsbaum. Hat pnpm das Lockfile dabei (oder zuvor) geändert, ist es
     # grün, obwohl das gepushte Lockfile veraltet wäre — genau das hat am 2026-10-29 sechs Deploys
-    # (frozen-lockfile, apps/fuel pino) rot gemacht. Deshalb die Änderung mitcommitten.
+    # (frozen-lockfile, src/apps/fuel pino) rot gemacht. Deshalb die Änderung mitcommitten.
     if ! "$REAL_GIT" -C "$VITALOS_DIR" diff --quiet -- pnpm-lock.yaml; then
         info "pnpm-lock.yaml hat uncommittete Änderungen — wird mitcommittet"
         run "$REAL_GIT" -C "$VITALOS_DIR" add pnpm-lock.yaml

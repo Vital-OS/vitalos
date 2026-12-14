@@ -22,10 +22,10 @@ log_warn() { have_gum && gum log --level warn "$1" || echo "[warn] $1" >&2; }
 
 # dev-repo-name:vitalos-app-pfad
 PAIRS=(
-  "fitness-dev:apps/fitness"
-  "fuel-dev:apps/fuel"
-  "journal-dev:apps/journal"
-  "plan-dev:apps/plan"
+  "fitness-dev:src/apps/fitness"
+  "fuel-dev:src/apps/fuel"
+  "journal-dev:src/apps/journal"
+  "plan-dev:src/apps/plan"
 )
 
 only="${1:-}"

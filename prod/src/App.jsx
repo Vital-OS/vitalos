@@ -532,8 +532,8 @@ export default function App() {
   }
 
   // ── Tastatur-Navigation ───────────────────────────────────────────────
-  // Nachgezogen aus apps/fitness (fitness-dev 3d501d2). Die Shell mountet
-  // apps/fitnesss App.jsx nie, also griff dort nichts davon.
+  // Nachgezogen aus src/apps/fitness (fitness-dev 3d501d2). Die Shell mountet
+  // src/apps/fitness App.jsx nie, also griff dort nichts davon.
   //
   // ESC-Prinzip: die jeweils oberste offene Ebene schließen. Die Ebenen
   // besitzen ihr ESC-Handling selbst und liegen von innen nach außen:

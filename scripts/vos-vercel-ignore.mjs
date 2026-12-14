@@ -12,11 +12,11 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 export const SHELL_GITLINKS = [
-  'apps/fitness',
-  'apps/fuel',
-  'apps/journal',
-  'apps/relax',
-  'apps/plan',
+  'src/apps/fitness',
+  'src/apps/fuel',
+  'src/apps/journal',
+  'src/apps/relax',
+  'src/apps/plan',
 ]
 
 const COMPARE_FILE_CAP = 300

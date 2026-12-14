@@ -4,8 +4,8 @@ import { resolve } from 'node:path'
 import { miniAppSubmodulePlugin } from '../packages/cross-app-aliases/mini-apps.mjs'
 import { crossAppAliases } from '../packages/cross-app-aliases/index.mjs'
 
-const fitness = resolve('apps/fitness')
-const plan = resolve('apps/plan')
+const fitness = resolve('src/apps/fitness')
+const plan = resolve('src/apps/plan')
 const plugin = miniAppSubmodulePlugin(fitness)
 const context = { resolve: async () => null }
 for (const source of [
@@ -29,11 +29,11 @@ for (const retired of ['learn-app', '6pack-app', 'skills-app']) {
   assert(!modules.includes(retired))
   assert(!workspace.includes(retired))
 }
-assert(workspace.includes('apps/plan/training/6pack'))
+assert(workspace.includes('src/apps/plan/training/6pack'))
 const wrapper = readFileSync('prod/src/shell/CoreSkillsApp.jsx', 'utf8')
-assert(wrapper.includes('apps/plan/training/6pack/skills/embed.jsx'))
+assert(wrapper.includes('src/apps/plan/training/6pack/skills/embed.jsx'))
 assert(existsSync(resolve(fitness, 'src/views/Learn/index.jsx')))
-assert(existsSync(resolve('apps/journal/apps/habits/src')))
+assert(existsSync(resolve('src/apps/journal/apps/habits/src')))
 // The production build must reject a hidden dependency on a retired checkout.
 assert.throws(
   () =>

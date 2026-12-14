@@ -4,7 +4,7 @@ import vm from 'node:vm'
 import * as esbuild from 'esbuild'
 
 // Render the actual shell router: der sixpack-Tab laeuft seit 88ac3bf ueber CoreSkillsApp (Skills-CSS/-Theme, Shell-Auth).
-const file = new URL('../shell/src/ShellAppRouter.jsx', import.meta.url)
+const file = new URL('../src/shell/ShellAppRouter.jsx', import.meta.url)
 const source = await readFile(file, 'utf8')
 const { code } = await esbuild.transform(source, {
   loader: 'jsx',
@@ -61,11 +61,11 @@ assert.match(
   /enablePush=\{isNativeApp \? undefined : enablePush\}/,
   'wrapper forwards host push, never natively',
 )
-const pushModule = await readFile(new URL('../shell/src/sixpackPush.js', import.meta.url), 'utf8')
+const pushModule = await readFile(new URL('../src/shell/sixpackPush.js', import.meta.url), 'utf8')
 assert.match(pushModule, /serviceWorkerUrl: SIXPACK_PUSH_SW_URL/, 'shell push uses its own messaging service worker')
 assert.match(pushModule, /'\/sixpack-push\/'/, 'shell push scope stays separate from the shell SW')
 // Execute the real photo auth adapter against an existing shell Firebase session.
-const authSource = await readFile(new URL('../apps/plan/training/6pack/photoAuth.js', import.meta.url), 'utf8')
+const authSource = await readFile(new URL('../src/apps/plan/training/6pack/photoAuth.js', import.meta.url), 'utf8')
 const stripped = authSource.replace(/^import .*;\n/gm, '')
 const authCode = await esbuild.transform(stripped, { format: 'cjs' })
 const shellApp = { name: '[DEFAULT]', options: { projectId: 'fitness-aos' } }

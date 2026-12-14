@@ -54,12 +54,12 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          mkdir -p apps/fitness/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
-          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+          mkdir -p src/apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" src/apps/fitness/fitness/catalog/kb
+          test -d src/apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      # apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
+      # src/apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
       # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
       # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
       - name: App-Token für nimmsel23/backend
@@ -90,7 +90,7 @@ jobs:
           cache: pnpm
 
       # pnpm-Workspace (fitness/fuel/journal/habits/learn/6pack/coach/plan) — ein install installiert alles.
-      # .npmrc: strict-peer-dependencies=false wegen eslint@10-Konflikt in apps/fitness.
+      # .npmrc: strict-peer-dependencies=false wegen eslint@10-Konflikt in src/apps/fitness.
       - name: Install (Workspaces)
         run: |
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.skip_lockfile }}" = "true" ]; then
@@ -104,8 +104,8 @@ jobs:
 
       - name: Build (firebase mode)
         env:
-          # apps/plan kb-dir: Meta-Layout hat apps/fitness, nicht fitness-dev
-          FITNESS_KB_DIR: ${{ github.workspace }}/apps/fitness/fitness/catalog/kb
+          # src/apps/plan kb-dir: Meta-Layout hat src/apps/fitness, nicht fitness-dev
+          FITNESS_KB_DIR: ${{ github.workspace }}/src/apps/fitness/fitness/catalog/kb
         run: pnpm run build:firebase
 
       # Firestore-Rules werden hier bewusst NICHT deployt. Rules sind

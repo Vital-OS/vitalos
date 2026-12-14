@@ -9,8 +9,8 @@ export const metaRoot = resolve(productRoot, '..');
 export const git = (cwd, args) => execFileSync('git', args, {
   cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
 }).trim();
-export const apps = ['apps/fitness', 'apps/fuel', 'apps/journal',
-  'apps/relax', 'apps/plan'];
+export const apps = ['src/apps/fitness', 'src/apps/fuel', 'src/apps/journal',
+  'src/apps/relax', 'src/apps/plan'];
 
 // CI sets this after update-apps-master.sh. Local checkouts stay strict.
 export function usesAppMasterHeads(env = process.env) {

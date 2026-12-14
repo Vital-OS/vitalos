@@ -54,8 +54,8 @@ export default function FitnessApp({ user, recentDays, coverageThreshold, gender
   }, [inspectorExercise, subTab, setTab])
   useEscapeKey(handleFitnessEscape, true)
 
-  // apps/fitness/src/App.jsx bootstrapt setKBMuscles() (shared/muscle.js) via
-  // getAllMuscles() beim Mount — die Shell mountet apps/fitnesss eigenes
+  // src/apps/fitness/src/App.jsx bootstrapt setKBMuscles() (shared/muscle.js) via
+  // getAllMuscles() beim Mount — die Shell mountet src/apps/fitness eigenes
   // App.jsx nie, sondern rendert Session/WeeklyReview/Muscles direkt über
   // @view/*. Ohne diesen Aufruf bleibt der In-Memory-KB-Cache leer und
   // muscleToRegion() (genutzt von getWeeklyReport() UND Muscles/index.jsx)

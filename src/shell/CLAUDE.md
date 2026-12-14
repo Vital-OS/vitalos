@@ -113,7 +113,7 @@ der Subapps. Deshalb sind Shell-eigene Settings-Komponenten und Adapter hier
 absichtlich erlaubt, auch wenn sie Domain-Controls wie Fitness-Notifications
 bedienen. Wichtig ist die Grenze: VitalOS pflegt die Shell-Oberfläche und die
 Shell-spezifische `@db`-Adapter-Schicht; die Fachlogik/Views der Fitness-App
-bleiben im `apps/fitness`-Submodule und werden nicht als stale Kopie nachgebaut.
+bleiben im `src/apps/fitness`-Submodule und werden nicht als stale Kopie nachgebaut.
 
 Importierte Domain-Sektionen (einzige Sub-Repo-Anteile):
 - `TrainingSection` ← `@view/fitness-settings/TrainingSection.jsx` (Split, Zyklus, Location)
@@ -166,7 +166,7 @@ Reload auf dem Hash öffnet dieselbe Ansicht; die Embeds schreiben
 `SixPackApp.jsx`/`SkillsApp.jsx` liegen in
 `docs/archive/shell-wrappers-2026-11-14/`.
 
-6Pack-Push (nur private Shell): `shell/src/sixpackPush.js` registriert
+6Pack-Push (nur private Shell): `src/shell/sixpackPush.js` registriert
 `/sixpack-messaging-sw.js` im Scope `/sixpack-push/` über die Shell-Firebase-App
 und wird als `enablePush` an `CoreSkillsApp` gegeben (Router und Setup-Tab).
 Die Produkt-Shell reicht keinen Push durch (VAPID/Messaging-SW gehören zu
@@ -205,9 +205,9 @@ Ziel: iOS-native Optik statt „alles UPPERCASE + font-black + tracking“.
 ## Swipe-to-dismiss (2026-10-11)
 
 Alle Bottom-Sheets schließen per Wisch nach unten. SSOT ist
-`apps/fitness/src/hooks/useSwipeToDismiss.js`, importiert als
+`src/apps/fitness/src/hooks/useSwipeToDismiss.js`, importiert als
 `@fitness/hooks/useSwipeToDismiss.js` (Alias in `packages/cross-app-aliases`
-+ Fallback-Aliase in habit-app/apps/fuel `vite.config.cjs`). apps/relax hat
++ Fallback-Aliase in habit-app/apps/fuel `vite.config.cjs`). src/apps/relax hat
 eine lokale Kopie (standalone, kein `@fitness`-Alias).
 
 Nutzung: `const ref = useSwipeToDismiss(onClose, { enabled, backdropRef, media })`
@@ -221,7 +221,7 @@ Session-Gate, Session-Sidebar, Habit-Sidebar, Fuel-TapBoard, Relax-Substanz-Deta
 ## Pulse und neue Fuel-Untertabs (2026-10-29)
 
 - **Pulse** (Ein-Zeilen-Logger aus `vos-fitness`) ist Fitness-Untertab `pulse` (`#fitness/pulse`, erster Eintrag in `SUB_NAV.fitness` und im Fitness-Gate). `FitnessApp.jsx` importiert den Kern `PulseLog` über den Alias `@pulse` (`vos-fitness/src/pulse`); `user` kommt aus `ShellAppRouter`. Eingebettet über `embedded` (CSS `.pulse-embedded`: kein eigenes Vollbild, Composer klebt über der Bottom-Nav).
-- **Fuel-Untertabs** in `SUB_NAV.fuel`: `log-dashboard` und `log-timeline` (Log-Ansichten, Tabs aus `apps/fuel/routes.js`), `pots` (Töpfe) und `kitchen` (Küche), außerdem die Schnelleinstiege `tapboard`, `shutter`, `tagesfaden`. Diese drei rendert `ShellAppRouter` über `FuelFrontdoorScreen` (`FuelFrontdoors.jsx`) statt über `FuelWrapper`. Neue Fuel-Tabs in `apps/fuel/routes.js` müssen hier ebenfalls in `SUB_NAV.fuel` eingetragen werden, sonst sind sie in der Shell nicht anwählbar.
+- **Fuel-Untertabs** in `SUB_NAV.fuel`: `log-dashboard` und `log-timeline` (Log-Ansichten, Tabs aus `src/apps/fuel/routes.js`), `pots` (Töpfe) und `kitchen` (Küche), außerdem die Schnelleinstiege `tapboard`, `shutter`, `tagesfaden`. Diese drei rendert `ShellAppRouter` über `FuelFrontdoorScreen` (`FuelFrontdoors.jsx`) statt über `FuelWrapper`. Neue Fuel-Tabs in `src/apps/fuel/routes.js` müssen hier ebenfalls in `SUB_NAV.fuel` eingetragen werden, sonst sind sie in der Shell nicht anwählbar.
 
 ## Shell-Zustand und Regressionen (2026-11-28)
 

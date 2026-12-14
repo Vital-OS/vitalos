@@ -1,20 +1,20 @@
 [submodule "fitness-dev"]
-	path = apps/fitness
+	path = src/apps/fitness
 	url = git@github.com:Vital-OS/fitness-dev.git
 	ignore = untracked
 	branch = master
 [submodule "fuel-dev"]
-	path = apps/fuel
+	path = src/apps/fuel
 	url = git@github.com:Vital-OS/fuel-dev.git
 	ignore = untracked
 	branch = master
 [submodule "journal-dev"]
-	path = apps/journal
+	path = src/apps/journal
 	url = git@github.com:Vital-OS/journal-dev.git
 	ignore = untracked
 	branch = master
 [submodule "plan-dev"]
-	path = apps/plan
+	path = src/apps/plan
 	url = git@github.com:Vital-OS/plan-dev.git
 	ignore = untracked
 	branch = master
@@ -23,7 +23,7 @@
 	url = https://github.com/nimmsel23/vitalos-focus-pet.git
 	branch = downstream
 [submodule "apps/relax"]
-	path = apps/relax
+	path = src/apps/relax
 	url = git@github.com:Vital-OS/relax-dev.git
 	ignore = untracked
 	branch = master

@@ -78,9 +78,9 @@ master_sha="$(git -C "$dir" rev-parse origin/master)"
 info "origin/master=${master_sha:0:7}"
 
 case "$module" in
-  habits) app_dir="$HOME/vitalos/apps/journal" ;;
-  6pack|skills) app_dir="$HOME/vitalos/apps/plan" ;;
-  learn) app_dir="$HOME/vitalos/apps/fitness" ;;
+  habits) app_dir="$HOME/vitalos/src/apps/journal" ;;
+  6pack|skills) app_dir="$HOME/vitalos/src/apps/plan" ;;
+  learn) app_dir="$HOME/vitalos/src/apps/fitness" ;;
   *) app_dir="$HOME/vitalos/apps/${module}" ;;
 esac
 if [[ -e "$app_dir/.git" || -f "$app_dir/.git" ]]; then

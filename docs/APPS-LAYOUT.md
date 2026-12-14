@@ -1,21 +1,18 @@
-# Suffixfreie App-Checkouts und flache Shell
+# VitalOS Source-Layout
 
-Stand: 2026-12-04, Branch `refactor/apps-layout`, Worktree
-`/home/alpha/.worktrees/vitalos-apps-layout`. Ausgangspunkt: Meta-master
-`ede37ab2`. Der normale Checkout unter `~/vitalos` wurde nach ausdrücklicher Owner-Freigabe
-am 2026-12-04 auf diesen Stand umgestellt; bestehende Arbeitsdateien und
-Git-Stores wurden erhalten und neu an `apps/<name>` angebunden.
+Stand: 2026-12-14. Die private Shell und ihre App-Gitlinks liegen gemeinsam
+unter `src/`; der Store behält seine eigenständige Produkt-Shell in `prod/src/`.
 
 ## Struktur und Zuständigkeit
 
 ```text
 vitalos/
-  shell/src/                 private Shell inkl. Einstieg, Navigation, Layout und DB
-  apps/fitness/             App-Submodul, besitzt auch Learn
-  apps/fuel/                App-Submodul
-  apps/journal/             App-Submodul, besitzt auch Habits
-  apps/relax/               App-Submodul auf relax-dev/master
-  apps/plan/                App-Submodul, besitzt training/6pack inkl. Skills
+  src/shell/                 private Shell inkl. Einstieg, Navigation, Layout und DB
+  src/apps/fitness/          Gitlink auf fitness-dev/master; besitzt auch Learn
+  src/apps/fuel/             Gitlink auf fuel-dev/master
+  src/apps/journal/          Gitlink auf journal-dev/master; besitzt auch Habits
+  src/apps/relax/            Gitlink auf relax-dev/master
+  src/apps/plan/             Gitlink auf plan-dev/master; besitzt training/6pack inkl. Skills
   prod/src/                 eigene Produkt-Shell
   packages/                 gemeinsame Meta-Pakete
   backend/                  ignorierte externe Backend-Quelle für Fuel
@@ -23,20 +20,18 @@ vitalos/
 
 ## Pins und Install
 
-Alle fünf `apps/*`-Pfade sind Gitlinks; der Parent-Commit enthält dafür jeweils einen Snapshot. CI-Builds überschreiben diesen Snapshot zur Build-Zeit mit dem aktuellen `master` des App-Repos (Skript `.github/scripts/update-apps-master.sh`). `apps/plan/training/6pack` folgt ebenfalls `master`. Die App-Quellen bearbeitest du nur in `~/dev/<modul>-dev`; `apps/*` sind materialisierte Build-Checkouts. CI aktualisiert den Workspace-Lock während des Builds ohne ihn in den Parent zurückzuschreiben.
+Alle fünf `src/apps/*`-Pfade sind Gitlinks, keine vendorten Kopien der `*-dev`-Checkouts. Der Parent speichert einen reproduzierbaren Commit-Pin; CI aktualisiert die Checkouts für Builds auf den jeweiligen `master` (Skript `.github/scripts/update-apps-master.sh`). `src/apps/plan/training/6pack` folgt ebenfalls `master`. Die App-Quellen bearbeitest du nur in `~/dev/<modul>-dev`.
 
-Es gibt einen pnpm-Workspace. `prod` ist ein Paket darin, neben der Shell und den Apps. `~/dev` steht nicht in `pnpm-workspace.yaml`. Der Paketbaum des Root-Locks liegt in `vitalos/node_modules/.pnpm`. Die `node_modules` unter `apps/` und `prod/` sind Symlinks dorthin. Die Arbeitskopie hat daneben einen eigenen Install, weil sie ein eigenes Lock hat. `~/.local/share/pnpm/store` ist der Download-Cache. Checkouts und `node_modules/.pnpm` liegen nicht dort. Ausführlich: [Deployment](DEPLOYMENT.md).
+Es gibt einen pnpm-Workspace. `prod` ist ein Paket darin, neben `src/shell` und den Apps. `~/dev` steht nicht in `pnpm-workspace.yaml`. Der Paketbaum des Root-Locks liegt in `vitalos/node_modules/.pnpm`; `~/.local/share/pnpm/store` ist nur der Download-Cache. Ausführlich: [Deployment](DEPLOYMENT.md).
 
-Das bisherige `src/shell/` wurde direkt nach `shell/src/` verschoben.
-Die übrigen bisherigen `src/`-Inhalte wurden daneben einsortiert.
-Es gibt kein `shell/src/shell/`. Root-package.json, Vite-Konfiguration,
-Workspace, gemeinsames Lockfile, public/ und Build-Ausgaben bleiben im
-Meta-Root. App-Repo-Namen auf GitHub und interne Submodule-IDs werden durch
-lokale Pfadnamen nicht umbenannt. `master` bleibt der Hauptbranch.
+Die Shell-Quellen liegen flach unter `src/shell/`; die fünf App-Gitlinks liegen
+daneben unter `src/apps/`. Root-`package.json`, Vite-Konfiguration, Workspace,
+gemeinsames Lockfile, `public/` und Build-Ausgaben bleiben im Meta-Root.
+GitHub-Repo-Namen und Submodule-IDs bleiben von lokalen Pfadnamen unabhängig.
 
 ## Anpassungen
 
-- Gitlinks mittels `git mv` verschoben; `.gitmodules`, pnpm-Importer,
+- Gitlinks mittels `git mv` nach `src/apps/` verschoben; `.gitmodules`, pnpm-Importer,
   relative Imports, Stylesheets und gemeinsame Komponenten-Symlinks angepasst.
 - Private Shell-Aliase zeigen auf die flache Quelle. Produkt-Aliase zu
   `prod/src/` bleiben separat; beide Shells verwenden dieselben fünf Apps.
@@ -44,7 +39,7 @@ lokale Pfadnamen nicht umbenannt. `master` bleibt der Hauptbranch.
   Hosting-/Produkt-CI, Pin-Prüfungen und Release-Skripte auf neue Pfade gebracht.
 - Fuel behält seine eigenständigen relativen Backend-Reexports. Die Meta-
   Auflösung korrigiert die zusätzliche App-Verzeichnistiefe zum Root-backend.
-- Release-Metadaten verfolgen Gitlinks auch unter einem normalen `apps/`-Baum.
+- Release-Metadaten verfolgen Gitlinks auch unter `src/apps/`.
   Eine Regression prüft mehrere Änderungen seit dem vorherigen App-Pin.
 - Rückwärtskompatibler Fitness-Quellfix für `plan` zusätzlich zu `plan-app`
   und `plan-dev`, inklusive Training-Resolver, Vite, Tailwind und KB-Build.
@@ -137,7 +132,7 @@ wurden an die neue Lage angepasst. Bestehende untracked/ignorierte Dateien
 blieben erhalten; die App-Indizes und getrackten Dateien sind sauber.
 Der pnpm-Workspace wurde offline/frozen neu verlinkt, die 27 Shell-Tests und
 Produkt-Layoutprüfung im echten Hauptcheckout wiederholt. Boot-Report und
-Registry prüfen jetzt `shell/src/main.jsx` und die fünf `apps/*/.git`-Pfade
+Registry prüfen jetzt `src/shell/main.jsx` und die fünf `apps/*/.git`-Pfade
 (Dotfiles-Commit `ea631561`); Positiv- und Fehlpfadfall wurden geprüft.
 Es wurden keine laufenden Services beendet oder neu gestartet. Die systemd-
 Benutzer-Bus-Abfrage war aus dieser Umgebung nicht verfügbar.

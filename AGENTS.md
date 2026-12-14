@@ -1,7 +1,7 @@
 ## Pfadstand im Branch refactor/apps-layout (2026-12-04)
 
-- Private Shell: `shell/src/`, ohne weitere `shell/`-Ebene.
-- App-Submodule: `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`, `apps/relax`.
+- Private Shell: `src/shell/`, ohne weitere `shell/`-Ebene.
+- App-Submodule: `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`, `src/apps/relax`.
 - `prod/src/` bleibt die eigenständige Produkt-Shell; sie nutzt dieselben App-Submodule.
 - `master` ist der Hauptbranch; kein zusätzlicher `dev`-Integrationsschritt. Dieser Worktree ist ausdrücklich vom Owner für den mechanischen Pfadumbau beauftragt.
 - Historische Pfad-/Branchangaben weiter unten sind bei Widerspruch überholt.
@@ -45,13 +45,13 @@ Sicherheitsvorgaben in diesem Repository.
 ## Architektur und Zuständigkeit
 
 `~/vitalos` enthält private PWA und Store-Produkt. Die private Shell liegt in
-`shell/src/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
+`src/shell/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
 kein eigenes Git-Repo und ist ein Paket im selben pnpm-Workspace, kein zweiter
 Workspace. Beide Shells verwenden die App-Gitlinks unter `apps/` und das gemeinsame
 `pnpm-lock.yaml`. CI löst die fünf App-Gitlinks während des Builds auf ihren
 aktuellen Remote-`master` auf; Gitlink-SHAs im Parent sind lokale Snapshots.
 
-Owner-Metapher (2026-11-11): `shell/src/` = Shell-Quellcode; `prod/` = Play-/App-
+Owner-Metapher (2026-11-11): `src/shell/` = Shell-Quellcode; `prod/` = Play-/App-
 Store- und Klienten-Gewand derselben Kombi (Analogie `fitness-dev` →
 `vos-fitness`). Store-User und private Klienten teilen Quellcode, nicht
 Firebase-Projekt/Account — Details und Account-Trennung in
@@ -89,7 +89,7 @@ ist Planung, kein Nachweis eines Builds oder Releases.
 
 ## Edit-Orte und Zusammenarbeit
 
-- Private Shell: `~/vitalos/shell/src`; Produkt-Shell und native Produktkonfiguration:
+- Private Shell: `~/vitalos/src/shell`; Produkt-Shell und native Produktkonfiguration:
   `~/vitalos/prod`. Quelländerungen standardmäßig auf `master`.
 - App-Quellcode: jeweiliges `~/dev/<modul>-dev`. Der Pin unter `apps/<modul>`
   zeigt auf den veröffentlichten `master` und ist keine zweite Entwicklungsquelle.
@@ -172,10 +172,10 @@ ihren jeweiligen expliziten Veröffentlichungsauftrag.
 ## Plan, Mini-Apps und Coach
 
 Plan besitzt `src/views/Plan` und `training/6pack` einschließlich Skills. Die Shells
-und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `apps/plan`.
-Learn kommt aus `apps/fitness/src/views/Learn`, Habits aus `apps/journal/apps/habits`.
-Die App-Gitlinks sind `apps/fitness`, `apps/fuel`, `apps/journal`, `apps/plan`
-und `apps/relax`. `apps/relax` verfolgt ebenfalls `master`.
+und Fitness-Wrapper beziehen diese Quellen ausschließlich aus `src/apps/plan`.
+Learn kommt aus `src/apps/fitness/src/views/Learn`, Habits aus `src/apps/journal/apps/habits`.
+Die App-Gitlinks sind `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`
+und `src/apps/relax`. `src/apps/relax` verfolgt ebenfalls `master`.
 `learn-app`, `6pack-app`, `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr;
 lokale Rest-Checkouts und deren Git-Stores bleiben als Arbeitsstände erhalten.
 Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.
@@ -221,9 +221,9 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 
 ## Habits gehört zu Journal (2026-12-01)
 
-`habit-app` ist kein Submodul/Workspace-Paket mehr. Habits-v1-Quellen liegen unter `apps/journal/apps/habits/src`, die gemeinsame Aktivitätsprojektion unter `apps/journal/src/lib/habitEvidence.js`. Die private Shell behält Journal v1. V2/Mini-Habits bleiben Standalone-Einstiege. `vos-release habits` und `vos-ship habits` sind kompatible Aliase für Journal. Ein alter lokaler Habits-Checkout mit eigenen Änderungen darf erhalten bleiben; er ist keine Entwicklungs- oder Build-Quelle.
+`habit-app` ist kein Submodul/Workspace-Paket mehr. Habits-v1-Quellen liegen unter `src/apps/journal/apps/habits/src`, die gemeinsame Aktivitätsprojektion unter `src/apps/journal/src/lib/habitEvidence.js`. Die private Shell behält Journal v1. V2/Mini-Habits bleiben Standalone-Einstiege. `vos-release habits` und `vos-ship habits` sind kompatible Aliase für Journal. Ein alter lokaler Habits-Checkout mit eigenen Änderungen darf erhalten bleiben; er ist keine Entwicklungs- oder Build-Quelle.
 
-Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf veröffentlichten Journal-Stand pinnen. Kein unveröffentlichter lokaler Commit im Meta-Gitlink. Verifikation und offene Account-Abnahme: `apps/journal/docs/CONSOLIDATION.md` bzw. `~/dev/journal-dev/docs/CONSOLIDATION.md`.
+Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf veröffentlichten Journal-Stand pinnen. Kein unveröffentlichter lokaler Commit im Meta-Gitlink. Verifikation und offene Account-Abnahme: `src/apps/journal/docs/CONSOLIDATION.md` bzw. `~/dev/journal-dev/docs/CONSOLIDATION.md`.
 
 ## Commit-Nachrichten für das VOS-Changelog
 

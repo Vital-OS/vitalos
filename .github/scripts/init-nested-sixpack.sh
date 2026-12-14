@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# apps/plan/training/6pack ist ein Gitlink auf Vital-OS/6pack-dev. Die
+# src/apps/plan/training/6pack ist ein Gitlink auf Vital-OS/6pack-dev. Die
 # CI löst ihn auf den aktuellen master-HEAD auf. Die Shell-CI bleibt ohne --recursive, weil
-# apps/journal private aos-* Submodule pinnt, die das CI-Token nicht liest.
+# src/apps/journal private aos-* Submodule pinnt, die das CI-Token nicht liest.
 # Eingehängt werden die Plan-Gitlinks, die der Shell-Build liest.
 # Danach müssen die Dateien da sein, die Smoke-Test und Produkt-Build importieren.
 #
@@ -11,9 +11,9 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-plan=apps/plan
+plan=src/apps/plan
 if [[ ! -e "$plan/.git" ]]; then
-  echo "init-nested-sixpack: apps/plan ist nicht ausgecheckt" >&2
+  echo "init-nested-sixpack: src/apps/plan ist nicht ausgecheckt" >&2
   exit 1
 fi
 

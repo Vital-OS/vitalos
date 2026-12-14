@@ -6,8 +6,8 @@ import vm from 'node:vm'
 const root = resolve(import.meta.dirname, '..')
 const sources = [
   ['vitalos', root],
-  ['fitness', process.argv[2] || resolve(root, '..', 'apps/fitness')],
-  ['journal', process.argv[3] || resolve(root, '..', 'apps/journal')],
+  ['fitness', process.argv[2] || resolve(root, '..', 'src/apps/fitness')],
+  ['journal', process.argv[3] || resolve(root, '..', 'src/apps/journal')],
 ]
 const ids = []
 for (const [app, dir] of sources) {

@@ -97,7 +97,7 @@ function treeEntry(root, treeish, name) {
 }
 
 // Resolve a path that can cross one or more submodule boundaries, for example
-// apps/fitness/Skills, at a particular VitalOS tree revision.
+// src/apps/fitness/Skills, at a particular VitalOS tree revision.
 function pathRevision(root, revision, relativePath) {
   let repo = root;
   let checkout = root;

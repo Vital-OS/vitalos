@@ -8,9 +8,9 @@ on:
       - 'prod/**'
       # Gitlink-Snapshot-Bumps lösen den Product-Check mit aus — reine
       # Submodule-Änderungen landen sonst ungetestet auf master.
-      - 'apps/fitness'
-      - 'apps/plan'
-      - 'apps/fuel'
+      - 'src/apps/fitness'
+      - 'src/apps/plan'
+      - 'src/apps/fuel'
       - '.github/workflows/product-check.yml'
       - '.github/workflows/deploy-product-hosting.yml'
       - '.github/scripts/update-apps-master.sh'
@@ -131,12 +131,12 @@ jobs:
         if: steps.gate.outputs.present == 'true'
         run: |
           set -euo pipefail
-          mkdir -p apps/fitness/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
-          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+          mkdir -p src/apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" src/apps/fitness/fitness/catalog/kb
+          test -d src/apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      # apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
+      # src/apps/fuel src/shared/* re-exportiert nach ../../../../backend/fuel/... (SOT nimmsel23/backend, privat).
       # Gleiches Muster wie fuel-dev check.yml / deploy-master.yml.
       # App-Token statt SYNC_TOKEN: die App ist auf nimmsel23 installiert und darf backend lesen.
       - name: App-Token für nimmsel23/backend
@@ -196,7 +196,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
         run: |
           git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
-          bash .github/scripts/update-apps-master.sh apps/plan
+          bash .github/scripts/update-apps-master.sh src/apps/plan
           bash .github/scripts/init-nested-sixpack.sh
       - uses: pnpm/action-setup@v6
         with:

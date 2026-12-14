@@ -44,9 +44,9 @@ test('app gitlinks and downstream sources stay directly under apps/', async () =
     assert(lock.includes(`  ${path}:`), `Missing lockfile importer: ${path}`)
   }
 
-  assert(!existsSync('shell/src/shell'), 'Do not reintroduce a Shell directory inside shell/src')
-  assert(existsSync('shell/src/main.jsx'))
-  assert(readFileSync('index.html', 'utf8').includes('/shell/src/main.jsx'))
+  assert(!existsSync('src/shell/shell'), 'Do not reintroduce a Shell directory inside src/shell')
+  assert(existsSync('src/shell/main.jsx'))
+  assert(readFileSync('index.html', 'utf8').includes('/src/shell/main.jsx'))
   const entries = git(['ls-files', '-s']).split('\n')
   for (const entry of entries) {
     if (!entry.startsWith('120000 ')) continue

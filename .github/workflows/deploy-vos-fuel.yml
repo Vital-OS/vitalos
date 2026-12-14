@@ -1,7 +1,7 @@
 name: Deploy VOS Fuel PWA
 
-# Ordner vos-fuel/ -> Hosting-Site `fuel-vos` (fuel-vos.web.app). Wrapper um apps/fuel (Alias @fuel), wie vos-fitness
-# um apps/fitness. NUR MANUELL (workflow_dispatch), bis fuel-vos live umgeschaltet ist: fuel-dev/deploy-master.yml
+# Ordner vos-fuel/ -> Hosting-Site `fuel-vos` (fuel-vos.web.app). Wrapper um src/apps/fuel (Alias @fuel), wie vos-fitness
+# um src/apps/fitness. NUR MANUELL (workflow_dispatch), bis fuel-vos live umgeschaltet ist: fuel-dev/deploy-master.yml
 # deployt bisher die volle App auf dieselbe Site. Nach dem Umschalten den push-Trigger unten aktivieren und in
 # fuel-dev den hosting:client-Schritt entfernen.
 
@@ -11,7 +11,7 @@ on:
   #   branches: [master]
   #   paths:
   #     - 'vos-fuel/**'
-  #     - 'apps/fuel'
+  #     - 'src/apps/fuel'
   #     - '.github/workflows/deploy-vos-fuel.yml'
 
 concurrency:
@@ -46,7 +46,7 @@ jobs:
           FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
         run: |
           test -n "$FIREBASE_CONFIG" || { echo "::error::Secret FIREBASE_CONFIG fehlt"; exit 1; }
-          printf '%s\n' "$FIREBASE_CONFIG" > apps/fuel/src/client/lib/firebase.config.js
+          printf '%s\n' "$FIREBASE_CONFIG" > src/apps/fuel/src/client/lib/firebase.config.js
 
       - name: Build VOS Fuel
         working-directory: vos-fuel

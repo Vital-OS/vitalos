@@ -287,7 +287,7 @@ while read -r key path; do
   fi
 done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')
 
-# training/6pack ist ein Gitlink in apps/plan. Ohne den Checkout fehlt
+# training/6pack ist ein Gitlink in src/apps/plan. Ohne den Checkout fehlt
 # dessen package.json, und dieser Lauf streicht den Importer aus dem Lockfile.
 bash .github/scripts/init-nested-sixpack.sh
 

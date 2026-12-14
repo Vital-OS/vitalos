@@ -4,11 +4,11 @@ module.exports = {
   source: [
     'package.json',
     'prod/package.json',
-    'apps/fitness/package.json',
-    'apps/fuel/package.json',
-    'apps/journal/package.json',
-    'apps/plan/package.json',
-    'apps/relax/package.json',
+    'src/apps/fitness/package.json',
+    'src/apps/fuel/package.json',
+    'src/apps/journal/package.json',
+    'src/apps/plan/package.json',
+    'src/apps/relax/package.json',
     'packages/*/package.json',
   ],
   versionGroups: [

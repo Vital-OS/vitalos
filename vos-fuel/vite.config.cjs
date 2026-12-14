@@ -3,10 +3,10 @@ const react = require("@vitejs/plugin-react");
 const path = require("path");
 const { existsSync } = require("fs");
 
-// vos-fuel = Wrapper um apps/fuel (wie vos-fitness um apps/fitness): Views, Hooks und Store kommen per Alias
-// aus apps/fuel/src/client, hier liegt nur die Hülle (src/).
+// vos-fuel = Wrapper um src/apps/fuel (wie vos-fitness um src/apps/fitness): Views, Hooks und Store kommen per Alias
+// aus src/apps/fuel/src/client, hier liegt nur die Hülle (src/).
 const VITALOS = path.resolve(__dirname, "..");
-const FUEL = existsSync(path.resolve(VITALOS, "apps/fuel")) ? path.resolve(VITALOS, "apps/fuel") : path.resolve(VITALOS, "fuel-dev");
+const FUEL = existsSync(path.resolve(VITALOS, "src/apps/fuel")) ? path.resolve(VITALOS, "src/apps/fuel") : path.resolve(VITALOS, "fuel-dev");
 const pkg = (spec) => require.resolve(spec, { paths: [FUEL, __dirname, VITALOS] });
 
 module.exports = defineConfig(() => ({

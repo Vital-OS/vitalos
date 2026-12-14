@@ -43,11 +43,11 @@ assert.match(wrapper, /onWorkoutComplete=\{complete\}/, 'wrapper logs finished w
 assert.match(wrapper, /apps\/plan\/training\/6pack\/skills\/skills\.css/, '6Pack in the shell uses the Skills CSS');
 assert.match(wrapper, /data-theme="skills"/, '6Pack in the shell uses the Skills theme');
 assert.match(wrapper, /enablePush=\{isNativeApp \? undefined : enablePush\}/, 'wrapper forwards host push, never natively');
-const pushModule = await readFile(new URL('../../shell/src/sixpackPush.js', import.meta.url), 'utf8');
+const pushModule = await readFile(new URL('../../src/shell/sixpackPush.js', import.meta.url), 'utf8');
 assert.match(pushModule, /serviceWorkerUrl: SIXPACK_PUSH_SW_URL/, 'shell push uses its own messaging service worker');
 assert.match(pushModule, /'\/sixpack-push\/'/, 'shell push scope stays separate from the shell SW');
 // Execute the real photo auth adapter against an existing shell Firebase session.
-const authSource = await readFile(new URL('../../apps/plan/training/6pack/photoAuth.js', import.meta.url), 'utf8');
+const authSource = await readFile(new URL('../../src/apps/plan/training/6pack/photoAuth.js', import.meta.url), 'utf8');
 const stripped = authSource.replace(/^import .*;\n/gm, '');
 const authCode = await esbuild.transform(stripped, { format: 'cjs' });
 const shellApp = { name: '[DEFAULT]', options: { projectId: 'fitness-aos' } };

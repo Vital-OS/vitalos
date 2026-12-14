@@ -11,22 +11,22 @@ import { miniAppSubmodulePlugin } from '../packages/cross-app-aliases/mini-apps.
 const __dirname    = dirname(fileURLToPath(import.meta.url))  // ~/vitalos/
 const APP_ROOT = resolve(__dirname, '..')
 const VITALOS_SRC  = resolve(__dirname, 'src')
-const FITNESS_DEV  = resolve(APP_ROOT, 'apps/fitness')
+const FITNESS_DEV  = resolve(APP_ROOT, 'src/apps/fitness')
 const FITNESS_SRC  = resolve(FITNESS_DEV, 'src')
 
-// Plan, 6Pack und Skills kommen aus apps/plan; Learn kommt aus apps/fitness
-// (nicht aus der eingebetteten Kopie unter apps/fitness/src/views bzw. dem verschachtelten
-// apps/fitness/plan und apps/fitness/Skills). Die Views in apps/fitness importieren weiterhin
+// Plan, 6Pack und Skills kommen aus src/apps/plan; Learn kommt aus src/apps/fitness
+// (nicht aus der eingebetteten Kopie unter src/apps/fitness/src/views bzw. dem verschachtelten
+// src/apps/fitness/plan und src/apps/fitness/Skills). Die Views in src/apps/fitness importieren weiterhin
 // ihre alten Pfade; dieser Resolver biegt sie auf die Submodule um (Muster wie
-// miniAppSubmodulePlugin in apps/fitness/vite.config.js).
+// miniAppSubmodulePlugin in src/apps/fitness/vite.config.js).
 //
-// apps/plan enthält ein eigenes, abweichendes Fitness-Gerüst (contexts, components, lib …).
-// Importe der Plan-Views auf diese Ordner werden auf das Gegenstück in apps/fitness
+// src/apps/plan enthält ein eigenes, abweichendes Fitness-Gerüst (contexts, components, lib …).
+// Importe der Plan-Views auf diese Ordner werden auf das Gegenstück in src/apps/fitness
 // zurückgeleitet, sofern es existiert — sonst entstünde z. B. ein zweiter UserContext,
 // zu dem der Provider der Shell nicht passt.
-const PLAN_APP     = resolve(APP_ROOT, 'apps/plan')
-const SKILLS_APP   = resolve(APP_ROOT, 'apps/plan/training/6pack/skills')
-const SIXPACK_APP  = resolve(APP_ROOT, 'apps/plan/training/6pack')
+const PLAN_APP     = resolve(APP_ROOT, 'src/apps/plan')
+const SKILLS_APP   = resolve(APP_ROOT, 'src/apps/plan/training/6pack/skills')
+const SIXPACK_APP  = resolve(APP_ROOT, 'src/apps/plan/training/6pack')
 const PLAN_VIEWS   = resolve(PLAN_APP, 'src/views/Plan')
 const MINIAPP_MAPS = [
   { local: resolve(FITNESS_SRC, 'views/Plan'),   source: PLAN_VIEWS },
@@ -54,17 +54,17 @@ const miniAppSubmodules = () => ({
     const importerPath = importer.split('?')[0]
     const target = isAbsolute(request) ? request : resolve(dirname(importerPath), request)
 
-    // 1. apps/fitness/src/views/{Plan,Skills}/* → apps/plan
+    // 1. src/apps/fitness/src/views/{Plan,Skills}/* → src/apps/plan
     for (const map of MINIAPP_MAPS) {
       if (!insideDir(map.local, target)) continue
       const hit = existingFile(resolve(map.source, relative(map.local, target)))
       if (hit) return hit
     }
-    // 2. Plan-Views: Importe auf apps/plans Fitness-Gerüst → apps/fitness (gemeinsame Instanzen)
+    // 2. Plan-Views: Importe auf src/apps/plans Fitness-Gerüst → src/apps/fitness (gemeinsame Instanzen)
     if (insideDir(PLAN_VIEWS, importerPath) && !insideDir(PLAN_VIEWS, target) && insideDir(resolve(PLAN_APP, 'src'), target)) {
       const rel = relative(resolve(PLAN_APP, 'src'), target)
       // Push-Hook: die Shell hat einen eigenen, zum Shell-@cloud/firebase passenden (src/hooks);
-      // der der apps/fitness braucht Exporte, die die Shell-Firebase-Init nicht hat.
+      // der der src/apps/fitness braucht Exporte, die die Shell-Firebase-Init nicht hat.
       if (/^hooks[\\/]usePushNotifications(\.js)?$/.test(rel)) return resolve(VITALOS_SRC, 'hooks/usePushNotifications.js')
       const hit = existingFile(resolve(FITNESS_SRC, rel))
       if (hit) return hit
@@ -72,11 +72,11 @@ const miniAppSubmodules = () => ({
     return null
   },
 })
-const FUEL_ROOT    = resolve(APP_ROOT, 'apps/fuel')
-const JOURNAL_DEV  = resolve(APP_ROOT, 'apps/journal')
+const FUEL_ROOT    = resolve(APP_ROOT, 'src/apps/fuel')
+const JOURNAL_DEV  = resolve(APP_ROOT, 'src/apps/journal')
 const HABITS_DEV   = resolve(JOURNAL_DEV, 'apps/habits')
 const LEARN_DEV    = FITNESS_DEV
-const RELAX_DEV    = resolve(APP_ROOT, 'apps/relax')
+const RELAX_DEV    = resolve(APP_ROOT, 'src/apps/relax')
 const RELAX_BACKEND = 'http://localhost:9123'
 const BACKEND      = 'http://localhost:9150'
 
@@ -208,21 +208,21 @@ export default defineConfig(({ mode }) => {
       // auch dann umgeleitet werden, wenn ein nachfolgender Plugin-Hook sie zuerst sieht.
       firebaseRedirect,
       miniAppSubmodules(),
-      // Rest von apps/fitness (SixPack, Plan/Skills-Reste): gemeinsamer Resolver auf die Submodule
+      // Rest von src/apps/fitness (SixPack, Plan/Skills-Reste): gemeinsamer Resolver auf die Submodule
       miniAppSubmodulePlugin(FITNESS_DEV),
       vosChangelog({
         appId: 'vitalos', appName: 'VitalOS', accent: '#6ee7b7', shell: true,
         showRelease: productEdition === 'core' && process.env.VITE_VOS_PRODUCT_BUILD !== '1',
         shellPaths: ['src/shell', 'src/App.jsx'],
         apps: [
-          { path: '../apps/fitness', name: 'Fitness' },
-          { path: '../apps/fuel', name: 'Fuel' },
-          { path: '../apps/journal', name: 'Journal' },
-          { path: '../apps/fitness/src/views/Learn', name: 'Learn' },
-          { path: '../apps/relax', name: 'Relax' },
-          { path: '../apps/plan/training/6pack', name: '6Pack' },
-          { path: '../apps/plan', name: 'Plan' },
-          { path: '../apps/plan/training/6pack/skills', name: 'Skills' },
+          { path: '../src/apps/fitness', name: 'Fitness' },
+          { path: '../src/apps/fuel', name: 'Fuel' },
+          { path: '../src/apps/journal', name: 'Journal' },
+          { path: '../src/apps/fitness/src/views/Learn', name: 'Learn' },
+          { path: '../src/apps/relax', name: 'Relax' },
+          { path: '../src/apps/plan/training/6pack', name: '6Pack' },
+          { path: '../src/apps/plan', name: 'Plan' },
+          { path: '../src/apps/plan/training/6pack/skills', name: 'Skills' },
         ],
       }),
       react(),
@@ -241,7 +241,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     // Dep-Scan nur ab index.html – sonst crawlt Vite jede .html der Submodule
-    // (apps/plan, coach-dev, catalog-ui, apps/relax/physio-dev …) als Einstieg.
+    // (src/apps/plan, coach-dev, catalog-ui, src/apps/relax/physio-dev …) als Einstieg.
     optimizeDeps: {
       entries: ['index.html'],
     },

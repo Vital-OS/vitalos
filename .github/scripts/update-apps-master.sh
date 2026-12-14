@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-default_paths=(apps/fitness apps/fuel apps/journal apps/plan apps/relax)
+default_paths=(src/apps/fitness src/apps/fuel src/apps/journal src/apps/plan src/apps/relax)
 if [[ "$#" -eq 0 ]]; then
   paths=("${default_paths[@]}")
 else

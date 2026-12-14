@@ -40,14 +40,14 @@ setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 export const googleProvider = new GoogleAuthProvider();
 
-// apps/fuel (seit a87a883) importiert authDomain für die iOS-Redirect-Prüfung
+// src/apps/fuel (seit a87a883) importiert authDomain für die iOS-Redirect-Prüfung
 // (sameSiteAuth). Wert ist die Domain, mit der diese App initialisiert wurde.
 export const authDomain = app.options?.authDomain ?? resolvedAuthDomain;
 
 // Vertex AI — fuel-dev (ScannerModal, LogView, MicrosAiCoach) erwartet diesen
 // Export, da deren firebase.js im Firebase-Build hierauf umgeleitet wird.
 export const vertexAI = createVertexAI(app);
-// apps/fitnesss Firebase-Layer importiert im Shell-Build weiterhin getVertexAI
+// src/apps/fitness Firebase-Layer importiert im Shell-Build weiterhin getVertexAI
 // aus ../firebase.js. Die Shell stellt deshalb denselben Entry-Point bereit.
 export function getVertexAI() {
   return vertexAI;
