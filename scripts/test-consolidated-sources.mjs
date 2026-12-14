@@ -38,7 +38,7 @@ assert(existsSync(resolve('src/apps/journal/apps/habits/src')))
 assert.throws(
   () =>
     plugin.generateBundle.call({
-      getModuleIds: () => [resolve('apps/skills-app/embed.jsx')],
+      getModuleIds: () => [resolve('src/apps/skills-app/embed.jsx')],
       error: (message) => {
         throw new Error(message)
       },
