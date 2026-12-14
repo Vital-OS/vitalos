@@ -87,12 +87,17 @@ export function miniAppSubmodulePlugin(root) {
         : resolve(dirname(importerPath), request)
 
       // Fuel keeps standalone relative re-exports to its sibling backend.
-      // In the Meta layout app owners are one level deeper; backend stays at the root.
+      // Pins live under <repo>/src/apps (historically <repo>/apps). The shared
+      // backend checkout stays at the repository root, so src/apps needs two
+      // parent steps and a bare apps/ directory needs one.
       const appsRoot = resolve(root, '..')
       if (appsRoot.endsWith(`${sep}apps`)) {
-        const backend = resolve(appsRoot, 'backend')
-        if (target.startsWith(`${backend}${sep}`)) {
-          return resolve(appsRoot, '..', 'backend', relative(backend, target))
+        const mirrored = resolve(appsRoot, 'backend')
+        if (target.startsWith(`${mirrored}${sep}`)) {
+          const repoRoot = dirname(appsRoot).endsWith(`${sep}src`)
+            ? dirname(dirname(appsRoot))
+            : dirname(appsRoot)
+          return resolve(repoRoot, 'backend', relative(mirrored, target))
         }
       }
 
