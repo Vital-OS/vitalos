@@ -3,9 +3,9 @@
 # Kein Netzwerk. org-bot-classify.sh und auto-shell-pins.sh sourcen diese Datei.
 set -euo pipefail
 
-# Gitlinks der neun Mini-Apps plus das gemeinsame Lockfile. Fuel ist dabei.
-# Jeder andere Pfad (Workflow, .gitmodules, Quellcode) fällt aus der Klasse.
-PIN_PATH_RE='^(src/apps/fitness|src/apps/fuel|src/apps/journal|src/apps/relax|src/apps/plan|pnpm-lock\.yaml)$'
+# Gitlinks der sechs Apps plus das gemeinsame Lockfile.
+# Jeder andere Pfad (Workflow, .gitmodules, Quellcode, focus-pet) fällt aus der Klasse.
+PIN_PATH_RE='^(src/apps/fitness|src/apps/fuel|src/apps/journal|src/apps/relax|src/apps/plan|src/apps/6pack|pnpm-lock\.yaml)$'
 
 pin_files_ok() {
   local files="$1"
@@ -45,6 +45,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" && "${1:-}" == "--self-test" ]]; then
   }
   expect 0 "fuel + lockfile" pin_files_ok $'src/apps/fuel\npnpm-lock.yaml'
   expect 0 "nur fuel" pin_files_ok "src/apps/fuel"
+  expect 0 "6pack" pin_files_ok "src/apps/6pack"
   expect 1 "workflow daneben" pin_files_ok $'src/apps/fuel\n.github/workflows/org-bot.yml'
   expect 1 "gitmodules" pin_files_ok $'src/apps/fuel\n.gitmodules'
   expect 1 "leer" pin_files_ok ""

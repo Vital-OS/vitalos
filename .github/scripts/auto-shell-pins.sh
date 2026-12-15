@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Shell-Pin: jede Mini-App (Fuel eingeschlossen) auf den neuesten
-# origin/master-Commit, dessen Check-Job „check“ grün ist. Ein Pin, der
-# kein Vorfahre von origin/master ist (diverged oder ahead), wird auf
-# diesen Stand zurückgesetzt. Lockfile danach neu schreiben und mit
-# pnpm install --frozen-lockfile prüfen.
+# Shell-Pin: jeder Gitlink auf den HEAD seines konfigurierten Quellbranches
+# (die sechs Apps: master, focus-pet: downstream). Kein älterer grüner
+# Check-Commit. Ein Pin, der kein Vorfahre dieses HEAD ist (diverged oder
+# ahead), wird auf diesen Stand zurückgesetzt. Lockfile danach neu schreiben
+# und mit pnpm install --frozen-lockfile prüfen.
 #
 # Idempotent: kein Commit und kein PR, wenn kein Gitlink sich ändert.
 # Liegt schon ein offener PR auf codex/shell-pins-*, wird der nachgezogen
@@ -91,7 +91,6 @@ source "$HERE/shell-pin-issue.sh"
 
 REPO="${REPO:-Vital-OS/vitalos}"
 DRY_RUN="${DRY_RUN:-}"
-LOOKBACK="${LOOKBACK:-30}"
 
 api_get() {
   local path="$1"
@@ -116,23 +115,6 @@ api_get() {
   fi
   cat "$tmp"
   rm -f "$tmp"
-}
-
-# Neuester Check namens „check“ muss completed/success sein. Sonst weiter zurück.
-latest_green_source() {
-  local repo="$1" target="$2"
-  local sha status conclusion payload
-  while IFS= read -r sha; do
-    [ -n "$sha" ] || continue
-    payload="$(api_get "repos/${repo}/commits/${sha}/check-runs?per_page=100")"
-    status="$(printf '%s' "$payload" | jq -r '[.check_runs[] | select(.name=="check")][0].status // empty')"
-    conclusion="$(printf '%s' "$payload" | jq -r '[.check_runs[] | select(.name=="check")][0].conclusion // empty')"
-    if [ "$status" = "completed" ] && [ "$conclusion" = "success" ]; then
-      printf '%s' "$sha"
-      return 0
-    fi
-  done < <(api_get "repos/${repo}/commits?sha=${target}&per_page=${LOOKBACK}" | jq -r '.[].sha')
-  return 1
 }
 
 report_deploy() {
@@ -219,17 +201,8 @@ while read -r key path; do
   target="$(git config -f .gitmodules --get "submodule.${name}.branch" || printf '%s' master)"
   source_head="$(api_get "repos/${repo}/commits/${target}" | jq -r .sha)"
   relation="$(api_get "repos/${repo}/compare/${source_head}...${current}" | jq -r '.status // "unknown"')"
-  note="\`check\` grün"
-  if ! green="$(latest_green_source "$repo" "$target")"; then
-    echo "::warning::${path}: kein grüner check in den letzten ${LOOKBACK} Commits auf ${target}."
-    if pin_relation_needs_reset "$relation"; then
-      green="$source_head"
-      note="kein grüner \`check\`, Pin lag nicht auf ${target}"
-    else
-      rows="${rows}| ${path} | ${current:0:12} | unverändert | kein grüner \`check\` |"$'\n'
-      continue
-    fi
-  fi
+  green="$source_head"
+  note="${target} HEAD"
   short_green="${green:0:12}"
   short_cur="${current:0:12}"
   if [ "$current" = "$green" ]; then
