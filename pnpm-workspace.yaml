@@ -1,6 +1,8 @@
-# Ein Workspace: Shell (.), prod und die App-Pins unter apps/.
-# ~/dev/*-dev bleibt draußen, mit eigenem Lock für die Standalone-CI.
-# Pfade aus ~/dev hier einzutragen mischt beide Lockfiles und macht CI rot.
+# Ein Workspace: Shell (.), prod und die App-Gitlinks unter src/apps/.
+# ~/dev/*-dev und andere Pfade außerhalb der Root nicht eintragen.
+# pnpm 11 streicht Member, deren realpath außerhalb dieser Root liegt.
+# Standalone-CI der Apps behält ein eigenes Lock. Pfade aus ~/dev
+# hier einzutragen mischt beide Lockfiles und macht CI rot.
 # Der Paketbaum dieses Locks liegt in node_modules/.pnpm.
 # ~/.local/share/pnpm/store ist nur der Download-Cache, kein Checkout.
 packages:

@@ -75,8 +75,7 @@ const JOURNAL_DEV  = resolve(__dirname, 'src/apps/journal')
 const HABITS_DEV   = resolve(JOURNAL_DEV, 'apps/habits')
 const LEARN_DEV    = FITNESS_DEV
 const RELAX_DEV    = resolve(__dirname, 'src/apps/relax')
-const RELAX_BACKEND = 'http://localhost:9123'
-const BACKEND      = 'http://localhost:9150'
+const BACKEND      = 'http://127.0.0.1:9150'
 
 // journalDbPlugin wurde entfernt (2026-07-05): sollte @db für journal-dev/
 // habits-dev-Importer kontextabhängig umleiten, feuerte aber nie — Vites
@@ -252,7 +251,9 @@ export default defineConfig(({ mode }) => {
       entries: ['index.html'],
     },
     server: {
-      port: 9190,
+      host: '127.0.0.1',
+      port: 5173,
+      strictPort: true,
       // Nur das Frontend beobachten: Build-Ausgaben, Worktrees und die dev/-Symlinks
       // (zeigten auf ganze ~/*-dev-Repos) würden sonst vom Watcher mitverfolgt.
       watch: {
@@ -266,9 +267,9 @@ export default defineConfig(({ mode }) => {
         ],
       },
       proxy: {
-        '^/nutrition(/|\\?|$)': 'http://127.0.0.1:9000',
-        '^/supplements(/|\\?|$)': 'http://127.0.0.1:9000',
-        '^/fuel(/|\\?|$)': 'http://127.0.0.1:9000',
+        '^/nutrition(/|\\?|$)': { target: BACKEND, rewrite: (path) => '/api/fuel' + path },
+        '^/supplements(/|\\?|$)': { target: BACKEND, rewrite: (path) => '/api/fuel' + path },
+        '^/fuel(/|\\?|$)': BACKEND,
         '^/exercises(/|\\?|$)': BACKEND,
         '^/session(/|\\?|$)':   BACKEND,
         '^/journal(/|\\?|$)':   BACKEND,
@@ -281,10 +282,7 @@ export default defineConfig(({ mode }) => {
         '^/firestore(/|\\?|$)': BACKEND,
         '^/habitsync(/|\\?|$)': BACKEND,
         // relax (:9123) — eigener Prefix, /journal & /session gehören fitness
-        '^/relax-api(/|\\?|$)': {
-          target: RELAX_BACKEND,
-          rewrite: (path) => path.replace(/^\/relax-api/, ''),
-        },
+        '^/relax-api(/|\\?|$)': BACKEND,
       },
     },
     build: {

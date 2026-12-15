@@ -91,8 +91,9 @@ ist Planung, kein Nachweis eines Builds oder Releases.
 
 - Private Shell: `~/vitalos/src/shell`; Produkt-Shell und native Produktkonfiguration:
   `~/vitalos/prod`. Quelländerungen standardmäßig auf `master`.
-- App-Quellcode: jeweiliges `~/dev/<modul>-dev`. Der Pin unter `src/apps/<modul>`
-  zeigt auf den veröffentlichten `master` und ist keine zweite Entwicklungsquelle.
+- App-Quellcode: ein Working Tree pro App. Der Gitlink unter `src/apps/<modul>`
+  pinnt einen Commit und ist keine zweite Kopie. Zeigt `~/dev/<modul>-dev`
+  per Symlink auf `src/apps/<modul>`, ist das derselbe Baum.
 - Keine `.bak`-Dateien anlegen (Git ist die Historie; `*.bak*` ist gitignored).
   Nur eigene Pfade committen. Fremde uncommitted Arbeit nicht anfassen — aber
   dafür keine neuen Worktrees anlegen.
@@ -107,8 +108,9 @@ Thematisch passende Doku gehört in denselben Commit.
 Der Parent speichert App-Gitlinks als Commit-Snapshots. Für Builds sind diese
 Snapshots nicht die Quelle: `.github/scripts/update-apps-master.sh` löst die
 sechs App-Gitlinks während des CI-Builds auf den aktuellen `master`-HEAD auf. Die Checkouts
-liegen dann im üblichen detached HEAD. App-Quellen nur in `~/dev/<modul>-dev`
-bearbeiten, nie in den materialisierten `apps/*`-Build-Checkouts.
+liegen dann im üblichen detached HEAD. App-Quellen im Working Tree der App
+bearbeiten. Ein Symlink `~/dev/<modul>-dev` auf `src/apps/<modul>` ist derselbe
+Baum. Detached CI-Checkouts nicht als Edit-Ort verwenden.
 
 CI installiert mit dem Lockfile-Abgleich gegen die aktuellen App-Manifeste
 (`pnpm install --no-frozen-lockfile`); eine App-Änderung braucht keinen
@@ -129,12 +131,32 @@ nach freigegebenem, dokumentiertem Release.
 
 ## Paketmanager und Build-Ziele
 
-Ein Workspace unter `~/vitalos`: Shell, `prod` und die App-Checkouts unter `apps/`.
-`~/dev` nicht in `pnpm-workspace.yaml` aufnehmen. Der Paketbaum liegt in
-`node_modules/.pnpm`; `~/.local/share/pnpm/store` ist nur der Download-Cache.
-Layout und CI-Quellauflösung: `docs/DEPLOYMENT.md`.
+Ein Workspace, eine Installation, ein Lockfile. `pnpm-workspace.yaml` listet
+nur Pfade in diesem Repo: `.`, `prod`, `src/apps/fitness`, `src/apps/6pack`,
+`src/apps/plan`, `src/apps/fuel`, `src/apps/journal`, `src/apps/relax`,
+`packages/cross-app-aliases`. `~/dev`, `../<app>-dev` und andere Pfade
+außerhalb der Root nicht eintragen. CI hat diese Verzeichnisse nicht.
 
-Pin `pnpm@11.3.0` beibehalten. Bei
+`pnpm install` nur in der Repo-Root. Der Paketbaum liegt in
+`node_modules/.pnpm`. `~/.local/share/pnpm/store` ist der Download-Cache,
+kein zweiter Checkout. pnpm 11 lässt einen Member weg, dessen realpath
+außerhalb der Root liegt. Ein Symlink `src/apps/<app>` nach außen streicht
+die App aus dem Lock (2026-12-15: alle sechs Importer weg). Der Working Tree
+gehört in den Member-Pfad. Ein Dev-Name darf nur hineinzeigen. Kein zweites
+`node_modules/.pnpm` in einer App. Liegt der reale Pfad im Meta-Repo, läuft
+eine Installation im App-Verzeichnis in diesen Workspace hoch.
+
+Gitlinks bleiben Modus 160000. `git add src/apps/<app>` schreibt den
+Checkout-SHA als Pin. Das nur tun, wenn der Auftrag ein Pin-Bump ist.
+Ein Lockfile-Diff, der Importer streicht, nicht committen. `focus-pet` ist
+Gitlink und kein Workspace-Member. Verschachtelte `pnpm-workspace.yaml` in
+den Apps gelten für deren Standalone-CI, nicht als zweiter Meta-Workspace.
+Layout und CI-Quellauflösung: `docs/DEPLOYMENT.md`. Laptop-Pfade dieses
+Rechners: `~/.local/PNPM-WORKSPACE.md`.
+
+Pin `pnpm@11.3.0` beibehalten. Nicht-interaktiv
+`--config.confirmModulesPurge=false` setzen. `CI=true` nicht setzen, um die
+Rückfrage zu unterdrücken: das erzwingt ein eingefrorenes Lockfile. Bei
 `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK` den pnpm-Schreibzugriff in der
 zulässigen Umgebung ermöglichen; keinen direkten Vite-Aufruf als Ersatz.
 Supply-Chain-Prüfung kann dauern. Registry-Fehler konkret melden, nicht mit
@@ -231,4 +253,4 @@ Release-Reihenfolge: Journal-Quellcommits veröffentlichen/prüfen, danach auf v
 
 ## App-Checkouts
 
-- App-Quellen unter `apps/<app>` als Git-Submodule führen. Der zugehörige Gitlink und die URL in `.gitmodules` definieren den Checkout. App-Quellbäume dort nicht als Kopie einchecken.
+- App-Quellen unter `src/apps/<app>` als Git-Submodule führen. Der zugehörige Gitlink und die URL in `.gitmodules` definieren den Checkout. Den Quellbaum nicht noch einmal daneben kopieren.
