@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-16T00:41:24+00:00",
+  "generated_at": "2026-12-16T15:36:19+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-15T13:07:43Z",
+   "pushed_at": "2026-12-16T00:41:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -149,7 +149,7 @@
   "activity": [
    {
     "day": "2026-11-26",
-    "n": 8
+    "n": 0
    },
    {
     "day": "2026-11-27",
@@ -234,6 +234,46 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-16T14:53:34Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49825332669",
+    "sha": "e63d935"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-16T14:13:59Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49816904540",
+    "sha": "e63d935"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-16T01:11:04Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49690397116",
+    "sha": "e63d935"
+   },
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-16T01:06:31Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49689693151",
+    "sha": "e63d935"
+   },
+   {
     "name": "Live Smoke (VitalOS)",
     "branch": "master",
     "event": "workflow_run",
@@ -244,26 +284,6 @@
     "sha": "e63d935"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-15T13:08:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49547463823",
-    "sha": "e63d935"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T13:08:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49547463814",
-    "sha": "e63d935"
-   },
-   {
     "name": "Deploy Firestore Rules",
     "branch": "master",
     "event": "workflow_run",
@@ -271,16 +291,6 @@
     "conclusion": "success",
     "created_at": "2026-12-15T13:08:56Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/49547463659",
-    "sha": "e63d935"
-   },
-   {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T13:07:18Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49547156062",
     "sha": "e63d935"
    },
    {
@@ -352,16 +362,6 @@
     "created_at": "2026-12-15T13:05:44Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/49546856959",
     "sha": "f3239bf"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T06:33:02Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49480198891",
-    "sha": "0ba7440"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -442,16 +442,6 @@
     "created_at": "2026-12-14T17:23:47Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/49347113169",
     "sha": "2a9aece"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-vitalos-layout-masterheads",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T15:14:25Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/49319034725",
-    "sha": "c19c9f2"
    }
   ],
   "issues": [
@@ -845,7 +835,7 @@
    {
     "level": "yellow",
     "key": "pr:120",
-    "text": "PR #120 seit 11 Tagen offen: feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
+    "text": "PR #120 seit 12 Tagen offen: feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
     "url": "https://github.com/Vital-OS/vitalos/pull/120"
    }
   ],
