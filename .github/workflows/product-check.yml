@@ -11,6 +11,8 @@ on:
       - 'src/apps/fitness'
       - 'src/apps/plan'
       - 'src/apps/fuel'
+      # Shell- und Produkt-Vite lösen Fuel-Backend über diesen Resolver auf.
+      - 'packages/cross-app-aliases/**'
       - '.github/workflows/product-check.yml'
       - '.github/workflows/deploy-product-hosting.yml'
       - '.github/scripts/update-apps-master.sh'

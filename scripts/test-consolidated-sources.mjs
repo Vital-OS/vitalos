@@ -20,6 +20,14 @@ for (const source of [
       : resolve(sixpack, 'embed.jsx')
   assert.equal(await plugin.resolveId.call(context, resolve(fitness, source), resolve('src/App.jsx')), expected)
 }
+assert.equal(
+  await plugin.resolveId.call(
+    context,
+    '../../../../backend/fuel/src/shared/utils/utils.js',
+    resolve(fitness, '../fuel/src/shared/utils/utils.js'),
+  ),
+  resolve('backend/fuel/src/shared/utils/utils.js'),
+)
 const aliases = plugin.config().resolve.alias
 assert.equal(aliases.find((a) => a.find.test('@vos-skills/embed.jsx')).replacement, `${sixpack}/skills/`)
 assert.equal(resolve(crossAppAliases()['@learn']), resolve(fitness, 'src'))
@@ -38,7 +46,7 @@ assert(existsSync(resolve('src/apps/journal/apps/habits/src')))
 assert.throws(
   () =>
     plugin.generateBundle.call({
-      getModuleIds: () => [resolve('apps/skills-app/embed.jsx')],
+      getModuleIds: () => [resolve('src/apps/skills-app/embed.jsx')],
       error: (message) => {
         throw new Error(message)
       },

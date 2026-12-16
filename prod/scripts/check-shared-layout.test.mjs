@@ -51,7 +51,7 @@ test('strict pins fail on --remote gitlink drift; master-head mode accepts it', 
 
     const origins = {};
     for (const app of apps) {
-      const name = app.slice('apps/'.length);
+      const name = app.slice('src/apps/'.length);
       const dir = join(src, name);
       initRepo(dir);
       writeFileSync(join(dir, 'README'), `${name}\n`);
@@ -76,37 +76,37 @@ test('strict pins fail on --remote gitlink drift; master-head mode accepts it', 
     const strict = { metaRoot: meta, productRoot: prod, env: {} };
     const ci = { metaRoot: meta, productRoot: prod, env: { VITALOS_CI_APP_MASTER_HEADS: '1' } };
     const pinned = checkSharedLayout(strict);
-    assert.equal(pinned['apps/plan'], git(join(meta, 'apps/plan'), ['rev-parse', 'HEAD']));
+    assert.equal(pinned['src/apps/plan'], git(join(meta, 'src/apps/plan'), ['rev-parse', 'HEAD']));
     assert.deepEqual(checkSharedLayout(ci), pinned);
 
-    const fuelReadme = join(meta, 'apps/fuel/README');
+    const fuelReadme = join(meta, 'src/apps/fuel/README');
     writeFileSync(fuelReadme, 'local edit\n');
-    assert.throws(() => checkSharedLayout(strict), /apps\/fuel contains tracked edits/);
-    assert.throws(() => checkSharedLayout(ci), /apps\/fuel contains tracked edits/);
+    assert.throws(() => checkSharedLayout(strict), /src\/apps\/fuel contains tracked edits/);
+    assert.throws(() => checkSharedLayout(ci), /src\/apps\/fuel contains tracked edits/);
     writeFileSync(fuelReadme, 'fuel\n');
 
     writeFileSync(join(sixpack, 'catalogContent.mjs'), 'export const n = 2;\n');
     commitAll(sixpack, 'sixpack master');
-    git(join(meta, 'apps/plan'), ['submodule', 'update', '--init', '--remote', '--checkout', '--', 'training/6pack']);
-    const drifted = git(join(meta, 'apps/plan'), ['status', '--porcelain', '--untracked-files=no']);
+    git(join(meta, 'src/apps/plan'), ['submodule', 'update', '--init', '--remote', '--checkout', '--', 'training/6pack']);
+    const drifted = git(join(meta, 'src/apps/plan'), ['status', '--porcelain', '--untracked-files=no']);
     assert.match(drifted, /training\/6pack/);
-    assert.throws(() => checkSharedLayout(strict), /apps\/plan contains tracked edits/);
+    assert.throws(() => checkSharedLayout(strict), /src\/apps\/plan contains tracked edits/);
     const afterNested = checkSharedLayout(ci);
-    assert.equal(afterNested['apps/plan'], pinned['apps/plan']);
+    assert.equal(afterNested['src/apps/plan'], pinned['src/apps/plan']);
     assert.equal(
       git(meta, porcelainStatusArgs({ masterHeads: true, untrackedFiles: 'normal' })),
       '',
     );
 
-    writeFileSync(join(origins['apps/fitness'], 'README'), 'fitness master\n');
-    commitAll(origins['apps/fitness'], 'fitness master');
-    git(meta, ['submodule', 'update', '--init', '--remote', '--checkout', '--', 'apps/fitness']);
-    const fitnessHead = git(join(meta, 'apps/fitness'), ['rev-parse', 'HEAD']);
-    assert.notEqual(fitnessHead, pinned['apps/fitness']);
-    assert.throws(() => checkSharedLayout(strict), /apps\/fitness differs from its parent pin/);
+    writeFileSync(join(origins['src/apps/fitness'], 'README'), 'fitness master\n');
+    commitAll(origins['src/apps/fitness'], 'fitness master');
+    git(meta, ['submodule', 'update', '--init', '--remote', '--checkout', '--', 'src/apps/fitness']);
+    const fitnessHead = git(join(meta, 'src/apps/fitness'), ['rev-parse', 'HEAD']);
+    assert.notEqual(fitnessHead, pinned['src/apps/fitness']);
+    assert.throws(() => checkSharedLayout(strict), /src\/apps\/fitness differs from its parent pin/);
     const built = checkSharedLayout(ci);
-    assert.equal(built['apps/fitness'], fitnessHead);
-    assert.equal(built['apps/plan'], pinned['apps/plan']);
+    assert.equal(built['src/apps/fitness'], fitnessHead);
+    assert.equal(built['src/apps/plan'], pinned['src/apps/plan']);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

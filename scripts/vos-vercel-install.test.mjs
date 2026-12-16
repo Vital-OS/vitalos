@@ -83,7 +83,7 @@ test('uninitialized non-empty submodule directories are cleared before clone', (
     })
     assert.equal(clearedRun.status, 0, clearedRun.stderr)
     const cleared = `${clearedRun.stdout}\n${clearedRun.stderr}`
-    assert.match(cleared, /removing uninitialized submodule directory apps\/fitness/)
+    assert.match(cleared, /removing uninitialized submodule directory src\/apps\/fitness/)
     assert.doesNotMatch(cleared, /apps\/kept/)
     assert.doesNotMatch(cleared, /apps\/fuel/)
     assert.equal(existsSync(join(parent, 'src/apps/fitness')), false)
