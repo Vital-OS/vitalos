@@ -1,5 +1,12 @@
 # NEXT.md
 
+## Offen aus 2026-12-19 (Pulse-Übungssuche, Branch `pulse-confident-hit`)
+
+- [ ] Release des Branchs `pulse-confident-hit` (vos-fitness, `PulseLog.jsx`): Erst Fitness-Commit mit `exerciseDbs/score.js` mergen und Submodul-Pointer `src/apps/fitness` bumpen, dann Branch mergen. Owner-Freigabe für Release/Deploy steht aus.
+- [ ] Im laufenden Pulse-Overlay ausprobieren (z. B. „Wide chin ups“, „Cable Reverse Flys“); bisher nur Syntaxprüfung der Anbindung.
+- [ ] Korrektur der Zeile „ROC-IT Pec Fly machine legs“ im Account nimmdaniel (Vorschlag: „Wide chin ups“) und „Reverse cable fly's“ → „Reverse Cable Flye“ nur nach Owner-Ok schreiben.
+- [ ] Katalogqualität (Befund, Entscheidung offen): 22 % der wger-Einträge ohne Primärmuskeln, 16 wger-Einträge stammen aus dem Obsidian-Import („Sample Exercise“, ROC-IT-Maschinen); Pulse wendet den Sprachfilter nicht an. Owner entscheidet, was bereinigt wird.
+
 ## Offen aus 2026-12-07 (Submodul/pnpm-Architektur, Issues #147/#148)
 
 - [ ] Architekturentscheidung (#147): Apps als Git-Submodule behalten oder als Downstream-Dateien importieren? Owner-Richtung: vitalos als Shell = Vereinigung der Apps, Dev-Repos bleiben Quelle. Entscheidung steht aus, bevor `bin/vos-release` oder die Pilot-Commits angefasst werden.
