@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { getSession, saveSession, searchExercises, getSessionHistory, getExercise } from '@db'
 import PulseFeed, { PulseHeader } from './PulseFeed.jsx'
 import { parseLogText, slugify } from './parseLog.js'
+import { pickConfidentHit } from '@lib/exerciseDbs/score.js'
 import './pulse.css'
 
 // Lokaler Kalendertag (nicht UTC — sonst stimmt der Tag zwischen 0 und 1/2 Uhr nicht).
@@ -97,12 +98,19 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     let primaryMuscles = []
     let secondaryMuscles = []
     let stabilizers = []
+    let pick = null
     try {
       const { results } = await searchExercises(parsed.name)
-      const hit = results?.[0]
+      // Nur bei echtem Treffer übernehmen (alle Wörter passen) — früher wurde blind
+      // results[0] genommen: "Wide chin ups" wurde so zu "ROC-IT Pec Fly machine legs".
+      pick = pickConfidentHit(parsed.name, results || [])
+      const hit = pick?.hit
       if (hit) {
-        id = hit.id
-        displayName = hit.name || parsed.name
+        // Mehrdeutig (mehrere gleich gute Treffer): getippten Namen behalten, nur Muskeln übernehmen
+        if (!pick.ambiguous) {
+          id = hit.id
+          displayName = hit.name || parsed.name
+        }
         primaryMuscles = hit.primaryMuscles || []
         secondaryMuscles = hit.secondaryMuscles || []
         stabilizers = hit.stabilizers || []
@@ -130,7 +138,8 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
           stabilizers,
           setsArray: parsed.sets,
           source: 'manual',
-          note: parsed.freeform ? `Pulse-Log: "${parsed.raw}"` : '',
+          // Originaltext behalten, wenn er nicht 1:1 ein Katalogname ist (Freitext, Variante, mehrdeutig)
+          note: parsed.freeform || !pick || !pick.exact || pick.ambiguous ? `Pulse-Log: "${parsed.raw}"` : '',
           inferred: true,
           review_state: 'unreviewed',
         }]
