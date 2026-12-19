@@ -106,8 +106,11 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
       pick = pickConfidentHit(parsed.name, results || [])
       const hit = pick?.hit
       if (hit) {
-        // Mehrdeutig (mehrere gleich gute Treffer): getippten Namen behalten, nur Muskeln übernehmen
-        if (!pick.ambiguous) {
+        // Nur wenn der GANZE getippte Text eindeutig ein Katalogname ist, wird er ersetzt.
+        // Variante ("Wide chin ups" passt nur über "chin ups") oder mehrdeutig: getippten
+        // Namen behalten (eigene ID, wird nicht mit der Basisübung zusammengelegt),
+        // vom Treffer nur die Muskeln übernehmen.
+        if (pick.exact && !pick.ambiguous) {
           id = hit.id
           displayName = hit.name || parsed.name
         }
