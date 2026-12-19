@@ -101,19 +101,15 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     let pick = null
     try {
       const { results } = await searchExercises(parsed.name)
-      // Nur bei echtem Treffer übernehmen (alle Wörter passen) — früher wurde blind
-      // results[0] genommen: "Wide chin ups" wurde so zu "ROC-IT Pec Fly machine legs".
+      // Jeder Katalogeintrag ist eine eigene Übung. Übernommen wird nur ein Eintrag mit
+      // DEMSELBEN Wortset wie der getippte Text (Reihenfolge/Plural egal). Sonst bleibt der
+      // Text Freitext — nichts wird abgeschnitten, ersetzt oder von Nachbarübungen geliehen.
+      // (Früher: blind results[0] → "Wide chin ups" wurde zu "ROC-IT Pec Fly machine legs".)
       pick = pickConfidentHit(parsed.name, results || [])
-      const hit = pick?.hit
+      const hit = pick?.identical ? pick.hit : null
       if (hit) {
-        // Nur wenn der GANZE getippte Text eindeutig ein Katalogname ist, wird er ersetzt.
-        // Variante ("Wide chin ups" passt nur über "chin ups") oder mehrdeutig: getippten
-        // Namen behalten (eigene ID, wird nicht mit der Basisübung zusammengelegt),
-        // vom Treffer nur die Muskeln übernehmen.
-        if (pick.exact && !pick.ambiguous) {
-          id = hit.id
-          displayName = hit.name || parsed.name
-        }
+        id = hit.id
+        displayName = hit.name || parsed.name
         primaryMuscles = hit.primaryMuscles || []
         secondaryMuscles = hit.secondaryMuscles || []
         stabilizers = hit.stabilizers || []
@@ -141,8 +137,7 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
           stabilizers,
           setsArray: parsed.sets,
           source: 'manual',
-          // Originaltext behalten, wenn er nicht 1:1 ein Katalogname ist (Freitext, Variante, mehrdeutig)
-          note: parsed.freeform || !pick || !pick.exact || pick.ambiguous ? `Pulse-Log: "${parsed.raw}"` : '',
+          note: parsed.freeform ? `Pulse-Log: "${parsed.raw}"` : '',
           inferred: true,
           review_state: 'unreviewed',
         }]
