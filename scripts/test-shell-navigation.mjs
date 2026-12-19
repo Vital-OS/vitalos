@@ -23,6 +23,7 @@ async function component(file, exported = 'default') {
         if (path === '@shell/NavigationItems.js') return { contents: 'export const buildFitnessGateItems=()=>[]' }
         if (path === '@db') return { contents: `export const getAllMuscles=async()=>[], getAnatomy=async()=>({}), getPlan=async()=>({}); export const getSession = date => { globalThis.__sessionReads.push(date); return Promise.resolve({exercises:[]}) }; export const getSessionHistory=async()=>[], saveSession=async(date,data)=>{globalThis.__sessionWrites.push({date,data})}, searchExercises=async()=>({results:[]}), getExercise=async()=>({});` }
         if (path.endsWith('PulseFeed.jsx')) return { contents: 'export default function Feed() {} export function PulseHeader() {}' }
+        if (path === '@lib/exerciseDbs/score.js') return { contents: 'export const pickConfidentHit=()=>null, pickMuscleDonor=()=>null, donorQueries=text=>[text];' }
         if (path.endsWith('parseLog.js')) return { contents: 'export const parseLogText=name=>({name,sets:[]}), slugify=value=>value;' }
         if (path === 'lucide-react') return { contents: 'export const ChevronLeft=()=>null, ChevronRight=ChevronLeft, Activity=()=>null, MoonStar=Activity, BookOpen=Activity, BarChart3=Activity, Zap=Activity, Beaker=Activity, Wind=Activity, GraduationCap=Activity;' }
         return { contents: `export default function View() {} View.fixture=${JSON.stringify(path)};` }
