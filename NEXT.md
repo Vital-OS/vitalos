@@ -1,8 +1,14 @@
 # NEXT.md
 
+## Offen aus 2026-12-20 (Release Pulse-Übungssuche)
+
+- [ ] `Deploy VitalOS Shell` reparieren: Smoke-Test „6Pack in the shell uses the Skills CSS“ schlägt seit 17.12. fehl; bis dahin hat der Pulse-Tab in `vitalos.web.app` noch die alte Suche. Owner hatte gefragt, ob das als Nächstes angegangen werden soll (Antwort offen).
+- [ ] `Live Deploy (Fitness master)` in fitness-dev (`fitness-aos.web.app`) reparieren: „Mini-App-Checkout fehlt (plan | plan-app | plan-dev)“.
+- [ ] `fitness-vos.web.app` im Browser prüfen (Pulse mit „Wide chin ups“, „Cable Reverse Flys“); der grüne Deploy ist kein Funktionstest.
+
 ## Offen aus 2026-12-19 (Pulse-Übungssuche, Branch `pulse-confident-hit`)
 
-- [ ] Release des Branchs `pulse-confident-hit` (vos-fitness, `PulseLog.jsx`): Erst Fitness-Commit mit `exerciseDbs/score.js` mergen und Submodul-Pointer `src/apps/fitness` bumpen, dann Branch mergen. Owner-Freigabe für Release/Deploy steht aus.
+- [x] Release des Branchs `pulse-confident-hit` ist erfolgt (siehe RESULTS 2026-12-20); offen bleibt nur die Prüfung im laufenden Overlay unten.
 - [ ] Im laufenden Pulse-Overlay ausprobieren (z. B. „Wide chin ups“, „Cable Reverse Flys“); bisher nur Syntaxprüfung der Anbindung.
 - [ ] Korrektur der Zeile „ROC-IT Pec Fly machine legs“ im Account nimmdaniel (Vorschlag: „Wide chin ups“) und „Reverse cable fly's“ → „Reverse Cable Flye“ nur nach Owner-Ok schreiben.
 - [ ] Katalogqualität (Befund, Entscheidung offen): 22 % der wger-Einträge ohne Primärmuskeln, 16 wger-Einträge stammen aus dem Obsidian-Import („Sample Exercise“, ROC-IT-Maschinen); Pulse wendet den Sprachfilter nicht an. Owner entscheidet, was bereinigt wird.
