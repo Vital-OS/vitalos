@@ -1,5 +1,11 @@
 # NEXT.md
 
+## Offen aus 2026-12-20 (Fuel-Pointer Schnelleinstieg)
+
+- [ ] `~/vitalos` pushen (Pointer-Commit `1e531e96`), damit der Shell-Deploy läuft; Owner-Freigabe nötig (Push bleibt separat).
+- [ ] CI-Läufe in `src/apps/fuel` prüfen (`gh run list`), Start-Verhalten im Browser testen (`#pots/today` + Reload, App-Start ohne Hash).
+- [ ] Entscheidung offen: Beim Wechsel in den Schnelleinstieg per Header-Button bleibt der Hash des vorigen Tabs stehen, ein Reload startet dann wieder dort. Hash dabei leeren?
+
 ## Offen aus 2026-12-20 (Release Pulse-Übungssuche)
 
 - [x] `Deploy VitalOS Shell` und `Live Deploy (Fitness master)` sind inzwischen grün (siehe RESULTS 2026-12-20, Shell-Smoke-Test PR #207); nur CI-Läufe geprüft.
