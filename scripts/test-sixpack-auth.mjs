@@ -54,7 +54,7 @@ const wrapper = await readFile(new URL('../prod/src/shell/CoreSkillsApp.jsx', im
 assert.match(wrapper, /uid=\{uid\}/, 'wrapper forwards the shell account to 6Pack')
 assert.match(wrapper, /loadRemoteProgram=\{loadProgram\}/, 'wrapper uses shared cloud program persistence')
 assert.match(wrapper, /onWorkoutComplete=\{complete\}/, 'wrapper logs finished workouts')
-assert.match(wrapper, /apps\/plan\/training\/6pack\/skills\/skills\.css/, '6Pack in the shell uses the Skills CSS')
+assert.match(wrapper, /apps\/6pack\/skills\/skills\.css/, '6Pack in the shell uses the Skills CSS')
 assert.match(wrapper, /data-theme="skills"/, '6Pack in the shell uses the Skills theme')
 assert.match(
   wrapper,
