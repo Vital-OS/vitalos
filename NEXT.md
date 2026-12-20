@@ -2,8 +2,8 @@
 
 ## Offen aus 2026-12-20 (Release Pulse-Übungssuche)
 
-- [ ] `Deploy VitalOS Shell` reparieren: Smoke-Test „6Pack in the shell uses the Skills CSS“ schlägt seit 17.12. fehl; bis dahin hat der Pulse-Tab in `vitalos.web.app` noch die alte Suche. Owner hatte gefragt, ob das als Nächstes angegangen werden soll (Antwort offen).
-- [ ] `Live Deploy (Fitness master)` in fitness-dev (`fitness-aos.web.app`) reparieren: „Mini-App-Checkout fehlt (plan | plan-app | plan-dev)“.
+- [x] `Deploy VitalOS Shell` und `Live Deploy (Fitness master)` sind inzwischen grün (siehe RESULTS 2026-12-20, Shell-Smoke-Test PR #207); nur CI-Läufe geprüft.
+- [ ] `vitalos.web.app` (Pulse-Tab) im Browser prüfen, zusätzlich zu `fitness-vos.web.app`.
 - [ ] `fitness-vos.web.app` im Browser prüfen (Pulse mit „Wide chin ups“, „Cable Reverse Flys“); der grüne Deploy ist kein Funktionstest.
 
 ## Offen aus 2026-12-19 (Pulse-Übungssuche, Branch `pulse-confident-hit`)
