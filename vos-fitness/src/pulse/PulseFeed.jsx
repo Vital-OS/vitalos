@@ -1,6 +1,8 @@
 import { Flame } from 'lucide-react'
 import Composer from './Composer.jsx'
 
+const isTag = (ex) => ex?.source === 'pulse-tag'
+
 function formatSet(s) {
   const reps = String(s?.reps ?? '').trim()
   const weight = String(s?.weight ?? '').trim()
@@ -25,7 +27,7 @@ function Beat({ exercise }) {
   )
 }
 
-export default function PulseFeed({ exercises, onLog, pending, saveError, onRetrySave }) {
+export default function PulseFeed({ exercises, onLog, onTag, pending, saveError, onRetrySave }) {
   return (
     <>
       <div className="pulse-feed">
@@ -33,7 +35,7 @@ export default function PulseFeed({ exercises, onLog, pending, saveError, onRetr
           {exercises.length === 0 && !pending.length && (
             <div className="pulse-empty">
               <strong>Noch nix am Pulse.</strong>
-              Tipp einfach rein was du grad gemacht hast — unten.
+              Tipp unten auf die Art deines Trainings — das zählt schon.
             </div>
           )}
           {exercises.map((ex, i) => <Beat key={ex._key || i} exercise={ex} />)}
@@ -54,7 +56,7 @@ export default function PulseFeed({ exercises, onLog, pending, saveError, onRetr
           )}
         </div>
       </div>
-      <Composer onSubmit={onLog} />
+      <Composer onSubmit={onLog} onTag={onTag} activeTags={exercises.filter(isTag).map((e) => e.name)} />
     </>
   )
 }

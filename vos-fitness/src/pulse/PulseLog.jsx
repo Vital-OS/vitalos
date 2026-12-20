@@ -151,6 +151,31 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     await persistSession()
   }
 
+  // Ein-Tap-Log: nur "trainiert" + Art/Körperbereich, keine Sätze. Zweiter Tap auf
+  // dasselbe Tag nimmt es wieder raus (Vertipper korrigieren ohne Editor).
+  async function handleTag(label) {
+    if (!(await ensureLoaded())) { setSaveError(true); return }
+    const id = `tag_${slugify(label)}`
+    const existing = exercisesRef.current
+    const next = existing.some((e) => e.id === id)
+      ? existing.filter((e) => e.id !== id)
+      : [...existing, { name: label, id, setsArray: [], primaryMuscles: [], secondaryMuscles: [], stabilizers: [], source: 'pulse-tag', note: '', inferred: true, review_state: 'unreviewed' }]
+    exercisesRef.current = next
+    setExercises(next)
+    const current = sessionRef.current || {}
+    const tags = next.filter((e) => e.source === 'pulse-tag').map((e) => e.name)
+    sessionRef.current = {
+      ...current,
+      date: loadRef.current.date,
+      sessionMode: current.sessionMode && current.sessionMode !== 'cardio' ? current.sessionMode : 'strength',
+      exercises: next,
+      block: current.block || '',
+      location: current.location || '',
+      trainingsart: tags.length ? tags.join(' + ') : (current.trainingsart || 'Kraft'),
+    }
+    await persistSession()
+  }
+
   // Der Eintrag bleibt im Feed sichtbar, auch wenn das Speichern scheitert —
   // die Meldung bleibt stehen, bis ein erneuter Versuch durchgeht.
   // Speichern läuft seriell (kein Überholen älterer Stände) und immer mit dem neuesten Stand.
@@ -179,7 +204,7 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
   return (
     <div className={embedded ? 'pulse-root pulse-embedded' : 'pulse-log'}>
       <PulseHeader date={date} streak={streak} onOpenMore={onOpenMore} />
-      <PulseFeed exercises={exercises} pending={pending} onLog={handleLog} saveError={saveError} onRetrySave={retrySave} />
+      <PulseFeed exercises={exercises} pending={pending} onLog={handleLog} onTag={handleTag} saveError={saveError} onRetrySave={retrySave} />
     </div>
   )
 }

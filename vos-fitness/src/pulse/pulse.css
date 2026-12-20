@@ -370,3 +370,29 @@
   bottom: var(--mobile-nav-height, 0px);
   padding: 0 0 max(0.75rem, env(safe-area-inset-bottom));
 }
+
+.pulse-quicktags {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  max-width: 640px;
+  margin: 0 auto 0.5rem;
+  padding: 0 0.25rem;
+  scrollbar-width: none;
+}
+.pulse-quicktag {
+  flex-shrink: 0;
+  font-family: var(--p-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.pulse-quicktag.is-on {
+  background: var(--accent);
+  color: var(--bg);
+}
+.pulse-quicktag:active { transform: scale(0.94); }
