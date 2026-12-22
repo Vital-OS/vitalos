@@ -1,7 +1,7 @@
 ## Pfadstand im Branch refactor/apps-layout (2026-12-04)
 
 - Private Shell: `src/shell/`, ohne weitere `shell/`-Ebene.
-- App-Submodule: `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`, `src/apps/relax`.
+- App-Submodule: `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`, `src/apps/relax`, `src/apps/6pack`, `src/apps/training`.
 - `prod/src/` bleibt die eigenständige Produkt-Shell; sie nutzt dieselben App-Submodule.
 - `master` ist der Hauptbranch; kein zusätzlicher `dev`-Integrationsschritt. Dieser Worktree ist ausdrücklich vom Owner für den mechanischen Pfadumbau beauftragt.
 - Historische Pfad-/Branchangaben weiter unten sind bei Widerspruch überholt.
@@ -48,7 +48,7 @@ Sicherheitsvorgaben in diesem Repository.
 `src/shell/`, die Produkt-Shell in `prod/src/`. `prod/` ist normal getrackt, besitzt
 kein eigenes Git-Repo und ist ein Paket im selben pnpm-Workspace, kein zweiter
 Workspace. Beide Shells verwenden die App-Gitlinks unter `src/apps/` und das gemeinsame
-`pnpm-lock.yaml`. CI löst die sechs App-Gitlinks während des Builds auf ihren
+`pnpm-lock.yaml`. CI löst die sieben App-Gitlinks während des Builds auf ihren
 aktuellen Remote-`master` auf; Gitlink-SHAs im Parent sind lokale Snapshots.
 
 Owner-Metapher (2026-11-11): `src/shell/` = Shell-Quellcode; `prod/` = Play-/App-
@@ -107,7 +107,7 @@ Thematisch passende Doku gehört in denselben Commit.
 
 Der Parent speichert App-Gitlinks als Commit-Snapshots. Für Builds sind diese
 Snapshots nicht die Quelle: `.github/scripts/update-apps-master.sh` löst die
-sechs App-Gitlinks während des CI-Builds auf den aktuellen `master`-HEAD auf. Die Checkouts
+sieben App-Gitlinks während des CI-Builds auf den aktuellen `master`-HEAD auf. Die Checkouts
 liegen dann im üblichen detached HEAD. App-Quellen im Working Tree der App
 bearbeiten. Ein Symlink `~/dev/<modul>-dev` auf `src/apps/<modul>` ist derselbe
 Baum. Detached CI-Checkouts nicht als Edit-Ort verwenden.
@@ -196,8 +196,9 @@ Plan besitzt `src/views/Plan`; 6Pack einschließlich Skills kommt eigenständig 
 und Fitness-Wrapper beziehen Plan aus `src/apps/plan` und 6Pack/Skills aus `src/apps/6pack`.
 Learn kommt aus `src/apps/fitness/src/views/Learn`, Habits aus `src/apps/journal/apps/habits`.
 Die App-Gitlinks sind `src/apps/fitness`, `src/apps/fuel`, `src/apps/journal`, `src/apps/plan`,
-`src/apps/6pack` und `src/apps/relax`. `src/apps/relax` verfolgt ebenfalls `master`.
+`src/apps/6pack`, `src/apps/relax` und `src/apps/training`. `src/apps/relax` verfolgt ebenfalls `master`.
 `learn-app` und `skills-app` sind keine Gitlinks oder Workspace-Pakete mehr. Der frühere Root-Altcheckout `6pack-app` mit lokalen Änderungen liegt außerhalb des Repos im Legacy-Archiv. 6Pack/Skills kommen aus dem Gitlink `src/apps/6pack`.
+Mein Training wird eigenständig in src/apps/training gebaut. Den Session-Tab der Shell liefert bis zur Abnahme weiter Fitness.
 Der gemeinsame Shell-Resolver liegt in `packages/cross-app-aliases/mini-apps.mjs`.
 Release-Aliase: `learn` → Fitness, `6pack`/`skills` → 6Pack, `habits` → Journal.
 Keine Standalone-Einstiege oder Hosting-Sites dadurch entfernen.

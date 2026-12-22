@@ -10,6 +10,7 @@ packages:
   - "prod"
   - "src/apps/fitness"
   - "src/apps/6pack"
+  - "src/apps/training"
   - "src/apps/plan"
   - "src/apps/fuel"
   - "src/apps/journal"

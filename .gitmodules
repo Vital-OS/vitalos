@@ -32,3 +32,8 @@
 	url = git@github.com:Vital-OS/6pack-dev.git
 	branch = master
 	ignore = untracked
+[submodule "training-dev"]
+	path = src/apps/training
+	url = git@github.com:Vital-OS/training-dev.git
+	branch = master
+	ignore = untracked

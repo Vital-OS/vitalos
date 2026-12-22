@@ -3,9 +3,9 @@
 # Kein Netzwerk. org-bot-classify.sh und auto-shell-pins.sh sourcen diese Datei.
 set -euo pipefail
 
-# Gitlinks der sechs Apps plus das gemeinsame Lockfile.
+# Gitlinks der sieben Apps plus das gemeinsame Lockfile.
 # Jeder andere Pfad (Workflow, .gitmodules, Quellcode, focus-pet) fällt aus der Klasse.
-PIN_PATH_RE='^(src/apps/fitness|src/apps/fuel|src/apps/journal|src/apps/relax|src/apps/plan|src/apps/6pack|pnpm-lock\.yaml)$'
+PIN_PATH_RE='^(src/apps/fitness|src/apps/fuel|src/apps/journal|src/apps/relax|src/apps/plan|src/apps/6pack|src/apps/training|pnpm-lock\.yaml)$'
 
 pin_files_ok() {
   local files="$1"
