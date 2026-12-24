@@ -2,41 +2,49 @@
   {
     "path": "src/apps/fitness",
     "repo": "Vital-OS/fitness-dev",
-    "pin": "62e7dbbac1000fe3d57936513afe17a6b6e279bc",
-    "upstream": "87be41a5a59880ea5d14a2ae4261d002b0d618f6",
-    "dev": "87be41a5a59880ea5d14a2ae4261d002b0d618f6",
-    "ahead": 1
+    "pin": "90adbf1bbc51f8e8f7ce6f266da9ff27c7d1af51",
+    "upstream": "90adbf1bbc51f8e8f7ce6f266da9ff27c7d1af51",
+    "dev": "90adbf1bbc51f8e8f7ce6f266da9ff27c7d1af51",
+    "ahead": 0
   },
   {
     "path": "src/apps/fuel",
     "repo": "Vital-OS/fuel-dev",
-    "pin": "4bc538862ed682bb7e6c18ec98449dd04df0e6fa",
-    "upstream": "217c6a7d305c619c64ae03d1f5412d4be5eb968e",
-    "dev": "217c6a7d305c619c64ae03d1f5412d4be5eb968e",
-    "ahead": 1
+    "pin": "29d4c777f8930e4de34512597bbc3b37ccc1a935",
+    "upstream": "29d4c777f8930e4de34512597bbc3b37ccc1a935",
+    "dev": "29d4c777f8930e4de34512597bbc3b37ccc1a935",
+    "ahead": 0
   },
   {
     "path": "src/apps/journal",
     "repo": "Vital-OS/journal-dev",
-    "pin": "006f9a8df97389fa86b470c7d167ea039a0bd188",
-    "upstream": "006f9a8df97389fa86b470c7d167ea039a0bd188",
-    "dev": "006f9a8df97389fa86b470c7d167ea039a0bd188",
+    "pin": "ea07ae72baa76c2f44c9d74fd9d84de69be5bc29",
+    "upstream": "ea07ae72baa76c2f44c9d74fd9d84de69be5bc29",
+    "dev": "ea07ae72baa76c2f44c9d74fd9d84de69be5bc29",
     "ahead": 0
   },
   {
     "path": "src/apps/plan",
     "repo": "Vital-OS/plan-dev",
-    "pin": "0f8fb0da7181916b5079441dca988eae9fcda9df",
-    "upstream": "0f8fb0da7181916b5079441dca988eae9fcda9df",
-    "dev": "0f8fb0da7181916b5079441dca988eae9fcda9df",
-    "ahead": 0
+    "pin": "d4ad0a3bdcf9aca6f38a49a6a8178d5f27cdd046",
+    "upstream": "61970c18bbefd7d16b934eae9bbc70dab0ef5d2c",
+    "dev": "61970c18bbefd7d16b934eae9bbc70dab0ef5d2c",
+    "ahead": 1
   },
   {
     "path": "src/apps/relax",
     "repo": "Vital-OS/relax-dev",
-    "pin": "fabf8a040e2e60b3789b17b0d48e0c335a8c8c2b",
-    "upstream": "fabf8a040e2e60b3789b17b0d48e0c335a8c8c2b",
-    "dev": "fabf8a040e2e60b3789b17b0d48e0c335a8c8c2b",
+    "pin": "e4e9cc29152ddf6bd4c2e2ac173be732ca00be90",
+    "upstream": "e4e9cc29152ddf6bd4c2e2ac173be732ca00be90",
+    "dev": "e4e9cc29152ddf6bd4c2e2ac173be732ca00be90",
     "ahead": 0
+  },
+  {
+    "path": "src/apps/6pack",
+    "repo": "Vital-OS/6pack-dev",
+    "pin": "57c3f3bb161366787c2849deece46dec2c5f8e7a",
+    "upstream": "84367e0a1a162a7aa944be37375c02a008e58f15",
+    "dev": "84367e0a1a162a7aa944be37375c02a008e58f15",
+    "ahead": 1
   }
 ]

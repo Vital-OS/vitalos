@@ -45,6 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p src/apps/fitness/fitness/catalog
+          rm -rf src/apps/fitness/fitness/catalog/kb
           ln -sfn "$GITHUB_WORKSPACE/fitness-kb" src/apps/fitness/fitness/catalog/kb
           test -d src/apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"

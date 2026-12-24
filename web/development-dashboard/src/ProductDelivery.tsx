@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import pins from './pins.json';
 
-export const revision = '67fab60e3a2dce140cfd1ca5ac382700f11f4a50';
+export const revision = 'a196681f0d0880b07a062ee45ca67a306d4cde85';
 const meta = 'https://github.com/Vital-OS/vitalos';
 const docs = meta + '/blob/' + revision + '/prod/docs/';
 const apps: Record<string, string> = {
-  '6pack-app':'6Pack', 'fitness-app':'Fitness', 'fitness':'Fitness', 'fuel-app':'Fuel', 'fuel':'Fuel', 'habit-app':'Habits',
+  '6pack-app':'6Pack', '6pack':'6Pack', 'fitness-app':'Fitness', 'fitness':'Fitness', 'fuel-app':'Fuel', 'fuel':'Fuel', 'habit-app':'Habits',
   'journal-app':'Journal', 'journal':'Journal', 'learn-app':'Learn', 'plan-app':'Plan', 'plan':'Plan', 'relax-app':'Relax', 'relax':'Relax', 'skills-app':'Skills'
 };
 const stages = ['Sub-Apps', 'Shell', 'Store-Produkt'] as const;
@@ -41,8 +41,8 @@ export default function ProductDelivery({productUrl,openWeek}:{productUrl?:strin
     <div className="delivery-detail"><code>{p.path}</code><dl>{[['In VitalOS',p.pin],['master',p.upstream],['dev',p.dev]].map(([label,sha])=><div key={label}><dt>{label}</dt><dd><a href={'https://github.com/'+p.repo+'/commit/'+sha}>{sha.slice(0,8)}</a></dd></div>)}</dl>
     <a href={'https://github.com/'+p.repo+(p.ahead ? '/compare/'+p.pin+'...'+p.upstream : '')}>{p.ahead ? 'Änderungen seit Integration ansehen' : 'Entwicklungsrepository öffnen'}</a></div></details>)}
     <a className="source-link" href={meta+'/blob/'+revision+'/.gitmodules'}>Submodul-Ursprünge prüfen</a></>}
-    {stage==='Shell' && <><h2>Wie werden die Apps gemeinsam nutzbar?</h2><p>Beide Shells beziehen dieselben fünf Gitlinks. Jede hat ihre eigene Oberfläche, Firebase-Umgebung und Auslieferung.</p>
-    <div className="delivery-pair"><article><p className="delivery-label">Private PWA</p><h3>Die eigene Arbeitsumgebung</h3><p>Die Root-Shell verbindet die Sub-Apps. Das Produktprotokoll dokumentiert einen erfolgreichen privaten Shell-Build vom 26.11.</p><a href={meta+'/tree/'+revision+'/src/shell'}>Quellcode · src/shell/</a></article>
+    {stage==='Shell' && <><h2>Wie werden die Apps gemeinsam nutzbar?</h2><p>Beide Shells beziehen dieselben sechs App-Gitlinks. Jede hat ihre eigene Oberfläche, Firebase-Umgebung und Auslieferung.</p>
+    <div className="delivery-pair"><article><p className="delivery-label">Private PWA</p><h3>Die eigene Arbeitsumgebung</h3><p>Die Root-Shell verbindet die Sub-Apps. Das Produktprotokoll dokumentiert einen erfolgreichen privaten Shell-Build vom 26.11.</p><a href={meta+'/tree/'+revision+'/shell/src'}>Quellcode · shell/src/</a></article>
     <article><p className="delivery-label">Store-Shell</p><h3>Ein Produkt mit zwei Editionen</h3><p>Observe nutzt Clarity Switch, Operate den strukturierten AlphaOS-Ablauf. Der eingebundene Journal-Stand unterstützt die Übergabe an den serverseitigen Smart Logger. Der Produkt-Webbuild ist dokumentiert. Ein KI-Durchlauf auf einem angemeldeten Gerät bleibt ungeprüft.</p><a href={meta+'/tree/'+revision+'/prod/src'}>Quellcode · prod/src/</a></article></div>
     <a className="source-link" href={docs+'PRODUCT-CHECKOUT.md'}>Build- und Integrationsnachweise lesen</a></>}
     {stage==='Store-Produkt' && <><h2>Was erreicht Nutzer im Store?</h2><p><b>Observe / Free</b> umfasst den manuellen Journal- und Wochenablauf. <b>Operate / Premium</b> erweitert ihn um KI. Nutzungsrechte werden serverseitig geprüft.</p><div className="delivery-pair">{releases.map(r=><article key={r.name}><p className="delivery-label">{r.path}</p><h3>{r.name}</h3><dl>{r.items.map(([name,detail])=><div key={name}><dt>{name}</dt><dd>{detail}</dd></div>)}</dl><a href={docs+r.doc}>Release-Nachweis lesen</a></article>)}</div><details><summary><strong>Separater Android-Pilot</strong><span>Fitness-TWA</span></summary><p className="delivery-detail">Der Fitness-Pilot liegt in prod/platforms/fitness-twa/ und hat einen eigenen Paket- und Auslieferungsweg.</p></details></>}
