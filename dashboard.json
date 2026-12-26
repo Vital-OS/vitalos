@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-26T11:14:26+00:00",
+  "generated_at": "2026-12-26T15:26:37+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-25T11:45:49Z",
+   "pushed_at": "2026-12-26T15:26:12Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "b9fea20 2026-12-23T19:21:21Z"
+   "master_head": "0e2b1f0 2026-12-26T16:26:07+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b9fea2035da7915d386cc580756a9514358699bb"
+   "sha": "0e2b1f0a3acef8e0035035ca4c10a9251a9b54da"
   },
   "commits": [
+   {
+    "sha": "0e2b1f0",
+    "date": "2026-12-26T16:26:07+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master' into feature/coach-traction-rules"
+   },
    {
     "sha": "b9fea20",
     "date": "2026-12-23T19:21:21Z",
@@ -138,18 +144,12 @@
     "date": "2026-12-19T22:35:40Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "chore(submodules): Shell-Pins 2026-12-19 (#204)"
-   },
-   {
-    "sha": "85fd36e",
-    "date": "2026-12-19T22:34:49Z",
-    "author": "Daniel Nimmrichter",
-    "subject": "chore(submodules): Fitness-Pointer 1fc2065d (Pulse braucht score.js) (#203)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-06",
-    "n": 5
+    "n": 3
    },
    {
     "day": "2026-12-07",
@@ -229,18 +229,48 @@
    },
    {
     "day": "2026-12-26",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-26T15:26:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51967986628",
+    "sha": "0e2b1f0"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-26T15:26:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51967986587",
+    "sha": "0e2b1f0"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-26T15:26:15Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51967986571",
+    "sha": "0e2b1f0"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-26T08:35:14Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51922579134",
+    "created_at": "2026-12-26T15:16:12Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51966786243",
     "sha": "b9fea20"
    },
    {
@@ -249,8 +279,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-26T07:15:47Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51914235953",
+    "created_at": "2026-12-26T14:13:53Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51959561970",
     "sha": "b9fea20"
    },
    {
@@ -259,8 +289,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-25T23:13:16Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51862589757",
+    "created_at": "2026-12-26T11:41:01Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51942554669",
     "sha": "b9fea20"
    },
    {
@@ -269,8 +299,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-25T23:12:02Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51862448720",
+    "created_at": "2026-12-26T11:38:29Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51942281665",
     "sha": "b9fea20"
    },
    {
@@ -291,36 +321,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-24T01:54:35Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/51486619265",
-    "sha": "b9fea20"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T19:21:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51417653413",
-    "sha": "b9fea20"
-   },
-   {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T19:21:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51417653355",
-    "sha": "b9fea20"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T19:21:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51417653336",
     "sha": "b9fea20"
    },
    {
@@ -800,30 +800,18 @@
   }
  },
  "assessment": {
-  "status": "red",
+  "status": "yellow",
   "signals": [
-   {
-    "level": "red",
-    "key": "ci:Product shared-source preparation:master",
-    "text": "„Product shared-source preparation“ auf master ist rot (failure, b9fea20)",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51417653413"
-   },
-   {
-    "level": "red",
-    "key": "ci:Deploy VitalOS Shell:master",
-    "text": "„Deploy VitalOS Shell“ auf master ist rot (failure, b9fea20)",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51417653355"
-   },
    {
     "level": "yellow",
     "key": "pr:192",
-    "text": "PR #192 seit 9 Tagen offen: ci: bump semver from 7.8.5 to 7.8.6 in /functions",
+    "text": "PR #192 seit 10 Tagen offen: ci: bump semver from 7.8.5 to 7.8.6 in /functions",
     "url": "https://github.com/Vital-OS/vitalos/pull/192"
    },
    {
     "level": "yellow",
     "key": "pr:191",
-    "text": "PR #191 seit 9 Tagen offen: deps: bump vite from 6.4.5 to 6.4.6",
+    "text": "PR #191 seit 10 Tagen offen: deps: bump vite from 6.4.5 to 6.4.6",
     "url": "https://github.com/Vital-OS/vitalos/pull/191"
    },
    {
