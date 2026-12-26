@@ -1,0 +1,54 @@
+# C-011: Live-Smoke nach erfolgreichem Live-Deploy.
+# Eigener Workflow, kein Schritt in check/automerge und kein PR-Check.
+# Ein roter Lauf blockiert keinen Merge und färbt den Deploy-Lauf nicht um.
+# Der CTO-Tagesbericht liest: gh run list --workflow "Live Smoke (VitalOS)"
+# Aktiv erst, wenn diese Datei auf dem Default-Branch liegt.
+
+name: Live Smoke (VitalOS)
+
+on:
+  workflow_run:
+    workflows:
+      - Deploy VitalOS Shell
+      - Deploy VOS Fitness PWA
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-smoke-${{ github.event.workflow_run.name }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'master' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # packageManager in package.json ist pnpm — Cache würde pnpm verlangen.
+      # Dieser Job installiert Playwright absichtlich per npm in $RUNNER_TEMP.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Live-Seite prüfen
+        env:
+          SMOKE_URL: ${{ github.event.workflow_run.name == 'Deploy VOS Fitness PWA' && 'https://fitness-vos.web.app' || 'https://vitalos.web.app' }}
+        run: |
+          set -euo pipefail
+          echo "Live-Smoke ${SMOKE_URL} nach ${{ github.event.workflow_run.name }} (${{ github.event.workflow_run.html_url }})"
+          mkdir -p "$RUNNER_TEMP/live-smoke"
+          cp scripts/live-smoke.mjs "$RUNNER_TEMP/live-smoke/live-smoke.mjs"
+          cd "$RUNNER_TEMP/live-smoke"
+          npm init -y
+          npm install --silent playwright@1.65.0
+          npx playwright install --with-deps chromium
+          node live-smoke.mjs "$SMOKE_URL"

@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { Check, ChevronRight, ExternalLink, Home, Keyboard, LayoutGrid, MoreHorizontal, NotebookPen, X } from 'lucide-react'
-import { NAV_ITEMS, SUB_NAV, buildFitnessGateItems } from '@shell/NavigationItems'
+import { NAV_ITEMS, SUB_NAV, buildFitnessGateItems, flattenMenuItems } from '@shell/NavigationItems'
+import ContextMenuButton from '@vos-shell-ui/ContextMenuButton.jsx'
 import { useSwipeToDismiss } from '@fitness/hooks/useSwipeToDismiss.js'
 import { handleSheetKeys } from '../keyboard.js'
 import { useSheetFocus } from '../useSheetFocus.js'
@@ -10,6 +11,8 @@ import { useSheetFocus } from '../useSheetFocus.js'
 // Unterbereichen (statt der früheren, horizontal scrollenden Pill-Leiste
 // in der Bar selbst — die Sub-Tabs leben jetzt im ShellHeader).
 const PRIMARY_IDS = ['home', 'fitness', 'fuel', 'relax']
+// skills absichtlich nicht hier: Primary-Slot ist schon Fitness; Skills/6Pack
+// kommen über das Fitness-Sheet-Hub. Sidebar-„Fitness“ = skills-Tab (Desktop).
 const MORE_IDS = ['sixpack', 'habits', 'door', 'game', 'settings']
 
 function flattenSubNav(subNav = []) {
@@ -70,7 +73,13 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
   const gestureRef = useRef(null)
   const suppressClickRef = useRef(false)
   const panelGroups = useMemo(() => getPanelGroups(panelId), [panelId])
-  const activeSlot = PRIMARY_IDS.includes(tab) ? tab : (tab === 'journal' ? 'home' : 'more')
+  const activeSlot = PRIMARY_IDS.includes(tab)
+    ? tab
+    : tab === 'journal'
+      ? 'home'
+      : (tab === 'skills' || tab === 'sixpack')
+        ? 'fitness'
+        : 'more'
   const hubOpen = tab === 'home' && homeGate === 'hub'
 
   function close() { setPanelId(null) }
@@ -140,7 +149,8 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
       setPanelId(id)
       return
     }
-    navigate(id)
+    // Fitness-Slot → SessionGate; Journal-Crossover bleibt Direkt-Session.
+    navigate(id === 'fitness' ? 'skills' : id)
   }
 
   const slots = [
@@ -148,6 +158,34 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
     ...PRIMARY_IDS.slice(1).map((id) => findApp(id)).filter(Boolean),
     { id: 'more', label: 'Mehr', Icon: MoreHorizontal },
   ]
+
+  // Rechtsklick/Long-Press/Menü-Taste auf einen Slot: Direktwahl ohne das Sheet.
+  function slotMenu(id) {
+    if (id === 'home') {
+      return {
+        menuLabel: 'Home',
+        items: [
+          { label: 'Journal', onSelect: () => { close(); navigate('home') } },
+          { label: 'Übersicht', onSelect: () => { close(); navigate('hub') } },
+        ],
+      }
+    }
+    if (id === 'more') {
+      return {
+        menuLabel: 'Mehr',
+        items: [
+          { label: 'Übersicht', onSelect: () => { close(); navigate('hub') } },
+          ...MORE_IDS.map((moreId) => findApp(moreId)).filter(Boolean).map(({ id: appId, label }) => ({
+            label, onSelect: () => { close(); navigate(appId) },
+          })),
+        ],
+      }
+    }
+    return {
+      menuLabel: `${findApp(id)?.label || id} – Unterbereiche`,
+      items: flattenMenuItems(SUB_NAV[id]).map((item) => ({ label: item.label, onSelect: () => { close(); navigate(id, item.id) } })),
+    }
+  }
 
   const panelApp = findApp(panelId)
   const panelTitle = panelId === 'overflow' ? 'Mehr' : (panelApp?.label || '')
@@ -277,8 +315,9 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
           {slots.map(({ id, label, Icon }) => {
             const active = id === 'more' ? (activeSlot === 'more' || panelId === 'overflow') : activeSlot === id
             return (
-              <button
+              <ContextMenuButton
                 key={id}
+                {...slotMenu(id)}
                 onClick={() => handleSlot(id)}
                 aria-haspopup={id === 'home' ? undefined : 'dialog'}
                 aria-expanded={id === 'home' ? undefined : (panelId === (id === 'more' ? 'overflow' : id))}
@@ -297,7 +336,7 @@ export default function MobileNav({ tab, navigate, subTab = null, homeGate = nul
                 >
                   {label}
                 </span>
-              </button>
+              </ContextMenuButton>
             )
           })}
         </div>

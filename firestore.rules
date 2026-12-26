@@ -14,14 +14,15 @@ rules_version = '2';
 // Rules nicht betroffen.
 //
 // App-Rules werden in ihren App-Repos gepflegt und hier zentral registriert:
-// - fitness-app/firestore.rules
-// - fuel-app/firestore.rules
-// - plan-app/firestore.rules.part (Modul-Fragment: fitness/{uid}/** inkl. macrocycles, per scripts/build-rules.mjs eingebettet)
-// - journal-app/firestore.rules.part (Modul-Fragment, per scripts/build-rules.mjs eingebettet)
+// - src/apps/fitness/firestore.rules
+// - src/apps/fuel/firestore.rules
+// - src/apps/plan/firestore.rules.part (Modul-Fragment: fitness/{uid}/** inkl. macrocycles, per scripts/build-rules.mjs eingebettet)
+// - src/apps/journal/firestore.rules.part (Modul-Fragment, per scripts/build-rules.mjs eingebettet)
 // - coach-dev/firestore.rules (Repo liegt bewusst ausserhalb von ~/vitalos)
 // - plan-dev/firestore.rules (Repo liegt bewusst ausserhalb von ~/vitalos;
 //   nutzt ausschliesslich bereits registrierte fitness/{uid}/...-Pfade,
 //   keine neuen Collections)
+// - 6pack-dev/firestore.exercise-videos.rules (Fragment: exerciseVideos/{exerciseId})
 // ─────────────────────────────────────────────────────────────────────────────
 
 service cloud.firestore {
@@ -64,7 +65,69 @@ service cloud.firestore {
         && request.resource.data.dataUrl.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+');
     }
 
-    // >>> module: skills-app/firestore/skills.rules.part
+    // ── 6Pack exercise videos (from 6pack-dev/firestore.exercise-videos.rules) ─
+    // Mapping only: exerciseVideos/{exerciseId}. Do not deploy the 6pack-dev
+    // fragment alone; it is not a complete ruleset. Same auth and field logic
+    // as that fragment. isCoach() above is the existing coach check.
+    // Read: any signed-in account. Create: document absent, uploaderUid is the
+    // caller, storagePath is exerciseVideos/{exerciseId}/{uploaderUid},
+    // createdAt == request.time. Update: stored uploader or isCoach();
+    // uploaderUid and createdAt stay as stored. Delete: stored uploader or isCoach().
+    function exerciseVideoData() {
+      return request.resource.data;
+    }
+    function exerciseVideoIsSeconds(value) {
+      return value is int || value is float;
+    }
+    function exerciseVideoClipOk(data) {
+      return (!('clipStart' in data) && !('clipEnd' in data))
+        || (
+          exerciseVideoIsSeconds(data.clipStart)
+          && exerciseVideoIsSeconds(data.clipEnd)
+          && data.clipStart >= 0
+          && data.clipEnd > data.clipStart
+          && data.clipEnd - data.clipStart <= 60
+          && data.clipEnd <= data.duration + 0.05
+        );
+    }
+    function exerciseVideoOk(exerciseId) {
+      return authed()
+        && exerciseId.matches('^[a-z][a-z0-9_]{0,63}$')
+        && exerciseVideoData().keys().hasOnly([
+          'exerciseId', 'storagePath', 'uploaderUid', 'createdAt',
+          'duration', 'status', 'contentType', 'sizeBytes', 'clipStart', 'clipEnd'
+        ])
+        && exerciseVideoData().exerciseId == exerciseId
+        && exerciseVideoData().uploaderUid.matches('^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$')
+        && exerciseVideoData().storagePath == 'exerciseVideos/' + exerciseId + '/' + exerciseVideoData().uploaderUid
+        && exerciseVideoData().contentType.matches('video/.+')
+        && exerciseVideoData().sizeBytes is int
+        && exerciseVideoData().sizeBytes > 0
+        && exerciseVideoData().sizeBytes <= 100 * 1024 * 1024
+        && exerciseVideoIsSeconds(exerciseVideoData().duration)
+        && exerciseVideoData().duration > 0
+        && exerciseVideoData().duration <= 60
+        && exerciseVideoData().status in ['pending', 'approved']
+        && exerciseVideoData().createdAt is timestamp
+        && exerciseVideoClipOk(exerciseVideoData());
+    }
+    match /exerciseVideos/{exerciseId} {
+      allow read: if authed();
+      allow create: if resource == null
+        && exerciseVideoOk(exerciseId)
+        && exerciseVideoData().uploaderUid == request.auth.uid
+        && exerciseVideoData().createdAt == request.time;
+      allow update: if resource != null
+        && exerciseVideoOk(exerciseId)
+        && request.resource.data.uploaderUid == resource.data.uploaderUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (resource.data.uploaderUid == request.auth.uid || isCoach());
+      allow delete: if resource != null
+        && authed()
+        && (resource.data.uploaderUid == request.auth.uid || isCoach());
+    }
+
+    // >>> module: src/apps/6pack/skills/firestore/skills.rules.part
 // Skills domain; embedded and deployed only from VitalOS.
     match /skillsCatalogs/{version} {
       allow read: if request.auth != null;
@@ -90,9 +153,10 @@ service cloud.firestore {
       }
       allow read: if owner();
       allow create: if owner() && valid();
-      // Idempotent replay is allowed; history edits and deletions are denied.
+      // Idempotent replay is allowed; history edits are denied. Only the owner may
+      // delete, used solely by in-app account deletion (Play Store requirement).
       allow update: if owner() && request.resource.data == resource.data;
-      allow delete: if false;
+      allow delete: if owner();
     }
     // <<< module
 
@@ -142,7 +206,7 @@ service cloud.firestore {
       allow read: if isCoach();
     }
     // <<< module
-    // >>> module: plan-app/firestore.rules.part
+    // >>> module: src/apps/plan/firestore.rules.part
     // Plan-Modul (plan-dev/firestore.rules.part): wird von ~/vitalos (scripts/build-rules.mjs)
     // in firestore.rules eingebettet und nur von dort deployed. Nutzt owner()/isCoach().
     // Pläne (macrocycles): der Besitzer darf nur Pläne schreiben, die er selbst angelegt hat
@@ -203,7 +267,7 @@ service cloud.firestore {
     }
     // <<< module
 
-    // >>> module: journal-app/firestore.rules.part
+    // >>> module: src/apps/journal/firestore.rules.part
     // Journal-v2-Apps (journal-dev): journal/{uid}/frame/{domain} (Game v2 · Frame Map),
     // journal/{uid}/settings/{door,taskchampion} u. a. Nur der Besitzer; Coach bewusst ausgenommen.
     // Modul-Fragment: wird von ~/vitalos (scripts/build-rules.mjs) in firestore.rules eingebettet
@@ -233,6 +297,11 @@ service cloud.firestore {
     match /{path=**}/sessions/{sessionId} {
       allow read: if isCoach() || (authed() && resource.data.userId == request.auth.uid);
     }
+    // Live-Traction (Coach-Konsole/Fitness-Coach-Tab): collectionGroup-Lesen nur für den Coach.
+    // Schreiben deckt die per-User-Regel fitness/{uid}/{document=**} ab.
+    match /{path=**}/tractionDaily/{dayId} {
+      allow read: if isCoach();
+    }
     match /{path=**}/profile/{doc} {
       // Own profile accessible via /fitness/{uid}/... (per-user rule above).
       // CollectionGroup: coach-only — prevents cross-user profile leaks.
@@ -240,9 +309,13 @@ service cloud.firestore {
     }
     match /{path=**}/habitJournals/{doc} {
       allow read:  if isCoach() || (authed() && resource.data.userId == request.auth.uid);
-      // request.resource.data = incoming doc (works on create + update).
-      // resource.data = existing doc (fails on create).
-      allow write: if isCoach() || (authed() && request.resource.data.userId == request.auth.uid);
+      // userId allein öffnet kein Schreiben unter fremdem fitness/{uid}.
+      // Pfad-Eigentümer: auth.uid == uid und userId == uid. Coach nur auf
+      // diesem Baum, den fitness/{uid}/** schon mit isCoach() beschreibt.
+      allow write: if path.size() == 2 && path[0] == 'fitness' && (
+        isCoach()
+        || (path[1] == request.auth.uid && request.resource.data.userId == request.auth.uid)
+      );
     }
 
     // ── Coach-App (coach-dev / vos-coach) + Plan-App (plan-dev / vos-plan) ───

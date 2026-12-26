@@ -10,7 +10,7 @@
  *   fuel.js     → fuel-dev/src/client/lib/db/firestore/* (selektiv)
  *   notes.js    → fuel-dev/.../firestore/notes.js       (Freitext-Notizen + History)
  *   journal.js  → journal-dev/src/db.js                (Wrapper)
- *   habits.js   → habits-dev/src/db/index.js           (Wrapper)
+ *   habits.js   → journal-dev/apps/habits/src/db/index.js           (Wrapper)
  *   relax.js    → relax-dev/src/lib/db/index.firestore.js (Session-Funktionen)
  *   settings.js → users/{uid} & push                   (Shell-eigen)
  */
@@ -18,8 +18,8 @@
 // Zuerst: Firebase-Init der Shell (Multi-Tab-Cache + Messaging). Muss vor
 // allen Sub-Repo-Modulen evaluieren, damit deren firebase.js-Redirect
 // dieselbe App-Instanz sieht.
-import "../../cloud/firebase.js";
-export { db, auth, googleProvider, getMessagingIfSupported } from "../../cloud/firebase.js";
+import "../cloud/firebase.js";
+export { db, auth, googleProvider, getMessagingIfSupported } from "../cloud/firebase.js";
 
 export * from "./fitness.js";
 export * from "./fuel.js";
@@ -48,16 +48,16 @@ export { getNutritionNotes, saveNutritionNotes, getNutritionNotesHistory } from 
 // (habits.js re-exportiert komplett @fitness-db, das kollidiert hier mit
 // journal-devs eigenem Journal-Modul — journal.js gewinnt)
 export {
-  getJournal, saveJournal,
-  getJournalHistory, updateJournal, getAllHabitJournalsHistory,
+  getJournal,
+  getJournalHistory, getAllHabitJournalsHistory,
   getAllHabitJournalsForDate,
 } from "./journal.js";
 
 // localToday: habits.js re-exportiert es transitiv über @fitness-db, journal.js
-// definiert es direkt (journal-app/src/lib/db/core.js) — beide Namen kollidieren
+// definiert es direkt (src/apps/journal/src/lib/db/core.js) — beide Namen kollidieren
 // wortwörtlich (Rollup verwirft sonst BEIDE, "Conflicting namespaces"-Warning
 // wird beim Build zum Hard-Error, sobald irgendwer named importiert, z.B.
-// fitness-app/src/views/Plan/AssignedPlans.jsx). journal.js gewinnt, da es die
+// src/apps/fitness/src/views/Plan/AssignedPlans.jsx). journal.js gewinnt, da es die
 // direkte Quelle ist statt einer transitiven Re-Export-Kette.
 export { localToday } from "./journal.js";
 
@@ -67,3 +67,18 @@ export {
   getSessionHistory
 } from "./fitness.js";
 
+
+// Shell reads stay shared with the standalone apps; writes refresh the week strip.
+import { withActivityRefresh } from '../activityChanges.js';
+import { saveSession as writeSession, relocateSession as moveSession, deleteSession as removeSession, saveHabitJournal as writeHabitJournal } from './fitness.js';
+import { saveJournal as writeJournal, updateJournal as editJournal, deleteJournal as removeJournal } from './journal.js';
+export const saveSession = withActivityRefresh(writeSession);
+export const deleteSession = withActivityRefresh(removeSession);
+export const saveHabitJournal = withActivityRefresh(writeHabitJournal);
+export const saveJournal = withActivityRefresh(writeJournal);
+export const updateJournal = withActivityRefresh(editJournal);
+export const deleteJournal = withActivityRefresh(removeJournal);
+
+export const relocateSession = withActivityRefresh(moveSession);
+
+export { getHabits, getHabitRecordsForDate } from "./habits.js";

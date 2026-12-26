@@ -1,17 +1,17 @@
-const base = require('./fitness-app/tailwind.config.cjs')
+const base = require('./src/apps/fitness/tailwind.config.cjs')
 
 module.exports = {
   ...base,
   content: [
-    './src/**/*.{js,jsx,ts,tsx}',
+    './src/shell/**/*.{js,jsx,ts,tsx}',
     './index.html',
-    './fitness-app/src/**/*.{js,jsx,ts,tsx}',
-    './skills-app/*.{js,jsx,ts,tsx}',
-    './6pack-app/*.{js,jsx,ts,tsx}',
-    './journal-app/src/**/*.{js,jsx,ts,tsx}',
-    './habit-app/src/**/*.{js,jsx,ts,tsx}',
-    './learn-app/src/**/*.{js,jsx,ts,tsx}',
-    './fuel-app/src/**/*.{js,jsx,ts,tsx}',
-    './relax-app/src/**/*.{js,jsx,ts,tsx}',
+    './src/apps/fitness/src/**/*.{js,jsx,ts,tsx}',
+    './src/apps/6pack/skills/**/*.{js,jsx,ts,tsx}',
+    './src/apps/6pack/*.{js,jsx,ts,tsx}',
+    './src/apps/journal/src/**/*.{js,jsx,ts,tsx}',
+    './src/apps/journal/apps/habits/src/**/*.{js,jsx,ts,tsx}',
+    './src/apps/fitness/src/**/*.{js,jsx,ts,tsx}',
+    './src/apps/fuel/src/**/*.{js,jsx,ts,tsx}',
+    './src/apps/relax/src/**/*.{js,jsx,ts,tsx}',
   ],
 }

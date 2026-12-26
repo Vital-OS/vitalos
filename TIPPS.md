@@ -335,7 +335,7 @@ consumers:
   - vitalos shell
 
 must_not_be_implemented_in:
-  - vitalos-shell/src/pages/dashboard
+  - vitalos-src/shell/pages/dashboard
 ```
 
 Damit vermeidest du genau diesen Fehler:

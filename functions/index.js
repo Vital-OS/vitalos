@@ -1,5 +1,8 @@
-const functions = require("firebase-functions");
-const admin = require("firebase-admin");
+const { onSchedule } = require("firebase-functions/v2/scheduler");
+const logger = require("firebase-functions/logger");
+const admin = require("firebase-admin/app");
+const { getMessaging } = require("firebase-admin/messaging");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 
 admin.initializeApp();
 
@@ -178,7 +181,7 @@ async function sendReminder(pushRef, tokens, payload) {
     },
   };
 
-  const response = await admin.messaging().sendEachForMulticast(message);
+  const response = await getMessaging().sendEachForMulticast(message);
   const invalidTokens = response.responses
     .map((item, index) => ({ item, token: tokens[index] }))
     .filter(({ item }) => !item.success)
@@ -198,22 +201,19 @@ async function sendReminder(pushRef, tokens, payload) {
   return response;
 }
 
-exports.scheduledVitalosPushReminders = functions
-  .region("europe-west1")
-  .pubsub.schedule("every 5 minutes")
-  .timeZone(TIME_ZONE)
-  .onRun(async () => {
+exports.scheduledVitalosPushReminders = onSchedule(
+  { schedule: "every 5 minutes", timeZone: TIME_ZONE, region: "europe-west1" },
+  async () => {
     const now = getLocalDateParts();
-    functions.logger.info("Push check started", { date: now.date, time: now.time });
+    logger.info("Push check started", { date: now.date, time: now.time });
 
-    const pushDocs = await admin
-      .firestore()
+    const pushDocs = await getFirestore()
       .collectionGroup("settings")
       .where("apps.vitalos.enabled", "==", true)
       .get();
 
     if (pushDocs.empty) {
-      functions.logger.info("No enabled push settings found");
+      logger.info("No enabled push settings found");
       return null;
     }
 
@@ -251,7 +251,7 @@ exports.scheduledVitalosPushReminders = functions
       const response = await sendReminder(pushDoc.ref, tokens, reminder);
       await pushDoc.ref.set({
         apps: { vitalos: {
-          last_sent_at: admin.firestore.FieldValue.serverTimestamp(),
+          last_sent_at: FieldValue.serverTimestamp(),
           last_sent_date: now.date,
           last_sent_kind: reminder.kind,
           token: tokens[0] || null,
@@ -259,7 +259,7 @@ exports.scheduledVitalosPushReminders = functions
         } },
       }, { merge: true });
 
-      functions.logger.info("Push reminder sent", {
+      logger.info("Push reminder sent", {
         uid: userRef.id,
         kind: reminder.kind,
         successCount: response.successCount,
@@ -268,4 +268,5 @@ exports.scheduledVitalosPushReminders = functions
     }
 
     return null;
-  });
+  }
+);

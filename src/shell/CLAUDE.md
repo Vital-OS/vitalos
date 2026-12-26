@@ -33,8 +33,14 @@ Pro Sub-Repo ein `*App.jsx` + `*Shell.jsx`:
 - `FitnessApp.jsx` — mounted fitness-dev Views, kennt fitness-dev Routing
 - `FuelApp.jsx` / `FuelShell.jsx` — mounted fuel-dev, inkl. coach-only Tabs
 - `JournalApp.jsx` / `JournalTab.jsx` — journal-dev embedded
-- `HabitsApp.jsx` — habits-dev embedded
+- `HabitsApp.jsx` — journal-dev/apps/habits embedded (v1); Aktivitätsdaten bleiben in den bestehenden Firestore-Owner-Pfaden
 - `LearnApp.jsx` — learn-dev embedded
+- `DoorApp.jsx` — Shell-Door-Tab = Door v2 (`@view/door2`); Door v1 bleibt Standalone/Hash
+- `GameApp.jsx` — Game v2 + `#game/door/<phase>` über dieselbe Door-v2-Familie
+
+Bei Tab `game`/`door` setzt `useRasterShellSkin` am Root `data-shell-skin="raster"`
+(Papier `#f6f6f2` + Chrome-Tokens), weil embedded Views das Vollbild-Theme bewusst
+nicht selbst setzen. Beim Tabwechsel wird der Skin zurückgenommen.
 
 Der `*Shell.jsx` ist für die Layout-Ebene (Sidebar, MobileShell), der `*App.jsx` für den Tab-Content.
 
@@ -86,6 +92,17 @@ Journal-Wrapper braucht deshalb weder `h-full` noch `overflow-y-auto`.
 Die globale Overscroll-Begrenzung liegt auf `html`, dem Dokument-Scroller.
 Offene Sheets behalten ihre begrenzte Höhe und ihren eigenen Scrollbereich.
 
+Die Desktop-`Sidebar` ist höhenbegrenzt (`top-6`/`bottom-6`): Logo und Footer
+bleiben fix, Haupt- und Sub-Nav teilen sich einen `min-h-0 flex-1`-Scroller
+(`.scroll-y` + `overscroll-contain`), sonst werden untere Einträge
+abgeschnitten.
+
+**Sidebar-Drilldown (2026-12-02):** Top-Level Journal/Fitness/Fuel/Relax/Habits/
+Door/Game/Setup. Bei Apps mit `SUB_NAV` wechselt die Sidebar in die Sektion
+(Zurück = „Apps“). Fitness-Klick → `#skills` / `FitnessSessionGateApp`
+(SessionGate). Journal→Fitness (Crossover) → Direkt-Session ohne Gate.
+Door/Game bleiben eigene Top-Level-Tabs.
+
 ## Settings/ (Setup-Tab)
 
 Eigenständiger Setup-Tab — vitalos SSOT. Shell-eigene Sektionen:
@@ -96,7 +113,7 @@ der Subapps. Deshalb sind Shell-eigene Settings-Komponenten und Adapter hier
 absichtlich erlaubt, auch wenn sie Domain-Controls wie Fitness-Notifications
 bedienen. Wichtig ist die Grenze: VitalOS pflegt die Shell-Oberfläche und die
 Shell-spezifische `@db`-Adapter-Schicht; die Fachlogik/Views der Fitness-App
-bleiben im `fitness-app`-Submodule und werden nicht als stale Kopie nachgebaut.
+bleiben im `src/apps/fitness`-Submodule und werden nicht als stale Kopie nachgebaut.
 
 Importierte Domain-Sektionen (einzige Sub-Repo-Anteile):
 - `TrainingSection` ← `@view/fitness-settings/TrainingSection.jsx` (Split, Zyklus, Location)
@@ -138,6 +155,23 @@ Der wirksame Fix war deshalb:
 Kurz: das Problem war eine doppelte Navigation-Synchronisation, nicht einfach
 „zu viel Hashing“.
 
+Dieselbe Regel gilt für die Embed-Routen von 6Pack und Skills
+(`#sixpack/<route>`, `#skills/<skillId>`). Beide Tabs laufen seit
+2026-11-14 über `prod/src/shell/CoreSkillsApp.jsx` (Skills + 6Pack, von
+privater und Produkt-Shell geteilt). Eine von der Shell gesetzte Route kommt
+als `initialRoute` herein und wird nur lokal übernommen, nie per
+`onRouteChange` zurückgeschickt; nur Klicks im Embed melden eine Route. Ein
+Reload auf dem Hash öffnet dieselbe Ansicht; die Embeds schreiben
+`location.hash` und `documentElement` nicht. Die früheren Einzel-Wrapper
+`SixPackApp.jsx`/`SkillsApp.jsx` liegen in
+`docs/archive/shell-wrappers-2026-11-14/`.
+
+6Pack-Push (nur private Shell): `src/shell/sixpackPush.js` registriert
+`/sixpack-messaging-sw.js` im Scope `/sixpack-push/` über die Shell-Firebase-App
+und wird als `enablePush` an `CoreSkillsApp` gegeben (Router und Setup-Tab).
+Die Produkt-Shell reicht keinen Push durch (VAPID/Messaging-SW gehören zu
+`fitness-aos`); nativ gibt `CoreSkillsApp` nie `enablePush` weiter.
+
 ## Mobile-Redesign (2026-10-11)
 
 Ziel: iOS-native Optik statt „alles UPPERCASE + font-black + tracking“.
@@ -171,9 +205,9 @@ Ziel: iOS-native Optik statt „alles UPPERCASE + font-black + tracking“.
 ## Swipe-to-dismiss (2026-10-11)
 
 Alle Bottom-Sheets schließen per Wisch nach unten. SSOT ist
-`fitness-app/src/hooks/useSwipeToDismiss.js`, importiert als
+`src/apps/fitness/src/hooks/useSwipeToDismiss.js`, importiert als
 `@fitness/hooks/useSwipeToDismiss.js` (Alias in `packages/cross-app-aliases`
-+ Fallback-Aliase in habit-app/fuel-app `vite.config.cjs`). relax-app hat
++ Fallback-Aliase in habit-app/apps/fuel `vite.config.cjs`). src/apps/relax hat
 eine lokale Kopie (standalone, kein `@fitness`-Alias).
 
 Nutzung: `const ref = useSwipeToDismiss(onClose, { enabled, backdropRef, media })`
@@ -187,4 +221,15 @@ Session-Gate, Session-Sidebar, Habit-Sidebar, Fuel-TapBoard, Relax-Substanz-Deta
 ## Pulse und neue Fuel-Untertabs (2026-10-29)
 
 - **Pulse** (Ein-Zeilen-Logger aus `vos-fitness`) ist Fitness-Untertab `pulse` (`#fitness/pulse`, erster Eintrag in `SUB_NAV.fitness` und im Fitness-Gate). `FitnessApp.jsx` importiert den Kern `PulseLog` über den Alias `@pulse` (`vos-fitness/src/pulse`); `user` kommt aus `ShellAppRouter`. Eingebettet über `embedded` (CSS `.pulse-embedded`: kein eigenes Vollbild, Composer klebt über der Bottom-Nav).
-- **Fuel-Untertabs** in `SUB_NAV.fuel`: `log-dashboard` und `log-timeline` (Log-Ansichten, Tabs aus `fuel-app/routes.js`), `pots` (Töpfe) und `kitchen` (Küche), außerdem die Schnelleinstiege `tapboard`, `shutter`, `tagesfaden`. Diese drei rendert `ShellAppRouter` über `FuelFrontdoorScreen` (`FuelFrontdoors.jsx`) statt über `FuelWrapper`. Neue Fuel-Tabs in `fuel-app/routes.js` müssen hier ebenfalls in `SUB_NAV.fuel` eingetragen werden, sonst sind sie in der Shell nicht anwählbar.
+- **Fuel-Untertabs** in `SUB_NAV.fuel`: `log-dashboard` und `log-timeline` (Log-Ansichten, Tabs aus `src/apps/fuel/routes.js`), `pots` (Töpfe) und `kitchen` (Küche), außerdem die Schnelleinstiege `tapboard`, `shutter`, `tagesfaden`. Diese drei rendert `ShellAppRouter` über `FuelFrontdoorScreen` (`FuelFrontdoors.jsx`) statt über `FuelWrapper`. Neue Fuel-Tabs in `src/apps/fuel/routes.js` müssen hier ebenfalls in `SUB_NAV.fuel` eingetragen werden, sonst sind sie in der Shell nicht anwählbar.
+
+## Shell-Zustand und Regressionen (2026-11-28)
+
+- Die private Shell hat einen Auth-Listener in `App.jsx`; der alte `src/contexts/UserContext` wird nicht mehr gemountet.
+- `accountState.js` trennt Körperprofil und Fuel-Einstellungen nach UID. Unzugeordnete Altwerte bleiben separat erhalten und werden keinem Login automatisch zugeordnet. Verspätete Cloud-Antworten werden verworfen.
+- Alle Shell-Query-Provider nutzen `queryClient.js`. Der Cache wird beim Kontowechsel geleert. Fuel-Mutationen und die Shell-DB-Schreibadapter invalidieren die Wochenmarkierungen. Fuel-Profilspiegelung verwendet `setState`, nie die Cloud-schreibenden `setSetting`-Setter.
+- Bei Fuel/Relax darf nur eine neue Shell-Route die interne Navigation überschreiben; interne Tabwechsel werden zurückgemeldet.
+- `hashState.js` schreibt nur bekannte Kurzrouten ohne App-Präfix. Alle übrigen Untertabs behalten `#fitness/...` oder `#fuel/...`; unbekannte Hauptpfade öffnen das Hub-Gate.
+- Pulse erhält in der Shell `date={sessionDate}` und wird beim Datumswechsel neu gemountet. Sein Standalone-Default bleibt heute.
+- `pnpm test` führt `scripts/smoke.test.mjs` aus, einschließlich Routing, Kontowechsel, verspäteter Antworten, Datum, Wrapper-Navigation und Pulse-Datum. Shell-CI nutzt denselben Einstieg.
+- Beide privaten Build-Modi leiten die Firebase-Initialisierung der Subapps auf die Shell-Instanz um. Der lokale Vite-Proxy reicht `/nutrition`, `/supplements`, `/fuel` an den vorhandenen Fuel-Backend-Port 9000 durch.

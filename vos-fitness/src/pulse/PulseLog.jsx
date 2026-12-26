@@ -2,19 +2,28 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { getSession, saveSession, searchExercises, getSessionHistory, getExercise } from '@db'
 import PulseFeed, { PulseHeader } from './PulseFeed.jsx'
 import { parseLogText, slugify } from './parseLog.js'
+import { pickConfidentHit, pickMuscleDonor, donorQueries } from '@lib/exerciseDbs/score.js'
 import './pulse.css'
 
-function todayISO() {
-  return new Date().toISOString().slice(0, 10)
+// Lokaler Kalendertag (nicht UTC — sonst stimmt der Tag zwischen 0 und 1/2 Uhr nicht).
+function isoLocal(d) {
+  const p = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
-function computeStreak(history) {
-  const days = new Set(history.map((s) => s.date))
+function todayISO() {
+  return isoLocal(new Date())
+}
+
+function computeStreak(history, hasToday, date = todayISO()) {
+  const days = new Set((Array.isArray(history) ? history : []).map((s) => s?.date))
+  if (hasToday) days.add(date)
   let streak = 0
-  const cur = new Date()
+  const cur = new Date(`${date}T12:00:00`)
+  cur.setHours(12, 0, 0, 0) // Mittag: setDate bleibt bei Sommerzeitwechsel auf dem richtigen Tag
   // heute zählt nur mit, wenn schon was geloggt ist — sonst ab gestern rückwärts zählen
-  if (!days.has(todayISO())) cur.setDate(cur.getDate() - 1)
-  while (days.has(cur.toISOString().slice(0, 10))) {
+  if (!days.has(isoLocal(cur))) cur.setDate(cur.getDate() - 1)
+  while (days.has(isoLocal(cur))) {
     streak += 1
     cur.setDate(cur.getDate() - 1)
   }
@@ -26,30 +35,62 @@ function computeStreak(history) {
  * noch Wischen — das liefert die jeweilige Hülle (vos-fitness: PulseApp,
  * VitalOS-Shell: FitnessApp-Untertab 'pulse'). `user` kommt von dort.
  */
-export default function PulseLog({ user, onOpenMore, onHistory, embedded = false }) {
+export default function PulseLog({ user, onOpenMore, onHistory, embedded = false, date = null }) {
   const [exercises, setExercises] = useState([])
   const [pending, setPending] = useState([])
   const [history, setHistory] = useState([])
   const [saveError, setSaveError] = useState(false)
   const sessionRef = useRef(null)
   const exercisesRef = useRef([])
+  const loadRef = useRef({ date: null, ok: false, promise: null })
+  const saveChain = useRef(Promise.resolve())
+  const failedTexts = useRef([])
 
-  useEffect(() => {
-    if (!user) return
-    getSession(todayISO()).then((s) => {
+  // Tagesdaten laden. Geschrieben wird erst, wenn das gelungen ist — sonst würde ein
+  // früher Eintrag (oder ein Netzfehler) den bestehenden Tag überschreiben.
+  function loadDay(date) {
+    const slot = { date, ok: false, promise: null }
+    slot.promise = getSession(date).then((s) => {
+      if (loadRef.current !== slot) return false
       sessionRef.current = s && typeof s === 'object' ? s : {}
       exercisesRef.current = Array.isArray(s?.exercises) ? s.exercises : []
       setExercises(exercisesRef.current)
-    }).catch(() => {})
-    getSessionHistory(60).then((h) => { setHistory(h); onHistory?.(h) }).catch(() => {})
-  }, [user])
+      slot.ok = true
+      return true
+    }).catch(() => false)
+    loadRef.current = slot
+    return slot.promise
+  }
 
-  const streak = useMemo(() => computeStreak(history), [history])
+  async function ensureLoaded() {
+    const targetDate = date || todayISO()
+    const cur = loadRef.current
+    if (cur.date === targetDate && (cur.ok || cur.promise)) {
+      const ok = await cur.promise
+      if (ok) return true
+      if (loadRef.current !== cur) return ensureLoaded()
+    }
+    return loadDay(targetDate)
+  }
+
+  useEffect(() => {
+    if (!user) return
+    loadDay(date || todayISO())
+    getSessionHistory(60).then((h) => { setHistory(h); onHistory?.(h) }).catch(() => {})
+  }, [user, date])
+
+  const streak = useMemo(() => computeStreak(history, exercises.length > 0, date || todayISO()), [history, exercises, date])
 
   async function handleLog(text) {
     const parsed = parseLogText(text)
     if (!parsed) return
-    const tempKey = `pending-${Date.now()}`
+    if (!(await ensureLoaded())) {
+      // Tag nicht ladbar → nichts überschreiben; Text merken, "Nochmal speichern" wiederholt ihn.
+      failedTexts.current.push(text)
+      setSaveError(true)
+      return
+    }
+    const tempKey = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
     setPending((p) => [...p, { ...parsed, _key: tempKey }])
 
     let id = `manual_${slugify(parsed.name)}`
@@ -57,9 +98,18 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     let primaryMuscles = []
     let secondaryMuscles = []
     let stabilizers = []
+    let pick = null
+    let muscleSource = null
+    let pool = []
     try {
       const { results } = await searchExercises(parsed.name)
-      const hit = results?.[0]
+      pool = results || []
+      // Jeder Katalogeintrag ist eine eigene Übung. Übernommen wird nur ein Eintrag mit
+      // DEMSELBEN Wortset wie der getippte Text (Reihenfolge/Plural egal). Sonst bleibt der
+      // Text Freitext — nichts wird abgeschnitten, ersetzt oder von Nachbarübungen geliehen.
+      // (Früher: blind results[0] → "Wide chin ups" wurde zu "ROC-IT Pec Fly machine legs".)
+      pick = pickConfidentHit(parsed.name, results || [])
+      const hit = pick?.identical ? pick.hit : null
       if (hit) {
         id = hit.id
         displayName = hit.name || parsed.name
@@ -76,6 +126,25 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
       }
     } catch { /* kein Katalog-Treffer — bleibt Freitext, blockt nichts */ }
 
+    // Ohne eigene Muskeln: Muskeln der nächstähnlichen Katalogübung leihen ("Abwechselnde
+    // Bizepscurls" ← "Biceps Curl"). Name und ID der geloggten Übung bleiben unverändert.
+    if (!primaryMuscles.length) {
+      try {
+        const byId = new Map(pool.map((r) => [r.id, r]))
+        for (const q of donorQueries(parsed.name).slice(1)) {
+          const { results: more } = await searchExercises(q)
+          for (const r of more || []) byId.set(r.id, r)
+        }
+        const donor = pickMuscleDonor(parsed.name, [...byId.values()], { excludeId: id })
+        if (donor) {
+          primaryMuscles = donor.hit.primaryMuscles || []
+          secondaryMuscles = donor.hit.secondaryMuscles || []
+          stabilizers = donor.hit.stabilizers || []
+          muscleSource = donor.hit.name
+        }
+      } catch { /* kein Spender — Übung bleibt ohne Muskeln */ }
+    }
+
     setPending((p) => p.filter((x) => x._key !== tempKey))
     // Dieselbe Übung nochmal geloggt → Sätze anhängen statt zweiten Eintrag
     // (gleiches Verhalten wie addEx im Session-Editor).
@@ -88,6 +157,7 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
           primaryMuscles,
           secondaryMuscles,
           stabilizers,
+          ...(muscleSource ? { muscleSource } : {}),
           setsArray: parsed.sets,
           source: 'manual',
           note: parsed.freeform ? `Pulse-Log: "${parsed.raw}"` : '',
@@ -100,8 +170,9 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     const current = sessionRef.current || {}
     sessionRef.current = {
       ...current,
-      date: todayISO(),
-      sessionMode: current.sessionMode || 'strength',
+      date: loadRef.current.date,
+      // Training zeigt die Übungsliste nur im Kraft-Modus; ein reiner Cardio-Tag würde Pulse-Einträge verstecken.
+      sessionMode: current.sessionMode && current.sessionMode !== 'cardio' ? current.sessionMode : 'strength',
       exercises: next,
       block: current.block || '',
       location: current.location || '',
@@ -112,20 +183,33 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
 
   // Der Eintrag bleibt im Feed sichtbar, auch wenn das Speichern scheitert —
   // die Meldung bleibt stehen, bis ein erneuter Versuch durchgeht.
-  async function persistSession() {
-    try {
-      await saveSession(todayISO(), sessionRef.current)
-      setSaveError(false)
-    } catch (err) {
-      console.error('[pulse] saveSession fehlgeschlagen', err)
-      setSaveError(true)
+  // Speichern läuft seriell (kein Überholen älterer Stände) und immer mit dem neuesten Stand.
+  function persistSession() {
+    const run = async () => {
+      try {
+        if (!loadRef.current.ok || !sessionRef.current) { setSaveError(true); return }
+        await saveSession(loadRef.current.date, sessionRef.current)
+        setSaveError(false)
+      } catch (err) {
+        console.error('[pulse] saveSession fehlgeschlagen', err)
+        setSaveError(true)
+      }
     }
+    saveChain.current = saveChain.current.then(run, run)
+    return saveChain.current
+  }
+
+  async function retrySave() {
+    const texts = failedTexts.current
+    failedTexts.current = []
+    for (const t of texts) await handleLog(t) // speichert jeweils selbst
+    if (!failedTexts.current.length) await persistSession()
   }
 
   return (
     <div className={embedded ? 'pulse-root pulse-embedded' : 'pulse-log'}>
-      <PulseHeader streak={streak} onOpenMore={onOpenMore} />
-      <PulseFeed exercises={exercises} pending={pending} onLog={handleLog} saveError={saveError} onRetrySave={persistSession} />
+      <PulseHeader date={date} streak={streak} onOpenMore={onOpenMore} />
+      <PulseFeed exercises={exercises} pending={pending} onLog={handleLog} saveError={saveError} onRetrySave={retrySave} />
     </div>
   )
 }

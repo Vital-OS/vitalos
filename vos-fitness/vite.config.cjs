@@ -4,18 +4,18 @@ const path = require("path");
 const { existsSync } = require("fs");
 
 const VITALOS = path.resolve(__dirname, "..");
-const FITNESS = path.resolve(VITALOS, "fitness-app");
-const FUEL = path.resolve(VITALOS, "fuel-app");
-const JOURNAL = path.resolve(VITALOS, "journal-app");
-const HABITS = path.resolve(VITALOS, "habit-app");
-const LEARN = path.resolve(VITALOS, "learn-app");
-const RELAX = path.resolve(VITALOS, "relax-app");
+const FITNESS = path.resolve(VITALOS, "src/apps/fitness");
+const FUEL = path.resolve(VITALOS, "src/apps/fuel");
+const JOURNAL = path.resolve(VITALOS, "src/apps/journal");
+const HABITS = path.resolve(JOURNAL, "apps/habits");
+const LEARN = path.resolve(VITALOS, "src/apps/fitness");
+const RELAX = path.resolve(VITALOS, "src/apps/relax");
 
-// Plan kommt aus dem Submodul plan-app; die Kopie fitness-app/src/views/Plan ist nur Fallback.
+// Plan kommt aus dem Submodul src/apps/plan; die Kopie src/apps/fitness/src/views/Plan ist nur Fallback.
 // Relative Imports der Fitness-DB-Schicht (z. B. planVersions.js) fehlen dort → auf das Submodul auflösen
 // (gleiche Regel wie in ~/vitalos/vite.config.js).
 const PLAN_COPY = path.resolve(FITNESS, "src/views/Plan");
-const PLAN_SUB = path.resolve(VITALOS, "plan-app/src/views/Plan");
+const PLAN_SUB = path.resolve(VITALOS, "src/apps/plan/src/views/Plan");
 const planSubmoduleFallback = () => ({
   name: "vos-fitness-plan-submodule-fallback",
   enforce: "pre",
@@ -29,9 +29,27 @@ const planSubmoduleFallback = () => ({
   },
 });
 
+// Vite 8 / Rolldown appends a content-hash to the `__VITE_PRELOAD__` marker
+// (`__VITE_PRELOAD__50b3…`). Vite's import-analysis then replaces only the
+// 16-char marker, leaving `[]50b3…` — invalid JS (black screen, same as vos-6pack).
+// vos-fitness builds today on Vite 6.4.5 (parent); keep this guard so a Vite-8
+// bump or Capacitor lazy `import('./web')` from src/apps/fitness cannot blackscreen
+// fitness-vos.web.app.
+function fixRolldownPreloadMarker() {
+  return {
+    name: "fix-rolldown-preload-marker",
+    renderChunk(code) {
+      if (!code.includes("__VITE_PRELOAD__")) return null;
+      const next = code.replace(/__VITE_PRELOAD__[a-f\d]{8,}/g, "__VITE_PRELOAD__");
+      return next === code ? null : { code: next, map: null };
+    },
+  };
+}
+
 module.exports = defineConfig(async ({ mode }) => {
   const { vosChangelog } = await import('../packages/mini-app-shell/vos-changelog-vite.mjs');
-  const { miniAppSubmodulePlugin } = await import('../fitness-app/vite-miniapp-submodules.mjs');
+  const { miniAppSubmodulePlugin } = await import('../packages/cross-app-aliases/mini-apps.mjs');
+  const { publicFirebaseConfigRedirect } = await import('./public-firebase-config.mjs');
   const env = loadEnv(mode, process.cwd(), "");
   const appMode = process.env.VITE_APP_MODE || env.VITE_APP_MODE || "client";
   const outDir = appMode === "client" ? "./dist-firebase" : "./dist";
@@ -42,21 +60,26 @@ module.exports = defineConfig(async ({ mode }) => {
       "import.meta.env.VITE_APP_MODE": JSON.stringify(appMode),
     },
     plugins: [
+      publicFirebaseConfigRedirect({
+        fitnessRoot: FITNESS,
+        publicConfig: path.resolve(VITALOS, "firebase.config.js"),
+      }),
       planSubmoduleFallback(),
       miniAppSubmodulePlugin(FITNESS),
       vosChangelog({ appId: 'vos-fitness', appName: 'VOS Fitness', accent: '#60a5fa', releaseRoot: FITNESS }),
-      react()
+      react(),
+      fixRolldownPreloadMarker(),
     ],
     resolve: {
       preserveSymlinks: true,
       alias: {
-        "@src": path.resolve(VITALOS, "src"),
+        "@src": path.resolve(VITALOS, "src/shell"),
         "@shell": path.resolve(VITALOS, "src/shell"),
-        "@coach": path.resolve(VITALOS, "src/coach"),
-        // wie in fitness-app/vite.config.js: dessen firebase.js exportiert
+        "@coach": path.resolve(VITALOS, "src/shell/coach"),
+        // wie in src/apps/fitness/vite.config.js: dessen firebase.js exportiert
         // functionsInstance/httpsCallable (Push), die Shell-Variante nicht.
         "@cloud/firebase.js": path.resolve(FITNESS, "src/firebase.js"),
-        "@cloud": path.resolve(VITALOS, "src/cloud"),
+        "@cloud": path.resolve(VITALOS, "src/shell/cloud"),
         "@components": path.resolve(FITNESS, "src/components"),
         "@lib": path.resolve(FITNESS, "src/lib"),
         "@constants": path.resolve(FITNESS, "src/constants"),
@@ -76,7 +99,7 @@ module.exports = defineConfig(async ({ mode }) => {
         "@fitness/lib": path.resolve(FITNESS, "src/lib"),
         "@fitness": FITNESS,
         
-        "@view/dashboard": path.resolve(VITALOS, "src/fitness/dashboard/Dashboard.jsx"),
+        "@view/dashboard": path.resolve(VITALOS, "src/shell/fitness/dashboard/Dashboard.jsx"),
         "@view/session": path.resolve(FITNESS, "src/views/Session"),
         "@view/review": path.resolve(FITNESS, "src/views/WeeklyReview"),
         "@view/muscles": path.resolve(FITNESS, "src/views/Muscles"),
@@ -96,6 +119,8 @@ module.exports = defineConfig(async ({ mode }) => {
       },
       dedupe: ["react", "react-dom", "@tanstack/react-query"],
     },
+    // 6Pack-Clip-Worker (via eingebettete Skills/6Pack) erzeugt mehrere Module.
+    worker: { format: "es" },
     build: {
       outDir,
       emptyOutDir: true,

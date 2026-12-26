@@ -1,0 +1,8 @@
+/* Tailwind-Einstieg für Pulse: die Fitness-Styles (Tailwind 4 + @config der src/apps/fitness) plus die Quellen,
+   die nur Pulse braucht. Tailwind 4 scannt automatisch vos-fitness/ (Arbeitsverzeichnis); @config der
+   src/apps/fitness deckt Fitness/Plan/6Pack/Skills/Journal/Habits/Learn ab. Es fehlt die VitalOS-Shell. */
+@import "../../src/apps/fitness/src/styles.css";
+@source "../../src/shell";
+@source "../src";
+
+@source "../../src/apps/6pack/skills";

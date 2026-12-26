@@ -5,7 +5,7 @@
  */
 
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "../../cloud/firebase.js";
+import { db } from "../cloud/firebase.js";
 import { getUid } from "./fitness.js";
 
 // --- Profile ---

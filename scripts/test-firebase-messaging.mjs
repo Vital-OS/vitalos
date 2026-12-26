@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { transformWithEsbuild } from 'vite';
+import * as esbuild from 'esbuild';
 
-const source = await readFile(new URL('../src/cloud/firebase.js', import.meta.url), 'utf8');
-const { code } = await transformWithEsbuild(source.replace(/^import .*;\n/gm, ''), 'firebase.js', { format: 'cjs' });
+const source = await readFile(new URL('../src/shell/cloud/firebase.js', import.meta.url), 'utf8');
+const { code } = await esbuild.transform(source.replace(/^import .*;\n/gm, ''), { format: 'cjs' });
 for (const support of [true, false, 'error']) {
   const instance = {};
   const app = {};
@@ -12,6 +12,8 @@ for (const support of [true, false, 'error']) {
   const module = { exports: {} };
   vm.runInNewContext(code, {
     module, exports: module.exports, config: {},
+    resolveShellAuthDomain: (configured) => configured,
+    isCapacitorNative: () => false,
     getApps: () => [app], getApp: () => app,
     initializeApp: () => { throw Error('must reuse shell Firebase'); },
     getFirestore: () => ({}), getAuth: () => ({}),

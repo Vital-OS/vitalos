@@ -68,3 +68,33 @@ test('API networkFirst: hängendes Netz → Timeout → letzter gespiegelter Sta
   assert.ok(Date.now() - t0 < 500);
   assert.equal(res, undefined);
 });
+
+test('Firebase /__/ läuft am Service Worker vorbei und ersetzt die Shell nicht', async () => {
+  const w = setup({ net: 'ok', sw: { cacheAllSameOrigin: true } });
+  await w.handlers.install({ waitUntil: (p) => p });
+  for (const path of ['/__/auth/handler', '/__/auth/handler?apiKey=1', '/__/auth/iframe', '/__/firebase/init.json']) {
+    assert.equal(await w.ask(path, {}, 'navigate'), undefined, path);
+    assert.equal(await w.ask(path), undefined, path);
+  }
+  assert.deepEqual(w.calls, []);
+  const shell = await w.ask('/', {}, 'navigate');
+  assert.match(await shell.text(), /^shell:/);
+});
+
+test('navPassthrough: Rechtsseiten gehen am Service Worker vorbei', async () => {
+  const w = setup({ net: 'ok', sw: { navPassthrough: ['/datenschutz', '/konto-loeschen'], cacheAllSameOrigin: true } });
+  await w.handlers.install({ waitUntil: (p) => p });
+  for (const path of ['/datenschutz', '/datenschutz/', '/konto-loeschen/index.html']) {
+    assert.equal(await w.ask(path, {}, 'navigate'), undefined, path);
+  }
+  assert.deepEqual(w.calls, []);
+});
+
+
+test('exact app redirects leave the nested Plan API cache intact', async () => {
+  const w = setup({ sw: { navPassthroughExact: ['/plan', '/plan/'], api: { swr: ['/plan/today'] } } });
+  assert.equal(await w.ask('/plan', {}, 'navigate'), undefined);
+  assert.equal(await w.ask('/plan/', {}, 'navigate'), undefined);
+  assert.equal(await (await w.ask('/plan/today')).text(), 'net:https://app.test/plan/today');
+  assert.ok(w.stores.get('vos-t-offline-data-v1').has('https://app.test/plan/today'));
+});

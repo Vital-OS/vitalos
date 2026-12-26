@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useSettings } from '@fitness/contexts/SettingsContext.jsx'
 import { useUser } from '@fitness/contexts/UserContext'
@@ -10,40 +10,29 @@ import Session from '@view/session'
 import WeeklyReview from '@view/review'
 import Learn from '@view/learn'
 import Settings from '@view/settings'
+import CoreSkills from '@vos-skills/CoreSkills.jsx'
+import SessionAppSurface from '@fitness/components/SessionAppSurface.jsx'
+import { logWorkoutAsSession } from '@fitness/lib/logExternalWorkout.js'
 
 // Eigene Seiten statt Overlay-Sheet (2026-10-29): Pulse bleibt der eine Screen,
 // alles andere wird bewusst geöffnet (Hash-Route #/<id>, Zurück-Taste geht).
-// Training/Plan nutzen den echten `@view/session`-Router aus fitness-app:
+// Training/Plan nutzen den echten `@view/session`-Router aus src/apps/fitness:
 // `subTab="today"` liefert den kompletten Editor inkl. SessionGateCard,
 // `subTab="plan"` routet intern auf PlanView (siehe Session/index.jsx).
 export const PAGES = [
   { id: 'training', label: 'Training' },
   { id: 'plan', label: 'Plan' },
+  { id: 'sixpack', label: '6Pack' },
+  { id: 'skills', label: 'Skills' },
   { id: 'review', label: 'Review' },
-  { id: 'verlauf', label: 'Verlauf' },
+  { id: 'logbuch', label: 'Logbuch' },
   { id: 'learn', label: 'Lernen' },
   { id: 'settings', label: 'Einstellungen' },
 ]
 
-function Verlauf({ sessions }) {
-  if (!sessions.length) {
-    return <div className="pulse-empty"><strong>Noch keine History</strong>Sobald mehr geloggt ist, taucht sie hier auf.</div>
-  }
+function PageShell({ title, onBack, children, pageId }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-      {sessions.map((s) => (
-        <div key={s.date} className="pulse-beat" style={{ marginBottom: 0 }}>
-          <div className="pulse-beat-name">{s.date}</div>
-          <div className="pulse-beat-meta">{(s.exercises || []).length} Übung(en){s.block ? ` · ${s.block}` : ''}</div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function PageShell({ title, onBack, children }) {
-  return (
-    <div className="pulse-page">
+    <div className="pulse-page" data-page={pageId}>
       <div className="pulse-page-head">
         <button className="pulse-icon-btn" onClick={onBack} aria-label="Zurück"><ChevronLeft size={18} /></button>
         <h2>{title}</h2>
@@ -69,12 +58,15 @@ export function MenuPage({ onOpen, onBack }) {
 }
 
 // Session-Unterseiten (SessionModeTabs/SessionHeader rufen onSubNav('today'|'plan'|'history'|…))
-// auf die Pulse-Seiten abbilden. Skills/6Pack sind eigene Apps, dafür gibt es hier kein Ziel.
-const SUBNAV_TARGET = { today: 'training', session: 'training', plan: 'plan', history: 'verlauf', logbuch: 'verlauf' }
+// auf die Pulse-Seiten abbilden, einschließlich eingebetteter Skills/6Pack.
+const SUBNAV_TARGET = { today: 'training', session: 'training', plan: 'plan', history: 'logbuch', logbuch: 'logbuch', timer: 'sixpack', skills: 'skills' }
 
-export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, onOpenSession }) {
+export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, sessionDraft, onDateChange, onOpenSession }) {
+  const [reviewTab, setReviewTab] = useState(null) // null = Bericht
   const { muscleLanguage, recentDays } = useSettings()
-  const { gender } = useUser()
+  const { gender, user } = useUser()
+  const [coreRoute, setCoreRoute] = useState(id === 'sixpack' ? 'sixpack' : '')
+  useEffect(() => setCoreRoute(id === 'sixpack' ? 'sixpack' : ''), [id])
   const [taxonomy] = useState(() => getStaticMuscleTaxonomy())
   const [inspected, setInspected] = useState(null)
 
@@ -94,24 +86,31 @@ export function SubPage({ id, onBack, onOpen, sessions, signOut, sessionDate, on
 
   const page = PAGES.find((p) => p.id === id)
   if (!page) return null
+  if (id === 'skills' || id === 'sixpack') {
+    return <PageBoundary key={id} onBack={() => onOpen('training')}><SessionAppSurface onBack={() => onOpen('training')}>
+      <CoreSkills uid={user?.uid || 'local'} route={coreRoute} onRouteChange={setCoreRoute}
+        onWorkoutComplete={logWorkoutAsSession} onClose={() => onOpen('training')} />
+    </SessionAppSurface></PageBoundary>
+  }
   return (
-    <PageShell title={page.label} onBack={onBack}>
+    <PageShell title={page.label} onBack={onBack} pageId={id}>
       <PageBoundary key={id} onBack={onBack}>
         <Suspense fallback={<div className="pulse-empty">…</div>}>
           {id === 'training' && (
-            <Session key={`today-${sessionDate || ''}`} subTab="today" initialDate={sessionDate || undefined}
-              recentDays={recentDays} onInspectExercise={inspectExercise} onSubNav={onSubNav} />
+            <Session key="today" subTab="today" initialDate={sessionDate || undefined} initialDraft={sessionDraft} onDateChange={onDateChange}
+              recentDays={recentDays} onInspectExercise={inspectExercise} onOpenSession={onOpenSession} onSubNav={onSubNav} />
           )}
           {id === 'plan' && <Session key="plan" subTab="plan" recentDays={recentDays} onInspectExercise={inspectExercise} onSubNav={onSubNav} />}
           {id === 'review' && (
             <WeeklyReview recentDays={14} gender={gender} muscleLanguage={muscleLanguage} taxonomy={taxonomy}
+              subTab={reviewTab} onSubNav={(t) => (t === 'verlauf' ? onOpen('logbuch') : setReviewTab(t === 'report' ? null : t))}
               onOpenSession={onOpenSession} onInspectExercise={inspectExercise} />
           )}
-          {id === 'verlauf' && <Verlauf sessions={sessions} />}
+          {id === 'logbuch' && <Session key="logbuch" subTab="logbuch" recentDays={recentDays} onOpenSession={onOpenSession} onInspectExercise={inspectExercise} onSubNav={onSubNav} />}
           {id === 'learn' && <Learn onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} />}
           {id === 'settings' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <Settings />
+            <div className="pulse-settings">
+              <Settings hideAppearance />
               {signOut && (
                 <button
                   onClick={signOut}

@@ -2,7 +2,7 @@
  * FuelTab — fitness-dev Tab-Komponente die fuel/FuelApp konsumiert.
  *
  * In NavigationItems.js eintragen (wenn aktiviert):
- *   { id: 'fuel', label: 'Fuel', view: lazy(() => import('../cloud_chamber/federation/FuelTab')) }
+ *   { id: 'fuel', label: 'Fuel', view: lazy(() => import('./cloud_chamber/federation/FuelTab')) }
  *
  * Voraussetzung: fitness-dev wurde mit fitness.host.vite.config.js gebaut
  * und fuel-dev Remote ist erreichbar.

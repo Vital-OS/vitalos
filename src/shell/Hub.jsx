@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ChevronRight, CheckSquare, Compass, DoorOpen, Settings2, Zap } from 'lucide-react'
+import { ChevronRight, CheckSquare, Compass, DoorOpen, Settings2, Trophy, Zap } from 'lucide-react'
 import { getSession, getPlan, getRelaxStatsSummary } from '@db'
 import { localToday } from '@utils'
 import { VOS_APPS } from './VitalOSApps.js'
@@ -51,13 +51,23 @@ function TileStat({ appId, fallback = null }) {
   return fallback ? <span>{fallback}</span> : null
 }
 
+// Rechtsklick/Long-Press auf eine App-Kachel: Untertabs kommen aus SUB_NAV (SSOT der Shell),
+// damit das Menü nie von den echten Tabs abweicht. Journal hat keine Shell-Untertabs, sondern
+// externe Ziele (appDestinations.js, href).
+function tileMenuItems(id, handleNavigate) {
+  if (SUB_NAV[id]) {
+    return flattenMenuItems(SUB_NAV[id]).map((item) => ({ label: item.label, onSelect: () => handleNavigate(id, item.id) }))
+  }
+  return getAppDestinations(id).map((item) => (item.href ? item : { label: item.label, onSelect: () => handleNavigate(id, item.subTab) }))
+}
+
 const MENU_APPS = { door: 'Door – 4 P', game: 'Game – Maps & Door' }
 
 const SECONDARY_LINKS = [
   { id: 'habits',   label: 'Habits', Icon: CheckSquare, color: '#a3e635' },
   { id: 'door',     label: 'Door',   Icon: DoorOpen,    color: '#fbbf24' },
   { id: 'game',     label: 'Game',   Icon: Compass,     color: '#f87171' },
-  { id: 'sixpack',  label: '6Pack',  Icon: Zap,         color: '#facc15' },
+  { id: 'skills',   label: 'Skills', Icon: Trophy,      color: '#c8ff00' },
   { id: 'settings', label: 'Setup',  Icon: Settings2,   color: '#94a3b8' },
 ]
 
@@ -99,13 +109,11 @@ export default function Hub({ navigate, variant = 'page', runtimeDate, openSessi
             <ContextMenuButton
               key={id}
               menuLabel={`${label} – Unterbereiche`}
-              items={getAppDestinations(id).map((item) => id === 'journal' && item.href ? item : {
-                label: item.label,
-                onSelect: () => handleNavigate(id, item.subTab),
-              })}
+              items={tileMenuItems(id, handleNavigate)}
               onClick={() => handleNavigate(id)}
-              className="vos-press relative flex min-h-[128px] flex-col justify-between overflow-hidden rounded-[22px] p-4 text-left"
+              className="vos-hub-tile vos-press relative flex min-h-[128px] flex-col justify-between overflow-hidden rounded-[22px] p-4 text-left"
               style={{
+                '--hub-tile-color': color,
                 background: `linear-gradient(160deg, color-mix(in srgb, ${color} 16%, var(--card)) 0%, var(--card) 70%)`,
                 border: '1px solid color-mix(in srgb, var(--ink) 7%, transparent)',
               }}
@@ -130,7 +138,7 @@ export default function Hub({ navigate, variant = 'page', runtimeDate, openSessi
           {SECONDARY_LINKS.map(({ id, label, Icon, color }, index) => {
             const Row = SUB_NAV[id] && MENU_APPS[id] ? ContextMenuButton : 'button'
             const menuProps = SUB_NAV[id] && MENU_APPS[id]
-              ? { menuLabel: MENU_APPS[id], items: flattenMenuItems(SUB_NAV[id]).map((item) => ({ label: item.label, onSelect: () => handleNavigate('door', item.id) })) }
+              ? { menuLabel: MENU_APPS[id], items: flattenMenuItems(SUB_NAV[id]).map((item) => ({ label: item.label, onSelect: () => handleNavigate(id, item.id) })) }
               : {}
             return (
             <Row

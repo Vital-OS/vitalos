@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REAL_GIT="/usr/bin/git"
-VITALOS_DIR="/home/alpha/vitalos"
+VITALOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENSURE_LINKS_SCRIPT="$VITALOS_DIR/bin/ensure-node-modules-symlinks.sh"
 
 RED='\033[0;31m'
@@ -13,36 +13,33 @@ NC='\033[0m'
 
 declare -A STANDALONE_DIRS
 declare -A SUBMODULE_DIRS
-# Shell-Promotion: dev -> master (PR, vos-release-pr) -> vitalos (dieses Skript). Quelle ist origin/master der
-# Standalone-Repos (Standalone-Prod); master liegt nur auf GitHub, nie lokal. Ziel ist der Branch vitalos im
-# -app-Checkout, danach der Pointer-Bump im Meta-Repo.
+# Shell-Promotion (seit 2026-11-09): Pin origin/master in den *-app-Checkouts + Meta-Pointer-Bump.
+# Kein Merge mehr in einen vitalos-Branch. Quelle = Standalone-Prod (origin/master).
 declare -A SOURCE_BRANCHES
 declare -A TARGET_BRANCHES
 declare -A NOISE_PATTERNS
 
 STANDALONE_DIRS[fitness]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[fuel]="/home/alpha/dev/fuel-dev"
-STANDALONE_DIRS[habits]="/home/alpha/dev/habits-dev"
+STANDALONE_DIRS[habits]="/home/alpha/dev/journal-dev"
 STANDALONE_DIRS[journal]="/home/alpha/dev/journal-dev"
-STANDALONE_DIRS[learn]="/home/alpha/dev/learn-dev"
+STANDALONE_DIRS[learn]="/home/alpha/dev/fitness-dev"
 STANDALONE_DIRS[relax]="/home/alpha/dev/relax-dev"
 STANDALONE_DIRS[6pack]="/home/alpha/dev/6pack-dev"
 STANDALONE_DIRS[plan]="/home/alpha/dev/plan-dev"
-STANDALONE_DIRS[skills]="/home/alpha/dev/skills-dev"
+STANDALONE_DIRS[skills]="/home/alpha/dev/6pack-dev"
 
-SUBMODULE_DIRS[fitness]="/home/alpha/vitalos/fitness-app"
-SUBMODULE_DIRS[fuel]="/home/alpha/vitalos/fuel-app"
-SUBMODULE_DIRS[habits]="/home/alpha/vitalos/habit-app"
-SUBMODULE_DIRS[journal]="/home/alpha/vitalos/journal-app"
-SUBMODULE_DIRS[learn]="/home/alpha/vitalos/learn-app"
-SUBMODULE_DIRS[relax]="/home/alpha/vitalos/relax-app"
-SUBMODULE_DIRS[6pack]="/home/alpha/vitalos/6pack-app"
-SUBMODULE_DIRS[plan]="/home/alpha/vitalos/plan-app"
-SUBMODULE_DIRS[skills]="/home/alpha/vitalos/skills-app"
+SUBMODULE_DIRS[fitness]="$VITALOS_DIR/src/apps/fitness"
+SUBMODULE_DIRS[fuel]="$VITALOS_DIR/src/apps/fuel"
+SUBMODULE_DIRS[habits]="$VITALOS_DIR/src/apps/journal"
+SUBMODULE_DIRS[journal]="$VITALOS_DIR/src/apps/journal"
+SUBMODULE_DIRS[learn]="$VITALOS_DIR/src/apps/fitness"
+SUBMODULE_DIRS[relax]="$VITALOS_DIR/src/apps/relax"
+SUBMODULE_DIRS[6pack]="$VITALOS_DIR/src/apps/6pack"
+SUBMODULE_DIRS[plan]="$VITALOS_DIR/src/apps/plan"
+SUBMODULE_DIRS[skills]="$VITALOS_DIR/src/apps/6pack"
 
-# skills, plan und 6pack sind seit 2026-10-29 normale Module: fitness-dev trägt sie nicht mehr als
-# Gitlinks, der Fitness-Build löst sie über die Nachbar-Checkouts auf (plan-app|plan-dev usw.).
-# Ihr Release ist wie bei den anderen dev -> vitalos -> Pointer-Bump im Meta-Repo.
+# Plan besitzt Plan, 6Pack besitzt 6Pack/Skills; Fitness besitzt Learn. Alte Modulnamen bleiben Aliase.
 
 SOURCE_BRANCHES[fitness]="master"
 SOURCE_BRANCHES[fuel]="master"
@@ -54,21 +51,16 @@ SOURCE_BRANCHES[6pack]="master"
 SOURCE_BRANCHES[plan]="master"
 SOURCE_BRANCHES[skills]="master"
 
-# Submodule-Master-Branch je Modul — alle Module heissen "vitalos" (Rename,
-# siehe fitness-dev/CLAUDE.md "Main branch"). journal-app/learn-app standen
-# bis 2026-10-13 fälschlich auf "master" ausgecheckt (bzw. gar nicht), obwohl
-# .gitmodules schon branch=vitalos deklarierte — war Checkout-Drift, keine
-# bewusste Ausnahme (alte Doku hier war falsch). Fallback unten in
-# target_branch() falls hier mal ein Modul fehlt.
-TARGET_BRANCHES[fitness]="vitalos"
-TARGET_BRANCHES[fuel]="vitalos"
-TARGET_BRANCHES[habits]="vitalos"
-TARGET_BRANCHES[journal]="vitalos"
-TARGET_BRANCHES[learn]="vitalos"
-TARGET_BRANCHES[relax]="vitalos"
-TARGET_BRANCHES[6pack]="vitalos"
-TARGET_BRANCHES[plan]="vitalos"
-TARGET_BRANCHES[skills]="vitalos"
+# Pin-Ziel = master (.gitmodules branch=master). Checkout darf detached am Tip liegen.
+TARGET_BRANCHES[fitness]="master"
+TARGET_BRANCHES[fuel]="master"
+TARGET_BRANCHES[habits]="master"
+TARGET_BRANCHES[journal]="master"
+TARGET_BRANCHES[learn]="master"
+TARGET_BRANCHES[relax]="master"
+TARGET_BRANCHES[6pack]="master"
+TARGET_BRANCHES[plan]="master"
+TARGET_BRANCHES[skills]="master"
 
 # vos-release deployt für fitness ausschliesslich npm run build:firebase
 # (liest src/** + die KB-*Daten*-YAMLs zur Build-Zeit für die generierten
@@ -109,7 +101,7 @@ CACHE_NOISE='^\?\? (\.firebase/.*|firebase-debug\.log|ui-debug\.log|\.worktrees/
 TOOLING_NOISE='^.{2} (\.claude/|(.*/)?\.gitignore$|(.*/)?\.gitattributes$|.*\.bak([.-].*)?$|.*\.sw[po]$|(.*/)?\.DS_Store$)'
 
 # Fuel mini-app submodules are stable fallbacks; fuel releases must not bump them.
-MODULE_ORDER=(skills fitness fuel habits journal learn relax 6pack plan)
+MODULE_ORDER=(fitness fuel journal relax plan)
 SELECTED_MODULES=()
 PARENT_BUMPS=()
 DRY_RUN=0
@@ -117,7 +109,7 @@ AUTO_YES=0
 
 usage() {
     cat <<'EOF'
-vos-release — Shell-Promotion: origin/master der Standalone-Repos nach vitalos mergen, vitalos-Pointer bumpen
+vos-release — Shell-Promotion: *-app auf origin/master pinnen, Meta-Pointer bumpen
 
 Usage:
   vos-release [module ...]
@@ -126,17 +118,14 @@ Usage:
   vos-release --help
 
 Modules:
-  skills fitness fuel habits journal learn relax 6pack plan
+  fitness fuel journal relax plan 6pack
 
-  skills, plan und 6pack sind eigenständige Module (fitness-dev trägt sie nicht mehr als Gitlinks;
-  der Fitness-Build nimmt die Nachbar-Checkouts). Jedes Modul wird einzeln ausgeliefert.
+  skills ist Alias für 6pack; learn für fitness; habits für journal.
 
 Behavior:
-  - Weg: dev -> master (PR, `vos-release-pr <modul>`, deployt Standalone-Prod per CI) -> vitalos (dieses Skript).
-  - For every module: fetch origin/master der Standalone-Repos (master existiert lokal nicht), merge it into the
-    vitalos branch of the -app checkout, push vitalos.
-  - At the end: stage changed submodule pointers in /home/alpha/vitalos,
-    create one parent commit, and push vitalos master (deployt die Shell).
+  - Weg: origin/dev wird per Fast-Forward nach master geschoben (kein PR), dann Shell-Pin.
+  - Pro Modul: dev -> master (FF-Push), dann *-app detached auf origin/master setzen.
+  - Am Ende: Submodul-Pointer im Meta-Repo committen und master pushen (deploy-shell.yml).
 
 Interactive:
   - If no module is given and gum is installed, an interactive multi-select opens.
@@ -252,8 +241,9 @@ expect_branch() {
     local label="$3"
     local branch
     branch="$("$REAL_GIT" -C "$repo" branch --show-current)"
-    [[ "$branch" == "$branch_expected" ]] || {
-        error "Expected $label on branch $branch_expected, found $branch"
+    # Shell-Pins dürfen detached am Tip liegen (materialisierter Gitlink).
+    [[ -z "$branch" || "$branch" == "$branch_expected" ]] || {
+        error "Expected $label on branch $branch_expected (oder detached), found $branch"
         exit 1
     }
 }
@@ -286,7 +276,12 @@ resolve_modules() {
                 ;;
             *)
                 module_exists "$1" || { error "Unknown module: $1"; usage; exit 1; }
-                SELECTED_MODULES+=("$1")
+                case "$1" in
+                  habits) SELECTED_MODULES+=(journal) ;;
+                  learn) SELECTED_MODULES+=(fitness) ;;
+                  6pack|skills) SELECTED_MODULES+=(6pack) ;;
+                  *) SELECTED_MODULES+=("$1") ;;
+                esac
                 ;;
         esac
         shift
@@ -366,33 +361,25 @@ resolve_backup_conflicts() {
     done <<< "$unresolved"
 }
 
-# Vorab-Check VOR jedem Push: lässt sich lokales dev sauber nach origin/<target> mergen?
-# Lesend (git merge-tree). Erlaubte Konflikte: Backup-Dateien, Hooks und Doku (dev gewinnt).
+# Vorab: origin/master muss erreichbar sein (Pin-Quelle). Kein Merge-Preflight mehr.
 preflight_merge() {
     local module="$1"
     local checkout="${SUBMODULE_DIRS[$module]}"
     local source_branch="${SOURCE_BRANCHES[$module]}"
-    local target_branch="${TARGET_BRANCHES[$module]:-master}"
-    "$REAL_GIT" -C "$checkout" fetch -q origin "$target_branch" "$source_branch" 2>/dev/null || warn "[$module] fetch origin/$source_branch fehlgeschlagen — Preflight mit altem Stand"
-    local out conflicts blocking
-    out="$("$REAL_GIT" -C "$checkout" merge-tree --write-tree --name-only --no-messages "origin/$target_branch" "origin/$source_branch" 2>&1 || true)"
-    conflicts="$(printf '%s\n' "$out" | tail -n +2 | grep -v '^$' || true)"
-    [[ -n "$conflicts" ]] || { info "[$module] Preflight: $source_branch -> $target_branch mergt konfliktfrei"; return 0; }
-    blocking=""
-    local file
-    while IFS= read -r file; do
-        [[ -n "$file" ]] || continue
-        if [[ "$file" =~ \.bak($|[.]) || "$file" =~ \.baks || "$file" =~ \.mjs\.bak- || "$file" =~ ^(\.githooks|\.claude/hooks)/ ]] || is_doc_path "$file"; then
-            continue
-        fi
-        blocking+="${file}"$'\n'
-    done <<< "$conflicts"
-    if [[ -n "$blocking" ]]; then
-        error "[$module] Preflight: $source_branch -> $target_branch hat Konflikte, die vos-release nicht lösen darf:"
-        printf '%s\n' "$blocking" >&2
+    local relative="${checkout#"$VITALOS_DIR/"}"
+    if [[ "$("$REAL_GIT" -C "$VITALOS_DIR" ls-tree HEAD -- "$relative" | cut -d' ' -f1)" != 160000 ]]; then
+        error "[$module] $relative ist kein Git-Submodul. Der Pin-Release ist für diesen Pfad nicht anwendbar."
         return 1
     fi
-    warn "[$module] Preflight: nur Hook-/Doku-/Backup-Konflikte ($(printf '%s' "$conflicts" | tr '\n' ' ')) — automatisch behandelt"
+    if ! "$REAL_GIT" -C "$checkout" fetch -q origin "$source_branch" 2>/dev/null; then
+        error "[$module] fetch origin/$source_branch fehlgeschlagen"
+        return 1
+    fi
+    if ! "$REAL_GIT" -C "$checkout" rev-parse --verify -q "origin/$source_branch" >/dev/null; then
+        error "[$module] origin/$source_branch fehlt"
+        return 1
+    fi
+    info "[$module] Preflight: Pin-Quelle origin/$source_branch=$("$REAL_GIT" -C "$checkout" rev-parse --short "origin/$source_branch")"
 }
 
 # Umzug der Checkouts nach ~/dev (2026-10-31): Symlinks in den -app-Worktrees zeigen schon auf die neuen
@@ -414,61 +401,119 @@ restore_symlinks_matching_incoming() {
     done < <("$REAL_GIT" -C "$repo" diff --name-only)
 }
 
+# Merge-Konflikt: verfügbaren Agenten headless starten (claude, sonst codex), stumm, nur Spinner + [OK].
+# Der Agent löst nur die Konflikte und committet den Merge — kein Push (macht das Skript danach).
+AGENT_TIMEOUT="${VOS_RELEASE_AGENT_TIMEOUT:-900}"
+resolve_with_agent() {
+    local module="$1" repo="$2" log pid spin='|/-\' i=0 elapsed=0 conflicts allowed touched extra
+    conflicts="$("$REAL_GIT" -C "$repo" diff --name-only --diff-filter=U)"
+    # Erlaubt sind nur Dateien, die der Merge ohnehin anfasst (Konflikte + automatisch gemergte).
+    allowed="$( { "$REAL_GIT" -C "$repo" diff --name-only --cached HEAD; echo "$conflicts"; } | sort -u)"
+    local prompt="In $repo läuft ein git merge (master → dev) mit Konflikten in GENAU diesen Dateien: $(echo $conflicts). Löse nur diese Konflikte so, dass die Absicht beider Seiten erhalten bleibt, dann 'git add' dieser Dateien und 'git commit --no-edit'. Keine anderen Dateien ändern, nicht pushen, keine Branches wechseln. Keine Erklärungen, antworte am Ende nur mit OK."
+    [[ "$DRY_RUN" -eq 1 ]] && { info "[dry-run] Agent würde Konflikte lösen"; return 0; }
+    log="$(mktemp -t "vos-release-$module-agent.XXXX.log")"
+    if command -v claude >/dev/null 2>&1; then
+        info "[$module] Merge-Konflikt → claude löst ihn headless"
+        (cd "$repo" && timeout "$AGENT_TIMEOUT" claude -p "$prompt" --model sonnet --add-dir "$repo" \
+            --allowedTools "Read" "Edit" "Write" "Grep" "Glob" "Bash(git status*)" "Bash(git diff*)" "Bash(git add*)" "Bash(git commit*)" "Bash(git log*)" "Bash(git show*)" \
+            --disallowedTools "Bash(git push*)" >"$log" 2>&1) &
+    elif command -v codex >/dev/null 2>&1; then
+        info "[$module] Merge-Konflikt → codex löst ihn headless"
+        (timeout "$AGENT_TIMEOUT" codex exec --full-auto -C "$repo" "$prompt" >"$log" 2>&1) &
+    else
+        error "[$module] kein Agent (claude/codex) verfügbar"
+        return 1
+    fi
+    pid=$!
+    # Agent bleibt stumm (Ausgabe nur ins Log), im Terminal nur der Spinner.
+    while kill -0 "$pid" 2>/dev/null; do
+        printf '\r[%s] Agent löst Konflikte … %ds ' "${spin:i++%4:1}" "$elapsed" >&2
+        sleep 1; elapsed=$((elapsed + 1))
+    done
+    wait "$pid" || true
+    printf '\r%*s\r' 60 '' >&2
+    if [[ -n "$("$REAL_GIT" -C "$repo" diff --name-only --diff-filter=U)" ]] || "$REAL_GIT" -C "$repo" rev-parse -q --verify MERGE_HEAD >/dev/null; then
+        error "[$module] Agent fertig, aber Merge nicht abgeschlossen (Log: $log)"
+        return 1
+    fi
+    touched="$("$REAL_GIT" -C "$repo" diff --name-only HEAD^1 HEAD | sort -u)"
+    extra="$(comm -23 <(echo "$touched") <(echo "$allowed"))"
+    if [[ -n "$extra" ]]; then
+        error "[$module] Agent hat Dateien außerhalb des Merges geändert: $(echo $extra) (Log: $log)"
+        "$REAL_GIT" -C "$repo" reset -q --hard origin/dev
+        return 1
+    fi
+    success "[$module] Merge-Konflikt gelöst"
+}
+
+# Owner 2026-11-14: alles, was auf dev gepusht ist, geht mit — kein PR. origin/dev wird per
+# Fast-Forward direkt nach origin/master geschoben. Hat master Commits, die dev fehlen,
+# wird master erst selbst in dev gemergt (nur ein echter Konflikt stoppt). --no-verify: Deploy macht die CI, nicht der Hook.
+promote_dev() {
+    local module="$1" repo="$2" master="$3" ahead
+    "$REAL_GIT" -C "$repo" fetch -q origin dev "$master" 2>/dev/null || { warn "[$module] kein origin/dev — nur Pin"; return 0; }
+    ahead="$("$REAL_GIT" -C "$repo" rev-list --count "origin/$master..origin/dev")"
+    if [[ "$ahead" -eq 0 ]]; then
+        info "[$module] dev ist schon auf $master"
+        return 0
+    fi
+    if "$REAL_GIT" -C "$repo" merge-base --is-ancestor "origin/$master" origin/dev; then
+        info "[$module] dev → $master: $ahead Commit(s) per Fast-Forward"
+        run "$REAL_GIT" -C "$repo" push --no-verify origin "origin/dev:refs/heads/$master"
+        return 0
+    fi
+    # master hat Commits, die dev fehlen: master selbst in dev mergen und weiter — ohne Rückfrage.
+    # Nur ein echter Merge-Konflikt stoppt das Modul.
+    info "[$module] $master hat Commits, die dev fehlen — merge $master in dev, dann dev → $master"
+    run "$REAL_GIT" -C "$repo" checkout -q --detach origin/dev
+    if ! run "$REAL_GIT" -C "$repo" merge --no-edit -m "merge($master): $master → dev (vos-release)" "origin/$master"; then
+        if ! resolve_with_agent "$module" "$repo"; then
+            "$REAL_GIT" -C "$repo" merge --abort 2>/dev/null || true
+            error "[$module] Merge-Konflikt $master → dev — Agent konnte ihn nicht lösen, bitte von Hand"
+            return 1
+        fi
+        # Vom Agenten gelöst: nur auf dev (Preview-CI läuft drüber), live erst beim nächsten Lauf per FF.
+        run "$REAL_GIT" -C "$repo" push --no-verify origin "HEAD:refs/heads/dev"
+        run "$REAL_GIT" -C "$repo" fetch -q origin dev "$master"
+        warn "[$module] Agent-Merge nur auf dev — geht beim nächsten vos-release live; Shell pinnt jetzt noch den alten $master"
+        return 0
+    fi
+    run "$REAL_GIT" -C "$repo" push --atomic --no-verify origin "HEAD:refs/heads/dev" "HEAD:refs/heads/$master"
+    run "$REAL_GIT" -C "$repo" fetch -q origin dev "$master"
+}
+
 merge_module() {
     local module="$1"
-    local standalone="${STANDALONE_DIRS[$module]}"
     local submodule="${SUBMODULE_DIRS[$module]}"
     local source_branch="${SOURCE_BRANCHES[$module]}"
     local target_branch="${TARGET_BRANCHES[$module]:-master}"
-    local submodule_name
-    submodule_name="$(basename "$submodule")"
+    local tip
 
     require_dir "$submodule"
 
-    expect_branch "$submodule" "$target_branch" "$submodule"
+    # Kein Branch-Zwang vor dem Pin: alter vitalos-Checkout wird auf origin/master detached umgelegt.
     restore_symlinks_matching_incoming "$submodule" "$source_branch"
     require_clean_repo "$module" "$submodule" "$submodule" tolerate-lock-link-rewrite
 
-    # Eine reine link:-Umschreibung ist kein Inhalt, wuerde aber den folgenden Merge von master blockieren
-    # ("lokale Aenderungen wuerden ueberschrieben"), sobald master pnpm-lock.yaml selbst aendert. Deshalb
-    # wird genau diese Datei vor dem Merge auf den eingecheckten Stand zurueckgesetzt - nur wenn
-    # lockfile_link_rewrite_only (alle geaenderten Zeilen enthalten link:) zutrifft. REAL_GIT umgeht
-    # bewusst den interaktiven Discard-Guard; alles andere im Worktree bleibt unangetastet.
     if lockfile_link_rewrite_only "$submodule"; then
-        info "[$module] pnpm-lock.yaml: reine link:-Umschreibung im Worktree wird vor dem Merge zurueckgesetzt"
+        info "[$module] pnpm-lock.yaml: reine link:-Umschreibung im Worktree wird vor dem Pin zurückgesetzt"
         run "$REAL_GIT" -C "$submodule" checkout -- pnpm-lock.yaml
     fi
 
-    info "[$module] Pull submodule $target_branch"
-    run "$REAL_GIT" -C "$submodule" pull origin "$target_branch"
+    promote_dev "$module" "$submodule" "$source_branch"
 
-    # fuel/fitness/habits/journal sind Git-Worktrees EINES Repos (geteilte
-    # .git/modules/<name>/worktrees/<name>) — dort existiert der lokale
-    # Branch "$source_branch" im Submodule-Checkout automatisch. relax ist
-    # (Stand 2026-08-23) ein davon unabhaengiger zweiter Klon desselben
-    # Remotes — dort gibt es lokal nur "origin/$source_branch", keinen
-    # lokalen Branch gleichen Namens. Frisch fetchen + gegen den
-    # Remote-Tracking-Branch mergen funktioniert in beiden Faellen.
     run "$REAL_GIT" -C "$submodule" fetch origin "$source_branch"
-
-    info "[$module] Merge $source_branch into submodule $target_branch"
-    if ! run "$REAL_GIT" -C "$submodule" merge "origin/$source_branch" --no-edit; then
-        if [[ "$DRY_RUN" -eq 1 ]]; then
-            error "Dry-run cannot auto-resolve merge failures for $module"
-            exit 1
-        fi
-        resolve_backup_conflicts "$submodule" || exit 1
-        run "$REAL_GIT" -C "$submodule" commit --no-edit
-    fi
+    tip="$("$REAL_GIT" -C "$submodule" rev-parse --short "origin/$source_branch")"
+    info "[$module] Pin *-app detached auf origin/$source_branch ($tip)"
+    run "$REAL_GIT" -C "$submodule" checkout --detach "origin/$source_branch"
 
     info "[$module] Initialize nested submodules before release build/push"
     run "$REAL_GIT" -C "$submodule" submodule sync --recursive
     run "$REAL_GIT" -C "$submodule" submodule update --init --recursive
 
-    info "[$module] Push submodule $target_branch -> origin/$target_branch"
-    run "$REAL_GIT" -C "$submodule" push origin "$target_branch"
-
-    PARENT_BUMPS+=("$submodule_name")
+    # Meta-relativer Pfad (apps/<name> seit dem Apps-Layout-Umbau) — basename allein
+    # trifft keine Pfadspezifikation mehr im Parent-Repo (fatal seit 2026-12-04).
+    PARENT_BUMPS+=("${submodule#"$VITALOS_DIR"/}")
 
 }
 
@@ -484,13 +529,13 @@ parent_status_filtered() {
     # Reine Doku-Änderungen (Markdown, docs/) und Firebase-Cache blockieren auch das Meta-Repo nie —
     # der Pointer-Commit läuft mit Pathspec (nur die Submodule), Doku bleibt unangetastet.
     "$REAL_GIT" -C "$VITALOS_DIR" status --short --untracked-files=all -- . "${DOC_EXCLUDES[@]}" 2>/dev/null \
-        | grep -vE '^( M|\?\?) (fitness-app|fuel-app|habit-app|journal-app|learn-app|relax-app|6pack-app|plan-app|skills-app)$' \
+        | grep -vE '^( M|\?\?) (src/apps/fitness|src/apps/fuel|src/apps/journal|src/apps/relax|src/apps/plan)$' \
         | grep -vE "$CACHE_NOISE" | grep -vE "$TOOLING_NOISE" || true
 }
 
 # Alle Submodule des Meta-Repos (Pfad relativ zu $VITALOS_DIR); gleiche Liste wie in parent_status_filtered
 # und bin/vos-sync-submodule-pointers.
-PARENT_SUBMODULES=(fitness-app fuel-app habit-app journal-app learn-app relax-app 6pack-app plan-app skills-app)
+PARENT_SUBMODULES=(src/apps/fitness src/apps/fuel src/apps/journal src/apps/relax src/apps/plan)
 
 # Der pre-commit-Hook (vos-sync-submodule-pointers --stage) stagt beim `commit -- <pathspec>` weitere Pointer.
 # Git übernimmt sie in den Commit, lässt im echten Index aber den alten Stand zurück ("MM <submodul>"), und der
@@ -624,11 +669,22 @@ check_lockfile() {
     info "Lockfile-Check: pnpm-lock.yaml ist aktuell"
     # Der Check läuft gegen den Arbeitsbaum. Hat pnpm das Lockfile dabei (oder zuvor) geändert, ist es
     # grün, obwohl das gepushte Lockfile veraltet wäre — genau das hat am 2026-10-29 sechs Deploys
-    # (frozen-lockfile, fuel-app pino) rot gemacht. Deshalb die Änderung mitcommitten.
+    # (frozen-lockfile, src/apps/fuel pino) rot gemacht. Deshalb die Änderung mitcommitten.
     if ! "$REAL_GIT" -C "$VITALOS_DIR" diff --quiet -- pnpm-lock.yaml; then
         info "pnpm-lock.yaml hat uncommittete Änderungen — wird mitcommittet"
         run "$REAL_GIT" -C "$VITALOS_DIR" add pnpm-lock.yaml
         run "$REAL_GIT" -C "$VITALOS_DIR" commit -m "fix(lock): pnpm-lock.yaml an die Modul-package.json angepasst (vos-release)" -- pnpm-lock.yaml
+    fi
+}
+
+# Portal-Registry (docs/apps.*, portal/) darf nicht vom Ist-Stand abweichen; nur Warnung, kein Abbruch.
+check_portal() {
+    [[ "$DRY_RUN" -eq 1 ]] && return 0
+    [[ -x "$VITALOS_DIR/bin/vos-portal" ]] || return 0
+    if "$VITALOS_DIR/bin/vos-portal" --check >/dev/null 2>&1; then
+        info "Portal-Check: Registry ist aktuell"
+    else
+        warn "Portal-Check: Registry weicht ab — 'vos-portal' ausführen und committen"
     fi
 }
 
@@ -661,6 +717,7 @@ main() {
     done
 
     check_lockfile
+    check_portal
     commit_parent_bumps
     success "vos release flow complete"
 }

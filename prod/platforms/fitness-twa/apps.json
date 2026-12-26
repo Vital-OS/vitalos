@@ -1,0 +1,37 @@
+{
+  "fitness": {
+    "packageId": "at.vitalos.fitness",
+    "name": "Fitness VOS",
+    "launcherName": "Fitness",
+    "host": "vitalos-fitness-prod.web.app",
+    "startUrl": "/"
+  },
+  "vitalos": {
+    "packageId": "at.vitalos.twa",
+    "name": "VitalOS",
+    "launcherName": "VitalOS",
+    "host": "vitalos-prod.web.app",
+    "startUrl": "/"
+  },
+  "sixpack": {
+    "packageId": "at.vitalos.sixpack",
+    "name": "6Pack VOS",
+    "launcherName": "6Pack",
+    "host": "vitalos-prod.web.app",
+    "startUrl": "/#sixpack"
+  },
+  "fuel": {
+    "packageId": "at.vitalos.fuel",
+    "name": "Fuel VOS",
+    "launcherName": "Fuel",
+    "host": "vitalos-prod.web.app",
+    "startUrl": "/#fuel"
+  },
+  "skills": {
+    "packageId": "at.vitalos.skills",
+    "name": "Skills VOS",
+    "launcherName": "Skills",
+    "host": "vitalos-prod.web.app",
+    "startUrl": "/#skills"
+  }
+}

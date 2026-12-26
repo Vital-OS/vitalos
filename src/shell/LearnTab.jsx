@@ -3,7 +3,7 @@
  *
  * In NavigationItems.js eintragen (wenn aktiviert):
  *   { id: 'learn', label: 'Lernen', Icon: BookOpen,
- *     view: lazy(() => import('../cloud_chamber/federation/LearnTab')) }
+ *     view: lazy(() => import('./cloud_chamber/federation/LearnTab')) }
  *
  * Voraussetzung: fitness-dev wurde mit fitness.host.vite.config.js gebaut
  * und learn Remote ist erreichbar (lokal: :9183, prod: learn-aos.web.app).

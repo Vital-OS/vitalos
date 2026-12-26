@@ -1,0 +1,179 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VitalOS App-Links</title><style>
+:root{--bg:#0b0d12;--fg:#e8eaf0;--mut:#8b93a7;--card:#141822;--line:#232a3a;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+@media(prefers-color-scheme:light){:root{--bg:#f5f6fa;--fg:#161a24;--mut:#5d667a;--card:#fff;--line:#dde1ea}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;padding:24px 16px 48px}
+main{max-width:1100px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:28px 0 10px}
+p.sub{color:var(--mut);margin:0 0 12px}nav.links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+nav.links a{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none}
+nav.links a:hover{color:var(--fg);border-color:var(--fg)}
+input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px}
+a.card:hover{border-color:var(--accent)}b{display:block}small{color:var(--mut);display:block;margin-top:2px}
+.tag{display:inline-block;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-top:6px;margin-right:4px}
+.tag.ok{color:var(--ok);border-color:color-mix(in oklab,var(--ok) 40%,var(--line))}
+.tag.warn{color:var(--warn);border-color:color-mix(in oklab,var(--warn) 40%,var(--line))}
+.tag.bad{color:var(--bad);border-color:color-mix(in oklab,var(--bad) 40%,var(--line))}
+a.planned{opacity:.6;border-style:dashed;cursor:default}
+.hide{display:none}
+.legend{font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.45}
+</style></head><body><main>
+<h1>VitalOS App-Links</h1>
+<p class="sub">38 Apps in 9 Repos · 6 mit ROT-Vermerk · Portal = App-Links + APK-Downloads (kein Dashboard) · Org-Boards: vos-dev-dashboards.web.app · erzeugt 2026-11-21T18:30:58Z · Quelle: vos-portal (nicht von Hand editieren; Status-Overlay: portal/dev-status.json)</p>
+<nav class="links"><a href="https://github.com/nimmsel23/vos" target="_blank" rel="noopener">Org (nimmsel23/vos)</a><a href="https://nimmsel23.github.io/vitalos/" target="_blank" rel="noopener">Entwicklungsdashboard</a><a href="https://nimmsel23.github.io/vitalos/apps.html" target="_blank" rel="noopener">App-Links &amp; APKs</a><a href="https://vos-dev-dashboards.web.app" target="_blank" rel="noopener">Org-Dashboards</a><a href="https://github.com/nimmsel23/vitalos/blob/master/portal/registry.json" target="_blank" rel="noopener">Registry JSON</a><a href="https://github.com/nimmsel23/vitalos/blob/master/portal/dev-status.json" target="_blank" rel="noopener">Status-Overlay</a><a href="https://nimmsel23.github.io/fitness-dev/apps.html" target="_blank" rel="noopener">fitness-dev apps</a><a href="https://nimmsel23.github.io/fuel-dev/apps.html" target="_blank" rel="noopener">fuel-dev apps</a><a href="https://nimmsel23.github.io/plan-dev/apps.html" target="_blank" rel="noopener">plan-dev apps</a><a href="https://nimmsel23.github.io/6pack-dev/apps.html" target="_blank" rel="noopener">6pack-dev apps</a><a href="https://nimmsel23.github.io/skills-dev/apps.html" target="_blank" rel="noopener">skills-dev apps</a><a href="https://nimmsel23.github.io/learn-dev/apps.html" target="_blank" rel="noopener">learn-dev apps</a><a href="https://nimmsel23.github.io/relax-dev/apps.html" target="_blank" rel="noopener">relax-dev apps</a><a href="https://nimmsel23.github.io/journal-dev/apps.html" target="_blank" rel="noopener">journal-dev apps</a><a href="https://nimmsel23.github.io/habits-dev/apps.html" target="_blank" rel="noopener">habits-dev apps</a></nav>
+<input id="q" type="search" placeholder="Suchen (Name, Site, auth, gate, rot) …" autocomplete="off">
+<p class="legend">Kartentags aus portal/dev-status.json (kuratiert) + authDomain aus firebase.config. Nach Hosting-/Auth-Änderungen: vos-portal --all. --check in der CTO-Runde.</p>
+<section><h2>fitness-dev (https://nimmsel23.github.io/fitness-dev/)</h2><div class="grid"><a class="card" href="https://learn-vos.web.app" target="_blank" rel="noopener" style="--accent:#e8a020" data-q="fitness centre learn-vos fitness-dev">
+  <b>Fitness Centre</b><small>–</small>
+  <span class="tag">learn-vos</span> <span class="tag">Haupt-App</span> <span class="tag">fitness-dev</span>
+</a>
+<a class="card" href="https://fitness-aos.web.app" target="_blank" rel="noopener" style="--accent:#e8a020" data-q="fitness centre fitness-aos fitness-dev project-domain soft bundled authdomain fitness-aos.firebaseapp.com; session kann login-bug kaschieren">
+  <b>Fitness Centre</b><small>–</small><small>Bundled authDomain fitness-aos.firebaseapp.com; Session kann Login-Bug kaschieren</small>
+  <span class="tag">fitness-aos</span> <span class="tag">Haupt-App</span> <span class="tag">fitness-dev</span><span class="tag ok">auth:project-domain</span><span class="tag ok">gate:soft</span>
+</a>
+<a class="card" href="https://vos-training.web.app" target="_blank" rel="noopener" style="--accent:#e8a020" data-q="vitalos training krafttraining loggen — session-tab als eigene app vos-training fitness-dev project-domain hard wie fitness-minis: authdomain noch projekt-domain — oauth uri bekannt, ios-risiko wie vor fuel-fix">
+  <b>VitalOS Training</b><small>Krafttraining loggen — Session-Tab als eigene App</small><small>Wie Fitness-Minis: authDomain noch Projekt-Domain — OAuth URI bekannt, iOS-Risiko wie vor Fuel-Fix</small>
+  <span class="tag">vos-training</span> <span class="tag">Tab session</span> <span class="tag">fitness-dev</span><span class="tag ok">auth:project-domain</span><span class="tag bad">gate:hard</span>
+</a>
+<a class="card" href="https://vos-logbuch.web.app" target="_blank" rel="noopener" style="--accent:#c084fc" data-q="vitalos logbuch logbuch und chronik der trainingswochen — als eigene app vos-logbuch fitness-dev">
+  <b>VitalOS Logbuch</b><small>Logbuch und Chronik der Trainingswochen — als eigene App</small>
+  <span class="tag">vos-logbuch</span> <span class="tag">Tab session</span> <span class="tag">fitness-dev</span>
+</a>
+<a class="card" href="https://vos-review.web.app" target="_blank" rel="noopener" style="--accent:#f472b6" data-q="vitalos review wochenreview, muskeln, readiness — review-tab als eigene app vos-review fitness-dev">
+  <b>VitalOS Review</b><small>Wochenreview, Muskeln, Readiness — Review-Tab als eigene App</small>
+  <span class="tag">vos-review</span> <span class="tag">Tab review</span> <span class="tag">fitness-dev</span>
+</a>
+<a class="card" href="https://vos-atlas.web.app" target="_blank" rel="noopener" style="--accent:#35c2c8" data-q="vitalos atlas übungsdatenbank durchsuchen — atlas als eigene app vos-atlas fitness-dev">
+  <b>VitalOS Atlas</b><small>Übungsdatenbank durchsuchen — Atlas als eigene App</small>
+  <span class="tag">vos-atlas</span> <span class="tag">Tab atlas</span> <span class="tag">fitness-dev</span>
+</a>
+<a class="card" href="https://vos-touren.web.app" target="_blank" rel="noopener" style="--accent:#34d399" data-q="vitalos radtouren radtouren planen und loggen — als eigene app vos-touren fitness-dev">
+  <b>VitalOS Radtouren</b><small>Radtouren planen und loggen — als eigene App</small>
+  <span class="tag">vos-touren</span> <span class="tag">Tab touren</span> <span class="tag">fitness-dev</span>
+</a>
+<a class="card" href="https://vos-setup.web.app" target="_blank" rel="noopener" style="--accent:#94a3b8" data-q="vitalos setup einstellungen — setup-tab als eigene app vos-setup fitness-dev">
+  <b>VitalOS Setup</b><small>Einstellungen — Setup-Tab als eigene App</small>
+  <span class="tag">vos-setup</span> <span class="tag">Tab settings</span> <span class="tag">fitness-dev</span>
+</a>
+<a class="card" href="https://vos-anamnese.web.app" target="_blank" rel="noopener" style="--accent:#fb923c" data-q="vitalos anamnese anamnese erfassen — als eigene app vos-anamnese fitness-dev">
+  <b>VitalOS Anamnese</b><small>Anamnese erfassen — als eigene App</small>
+  <span class="tag">vos-anamnese</span> <span class="tag">Tab anamnese</span> <span class="tag">fitness-dev</span>
+</a>
+<a class="card" href="https://vos-fokus.web.app" target="_blank" rel="noopener" style="--accent:#facc15" data-q="vitalos fokus fokus-ebenen — als eigene app vos-fokus fitness-dev">
+  <b>VitalOS Fokus</b><small>Fokus-Ebenen — als eigene App</small>
+  <span class="tag">vos-fokus</span> <span class="tag">Tab focus</span> <span class="tag">fitness-dev</span>
+</a></div></section>
+<section><h2>fuel-dev (https://nimmsel23.github.io/fuel-dev/)</h2><div class="grid"><a class="card" href="https://fuel-vos.web.app" target="_blank" rel="noopener" style="--accent:#fb923c" data-q="vitalos fuel fuel-vos fuel-dev same-origin soft runtime authdomain=host nach a87a883; braucht oauth redirect uris in gcp redirect_uri_mismatch bis oauth-client uris gesetzt vos-fuel.web.app">
+  <b>VitalOS Fuel</b><small>–</small><small>ROT: redirect_uri_mismatch bis OAuth-Client URIs gesetzt</small>
+  <span class="tag">fuel-vos</span> <span class="tag">Haupt-App</span> <span class="tag">fuel-dev</span><span class="tag warn">auth:same-origin</span><span class="tag ok">gate:soft</span><span class="tag bad">rot</span>
+</a>
+<a class="card" href="https://fuel-os.web.app" target="_blank" rel="noopener" style="--accent:#fb923c" data-q="vitalos fuel fuel-os fuel-dev project-domain soft angenehmes soft-gate (cloud login); eigener hosting-stand, nicht fuel-master-deploy login/abnahme unklar — nicht vom ios-login-pr überschrieben vos-fuel.web.app">
+  <b>VitalOS Fuel</b><small>–</small><small>ROT: Login/Abnahme unklar — nicht vom iOS-Login-PR überschrieben</small>
+  <span class="tag">fuel-os</span> <span class="tag">Haupt-App</span> <span class="tag">fuel-dev</span><span class="tag ok">auth:project-domain</span><span class="tag ok">gate:soft</span><span class="tag bad">rot</span>
+</a>
+<a class="card" href="https://vos-fuel.web.app" target="_blank" rel="noopener" style="--accent:#fb923c" data-q="vitalos fuel vos-fuel fuel-dev vos-fuel.web.app">
+  <b>VitalOS Fuel</b><small>–</small>
+  <span class="tag">vos-fuel</span> <span class="tag">Haupt-App</span> <span class="tag">fuel-dev</span><span class="tag">authDomain:vos-fuel.web.app</span>
+</a>
+<a class="card" href="https://vos-fuel-log.web.app" target="_blank" rel="noopener" style="--accent:#fb923c" data-q="vitalos fuel log mahlzeiten loggen, tagessumme und makros — der log-tab von fuel als eigene app vos-fuel-log fuel-dev same-origin hard soloshell login-pflicht blockiert offline 400 redirect_uri_mismatch — oauth redirect uri fehlt vos-fuel.web.app">
+  <b>VitalOS Fuel Log</b><small>Mahlzeiten loggen, Tagessumme und Makros — der Log-Tab von Fuel als eigene App</small><small>ROT: 400 redirect_uri_mismatch — OAuth redirect URI fehlt</small>
+  <span class="tag">vos-fuel-log</span> <span class="tag">fuel-dev</span><span class="tag warn">auth:same-origin</span><span class="tag bad">gate:hard</span><span class="tag bad">rot</span>
+</a>
+<a class="card" href="https://vos-fuel-supplements.web.app" target="_blank" rel="noopener" style="--accent:#a3e635" data-q="vitalos supplements deine supplement-routine: einnahmen, wochenplan und persönlicher katalog vos-fuel-supplements fuel-dev same-origin hard 400 redirect_uri_mismatch — oauth redirect uri fehlt vos-fuel.web.app">
+  <b>VitalOS Supplements</b><small>Deine Supplement-Routine: Einnahmen, Wochenplan und persönlicher Katalog</small><small>ROT: 400 redirect_uri_mismatch — OAuth redirect URI fehlt</small>
+  <span class="tag">vos-fuel-supplements</span> <span class="tag">fuel-dev</span><span class="tag warn">auth:same-origin</span><span class="tag bad">gate:hard</span><span class="tag bad">rot</span>
+</a>
+<a class="card" href="https://vos-fuel-mikros.web.app" target="_blank" rel="noopener" style="--accent:#f472b6" data-q="vitalos fuel mikros mikronährstoffe als wochenheatmap gegen die dach-referenzwerte — der mikros-tab von fuel als eigene app vos-fuel-mikros fuel-dev same-origin hard 400 redirect_uri_mismatch — oauth redirect uri fehlt vos-fuel.web.app">
+  <b>VitalOS Fuel Mikros</b><small>Mikronährstoffe als Wochenheatmap gegen die DACH-Referenzwerte — der Mikros-Tab von Fuel als eigene App</small><small>ROT: 400 redirect_uri_mismatch — OAuth redirect URI fehlt</small>
+  <span class="tag">vos-fuel-mikros</span> <span class="tag">fuel-dev</span><span class="tag warn">auth:same-origin</span><span class="tag bad">gate:hard</span><span class="tag bad">rot</span>
+</a>
+<a class="card" href="https://vos-fuel-protokoll.web.app" target="_blank" rel="noopener" style="--accent:#38bdf8" data-q="vitalos fuel protokoll abgabefertiges 7-/14-tage-ernährungsprotokoll mit druck/pdf — der protokoll-tab von fuel als eigene app vos-fuel-protokoll fuel-dev same-origin hard 400 redirect_uri_mismatch — oauth redirect uri fehlt vos-fuel.web.app">
+  <b>VitalOS Fuel Protokoll</b><small>Abgabefertiges 7-/14-Tage-Ernährungsprotokoll mit Druck/PDF — der Protokoll-Tab von Fuel als eigene App</small><small>ROT: 400 redirect_uri_mismatch — OAuth redirect URI fehlt</small>
+  <span class="tag">vos-fuel-protokoll</span> <span class="tag">fuel-dev</span><span class="tag warn">auth:same-origin</span><span class="tag bad">gate:hard</span><span class="tag bad">rot</span>
+</a></div></section>
+<section><h2>plan-dev (https://nimmsel23.github.io/plan-dev/)</h2><div class="grid"><a class="card" href="https://vos-plan.web.app" target="_blank" rel="noopener" style="--accent:#5b8cff" data-q="vitalos plan trainingspläne bauen und verwalten vos-plan plan-dev fitness-aos.firebaseapp.com">
+  <b>VitalOS Plan</b><small>Trainingspläne bauen und verwalten</small>
+  <span class="tag">vos-plan</span> <span class="tag">Haupt-App</span> <span class="tag">plan-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a></div></section>
+<section><h2>6pack-dev (https://nimmsel23.github.io/6pack-dev/)</h2><div class="grid"><a class="card" href="https://vos-6pack.web.app" target="_blank" rel="noopener" style="--accent:#e5192b" data-q="6pack 6-pack-programm mit workout-runner vos-6pack 6pack-dev">
+  <b>6Pack</b><small>6-Pack-Programm mit Workout-Runner</small>
+  <span class="tag">vos-6pack</span> <span class="tag">Haupt-App</span> <span class="tag">6pack-dev</span>
+</a></div></section>
+<section><h2>skills-dev (https://nimmsel23.github.io/skills-dev/)</h2><div class="grid"><a class="card" href="https://vos-skills.web.app" target="_blank" rel="noopener" style="--accent:#6ec4aa" data-q="core skills skills-progression und vollständiges 6pack-training mit gemeinsamem setup vos-skills skills-dev project-domain local-first authdomain fitness-aos.firebaseapp.com; offline als guest ohne login; sync optional fitness-aos.firebaseapp.com">
+  <b>Core Skills</b><small>Skills-Progression und vollständiges 6Pack-Training mit gemeinsamem Setup</small><small>authDomain fitness-aos.firebaseapp.com; Offline als guest ohne Login; Sync optional</small>
+  <span class="tag">vos-skills</span> <span class="tag">Haupt-App</span> <span class="tag">skills-dev</span><span class="tag ok">auth:project-domain</span><span class="tag ok">gate:local-first</span>
+</a></div></section>
+<section><h2>learn-dev (https://nimmsel23.github.io/learn-dev/)</h2><div class="grid"><a class="card" href="https://learn-vos.web.app" target="_blank" rel="noopener" style="--accent:#888" data-q="learn-vos learn-vos learn-dev fitness-aos.firebaseapp.com">
+  <b>learn-vos</b><small>–</small>
+  <span class="tag">learn-vos</span> <span class="tag">Haupt-App</span> <span class="tag">learn-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a></div></section>
+<section><h2>relax-dev (https://nimmsel23.github.io/relax-dev/)</h2><div class="grid"><a class="card" href="https://relax-vos.web.app" target="_blank" rel="noopener" style="--accent:#888" data-q="relax-vos relax-vos relax-dev fitness-aos.firebaseapp.com">
+  <b>relax-vos</b><small>–</small>
+  <span class="tag">relax-vos</span> <span class="tag">Haupt-App</span> <span class="tag">relax-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a></div></section>
+<section><h2>journal-dev (https://nimmsel23.github.io/journal-dev/)</h2><div class="grid"><a class="card" href="https://journal-vos.web.app" target="_blank" rel="noopener" style="--accent:#a78bfa" data-q="journal (legacy-alias) legacy-site journal-vos → 301 auf vos-journal.web.app journal-vos journal-dev fitness-aos.firebaseapp.com">
+  <b>Journal (Legacy-Alias)</b><small>Legacy-Site journal-vos → 301 auf vos-journal.web.app</small>
+  <span class="tag">journal-vos</span> <span class="tag">Tab journal</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="journal kanonische journal-origin; solo-icons unter /mini/* vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Journal</b><small>Kanonische Journal-Origin; Solo-Icons unter /mini/*</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab journal-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/door/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="door solo-icon (gleiche origin) — door potential/plan/production/profit vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Door</b><small>Solo-Icon (gleiche Origin) — Door Potential/Plan/Production/Profit</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab door-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/voice/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="voice solo-icon — voice mental-mastery vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Voice</b><small>Solo-Icon — Voice Mental-Mastery</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab voice-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/game/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="game solo-icon — game frame/freedom/focus/fire vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Game</b><small>Solo-Icon — Game Frame/Freedom/Focus/Fire</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab game-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/tent/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="tent solo-icon — general's tent vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Tent</b><small>Solo-Icon — General's Tent</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab tent-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/habits/" target="_blank" rel="noopener" style="--accent:#fb923c" data-q="habits solo-icon — habits (#v2/habits) vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Habits</b><small>Solo-Icon — Habits (#v2/habits)</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab journal-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card planned" style="--accent:#a78bfa" data-q="habits v1 habit-tracking (v1), bisher tab in journal v1 — legacy-shell apps/habits nicht mehr hosting-quelle journal-dev fitness-aos.firebaseapp.com">
+  <b>Habits v1</b><small>Habit-Tracking (v1), bisher Tab in Journal v1 — Legacy-Shell apps/habits nicht mehr Hosting-Quelle</small>
+   <span class="tag">geplant</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card planned" style="--accent:#a78bfa" data-q="smart log ki-freihand-logging, bisher tab in journal v1 journal-dev fitness-aos.firebaseapp.com">
+  <b>Smart Log</b><small>KI-Freihand-Logging, bisher Tab in Journal v1</small>
+   <span class="tag">geplant</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card planned" style="--accent:#a78bfa" data-q="door v1 the door framework (v1), bisher tab in journal v1 journal-dev fitness-aos.firebaseapp.com">
+  <b>Door v1</b><small>The Door Framework (v1), bisher Tab in Journal v1</small>
+   <span class="tag">geplant</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card planned" style="--accent:#1738ff" data-q="habits v2 (tab) habits-modus in journal v2 / habit-vos solo — gleiche view wie flavor habits journal-dev fitness-aos.firebaseapp.com">
+  <b>Habits v2 (Tab)</b><small>Habits-Modus in Journal v2 / habit-vos Solo — gleiche View wie Flavor habits</small>
+   <span class="tag">geplant</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/game/frame/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="game frame frame map unter vos-journal (gleiche origin) vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Game Frame</b><small>Frame Map unter vos-journal (gleiche Origin)</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab game-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/game/freedom/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="game freedom freedom map unter vos-journal vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Game Freedom</b><small>Freedom Map unter vos-journal</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab game-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/game/focus/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="game focus focus map unter vos-journal vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Game Focus</b><small>Focus Map unter vos-journal</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab game-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a>
+<a class="card" href="https://vos-journal.web.app/mini/game/fire/" target="_blank" rel="noopener" style="--accent:#1738ff" data-q="game fire fire map unter vos-journal vos-journal journal-dev fitness-aos.firebaseapp.com">
+  <b>Game Fire</b><small>Fire Map unter vos-journal</small>
+  <span class="tag">vos-journal</span> <span class="tag">Tab game-v2</span> <span class="tag">journal-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a></div></section>
+<section><h2>habits-dev (https://nimmsel23.github.io/habits-dev/)</h2><div class="grid"><a class="card" href="https://habit-vos.web.app" target="_blank" rel="noopener" style="--accent:#888" data-q="habit-vos habit-vos habits-dev fitness-aos.firebaseapp.com">
+  <b>habit-vos</b><small>–</small>
+  <span class="tag">habit-vos</span> <span class="tag">Haupt-App</span> <span class="tag">habits-dev</span><span class="tag">authDomain:fitness-aos.firebaseapp.com</span>
+</a></div></section>
+</main><script>const q=document.getElementById("q");q&&q.addEventListener("input",()=>{const v=q.value.toLowerCase();document.querySelectorAll("a.card").forEach(c=>c.classList.toggle("hide",!c.dataset.q.includes(v)));document.querySelectorAll("section").forEach(s=>s.classList.toggle("hide",!s.querySelector("a.card:not(.hide)")))})</script></body></html>

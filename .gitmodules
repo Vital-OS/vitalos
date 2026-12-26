@@ -1,64 +1,34 @@
 [submodule "fitness-dev"]
-	path = fitness-app
-	url = git@github.com:nimmsel23/fitness-dev.git
+	path = src/apps/fitness
+	url = git@github.com:Vital-OS/fitness-dev.git
 	ignore = untracked
-	branch = vitalos
+	branch = master
 [submodule "fuel-dev"]
-	path = fuel-app
-	url = git@github.com:nimmsel23/fuel-dev.git
+	path = src/apps/fuel
+	url = git@github.com:Vital-OS/fuel-dev.git
 	ignore = untracked
-	branch = vitalos
+	branch = master
 [submodule "journal-dev"]
-	path = journal-app
-	url = git@github.com:nimmsel23/journal-dev.git
+	path = src/apps/journal
+	url = git@github.com:Vital-OS/journal-dev.git
 	ignore = untracked
-	branch = vitalos
-[submodule "habits-dev"]
-	path = habit-app
-	url = git@github.com:nimmsel23/habits-dev.git
-	ignore = untracked
-	branch = vitalos
-[submodule "learn-dev"]
-	path = learn-app
-	url = git@github.com:nimmsel23/learn-dev.git
-	ignore = untracked
-	branch = vitalos
-[submodule "relax-dev"]
-	path = relax-app
-	url = git@github.com:nimmsel23/relax-dev.git
-	branch = vitalos
-[submodule "6pack-dev"]
-	path = 6pack-app
-	url = git@github.com:nimmsel23/6pack-dev.git
-	ignore = untracked
-	branch = vitalos
+	branch = master
 [submodule "plan-dev"]
-	path = plan-app
-	url = git@github.com:nimmsel23/plan-dev.git
+	path = src/apps/plan
+	url = git@github.com:Vital-OS/plan-dev.git
 	ignore = untracked
-	branch = vitalos
-[submodule "vos-fuel-log-app"]
-	path = vos-fuel-log-app
-	url = git@github.com:nimmsel23/fuel-dev.git
-	branch = vitalos
+	branch = master
+[submodule "focus-pet"]
+	path = focus-pet
+	url = https://github.com/nimmsel23/vitalos-focus-pet.git
+	branch = downstream
+[submodule "apps/relax"]
+	path = src/apps/relax
+	url = git@github.com:Vital-OS/relax-dev.git
 	ignore = untracked
-[submodule "vos-fuel-supplements-app"]
-	path = vos-fuel-supplements-app
-	url = git@github.com:nimmsel23/fuel-dev.git
-	branch = vitalos
-	ignore = untracked
-[submodule "vos-fuel-mikros-app"]
-	path = vos-fuel-mikros-app
-	url = git@github.com:nimmsel23/fuel-dev.git
-	branch = vitalos
-	ignore = untracked
-[submodule "vos-fuel-protokoll-app"]
-	path = vos-fuel-protokoll-app
-	url = git@github.com:nimmsel23/fuel-dev.git
-	branch = vitalos
-	ignore = untracked
-[submodule "skills-app"]
-	path = skills-app
-	url = git@github.com:nimmsel23/skills-dev.git
-	branch = vitalos
+	branch = master
+[submodule "apps/6pack"]
+	path = src/apps/6pack
+	url = git@github.com:Vital-OS/6pack-dev.git
+	branch = master
 	ignore = untracked

@@ -6,9 +6,9 @@ import { VOS_APPS } from './VitalOSApps.js'
 import FuelHubStat from './FuelHubStat.jsx'
 import FuelDashboardWidget from './FuelDashboardWidget.jsx'
 import FuelFrontdoors from './FuelFrontdoors.jsx'
-import SessionStatus from '../components/dashboard/SessionStatus.jsx'
-import ActivityHeatmap from '../components/dashboard/ActivityHeatmap.jsx'
-import { getRolling10Days } from '../components/dashboard/utils.js'
+import SessionStatus from './components/dashboard/SessionStatus.jsx'
+import ActivityHeatmap from './components/dashboard/ActivityHeatmap.jsx'
+import { getRolling10Days } from './components/dashboard/utils.js'
 
 const HUB_TILES = [...VOS_APPS, { id: 'settings', label: 'Setup', Icon: Settings2, color: '#a1a1aa' }]
 

@@ -2,18 +2,16 @@
 """vos-overview — Adlerblick über VitalOS und seine App-Checkouts (nur lesen, ändert nichts).
 
 Jede VOS-Mini-App existiert mehrfach:
-  standalone  ~/<m>-dev            Arbeitsbranch `dev`, hier arbeitet man und `vos-release` pusht von hier
-  vitalos     ~/vitalos/<m>-app    Submodul auf Branch `vitalos` (Build/CI im Meta-Repo)
-  nested      ~/dev/fitness-dev/<m>    6pack/plan zusätzlich als Submodul INNERHALB von fitness-dev
+  standalone  ~/dev/<m>-dev         Arbeitsbranch `dev`
+  vitalos     ~/vitalos/<m>-app     Submodul-Pin auf origin/master (oft detached; .gitmodules branch=master)
+  nested      ~/dev/fitness-dev/<m> 6pack/plan ggf. zusätzlich nested (Altlast)
 
 Coach ist eigenständig in ~/dev/coach-dev. Dort liegt `vitalos` als Checkout des
 VitalOS-Branches `coach`; dieser Integrationspfad gehört nicht zu vos-release.
 
 Das Skript zeigt je Klon Branch/Stand/Sync/Dirty, ob Pointer auf lokal-only Commits zeigen (CI-Falle
-"fatal: not our ref"), wie dev/vitalos/master gegeneinander stehen, alle Service Worker (inkl. Kopien und
-mini-app-shell-Drift), die letzten VitalOS-Deploy-Workflow-Läufe und leitet daraus die Push-Reihenfolge ab.
-Deploy-Läufe liest es über die GitHub CLI `gh`; dafür muss ein GitHub-Zugriff eingerichtet sein. Ausführen tut
-es nichts — dafür gibt es `vos-release` (der Plan nennt den passenden Aufruf).
+"fatal: not our ref"), wie dev/master und Pin gegeneinander stehen, Service Worker und Deploy-Läufe.
+Ausführen tut es nichts — dafür gibt es `vos-release` / `vos-ship`.
 
 Usage:
     vos-overview                 alles
@@ -60,17 +58,14 @@ REPORT_TZ = ZoneInfo("Europe/Vienna")
 
 # Modul -> (standalone-Ordner, vitalos-Submodul, nested-Pfad in fitness-dev | None)
 MODULES: dict[str, tuple[str, str, Optional[str]]] = {
-    "fitness": ("fitness-dev", "fitness-app", None),
-    "fuel": ("fuel-dev", "fuel-app", None),
-    "habits": ("habits-dev", "habit-app", None),
-    "journal": ("journal-dev", "journal-app", None),
-    "learn": ("learn-dev", "learn-app", None),
-    "relax": ("relax-dev", "relax-app", None),
-    "6pack": ("6pack-dev", "6pack-app", "6pack"),
-    "plan": ("plan-dev", "plan-app", "plan"),
+    "fitness": ("fitness-dev", "src/apps/fitness", None),
+    "fuel": ("fuel-dev", "src/apps/fuel", None),
+    "journal": ("journal-dev", "src/apps/journal", None),
+    "relax": ("relax-dev", "src/apps/relax", None),
+    "plan": ("plan-dev", "src/apps/plan", None),
 }
 # Reihenfolge wie vos-release: Blätter vor fitness (das 6pack/plan als nested Submodule trägt)
-RELEASE_ORDER = ["6pack", "plan", "fitness", "fuel", "habits", "journal", "learn", "relax"]
+RELEASE_ORDER = ["plan", "fitness", "fuel", "journal", "relax"]
 NESTED_PARENT = "fitness"
 
 
@@ -136,14 +131,18 @@ def inspect_clone(module: str, role: str, path: Path, fetch: bool, expected_bran
     elif role == "standalone" and module in MODULES and c.branch not in ("dev", "(detached)"):
         c.problems.append(f"Regel-Verstoß: ~/{MODULES[module][0]} gehört fest auf `dev` (steht auf `{c.branch}`) — Agent-/Feature-Branches als Worktree: "
                           f"git -C ~/{MODULES[module][0]} worktree add .worktrees/<name> {c.branch}")
-    if role == "vitalos" and module in MODULES and c.branch not in ("vitalos", "(detached)"):
-        c.problems.append(f"Regel-Verstoß: ~/vitalos/{MODULES[module][1]} gehört fest auf `vitalos` (steht auf `{c.branch}`)")
+    if role == "vitalos" and module in MODULES and c.branch not in ("master", "(detached)"):
+        c.problems.append(
+            f"Regel-Verstoß: ~/vitalos/{MODULES[module][1]} gehört auf `master`/detached Pin "
+            f"(steht auf `{c.branch}`)"
+        )
     local_branch = role == "nested" and c.branch.startswith("lokal")
     if role == "nested" and module in MODULES and not local_branch:
         c.problems.append("Nebenlinie auf `" + c.branch + "` — soll ein lokaler Branch (`lokal`) sein; kanonisch ist ~/" + MODULES[module][0] + " (dev)")
-    if c.unpushed and not local_branch:
+    if c.unpushed and not local_branch and role != "vitalos":
         c.problems.append("HEAD in keinem Remote-Branch (nur lokal)")
-    if c.branch == "(detached)":
+    # Detached am Shell-Pin ist Absicht (materialisierter Gitlink auf origin/master).
+    if c.branch == "(detached)" and role != "vitalos":
         c.problems.append("detached HEAD")
     if not c.upstream and c.branch != "(detached)" and not local_branch:
         c.problems.append("kein Upstream")
@@ -365,27 +364,47 @@ def inspect_pointers(clones: dict[tuple[str, str], Clone]) -> list[Pointer]:
 class BranchRel:
     module: str
     repo: str
-    dev_vs_vitalos: str
-    master_vs_vitalos: str
-    dev_vs_master: str
+    dev_vs_master: str  # origin/dev vs origin/master (+ = dev voraus)
+    pin_vs_master: str  # Pin im *-app vs origin/master (negativ = Pin hinten)
 
 
 def branch_relations() -> list[BranchRel]:
     out = []
-    for m, (sa, _, _) in MODULES.items():
+    for m, (sa, sub, _) in MODULES.items():
         repo = HOME / "dev" / sa
         if not is_repo(repo):
             continue
+        app = VITALOS / sub
+        pin_vs_master = "?"
+        if is_repo(app):
+            rc, pin = git(app, "rev-parse", "HEAD")
+            rc2, mst = git(repo, "rev-parse", "origin/master")
+            if rc == 0 and rc2 == 0 and pin and mst:
+                pin_vs_master = _pin_rel(repo, pin, mst)
         out.append(
             BranchRel(
-                m,
-                str(repo).replace(str(HOME), "~"),
-                rel(repo, "origin/dev", "origin/vitalos"),
-                rel(repo, "origin/master", "origin/vitalos"),
-                rel(repo, "origin/dev", "origin/master"),
+                module=m,
+                repo=str(repo).replace(str(HOME), "~"),
+                dev_vs_master=rel(repo, "origin/dev", "origin/master"),
+                pin_vs_master=pin_vs_master,
             )
         )
     return out
+
+
+def _pin_rel(repo: Path, pin: str, master: str) -> str:
+    """pin gegenüber master: '=' | '+n' (pin voraus) | '-m' (pin hinten) | '+n/-m' | '?'."""
+    rc, out = git(repo, "rev-list", "--left-right", "--count", f"{master}...{pin}")
+    if rc != 0:
+        return "?"
+    behind, ahead = (int(x) for x in out.split())
+    if not ahead and not behind:
+        return "="
+    if ahead and not behind:
+        return f"+{ahead}"
+    if behind and not ahead:
+        return f"-{behind}"
+    return f"+{ahead}/-{behind}"
 
 
 # ---------------------------------------------------------------- Service Worker
@@ -499,16 +518,17 @@ def build_plan(clones: dict[tuple[str, str], Clone], pointers: list[Pointer], re
         add("~/dev/fitness-dev", f"nested Pointer in fitness-dev ({names}) weichen ab — nur relevant, solange 6pack/plan dort Submodule bleiben",
             "Strukturfrage: sind die nested Submodule neben ~/<m>-dev + vitalos/<m>-app überhaupt noch nötig?",
             "Entscheidung nötig; kein Pointer-Commit auf lokal-only Commits (CI: not our ref)")
-    # 4) dev -> vitalos-Branch mergen (macht vos-release)
+    # 4) Shell-Pin hinter origin/master → vos-release
     for m in RELEASE_ORDER:
         r = rel_by.get(m)
-        if r and r.dev_vs_vitalos not in ("=", "?") and r.dev_vs_vitalos.startswith("+"):
-            add(f"~/vitalos/{MODULES[m][1]}", f"{m}: origin/dev ist {r.dev_vs_vitalos} gegenüber origin/vitalos", f"vos-release {m}")
-    # 5) vitalos-Meta: Pointer-Bump
+        # negativ = Pin hinter master
+        if r and r.pin_vs_master not in ("=", "?") and r.pin_vs_master.startswith("-"):
+            add(f"~/vitalos/{MODULES[m][1]}", f"{m}: Shell-Pin ist {r.pin_vs_master} hinter origin/master", f"vos-release {m}")
+    # 5) Meta: Pointer-Bump
     vs = [p for p in pointers if p.parent == "vitalos" and p.state in ("stale", "local-only")]
     if vs:
         add("~/vitalos", "Meta-Repo: Submodul-Pointer bumpen (macht vos-release am Ende)",
-            "vos-release … (committet + pusht vitalos master) — nie vorher manuell, sonst 'not our ref'",
+            "vos-release … (committet + pusht Meta master) — nie vorher manuell, sonst 'not our ref'",
             "; ".join(f"{p.child}: {p.detail}" for p in vs if p.state == "local-only"))
     v = clones.get(("vitalos-meta", "meta"))
     if v and v.exists and v.ahead:
@@ -566,11 +586,11 @@ def render(clones, pointers, rels, sw_files, shells, plan, coach: CoachOverview 
             t.add_row(p.parent, p.child, p.recorded, p.checked_out, f"[{color}]{p.state}[/] {p.detail}")
         console.print(t)
 
-        t = Table(title="Branch-Verhältnis je Modul (Remote-Refs im standalone-Klon; + = links voraus)")
-        for col in ("Modul", "dev vs vitalos", "master vs vitalos", "dev vs master"):
+        t = Table(title="Branch-Verhältnis je Modul (2 Branches: dev & master; + = links voraus)")
+        for col in ("Modul", "dev vs master", "Pin vs master"):
             t.add_column(col)
         for r in rels:
-            t.add_row(r.module, r.dev_vs_vitalos, r.master_vs_vitalos, r.dev_vs_master)
+            t.add_row(r.module, r.dev_vs_master, r.pin_vs_master)
         console.print(t)
 
     if "deployments" in parts:

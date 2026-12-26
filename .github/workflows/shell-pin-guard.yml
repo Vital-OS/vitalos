@@ -1,0 +1,74 @@
+name: Shell pin and lockfile guard
+
+# Prüft Parent-Gitlinks und löst die App-Quellen für den Lockfile-Abgleich
+# jeweils auf den aktuellen master-HEAD der Dev-Repos auf.
+
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - '**/*.md'
+      - '**/*.mdx'
+      - '**/*.markdown'
+      - '**/*.txt'
+      - '**/docs/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Dependabot-PRs ziehen transitive Pakete oft frisch; die pnpm-Alterssperre (24 h) ließ sie
+# dann rot werden. Für Dependabot aus, für alle anderen unverändert (Owner 2026-12-05).
+env:
+  pnpm_config_minimum_release_age: ${{ github.actor == 'dependabot[bot]' && '0' || '' }}
+
+jobs:
+  pins-on-master:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: false
+      - name: Pins sind Vorfahren von *-dev master
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Leer außer bei pull_request. Das Skript prüft dann nur
+          # Gitlinks aus git diff base...head; push bleibt vollständig.
+          PIN_CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+          PIN_CHECK_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: bash .github/scripts/check-pin-ancestry.sh
+
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: false
+      - name: App-Masterstände per HTTPS
+        env:
+          GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || github.token }}
+        run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "git@github.com:"
+          bash .github/scripts/update-apps-master.sh
+          bash .github/scripts/init-nested-sixpack.sh
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.3.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Lockfile passt zu den Workspace-package.json
+        run: |
+          set -euo pipefail
+          log="$(mktemp)"
+          if pnpm install --lockfile-only --no-frozen-lockfile >"$log" 2>&1; then
+            cat "$log"
+            exit 0
+          fi
+          cat "$log"
+          echo "::error title=Lockfile-Auflösung fehlgeschlagen::pnpm-lock.yaml ließ sich mit den aktuellen master-Arbeitsständen nicht aktualisieren."
+          exit 1
