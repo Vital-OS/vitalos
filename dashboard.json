@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-25T11:45:42+00:00",
+  "generated_at": "2026-12-26T11:14:26+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-24T11:54:27Z",
+   "pushed_at": "2026-12-25T11:45:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-12-05",
-    "n": 38
-   },
-   {
     "day": "2026-12-06",
-    "n": 12
+    "n": 5
    },
    {
     "day": "2026-12-07",
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-25",
     "n": 0
+   },
+   {
+    "day": "2026-12-26",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-25T08:56:06Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51758871615",
+    "created_at": "2026-12-26T08:35:14Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51922579134",
     "sha": "b9fea20"
    },
    {
@@ -249,8 +249,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-25T08:06:35Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51752488211",
+    "created_at": "2026-12-26T07:15:47Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51914235953",
     "sha": "b9fea20"
    },
    {
@@ -259,8 +259,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-24T23:31:53Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51686840210",
+    "created_at": "2026-12-25T23:13:16Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51862589757",
     "sha": "b9fea20"
    },
    {
@@ -269,8 +269,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-24T23:27:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51686256913",
+    "created_at": "2026-12-25T23:12:02Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/51862448720",
     "sha": "b9fea20"
    },
    {
@@ -817,37 +817,37 @@
    {
     "level": "yellow",
     "key": "pr:192",
-    "text": "PR #192 seit 8 Tagen offen: ci: bump semver from 7.8.5 to 7.8.6 in /functions",
+    "text": "PR #192 seit 9 Tagen offen: ci: bump semver from 7.8.5 to 7.8.6 in /functions",
     "url": "https://github.com/Vital-OS/vitalos/pull/192"
    },
    {
     "level": "yellow",
     "key": "pr:191",
-    "text": "PR #191 seit 8 Tagen offen: deps: bump vite from 6.4.5 to 6.4.6",
+    "text": "PR #191 seit 9 Tagen offen: deps: bump vite from 6.4.5 to 6.4.6",
     "url": "https://github.com/Vital-OS/vitalos/pull/191"
    },
    {
     "level": "yellow",
     "key": "pr:169",
-    "text": "PR #169 seit 14 Tagen offen: ci: bump vite from 8.0.13 to 8.4.2 in /web/development-dashboard",
+    "text": "PR #169 seit 15 Tagen offen: ci: bump vite from 8.0.13 to 8.4.2 in /web/development-dashboard",
     "url": "https://github.com/Vital-OS/vitalos/pull/169"
    },
    {
     "level": "yellow",
     "key": "pr:168",
-    "text": "PR #168 seit 15 Tagen offen: ci: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
+    "text": "PR #168 seit 16 Tagen offen: ci: bump protobufjs from 7.6.5 to 7.6.6 in /functions",
     "url": "https://github.com/Vital-OS/vitalos/pull/168"
    },
    {
     "level": "yellow",
     "key": "pr:167",
-    "text": "PR #167 seit 15 Tagen offen: ci: bump next from 16.3.4 to 16.4.5 in /web/demo",
+    "text": "PR #167 seit 16 Tagen offen: ci: bump next from 16.3.4 to 16.4.5 in /web/demo",
     "url": "https://github.com/Vital-OS/vitalos/pull/167"
    },
    {
     "level": "yellow",
     "key": "pr:120",
-    "text": "PR #120 seit 21 Tagen offen: feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
+    "text": "PR #120 seit 22 Tagen offen: feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
     "url": "https://github.com/Vital-OS/vitalos/pull/120"
    }
   ],
