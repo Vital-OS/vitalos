@@ -751,25 +751,52 @@ bump_coach_dev() {
 
     [[ "${#updates[@]}" -gt 0 ]] || { info "coach-dev: nichts zu bumpen"; return 0; }
 
-    local joined stamp branch wt title entry
+    # Fester, vom Skript besessener Branch: eine offene Pin-PR wird fortgeschrieben statt
+    # jedes Mal eine neue anzulegen. Ohne offene PR beginnt der Branch frisch auf origin/master.
+    local joined stamp branch wt title entry open_pr base
     joined="$(IFS=+; echo "${names[*]}")"
     stamp="$(date +%Y%m%d-%H%M)"
-    branch="chore/bump-${joined}-${stamp}"
+    branch="chore/vos-release-pins"
     wt="$HOME/.worktrees/vos-release/coach-${stamp}"
     title="chore(submodules): ${joined} auf aktuellen master pinnen (vos-release)"
 
-    run "$REAL_GIT" -C "$COACH_DIR" worktree add -q -b "$branch" "$wt" origin/master || {
+    open_pr="$(gh pr list --repo "$COACH_REPO" --base master --head "$branch" --state open \
+        --json number --jq '.[0].number // empty' 2>/dev/null || true)"
+    base="origin/master"
+    if [[ -n "$open_pr" ]] && "$REAL_GIT" -C "$COACH_DIR" fetch -q --no-recurse-submodules origin "$branch" 2>/dev/null; then
+        base="origin/$branch"
+        info "coach-dev: offene Pin-PR #$open_pr — wird fortgeschrieben"
+    else
+        open_pr=""
+    fi
+
+    run "$REAL_GIT" -C "$COACH_DIR" worktree add -q -B "$branch" "$wt" "$base" || {
         warn "coach-dev: Worktree $wt nicht anlegbar — übersprungen"
         return 0
     }
     for entry in "${updates[@]}"; do
         run "$REAL_GIT" -C "$wt" update-index --add --cacheinfo "160000,${entry#*=},${entry%%=*}"
     done
+    if [[ "$DRY_RUN" -eq 0 ]] && "$REAL_GIT" -C "$wt" diff --cached --quiet; then
+        info "coach-dev: Pins bereits in ${open_pr:+PR #$open_pr}${open_pr:-$base} enthalten — keine neue PR"
+        "$REAL_GIT" -C "$COACH_DIR" worktree remove --force "$wt" || true
+        return 0
+    fi
     # Reiner Gitlink-Commit: die Hooks (ESLint/Build) brauchen initialisierte Submodule und prüfen
     # hier nichts — das macht die CI der PR. Deshalb ohne Hooks (auch kein Lokal-Deploy beim Push).
+    local push_flag=()
+    [[ -n "$open_pr" ]] || push_flag=(--force-with-lease)
     if run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" commit -q -m "$title" \
-        && run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" push -q -u origin "$branch"; then
-        if command -v gh >/dev/null 2>&1; then
+        && { [[ -z "$open_pr" ]] \
+             && run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" push -q origin HEAD:master 2>/dev/null \
+             && { info "coach-dev: Pins direkt auf master gepusht (kein PR nötig)"; DIRECT_PUSHED=1; }; } \
+        || { [[ "${DIRECT_PUSHED:-0}" -eq 1 ]] \
+             || run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" push -q "${push_flag[@]}" -u origin "$branch"; }; then
+        if [[ "${DIRECT_PUSHED:-0}" -eq 1 ]]; then
+            :
+        elif [[ -n "$open_pr" ]]; then
+            info "coach-dev: PR #$open_pr aktualisiert"
+        elif command -v gh >/dev/null 2>&1; then
             run gh pr create --repo "$COACH_REPO" --base master --head "$branch" \
                 --title "$title" \
                 --body "Automatischer Pin-Bump durch vos-release, nur vorwärts: ${updates[*]}" \
