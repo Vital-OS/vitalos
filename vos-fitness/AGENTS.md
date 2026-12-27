@@ -19,7 +19,7 @@ VitalOS-Shell bindet denselben Kern über den Alias `@pulse` als Fitness-Unterta
 
 **Datenform (seit 2026-12-27):** Pulse schreibt Übungen in derselben Form wie der Session-Tab
 (`useExerciseList.addEx` in `src/apps/fitness`): ID-Fallback `inbox_<slug>`, `source` = Katalogquelle oder
-`inbox`, `slotId: null`, neue Freitext-Übungen gehen über `queueForEnrichment` in die Anreicherung.
+`inbox`, `slotId: null`, Freitext-Übungen ohne Katalogtreffer legt `queueForEnrichment` als Entwurf in der Übungs-Inbox an (nur Name + ID; Muskeln liefert die Anreicherung), Katalogtreffer nie.
 Keine Pulse-Sonderfelder mehr (`inferred`, `review_state` als String). Die Muskel-Zuordnung bleibt
 Pulse-eigen (`muscleSource`, geliehene Muskeln); fehlen Muskeln, zählt die Übung nicht in die
 Coverage – und damit auch nicht für den Rücken-Reminder. Identische aufeinanderfolgende Sätze zeigt

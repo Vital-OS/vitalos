@@ -170,9 +170,10 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
       : existing.map((e, i) => (i === idx ? { ...e, setsArray: [...(e.setsArray || []), ...parsed.sets] } : e))
     exercisesRef.current = next
     setExercises(next)
-    if (idx === -1 && hitSource !== 'expert') {
+    // Nur was es im Katalog wirklich nicht gibt, wird als Entwurf in die Übungs-Inbox gelegt.
+    if (idx === -1 && !hitSource) {
       // Anreicherung ist optional und blockt das Loggen nicht.
-      Promise.resolve(queueForEnrichment({ id, name: displayName, primaryMuscles, secondaryMuscles, stabilizers, source: hitSource || 'inbox' })).catch(() => {})
+      Promise.resolve(queueForEnrichment({ id, name: displayName, primaryMuscles, secondaryMuscles, stabilizers, source: 'inbox' })).catch(() => {})
     }
     const current = sessionRef.current || {}
     sessionRef.current = {
