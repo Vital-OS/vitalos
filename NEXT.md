@@ -1,5 +1,14 @@
 # NEXT.md
 
+
+## Offen aus 2026-12-27 (vos-release / coach-dev-Pins)
+
+- [ ] `~/vitalos` pushen (Commits `ec4572f4`, `fda648f0`: coach-dev-Pins direkt nach `master`, Pin-Branch wiederverwenden); Owner-Freigabe nötig, ein Meta-Push löst den Shell-Deploy aus.
+- [ ] Beim nächsten `vos-release` den Direktpush der coach-dev-Pins real beobachten (bisher nur Dry-Run); `Check (Coach)` auf coach-dev `master` ist rot (curl 503 beim Nachladen von `free-exercise-db`, Ursache ungeklärt), erst danach Pflicht-Check dort setzen.
+- [ ] Ergebnis des Shell-Deploys nach dem Push `67d1ac2b` prüfen (`gh run list --workflow "Deploy VitalOS Shell" --limit 3`); `src/apps/fitness`-Checkout hat lokale Änderungen, `vos-release` hat ihn deshalb nicht auf den Pointer gebracht.
+- [ ] `src/apps/plan`: `submodule.*.ignore=all` ist nur lokale Konfig; Symlinks vs. Submodul-Einträge dauerhaft klären (coach-dev hat dieselben Symlinks, dortiger rekursiver Fetch scheitert). Zusätzlich liegen 21 gestagete Dateien fremder Arbeit im Plan-Checkout.
+- [ ] GitHub meldet 33 Dependabot-Schwachstellen auf `vitalos` (6 kritisch), nicht bearbeitet.
+
 ## Offen aus 2026-12-20 (Fuel-Pointer Schnelleinstieg)
 
 - [ ] `~/vitalos` pushen (Pointer-Commit `1e531e96`), damit der Shell-Deploy läuft; Owner-Freigabe nötig (Push bleibt separat).
