@@ -787,8 +787,14 @@ bump_coach_dev() {
     local push_flag=()
     [[ -n "$open_pr" ]] || push_flag=(--force-with-lease)
     if run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" commit -q -m "$title" \
-        && run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" push -q "${push_flag[@]}" -u origin "$branch"; then
-        if [[ -n "$open_pr" ]]; then
+        && { [[ -z "$open_pr" ]] \
+             && run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" push -q origin HEAD:master 2>/dev/null \
+             && { info "coach-dev: Pins direkt auf master gepusht (kein PR nötig)"; DIRECT_PUSHED=1; }; } \
+        || { [[ "${DIRECT_PUSHED:-0}" -eq 1 ]] \
+             || run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" push -q "${push_flag[@]}" -u origin "$branch"; }; then
+        if [[ "${DIRECT_PUSHED:-0}" -eq 1 ]]; then
+            :
+        elif [[ -n "$open_pr" ]]; then
             info "coach-dev: PR #$open_pr aktualisiert"
         elif command -v gh >/dev/null 2>&1; then
             run gh pr create --repo "$COACH_REPO" --base master --head "$branch" \
