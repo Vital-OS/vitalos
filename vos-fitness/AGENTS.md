@@ -20,7 +20,10 @@ VitalOS-Shell bindet denselben Kern über den Alias `@pulse` als Fitness-Unterta
 **Datenform (seit 2026-12-27):** Pulse schreibt Übungen in derselben Form wie der Session-Tab
 (`useExerciseList.addEx` in `src/apps/fitness`): ID-Fallback `inbox_<slug>`, `source` = Katalogquelle oder
 `inbox`, `slotId: null`, Freitext-Übungen ohne Katalogtreffer legt `queueForEnrichment` als Entwurf in der Übungs-Inbox an (nur Name + ID; Muskeln liefert die Anreicherung), Katalogtreffer nie.
-Keine Pulse-Sonderfelder mehr (`inferred`, `review_state` als String). Katalogtreffer: identisch (gleiches Wortset) **oder** eindeutig (genau ein kuratierter `expert`-Treffer, Score ≥ 50,
+Keine Pulse-Sonderfelder mehr (`inferred`, `review_state` als String). Eigene Historie zuerst (`src/pulse/ownHistory.js`): Pulse sucht zuerst unter den eigenen Übungen der letzten 60 Tage + heute
+(Alt-Müll `manual_*` / Namen mit `5x` zählt nicht). Exakter Name gewinnt, sonst die häufiger geloggte Übung mit Score ≥ 50 – wer sonst
+„Kurzhantel-Schrägbankdrücken“ loggt, bekommt bei „Bankdrücken“ nicht die Langhantel-Variante. Erst danach der Katalog.
+Katalogtreffer: identisch (gleiches Wortset) **oder** eindeutig (genau ein kuratierter `expert`-Treffer, Score ≥ 50,
 ≥ 50 % der Wörter des Katalognamens abgedeckt – `coversName` in `PulseLog.jsx`);
 „Langhantelrudern stehend“ → „Vorgebeugtes Langhantelrudern (stehend)“, „Bankdrücken“ → „Bankdrücken LH“, „Rudern“ allein bleibt Freitext. Die Eingabe bleibt dann in der Notiz.
 Muskeln kommen nur aus einem Katalogtreffer oder aus der Anreicherung des Inbox-Entwurfs (wger-/yuhonas-Kandidaten → Expert-Eintrag); Pulse leiht keine Muskeln mehr von „ähnlichen“ Übungen. Fehlen Muskeln, zählt die Übung bis zur Freigabe nicht in die Coverage. Identische aufeinanderfolgende Sätze zeigt
@@ -29,6 +32,29 @@ Muskeln kommen nur aus einem Katalogtreffer oder aus der Anreicherung des Inbox-
 **Eingabe-Notation (`src/pulse/parseLog.js`):** `3x8x60kg` = Sätze × Wdh × Gewicht, `3x8` / `3x8 @60` = Sätze × Wdh,
 `5x84kg` = Wdh × Gewicht (ein Satz; das `kg` direkt hinter der zweiten Zahl entscheidet, seit 2026-12-27 –
 vorher wurde daraus der Name „Klimmzüge 5x“ ohne Wdh).
+
+## Übungs-Erkennung in Pulse (Fuzzy-Matching, Stand 2026-12-27)
+
+Ablauf in `PulseLog.handleLog`, von oben nach unten – der erste Treffer gewinnt:
+
+1. **Eigene Historie** (`ownHistory.js`): Kandidaten = Übungen der letzten 60 Tage + heute,
+   `scoreNames(text, [name]) >= 50`. Exakter Name (Score 100) gewinnt sofort, sonst höchster `count`,
+   dann jüngstes `last`, dann Score. Alt-Müll (`manual_*`-ID, Name mit `\d+x`) zählt nicht.
+2. **Katalog** (`searchExercises` + `pickConfidentHit` aus `lib/exerciseDbs/score.js`):
+   - *identisch* = gleiches Wortset nach `fold`/`stem`/DE↔EN-`TRANSLATIONS` → immer akzeptiert.
+   - *eindeutig* = genau ein Treffer, `source === 'expert'`, Score ≥ 50 und `coversName` (getippte Wörter
+     decken ≥ 50 % der Wörter des Katalognamens, mind. 1 Wort) → akzeptiert, Notiz `Pulse-Log: "<Eingabe>"`.
+   - `ambiguous`/`tied` oder nur wger/yuhonas/inbox-Treffer → **kein** Treffer.
+3. **Freitext**: ID `inbox_<slug>`, `source: 'inbox'`, `queueForEnrichment` legt einen Entwurf in der
+   Übungs-Inbox an. Keine geliehenen Muskeln.
+
+Warum so: Reines „Score ≥ 50“ ergab Fehltreffer („Wide chin ups“ → ROC-IT Pec Fly); reines „identisch“
+verwarf eindeutige Fälle („Langhantelrudern stehend“ → „Vorgebeugtes Langhantelrudern (stehend)“). Die
+Abdeckungsbremse verhindert „Rudern“ → „Rudern Sitzend, Eng“. Wer die Schwellen ändert, prüft gegen die
+freigegebenen Katalog-Übungen (`~/dev/coach-dev/fitness/catalog/kb/exercises/*.yml`, `approved`):
+Klimmzüge → Klimmzug im Obergriff, Deadlift → Kreuzheben, Rudern/Curl/Wide chin ups → Freitext.
+Offen: Schulterdrücken, Trizepsdrücken, Dips, „Rudern vorgebeugt“ landen noch in der Inbox (Matcher, nicht geprüft,
+ob freigegebene Einträge existieren).
 
 ## Project Structure & Module Organization
 
