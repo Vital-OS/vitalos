@@ -15,15 +15,16 @@ function todayISO() {
   return isoLocal(new Date())
 }
 
-// Eindeutigkeits-Bremse für unscharfe Treffer: mindestens zwei getippte Wörter, die zusammen
-// mindestens 60 % der Wörter eines Katalognamens abdecken. Verhindert "Rudern" → "Rudern Sitzend, Eng".
+// Eindeutigkeits-Bremse für unscharfe Treffer: die getippten Wörter decken mindestens die Hälfte der
+// Wörter eines Katalognamens ab. Verhindert "Rudern" → "Rudern Sitzend, Eng", erlaubt
+// "Bankdrücken" → "Bankdrücken LH".
 export function coversName(text, hit) {
   const toks = (t) => fold(t).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map(stem)
   const typed = new Set(toks(text))
-  if (typed.size < 2) return false
+  if (typed.size < 1) return false
   return [hit?.name, hit?.display_name, hit?.german, hit?.english].filter(Boolean).some((n) => {
     const words = toks(n)
-    return words.length > 0 && words.filter((w) => typed.has(w)).length / words.length >= 0.6
+    return words.length > 0 && words.filter((w) => typed.has(w)).length / words.length >= 0.5
   })
 }
 
