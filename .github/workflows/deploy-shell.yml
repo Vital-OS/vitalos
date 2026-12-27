@@ -108,6 +108,7 @@ jobs:
         env:
           # src/apps/plan kb-dir: Meta-Layout hat src/apps/fitness, nicht fitness-dev
           FITNESS_KB_DIR: ${{ github.workspace }}/src/apps/fitness/fitness/catalog/kb
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY || secrets.VITE_RECAPTCHA_SITE_KEY }}
         run: pnpm run build:firebase
 
       # Firestore-Rules werden hier bewusst NICHT deployt. Rules sind
