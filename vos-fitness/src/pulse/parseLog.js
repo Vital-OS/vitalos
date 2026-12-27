@@ -20,6 +20,16 @@ export function parseLogText(raw) {
     };
   }
 
+  // "5x84kg" / "5 x 84 kg" — Wdh x Gewicht (ein Satz). Das "kg" direkt hinter der zweiten Zahl
+  // unterscheidet es von "3x8" (Sätze x Wdh); ohne diesen Fall wurde "Klimmzüge 5x84kg" zu
+  // Name "Klimmzüge 5x", ohne Wdh.
+  m = text.match(new RegExp(`(\\d+)\\s*x\\s*(${NUM})\\s*kg\\b`, "i"));
+  if (m) {
+    const [, reps, weight] = m;
+    const name = text.slice(0, m.index).trim() || text.slice(m.index + m[0].length).trim();
+    return { name: name || "Übung", sets: [{ reps, weight: dot(weight) }], raw: text };
+  }
+
   // "3x8" — Sätze x Wdh; Gewicht optional dahinter: "3x8 @60", "3x8 @ 62,5kg", "3x8 60kg"
   m = text.match(/(\d+)\s*x\s*(\d+)\b/i);
   if (m) {
