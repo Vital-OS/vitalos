@@ -1,5 +1,10 @@
 # NEXT.md
 
+## Offen aus 2026-12-27 (Fuel AI Logger / Shell)
+
+- [ ] **Posthog:** Die Shell-Analytics ist ohne `VITE_POSTHOG_KEY` ein No-op; in `Vital-OS/vitalos` und `fuel-dev` ist kein Key konfiguriert. Key/Projekt und Rollout je App müssen noch entschieden werden.
+- [ ] **App-Check-Gerätestest:** In `vitalos.web.app/#log` Token, reCAPTCHA-Domain-Allowlist für `vitalos.web.app` und „Neu analysieren“ auf einem echten Gerät prüfen. Der grüne Deploy allein ist kein Funktionstest.
+- [ ] **Unabhängige Review:** Die Shell-Commits `f22f3b73` und `95f9e7b0` benötigen noch eine frische, read-only Review.
 
 ## Offen aus 2026-12-27 (vos-release / coach-dev-Pins)
 
