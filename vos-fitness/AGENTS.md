@@ -17,6 +17,14 @@ Seiten und Wischen. `PulseApp.jsx` ist die vos-fitness-Hülle darum (Login, Hash
 VitalOS-Shell bindet denselben Kern über den Alias `@pulse` als Fitness-Untertab `pulse` ein
 (`src/shell/FitnessApp.jsx`, `#fitness/pulse`). Änderungen am Kern wirken damit in beiden.
 
+**Datenform (seit 2026-12-27):** Pulse schreibt Übungen in derselben Form wie der Session-Tab
+(`useExerciseList.addEx` in `src/apps/fitness`): ID-Fallback `inbox_<slug>`, `source` = Katalogquelle oder
+`inbox`, `slotId: null`, neue Freitext-Übungen gehen über `queueForEnrichment` in die Anreicherung.
+Keine Pulse-Sonderfelder mehr (`inferred`, `review_state` als String). Die Muskel-Zuordnung bleibt
+Pulse-eigen (`muscleSource`, geliehene Muskeln); fehlen Muskeln, zählt die Übung nicht in die
+Coverage – und damit auch nicht für den Rücken-Reminder. Identische aufeinanderfolgende Sätze zeigt
+`PulseFeed` als einen Chip (`5 × 5 × 100kg`).
+
 ## Project Structure & Module Organization
 
 `vos-fitness` (Hosting site `fitness-vos`) is a Vite/React wrapper for the VitalOS fitness Firebase surface.

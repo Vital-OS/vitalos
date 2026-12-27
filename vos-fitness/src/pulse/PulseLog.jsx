@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getSession, saveSession, searchExercises, getSessionHistory, getExercise } from '@db'
+import { getSession, saveSession, searchExercises, getSessionHistory, getExercise, queueForEnrichment } from '@db'
 import PulseFeed, { PulseHeader } from './PulseFeed.jsx'
 import { parseLogText, slugify } from './parseLog.js'
 import { pickConfidentHit, pickMuscleDonor, donorQueries } from '@lib/exerciseDbs/score.js'
@@ -93,12 +93,13 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     const tempKey = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
     setPending((p) => [...p, { ...parsed, _key: tempKey }])
 
-    let id = `manual_${slugify(parsed.name)}`
+    let id = `inbox_${slugify(parsed.name)}`
     let displayName = parsed.name
     let primaryMuscles = []
     let secondaryMuscles = []
     let stabilizers = []
     let pick = null
+    let hitSource = null
     let muscleSource = null
     let pool = []
     try {
@@ -112,6 +113,7 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
       const hit = pick?.identical ? pick.hit : null
       if (hit) {
         id = hit.id
+        hitSource = hit.source || 'unknown'
         displayName = hit.name || parsed.name
         primaryMuscles = hit.primaryMuscles || []
         secondaryMuscles = hit.secondaryMuscles || []
@@ -159,14 +161,19 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
           stabilizers,
           ...(muscleSource ? { muscleSource } : {}),
           setsArray: parsed.sets,
-          source: 'manual',
+          // Gleiche Form wie der Session-Tab (useExerciseList.addEx): Katalogtreffer behalten
+          // ihre Quelle, Freitext gilt als 'inbox' und geht in die Anreicherung.
+          source: hitSource || 'inbox',
+          slotId: null,
           note: parsed.freeform ? `Pulse-Log: "${parsed.raw}"` : '',
-          inferred: true,
-          review_state: 'unreviewed',
         }]
       : existing.map((e, i) => (i === idx ? { ...e, setsArray: [...(e.setsArray || []), ...parsed.sets] } : e))
     exercisesRef.current = next
     setExercises(next)
+    if (idx === -1 && hitSource !== 'expert') {
+      // Anreicherung ist optional und blockt das Loggen nicht.
+      Promise.resolve(queueForEnrichment({ id, name: displayName, primaryMuscles, secondaryMuscles, stabilizers, source: hitSource || 'inbox' })).catch(() => {})
+    }
     const current = sessionRef.current || {}
     sessionRef.current = {
       ...current,
