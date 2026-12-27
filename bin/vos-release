@@ -106,6 +106,20 @@ SELECTED_MODULES=()
 PARENT_BUMPS=()
 DRY_RUN=0
 AUTO_YES=0
+SKIP_COACH=0
+
+# coach-dev hält dieselben App-Repos als Submodule (modules/<name>). Nach dem Meta-Push
+# werden dort die Pins der gerade veröffentlichten Module nachgezogen — als Branch + PR, weil
+# master in coach-dev geschützt ist (Merge macht CI/Org-Bot). Pfad per VOS_COACH_DIR überschreibbar.
+COACH_DIR="${VOS_COACH_DIR:-/home/alpha/dev/coach-dev}"
+COACH_REPO="${VOS_COACH_REPO:-Vital-OS/coach-dev}"
+declare -A COACH_PATHS
+COACH_PATHS[fitness]="modules/fitness"
+COACH_PATHS[fuel]="modules/fuel"
+COACH_PATHS[journal]="modules/journal"
+COACH_PATHS[relax]="modules/relax"
+COACH_PATHS[plan]="modules/plan"
+COACH_PATHS[6pack]="modules/6pack"
 
 usage() {
     cat <<'EOF'
@@ -126,6 +140,9 @@ Behavior:
   - Weg: origin/dev wird per Fast-Forward nach master geschoben (kein PR), dann Shell-Pin.
   - Pro Modul: dev -> master (FF-Push), dann *-app detached auf origin/master setzen.
   - Am Ende: Submodul-Pointer im Meta-Repo committen und master pushen (deploy-shell.yml).
+  - Danach: dieselben Pins in coach-dev (modules/<name>) nachziehen — Branch chore/bump-…
+    pushen und PR gegen master anlegen (kein Direktpush; Merge per CI/Org-Bot). Nur vorwärts,
+    nie ein Downgrade. Ziel: $VOS_COACH_DIR (Default ~/dev/coach-dev).
 
 Interactive:
   - If no module is given and gum is installed, an interactive multi-select opens.
@@ -135,6 +152,7 @@ Options:
   --all       Release every known module
   --dry-run   Print what would run, but do not change git state
   --yes       Skip interactive confirmations
+  --no-coach  coach-dev-Pins nicht mitziehen
   -h, --help  Show this help
 EOF
 }
@@ -269,6 +287,9 @@ resolve_modules() {
                 ;;
             --yes)
                 AUTO_YES=1
+                ;;
+            --no-coach)
+                SKIP_COACH=1
                 ;;
             -h|--help)
                 usage
@@ -688,6 +709,81 @@ check_portal() {
     fi
 }
 
+# Zieht die Pins der veröffentlichten Module in coach-dev nach. Läuft erst nach erfolgreichem
+# Meta-Push und bricht den Release nie ab (Warnung statt Fehler). Arbeitet in einem Wegwerf-
+# Worktree von origin/master, nie im Dev-Checkout von COACH_DIR. Pins werden per update-index
+# gesetzt — kein Submodul-Checkout nötig.
+bump_coach_dev() {
+    [[ "$SKIP_COACH" -eq 0 ]] || { info "coach-dev: übersprungen (--no-coach)"; return 0; }
+    [[ -e "$COACH_DIR/.git" ]] || { warn "coach-dev: $COACH_DIR nicht gefunden — übersprungen"; return 0; }
+
+    # --no-recurse-submodules: coach-dev hat modules/*-Symlinks, an denen der Submodul-Fetch scheitert.
+    if ! "$REAL_GIT" -C "$COACH_DIR" fetch -q --no-recurse-submodules origin master 2>/dev/null; then
+        warn "coach-dev: fetch origin master fehlgeschlagen — übersprungen"
+        return 0
+    fi
+
+    local module sub path new cur
+    local -a updates=() names=()
+    for module in "${SELECTED_MODULES[@]}"; do
+        path="${COACH_PATHS[$module]:-}"
+        [[ -n "$path" ]] || continue
+        sub="${SUBMODULE_DIRS[$module]}"
+        new="$("$REAL_GIT" -C "$sub" rev-parse "origin/${SOURCE_BRANCHES[$module]}" 2>/dev/null || true)"
+        cur="$("$REAL_GIT" -C "$COACH_DIR" ls-tree origin/master -- "$path" 2>/dev/null | awk '{print $3}')"
+        if [[ -z "$new" || -z "$cur" ]]; then
+            warn "coach-dev: [$module] Pin nicht ermittelbar ($path) — übersprungen"
+            continue
+        fi
+        [[ "$new" != "$cur" ]] || { info "coach-dev: [$module] Pin bereits aktuell (${cur:0:7})"; continue; }
+        if ! "$REAL_GIT" -C "$sub" cat-file -e "${cur}^{commit}" 2>/dev/null; then
+            warn "coach-dev: [$module] alter Pin ${cur:0:7} lokal unbekannt — Vorwärts-Prüfung unmöglich, übersprungen"
+            continue
+        fi
+        if ! "$REAL_GIT" -C "$sub" merge-base --is-ancestor "$cur" "$new" 2>/dev/null; then
+            warn "coach-dev: [$module] ${new:0:7} ist kein Nachfolger von Pin ${cur:0:7} — kein Downgrade, übersprungen"
+            continue
+        fi
+        info "coach-dev: [$module] $path ${cur:0:7} -> ${new:0:7}"
+        updates+=("$path=$new")
+        names+=("$module")
+    done
+
+    [[ "${#updates[@]}" -gt 0 ]] || { info "coach-dev: nichts zu bumpen"; return 0; }
+
+    local joined stamp branch wt title entry
+    joined="$(IFS=+; echo "${names[*]}")"
+    stamp="$(date +%Y%m%d-%H%M)"
+    branch="chore/bump-${joined}-${stamp}"
+    wt="$HOME/.worktrees/vos-release/coach-${stamp}"
+    title="chore(submodules): ${joined} auf aktuellen master pinnen (vos-release)"
+
+    run "$REAL_GIT" -C "$COACH_DIR" worktree add -q -b "$branch" "$wt" origin/master || {
+        warn "coach-dev: Worktree $wt nicht anlegbar — übersprungen"
+        return 0
+    }
+    for entry in "${updates[@]}"; do
+        run "$REAL_GIT" -C "$wt" update-index --add --cacheinfo "160000,${entry#*=},${entry%%=*}"
+    done
+    # Reiner Gitlink-Commit: die Hooks (ESLint/Build) brauchen initialisierte Submodule und prüfen
+    # hier nichts — das macht die CI der PR. Deshalb ohne Hooks (auch kein Lokal-Deploy beim Push).
+    if run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" commit -q -m "$title" \
+        && run "$REAL_GIT" -c core.hooksPath=/dev/null -C "$wt" push -q -u origin "$branch"; then
+        if command -v gh >/dev/null 2>&1; then
+            run gh pr create --repo "$COACH_REPO" --base master --head "$branch" \
+                --title "$title" \
+                --body "Automatischer Pin-Bump durch vos-release, nur vorwärts: ${updates[*]}" \
+                || warn "coach-dev: PR nicht angelegt — Branch $branch ist gepusht"
+        else
+            warn "coach-dev: gh fehlt — PR manuell: https://github.com/$COACH_REPO/compare/$branch?expand=1"
+        fi
+    else
+        warn "coach-dev: Commit/Push fehlgeschlagen — Worktree $wt zur Prüfung belassen"
+        return 0
+    fi
+    run "$REAL_GIT" -C "$COACH_DIR" worktree remove --force "$wt" || true
+}
+
 main() {
     resolve_modules "$@"
     require_dir "$VITALOS_DIR"
@@ -719,6 +815,7 @@ main() {
     check_lockfile
     check_portal
     commit_parent_bumps
+    bump_coach_dev
     success "vos release flow complete"
 }
 
