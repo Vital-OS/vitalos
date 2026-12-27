@@ -1,5 +1,13 @@
 # NEXT.md
 
+## Offen aus 2026-12-27 (Pulse-Logger vos-fitness)
+
+- [ ] PR `Vital-OS/vitalos#239` (eigene Historie als Matching-Signal) wartet auf das Merge-Wort des Users; ein Merge nach `master` löst den Shell-CI-Deploy aus.
+- [ ] Kein Browser-Test von Parser (`Klimmzüge 5x84kg`), Datenform und Treffer-Logik; Verhalten bei sehr kleiner Historie ungeprüft.
+- [ ] Deploy nach `fitness-vos` läuft nur über den `pre-push`-Hook bei lokalem Push von `master`, wurde nicht ausgelöst; Ausgang des Shell-Deploys nach dem Merge von #235 prüfen.
+- [ ] Rücken-Reminder trotz geloggtem Rücken-Workout: Ursache ungeklärt (Server prüft `scores['back']`, evtl. Muskeln der gestrigen Session), Reminder-Taxonomie in `Vital-OS/fitness-dev#227`.
+- [ ] Bestehende `manual_`-Einträge in alten Sessions bleiben unverändert; Firestore-Push der 4 korrigierten Einträge nur mit Ok des Users.
+
 ## Offen aus 2026-12-27 (Fuel AI Logger / Shell)
 
 - [ ] **Posthog:** Die Shell-Analytics ist ohne `VITE_POSTHOG_KEY` ein No-op; in `Vital-OS/vitalos` und `fuel-dev` ist kein Key konfiguriert. Key/Projekt und Rollout je App müssen noch entschieden werden.
