@@ -13,6 +13,10 @@ let posthogInitialized = false
 let analyticsInstance = null
 let posthogInstance = null
 
+// Fuel's AI retry wrapper uses this shared instance in shell builds.
+// Standalone Fuel registers its own cookieless instance in main.jsx.
+const POSTHOG_GLOBAL_KEY = '__vitalos_posthog_instance__'
+
 function gaMeasurementId() {
   return import.meta.env.VITE_GA_MEASUREMENT_ID || null
 }
@@ -57,6 +61,9 @@ export async function initAnalytics() {
         persistence: 'memory',              // kein Cookie — Session-only
       })
       posthogInstance = posthog
+      if (typeof window !== 'undefined') {
+        globalThis[POSTHOG_GLOBAL_KEY] = posthog
+      }
       posthogInitialized = true
       console.info('[analytics] PostHog aktiv:', posthogHost())
     } catch (err) {
