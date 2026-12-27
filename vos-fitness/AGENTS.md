@@ -25,6 +25,10 @@ Pulse-eigen (`muscleSource`, geliehene Muskeln); fehlen Muskeln, zählt die Übu
 Coverage – und damit auch nicht für den Rücken-Reminder. Identische aufeinanderfolgende Sätze zeigt
 `PulseFeed` als einen Chip (`5 × 5 × 100kg`).
 
+**Eingabe-Notation (`src/pulse/parseLog.js`):** `3x8x60kg` = Sätze × Wdh × Gewicht, `3x8` / `3x8 @60` = Sätze × Wdh,
+`5x84kg` = Wdh × Gewicht (ein Satz; das `kg` direkt hinter der zweiten Zahl entscheidet, seit 2026-12-27 –
+vorher wurde daraus der Name „Klimmzüge 5x“ ohne Wdh).
+
 ## Project Structure & Module Organization
 
 `vos-fitness` (Hosting site `fitness-vos`) is a Vite/React wrapper for the VitalOS fitness Firebase surface.
