@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T16:01:56+00:00",
+  "generated_at": "2026-12-27T16:02:48+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-27T16:01:32Z",
+   "pushed_at": "2026-12-27T16:02:28Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "7ccf7b6 2026-12-27T16:01:30Z"
+   "master_head": "95f9e7b 2026-12-27T17:02:21+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7ccf7b6f9e6dfafd4185e626375199bf2c5b3c24"
+   "sha": "95f9e7b0600c8fa13a7870ca4ccfbccfe1e739cf"
   },
   "commits": [
+   {
+    "sha": "95f9e7b",
+    "date": "2026-12-27T17:02:21+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(vitalos): Backend-CI auf Vital-OS-Owner umstellen"
+   },
    {
     "sha": "7ccf7b6",
     "date": "2026-12-27T16:01:30Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-20T21:05:02+01:00",
     "author": "nimmsel23",
     "subject": "chore(submodules): fuel — Schnelleinstieg nur beim App-Start ohne #tab"
-   },
-   {
-    "sha": "32b389e",
-    "date": "2026-12-20T19:21:28+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: auto-update NEXT.md (pre-compact)"
    }
   ],
   "activity": [
@@ -229,19 +229,39 @@
    },
    {
     "day": "2026-12-27",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
    {
-    "name": "Product shared-source preparation",
+    "name": "Deploy Firestore Rules",
     "branch": "master",
-    "event": "push",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-27T16:02:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134487506",
+    "sha": "95f9e7b"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-27T16:02:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134487464",
+    "sha": "95f9e7b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T16:01:33Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134338508",
-    "sha": "7ccf7b6"
+    "created_at": "2026-12-27T16:02:44Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134487427",
+    "sha": "95f9e7b"
    },
    {
     "name": "Deploy VitalOS Shell",
@@ -249,9 +269,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T16:01:33Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134338498",
-    "sha": "7ccf7b6"
+    "created_at": "2026-12-27T16:02:31Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134458737",
+    "sha": "95f9e7b"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -259,8 +279,28 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-27T16:02:31Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134458692",
+    "sha": "95f9e7b"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-27T16:02:06Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134406785",
+    "sha": "7ccf7b6"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-27T16:01:33Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134338495",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134338508",
     "sha": "7ccf7b6"
    },
    {
@@ -274,16 +314,6 @@
     "sha": "d057673"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T16:01:04Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134273189",
-    "sha": "f22f3b7"
-   },
-   {
     "name": "Shell pin and lockfile guard",
     "branch": "codex/shell-pins-2026-12-27",
     "event": "pull_request",
@@ -292,26 +322,6 @@
     "created_at": "2026-12-27T16:00:19Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134165663",
     "sha": "d057673"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T15:58:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52133997138",
-    "sha": "f22f3b7"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T15:58:56Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52133996944",
-    "sha": "f22f3b7"
    },
    {
     "name": "Product shared-source preparation",
@@ -342,16 +352,6 @@
     "created_at": "2026-12-27T12:16:29Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52107151626",
     "sha": "ac325e2"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T12:15:17Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52107007144",
-    "sha": "67d1ac2"
    },
    {
     "name": "Deploy VOS Fitness PWA",
@@ -409,7 +409,7 @@
     "number": 226,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-27T11:24:39Z",
-    "updated_at": "2026-12-27T15:56:51Z",
+    "updated_at": "2026-12-27T16:02:01Z",
     "labels": [
      "dashboard"
     ],
@@ -420,7 +420,7 @@
     "number": 223,
     "title": "Shell-Pin: Build oder Checks rot",
     "created_at": "2026-12-23T19:22:12Z",
-    "updated_at": "2026-12-27T12:14:50Z",
+    "updated_at": "2026-12-27T16:02:27Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/vitalos/issues/223",
     "author": "vitalos-org-bot[bot]"
@@ -842,6 +842,12 @@
  "assessment": {
   "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Product shared-source preparation:master",
+    "text": "„Product shared-source preparation“ auf master ist rot (failure, 7ccf7b6)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52134338508"
+   },
    {
     "level": "red",
     "key": "ci:Deploy VOS Fitness PWA:master",
