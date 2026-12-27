@@ -33,6 +33,29 @@ Muskeln kommen nur aus einem Katalogtreffer oder aus der Anreicherung des Inbox-
 `5x84kg` = Wdh × Gewicht (ein Satz; das `kg` direkt hinter der zweiten Zahl entscheidet, seit 2026-12-27 –
 vorher wurde daraus der Name „Klimmzüge 5x“ ohne Wdh).
 
+## Übungs-Erkennung in Pulse (Fuzzy-Matching, Stand 2026-12-27)
+
+Ablauf in `PulseLog.handleLog`, von oben nach unten – der erste Treffer gewinnt:
+
+1. **Eigene Historie** (`ownHistory.js`): Kandidaten = Übungen der letzten 60 Tage + heute,
+   `scoreNames(text, [name]) >= 50`. Exakter Name (Score 100) gewinnt sofort, sonst höchster `count`,
+   dann jüngstes `last`, dann Score. Alt-Müll (`manual_*`-ID, Name mit `\d+x`) zählt nicht.
+2. **Katalog** (`searchExercises` + `pickConfidentHit` aus `lib/exerciseDbs/score.js`):
+   - *identisch* = gleiches Wortset nach `fold`/`stem`/DE↔EN-`TRANSLATIONS` → immer akzeptiert.
+   - *eindeutig* = genau ein Treffer, `source === 'expert'`, Score ≥ 50 und `coversName` (getippte Wörter
+     decken ≥ 50 % der Wörter des Katalognamens, mind. 1 Wort) → akzeptiert, Notiz `Pulse-Log: "<Eingabe>"`.
+   - `ambiguous`/`tied` oder nur wger/yuhonas/inbox-Treffer → **kein** Treffer.
+3. **Freitext**: ID `inbox_<slug>`, `source: 'inbox'`, `queueForEnrichment` legt einen Entwurf in der
+   Übungs-Inbox an. Keine geliehenen Muskeln.
+
+Warum so: Reines „Score ≥ 50“ ergab Fehltreffer („Wide chin ups“ → ROC-IT Pec Fly); reines „identisch“
+verwarf eindeutige Fälle („Langhantelrudern stehend“ → „Vorgebeugtes Langhantelrudern (stehend)“). Die
+Abdeckungsbremse verhindert „Rudern“ → „Rudern Sitzend, Eng“. Wer die Schwellen ändert, prüft gegen die
+freigegebenen Katalog-Übungen (`~/dev/coach-dev/fitness/catalog/kb/exercises/*.yml`, `approved`):
+Klimmzüge → Klimmzug im Obergriff, Deadlift → Kreuzheben, Rudern/Curl/Wide chin ups → Freitext.
+Offen: Schulterdrücken, Trizepsdrücken, Dips, „Rudern vorgebeugt“ landen noch in der Inbox (Matcher, nicht geprüft,
+ob freigegebene Einträge existieren).
+
 ## Project Structure & Module Organization
 
 `vos-fitness` (Hosting site `fitness-vos`) is a Vite/React wrapper for the VitalOS fitness Firebase surface.
