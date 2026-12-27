@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { getSession, saveSession, searchExercises, getSessionHistory, getExercise, queueForEnrichment } from '@db'
 import PulseFeed, { PulseHeader } from './PulseFeed.jsx'
 import { parseLogText, slugify } from './parseLog.js'
-import { pickConfidentHit, pickMuscleDonor, donorQueries } from '@lib/exerciseDbs/score.js'
+import { pickConfidentHit } from '@lib/exerciseDbs/score.js'
 import './pulse.css'
 
 // Lokaler Kalendertag (nicht UTC — sonst stimmt der Tag zwischen 0 und 1/2 Uhr nicht).
@@ -100,11 +100,8 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     let stabilizers = []
     let pick = null
     let hitSource = null
-    let muscleSource = null
-    let pool = []
     try {
       const { results } = await searchExercises(parsed.name)
-      pool = results || []
       // Jeder Katalogeintrag ist eine eigene Übung. Übernommen wird nur ein Eintrag mit
       // DEMSELBEN Wortset wie der getippte Text (Reihenfolge/Plural egal). Sonst bleibt der
       // Text Freitext — nichts wird abgeschnitten, ersetzt oder von Nachbarübungen geliehen.
@@ -128,24 +125,8 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
       }
     } catch { /* kein Katalog-Treffer — bleibt Freitext, blockt nichts */ }
 
-    // Ohne eigene Muskeln: Muskeln der nächstähnlichen Katalogübung leihen ("Abwechselnde
-    // Bizepscurls" ← "Biceps Curl"). Name und ID der geloggten Übung bleiben unverändert.
-    if (!primaryMuscles.length) {
-      try {
-        const byId = new Map(pool.map((r) => [r.id, r]))
-        for (const q of donorQueries(parsed.name).slice(1)) {
-          const { results: more } = await searchExercises(q)
-          for (const r of more || []) byId.set(r.id, r)
-        }
-        const donor = pickMuscleDonor(parsed.name, [...byId.values()], { excludeId: id })
-        if (donor) {
-          primaryMuscles = donor.hit.primaryMuscles || []
-          secondaryMuscles = donor.hit.secondaryMuscles || []
-          stabilizers = donor.hit.stabilizers || []
-          muscleSource = donor.hit.name
-        }
-      } catch { /* kein Spender — Übung bleibt ohne Muskeln */ }
-    }
+    // Keine Muskeln raten: Freitext ohne Katalogtreffer geht als Entwurf in die Übungs-Inbox,
+    // die Anreicherung liefert Muskeln (wger/yuhonas-Kandidaten → Expert-Eintrag).
 
     setPending((p) => p.filter((x) => x._key !== tempKey))
     // Dieselbe Übung nochmal geloggt → Sätze anhängen statt zweiten Eintrag
@@ -159,7 +140,6 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
           primaryMuscles,
           secondaryMuscles,
           stabilizers,
-          ...(muscleSource ? { muscleSource } : {}),
           setsArray: parsed.sets,
           // Gleiche Form wie der Session-Tab (useExerciseList.addEx): Katalogtreffer behalten
           // ihre Quelle, Freitext gilt als 'inbox' und geht in die Anreicherung.
