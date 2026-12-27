@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getSession, saveSession, searchExercises, getSessionHistory, getExercise } from '@db'
+import { getSession, saveSession, searchExercises, getSessionHistory, getExercise, queueForEnrichment } from '@db'
 import PulseFeed, { PulseHeader } from './PulseFeed.jsx'
 import { parseLogText, slugify } from './parseLog.js'
-import { pickConfidentHit, pickMuscleDonor, donorQueries } from '@lib/exerciseDbs/score.js'
+import { pickConfidentHit, fold, stem } from '@lib/exerciseDbs/score.js'
 import './pulse.css'
 
 // Lokaler Kalendertag (nicht UTC — sonst stimmt der Tag zwischen 0 und 1/2 Uhr nicht).
@@ -13,6 +13,19 @@ function isoLocal(d) {
 
 function todayISO() {
   return isoLocal(new Date())
+}
+
+// Eindeutigkeits-Bremse für unscharfe Treffer: die getippten Wörter decken mindestens die Hälfte der
+// Wörter eines Katalognamens ab. Verhindert "Rudern" → "Rudern Sitzend, Eng", erlaubt
+// "Bankdrücken" → "Bankdrücken LH".
+export function coversName(text, hit) {
+  const toks = (t) => fold(t).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map(stem)
+  const typed = new Set(toks(text))
+  if (typed.size < 1) return false
+  return [hit?.name, hit?.display_name, hit?.german, hit?.english].filter(Boolean).some((n) => {
+    const words = toks(n)
+    return words.length > 0 && words.filter((w) => typed.has(w)).length / words.length >= 0.5
+  })
 }
 
 function computeStreak(history, hasToday, date = todayISO()) {
@@ -93,25 +106,31 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     const tempKey = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
     setPending((p) => [...p, { ...parsed, _key: tempKey }])
 
-    let id = `manual_${slugify(parsed.name)}`
+    let id = `inbox_${slugify(parsed.name)}`
     let displayName = parsed.name
     let primaryMuscles = []
     let secondaryMuscles = []
     let stabilizers = []
     let pick = null
-    let muscleSource = null
-    let pool = []
+    let hitSource = null
+    let viaFuzzy = false
     try {
       const { results } = await searchExercises(parsed.name)
-      pool = results || []
       // Jeder Katalogeintrag ist eine eigene Übung. Übernommen wird nur ein Eintrag mit
       // DEMSELBEN Wortset wie der getippte Text (Reihenfolge/Plural egal). Sonst bleibt der
       // Text Freitext — nichts wird abgeschnitten, ersetzt oder von Nachbarübungen geliehen.
       // (Früher: blind results[0] → "Wide chin ups" wurde zu "ROC-IT Pec Fly machine legs".)
       pick = pickConfidentHit(parsed.name, results || [])
-      const hit = pick?.identical ? pick.hit : null
+      // Identisch ODER eindeutig: genau ein kuratierter (expert) Treffer, in dem alle getippten
+      // Inhaltswörter vorkommen ("Langhantelrudern stehend" → "Vorgebeugtes Langhantelrudern
+      // (stehend)"). Mehrdeutiges bleibt Freitext → Inbox-Entwurf. Der Katalogname wird im
+      // Feed angezeigt, die Eingabe bleibt in der Notiz.
+      const confident = !!pick && !pick.ambiguous && pick.score >= 50 && pick.hit?.source === 'expert' && coversName(parsed.name, pick.hit)
+      const hit = pick?.identical || confident ? pick.hit : null
+      viaFuzzy = !!hit && !pick.identical
       if (hit) {
         id = hit.id
+        hitSource = hit.source || 'unknown'
         displayName = hit.name || parsed.name
         primaryMuscles = hit.primaryMuscles || []
         secondaryMuscles = hit.secondaryMuscles || []
@@ -126,24 +145,8 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
       }
     } catch { /* kein Katalog-Treffer — bleibt Freitext, blockt nichts */ }
 
-    // Ohne eigene Muskeln: Muskeln der nächstähnlichen Katalogübung leihen ("Abwechselnde
-    // Bizepscurls" ← "Biceps Curl"). Name und ID der geloggten Übung bleiben unverändert.
-    if (!primaryMuscles.length) {
-      try {
-        const byId = new Map(pool.map((r) => [r.id, r]))
-        for (const q of donorQueries(parsed.name).slice(1)) {
-          const { results: more } = await searchExercises(q)
-          for (const r of more || []) byId.set(r.id, r)
-        }
-        const donor = pickMuscleDonor(parsed.name, [...byId.values()], { excludeId: id })
-        if (donor) {
-          primaryMuscles = donor.hit.primaryMuscles || []
-          secondaryMuscles = donor.hit.secondaryMuscles || []
-          stabilizers = donor.hit.stabilizers || []
-          muscleSource = donor.hit.name
-        }
-      } catch { /* kein Spender — Übung bleibt ohne Muskeln */ }
-    }
+    // Keine Muskeln raten: Freitext ohne Katalogtreffer geht als Entwurf in die Übungs-Inbox,
+    // die Anreicherung liefert Muskeln (wger/yuhonas-Kandidaten → Expert-Eintrag).
 
     setPending((p) => p.filter((x) => x._key !== tempKey))
     // Dieselbe Übung nochmal geloggt → Sätze anhängen statt zweiten Eintrag
@@ -157,16 +160,21 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
           primaryMuscles,
           secondaryMuscles,
           stabilizers,
-          ...(muscleSource ? { muscleSource } : {}),
           setsArray: parsed.sets,
-          source: 'manual',
-          note: parsed.freeform ? `Pulse-Log: "${parsed.raw}"` : '',
-          inferred: true,
-          review_state: 'unreviewed',
+          // Gleiche Form wie der Session-Tab (useExerciseList.addEx): Katalogtreffer behalten
+          // ihre Quelle, Freitext gilt als 'inbox' und geht in die Anreicherung.
+          source: hitSource || 'inbox',
+          slotId: null,
+          note: parsed.freeform || viaFuzzy ? `Pulse-Log: "${parsed.raw}"` : '',
         }]
       : existing.map((e, i) => (i === idx ? { ...e, setsArray: [...(e.setsArray || []), ...parsed.sets] } : e))
     exercisesRef.current = next
     setExercises(next)
+    // Nur was es im Katalog wirklich nicht gibt, wird als Entwurf in die Übungs-Inbox gelegt.
+    if (idx === -1 && !hitSource) {
+      // Anreicherung ist optional und blockt das Loggen nicht.
+      Promise.resolve(queueForEnrichment({ id, name: displayName, primaryMuscles, secondaryMuscles, stabilizers, source: 'inbox' })).catch(() => {})
+    }
     const current = sessionRef.current || {}
     sessionRef.current = {
       ...current,
