@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { getSession, saveSession, searchExercises, getSessionHistory, getExercise, queueForEnrichment } from '@db'
 import PulseFeed, { PulseHeader } from './PulseFeed.jsx'
 import { parseLogText, slugify } from './parseLog.js'
-import { pickConfidentHit } from '@lib/exerciseDbs/score.js'
+import { pickConfidentHit, fold, stem } from '@lib/exerciseDbs/score.js'
 import './pulse.css'
 
 // Lokaler Kalendertag (nicht UTC — sonst stimmt der Tag zwischen 0 und 1/2 Uhr nicht).
@@ -13,6 +13,18 @@ function isoLocal(d) {
 
 function todayISO() {
   return isoLocal(new Date())
+}
+
+// Eindeutigkeits-Bremse für unscharfe Treffer: mindestens zwei getippte Wörter, die zusammen
+// mindestens 60 % der Wörter eines Katalognamens abdecken. Verhindert "Rudern" → "Rudern Sitzend, Eng".
+export function coversName(text, hit) {
+  const toks = (t) => fold(t).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map(stem)
+  const typed = new Set(toks(text))
+  if (typed.size < 2) return false
+  return [hit?.name, hit?.display_name, hit?.german, hit?.english].filter(Boolean).some((n) => {
+    const words = toks(n)
+    return words.length > 0 && words.filter((w) => typed.has(w)).length / words.length >= 0.6
+  })
 }
 
 function computeStreak(history, hasToday, date = todayISO()) {
@@ -100,6 +112,7 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     let stabilizers = []
     let pick = null
     let hitSource = null
+    let viaFuzzy = false
     try {
       const { results } = await searchExercises(parsed.name)
       // Jeder Katalogeintrag ist eine eigene Übung. Übernommen wird nur ein Eintrag mit
@@ -107,7 +120,13 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
       // Text Freitext — nichts wird abgeschnitten, ersetzt oder von Nachbarübungen geliehen.
       // (Früher: blind results[0] → "Wide chin ups" wurde zu "ROC-IT Pec Fly machine legs".)
       pick = pickConfidentHit(parsed.name, results || [])
-      const hit = pick?.identical ? pick.hit : null
+      // Identisch ODER eindeutig: genau ein kuratierter (expert) Treffer, in dem alle getippten
+      // Inhaltswörter vorkommen ("Langhantelrudern stehend" → "Vorgebeugtes Langhantelrudern
+      // (stehend)"). Mehrdeutiges bleibt Freitext → Inbox-Entwurf. Der Katalogname wird im
+      // Feed angezeigt, die Eingabe bleibt in der Notiz.
+      const confident = !!pick && !pick.ambiguous && pick.score >= 50 && pick.hit?.source === 'expert' && coversName(parsed.name, pick.hit)
+      const hit = pick?.identical || confident ? pick.hit : null
+      viaFuzzy = !!hit && !pick.identical
       if (hit) {
         id = hit.id
         hitSource = hit.source || 'unknown'
@@ -145,7 +164,7 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
           // ihre Quelle, Freitext gilt als 'inbox' und geht in die Anreicherung.
           source: hitSource || 'inbox',
           slotId: null,
-          note: parsed.freeform ? `Pulse-Log: "${parsed.raw}"` : '',
+          note: parsed.freeform || viaFuzzy ? `Pulse-Log: "${parsed.raw}"` : '',
         }]
       : existing.map((e, i) => (i === idx ? { ...e, setsArray: [...(e.setsArray || []), ...parsed.sets] } : e))
     exercisesRef.current = next
