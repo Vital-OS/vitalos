@@ -20,7 +20,10 @@ VitalOS-Shell bindet denselben Kern über den Alias `@pulse` als Fitness-Unterta
 **Datenform (seit 2026-12-27):** Pulse schreibt Übungen in derselben Form wie der Session-Tab
 (`useExerciseList.addEx` in `src/apps/fitness`): ID-Fallback `inbox_<slug>`, `source` = Katalogquelle oder
 `inbox`, `slotId: null`, Freitext-Übungen ohne Katalogtreffer legt `queueForEnrichment` als Entwurf in der Übungs-Inbox an (nur Name + ID; Muskeln liefert die Anreicherung), Katalogtreffer nie.
-Keine Pulse-Sonderfelder mehr (`inferred`, `review_state` als String). Katalogtreffer: identisch (gleiches Wortset) **oder** eindeutig (genau ein kuratierter `expert`-Treffer, Score ≥ 50,
+Keine Pulse-Sonderfelder mehr (`inferred`, `review_state` als String). Eigene Historie zuerst (`src/pulse/ownHistory.js`): Pulse sucht zuerst unter den eigenen Übungen der letzten 60 Tage + heute
+(Alt-Müll `manual_*` / Namen mit `5x` zählt nicht). Exakter Name gewinnt, sonst die häufiger geloggte Übung mit Score ≥ 50 – wer sonst
+„Kurzhantel-Schrägbankdrücken“ loggt, bekommt bei „Bankdrücken“ nicht die Langhantel-Variante. Erst danach der Katalog.
+Katalogtreffer: identisch (gleiches Wortset) **oder** eindeutig (genau ein kuratierter `expert`-Treffer, Score ≥ 50,
 ≥ 50 % der Wörter des Katalognamens abgedeckt – `coversName` in `PulseLog.jsx`);
 „Langhantelrudern stehend“ → „Vorgebeugtes Langhantelrudern (stehend)“, „Bankdrücken“ → „Bankdrücken LH“, „Rudern“ allein bleibt Freitext. Die Eingabe bleibt dann in der Notiz.
 Muskeln kommen nur aus einem Katalogtreffer oder aus der Anreicherung des Inbox-Entwurfs (wger-/yuhonas-Kandidaten → Expert-Eintrag); Pulse leiht keine Muskeln mehr von „ähnlichen“ Übungen. Fehlen Muskeln, zählt die Übung bis zur Freigabe nicht in die Coverage. Identische aufeinanderfolgende Sätze zeigt

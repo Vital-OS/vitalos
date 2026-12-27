@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getSession, saveSession, searchExercises, getSessionHistory, getExercise, queueForEnrichment } from '@db'
 import PulseFeed, { PulseHeader } from './PulseFeed.jsx'
+import { ownExercises, pickOwn } from './ownHistory.js'
 import { parseLogText, slugify } from './parseLog.js'
 import { pickConfidentHit, fold, stem } from '@lib/exerciseDbs/score.js'
 import './pulse.css'
@@ -114,7 +115,19 @@ export default function PulseLog({ user, onOpenMore, onHistory, embedded = false
     let pick = null
     let hitSource = null
     let viaFuzzy = false
-    try {
+    // Zuerst die eigenen zuletzt geloggten Übungen, dann der Katalog.
+    const ownPick = pickOwn(parsed.name, ownExercises(history, exercisesRef.current))
+    if (ownPick) {
+      const o = ownPick.hit
+      id = o.id
+      displayName = o.name
+      primaryMuscles = o.primaryMuscles
+      secondaryMuscles = o.secondaryMuscles
+      stabilizers = o.stabilizers
+      hitSource = o.source || 'unknown'
+      viaFuzzy = !ownPick.identical
+    }
+    if (!ownPick) try {
       const { results } = await searchExercises(parsed.name)
       // Jeder Katalogeintrag ist eine eigene Übung. Übernommen wird nur ein Eintrag mit
       // DEMSELBEN Wortset wie der getippte Text (Reihenfolge/Plural egal). Sonst bleibt der
