@@ -164,7 +164,7 @@ service cloud.firestore {
     // Userdaten: /fitness/{uid}/sessions|plan|journal|habits|habitRecords|
     //            habitJournals|inbox|profile|…
     // >>> module: firestore/coach.rules.part
-// Imported from nimmsel23/coach-dev @ 1c427f0e8d0343241d952c7377eac1dd0a8d162a; source: firestore.rules.part
+// Imported from nimmsel23/coach-dev @ cf24e226ab23e09ae8374b725253efe651bc88b3; source: firestore.rules.part
     // Coach/client conversation: isolated from the broad legacy fitness owner rule.
     match /coachConversations/{uid} {
       function participant() { return owner(uid) || isCoach(); }
@@ -199,6 +199,11 @@ service cloud.firestore {
           && request.resource.data.lastReadAt == request.time;
         allow delete: if false;
       }
+    }
+
+    // Fitness usage aggregates are readable across users only by Coach.
+    match /{path=**}/tractionDaily/{dayId} {
+      allow read: if isCoach();
     }
     // <<< module
     // >>> module: src/apps/plan/firestore.rules.part
