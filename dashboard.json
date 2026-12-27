@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T18:07:42+00:00",
+  "generated_at": "2026-12-27T18:21:36+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-27T18:07:15Z",
+   "pushed_at": "2026-12-27T18:21:13Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,18 +18,60 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "3e5caa2 2026-12-27T18:07:14Z"
+   "master_head": "33dd790 2026-12-27T19:21:11+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3e5caa2ebeafbb8799853f498940a055435e1ab1"
+   "sha": "33dd7905a72c81beedcb9a69c660bf70a267570f"
   },
   "commits": [
+   {
+    "sha": "33dd790",
+    "date": "2026-12-27T19:21:11+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #235 from Vital-OS/fix/pulse-datenform"
+   },
+   {
+    "sha": "a8d47e0",
+    "date": "2026-12-27T19:19:32+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(vos-fitness): unscharfe Katalogtreffer lockerer (>=50% Abdeckung, ab einem Wort)"
+   },
+   {
+    "sha": "60dc61d",
+    "date": "2026-12-27T19:08:37+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(vos-fitness): Pulse nimmt eindeutige Katalogtreffer an, nicht nur identische"
+   },
    {
     "sha": "3e5caa2",
     "date": "2026-12-27T18:07:14Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "chore(submodules): Shell-Pins 2026-12-27 (#233)"
+   },
+   {
+    "sha": "18bb29c",
+    "date": "2026-12-27T19:06:31+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(vos-fitness): Pulse leiht keine Muskeln mehr von ähnlichen Übungen"
+   },
+   {
+    "sha": "ac930f4",
+    "date": "2026-12-27T19:02:29+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(vos-fitness): nur Freitext ohne Katalogtreffer in die Übungs-Inbox"
+   },
+   {
+    "sha": "c597e62",
+    "date": "2026-12-27T19:01:27+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(vos-fitness): Pulse-Parser versteht Wdh x Gewicht (5x84kg)"
+   },
+   {
+    "sha": "c5fbce5",
+    "date": "2026-12-27T18:53:30+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(vos-fitness): Pulse schreibt Übungen in Session-Tab-Form, gleiche Sätze als ein Chip"
    },
    {
     "sha": "8fc73a8",
@@ -102,48 +144,6 @@
     "date": "2026-12-26T16:26:07+01:00",
     "author": "nimmsel23",
     "subject": "Merge remote-tracking branch 'origin/master' into feature/coach-traction-rules"
-   },
-   {
-    "sha": "3e2fb60",
-    "date": "2026-12-24T01:36:50+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge remote-tracking branch 'origin/master'"
-   },
-   {
-    "sha": "b9fea20",
-    "date": "2026-12-23T19:21:21Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(submodules): Shell-Pins 2026-12-23 (#222)"
-   },
-   {
-    "sha": "e3af6bf",
-    "date": "2026-12-22T19:41:25Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(submodules): Shell-Pins 2026-12-22 (#221)"
-   },
-   {
-    "sha": "aeef805",
-    "date": "2026-12-22T16:29:02+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(training): Mein Training als eigenständige App im VitalOS-Workspace führen"
-   },
-   {
-    "sha": "7e7ccd9",
-    "date": "2026-12-21T12:22:59Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(ci): KB-Symlink ersetzt das Submodul-Verzeichnis fitness/catalog/kb (Deploy fitness-vos rot) (#219)"
-   },
-   {
-    "sha": "69f3679",
-    "date": "2026-12-21T12:19:37Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "chore(submodules): Shell-Pins 2026-12-21 (#218)"
-   },
-   {
-    "sha": "eaf280a",
-    "date": "2026-12-21T09:04:02+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(web): refresh VitalOS development dashboard for 2026-12-21"
    }
   ],
   "activity": [
@@ -229,16 +229,106 @@
    },
    {
     "day": "2026-12-27",
-    "n": 11
+    "n": 18
    }
   ],
   "workflows": [
    {
-    "name": "Product shared-source preparation",
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "repository_dispatch",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-27T18:21:26Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52151642731",
+    "sha": "33dd790"
+   },
+   {
+    "name": "Deploy VOS Fitness PWA",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-27T18:21:14Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52151619612",
+    "sha": "33dd790"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T18:21:14Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52151619501",
+    "sha": "33dd790"
+   },
+   {
+    "name": "Deploy VitalOS Shell",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T18:21:14Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52151619463",
+    "sha": "33dd790"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:21:10Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52151611278",
+    "sha": "3e5caa2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "fix/pulse-datenform",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:20:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52151533519",
+    "sha": "a8d47e0"
+   },
+   {
+    "name": "Shell pin and lockfile guard",
+    "branch": "fix/pulse-datenform",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:20:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52151533454",
+    "sha": "a8d47e0"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:09:11Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52150101871",
+    "sha": "3e5caa2"
+   },
+   {
+    "name": "Deploy Firestore Rules",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-27T18:08:27Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52150010116",
+    "sha": "3e5caa2"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-27T18:07:17Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149869046",
     "sha": "3e5caa2"
@@ -254,26 +344,6 @@
     "sha": "3e5caa2"
    },
    {
-    "name": "Deploy VitalOS Shell",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T18:07:17Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149869007",
-    "sha": "3e5caa2"
-   },
-   {
-    "name": "Shell pin and lockfile guard",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T18:07:17Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149868991",
-    "sha": "3e5caa2"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/shell-pins-2026-12-27",
     "event": "pull_request_target",
@@ -282,26 +352,6 @@
     "created_at": "2026-12-27T18:07:14Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149862621",
     "sha": "1ebd9bc"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T18:06:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149820798",
-    "sha": "8fc73a8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T18:06:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149820565",
-    "sha": "8fc73a8"
    },
    {
     "name": "Product shared-source preparation",
@@ -322,36 +372,6 @@
     "created_at": "2026-12-27T18:05:47Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149680615",
     "sha": "1ebd9bc"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T17:44:40Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52147110784",
-    "sha": "8fc73a8"
-   },
-   {
-    "name": "Deploy Firestore Rules",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T17:43:46Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52147007460",
-    "sha": "8fc73a8"
-   },
-   {
-    "name": "Deploy VOS Fitness PWA",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T17:42:32Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52146862027",
-    "sha": "8fc73a8"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -696,7 +716,7 @@
     "number": 191,
     "title": "deps: bump vite from 6.4.5 to 6.4.6",
     "created_at": "2026-12-16T23:55:28Z",
-    "updated_at": "2026-12-27T17:13:00Z",
+    "updated_at": "2026-12-27T18:11:47Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -780,8 +800,14 @@
   }
  },
  "assessment": {
-  "status": "yellow",
+  "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Product shared-source preparation:master",
+    "text": "„Product shared-source preparation“ auf master ist rot (failure, 3e5caa2)",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52149869046"
+   },
    {
     "level": "yellow",
     "key": "pr:192",
