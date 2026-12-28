@@ -7,7 +7,7 @@
 - [ ] **App-Check-Gerätestest:** In `vitalos.web.app/#log` Token, reCAPTCHA-Domain-Allowlist für `vitalos.web.app` und „Neu analysieren“ auf einem echten Gerät prüfen. Der grüne Deploy allein ist kein Funktionstest.
 - [ ] **Unabhängige Review:** Für diese Integrationsrunde ist keine frische Review erfolgt. Der Owner-Waiver für die vorherigen Fuel-/Shell-Runden ist kein bestandener Review; der aktuelle Merge wurde separat integriert.
 - [x] **Vos-release:** `ec4572f4` und `fda648f0` sind vom Owner zur Integration freigegeben und in diesem Merge enthalten.
-- [x] **Module:** Der Merge übernimmt Remote `323f8aaf` mit Fuel `45b99067` (enthält `0f31737`), 6pack `f6f3294`, Fitness `6e4eb131`, Relax `d3a99261` und Training `c810712f`; fremde dirty Checkouts bleiben unverändert.
+- [x] **Module:** Der Integrationsstand enthält zusätzlich Shell-Pins #244 (`3b25957a`); fremde dirty Checkouts bleiben unverändert.
 - [x] **Remote-Integration:** Pulse-Fixes und Shell-Navigation-Fixtures aus `323f8aaf` sind enthalten. Der 6pack-Pilot ist als PR #96 gemergt; für `f6f3294` sind Check und Deploy grün.
 - [ ] **Backend-CI-Fix:** `Vital-OS/backend` ist PUBLIC; Owner-Referenzen und öffentliche Klon-Skripte sind lokal korrigiert und getestet. Push und Produkt-CI-Nachweis stehen noch aus.
 - [x] **6pack-Pilot-Merge:** PR #96 ist gemergt; `f6f3294` hat denselben Baum wie `cca7672b`, Check und Preview/Standalone-Deploy sind grün.
