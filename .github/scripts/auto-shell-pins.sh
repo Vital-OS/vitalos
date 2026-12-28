@@ -58,7 +58,7 @@ if [[ "${1:-}" == "--self-test" ]]; then
   expect 1 "unbekannt bleibt" pin_relation_needs_reset unknown
   [ "$(submodule_https_url 'git@github.com:Vital-OS/fitness-dev.git')" = "https://github.com/Vital-OS/fitness-dev.git" ] \
     && echo "ok  SSH-URL wird HTTPS" || { echo "FAIL SSH-URL wird HTTPS"; fail=1; }
-  [ "$(submodule_https_url 'ssh://git@github.com/nimmsel23/backend.git')" = "https://github.com/nimmsel23/backend.git" ] \
+  [ "$(submodule_https_url 'ssh://git@github.com/Vital-OS/backend.git')" = "https://github.com/Vital-OS/backend.git" ] \
     && echo "ok  ssh://-URL wird HTTPS" || { echo "FAIL ssh://-URL wird HTTPS"; fail=1; }
   # Lauf 46772117490: der Merge braucht eine Identität, die bisher erst vor
   # dem späteren Commit gesetzt wurde. DRY_RUN führt diese Zeilen nicht aus.

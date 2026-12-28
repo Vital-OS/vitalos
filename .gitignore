@@ -19,7 +19,7 @@ fuel-os/src/client/lib/firebase.config*.js
 *.pre3.bak
 *.bak[0-9]*
 
-# Shared-SOT nimmsel23/backend (CI checkt es hierhin aus, lokal Symlink → ~/dev/backend)
+# Shared-SOT Vital-OS/backend (CI checkt es hierhin aus, lokal Symlink → ~/dev/backend)
 /backend
 
 # Repo-local session log

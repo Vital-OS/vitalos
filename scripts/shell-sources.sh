@@ -3,7 +3,7 @@
 # Muster wie .github/workflows/deploy-shell.yml; idempotent:
 # existierende Checkouts (Actions liefert beide selbst) bleiben unberuehrt.
 #   1. Fitness-KB (SOT: Vital-OS/fitness@main, inkl. vendor/free-exercise-db, oeffentlich)
-#   2. backend-SOT (nimmsel23/backend@main, privat) fuer src/apps/fuel src/shared-Re-Exports
+#   2. backend-SOT (Vital-OS/backend@main, öffentlich) fuer src/apps/fuel src/shared-Re-Exports
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -26,13 +26,9 @@ test -d "$ROOT/src/apps/fitness/fitness/catalog/kb/exercises/6pack" \
   || { echo "shell-sources: KB-Check fehlgeschlagen" >&2; exit 1; }
 
 if [ ! -d "$ROOT/backend/fuel" ]; then
-  if [ -z "${GH_SUBMODULE_TOKEN:-}" ]; then
-    echo "shell-sources: backend fehlt und GH_SUBMODULE_TOKEN ist nicht gesetzt" >&2
-    exit 1
-  fi
-  echo "shell-sources: backend-SOT fehlt - klone nimmsel23/backend@main"
+  echo "shell-sources: backend-SOT fehlt - klone Vital-OS/backend@main"
   git clone --depth 1 -b main \
-    "https://x-access-token:${GH_SUBMODULE_TOKEN}@github.com/nimmsel23/backend.git" \
+    "https://github.com/Vital-OS/backend.git" \
     "$ROOT/backend"
 fi
 

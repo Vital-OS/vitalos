@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Vercel-Install für vos-shell: Submodule + Fitness-KB + privates backend.
-# Öffentliche Vital-OS-Repos reichen per HTTPS; nimmsel23/backend braucht
-# GH_SUBMODULE_TOKEN (fine-grained/classic read Contents).
+# Vercel-Install für vos-shell: Submodule + Fitness-KB + öffentliches backend.
+# Öffentliche Vital-OS-Repos reichen per HTTPS; für das Backend ist kein Token
+# erforderlich. GH_SUBMODULE_TOKEN bleibt für private Submodule verfügbar.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -89,14 +89,10 @@ mkdir -p src/apps/fitness/fitness/catalog
 ln -sfn "$(pwd)/fitness-kb" src/apps/fitness/fitness/catalog/kb
 test -d src/apps/fitness/fitness/catalog/kb/exercises/6pack
 
-# fuel shared SOT (privat)
+# fuel shared SOT (öffentlich)
 if [[ ! -d backend/fuel ]]; then
-  if [[ -z "${TOKEN}" ]]; then
-    echo "vos-vercel-install: GH_SUBMODULE_TOKEN fehlt — backend (nimmsel23/backend) kann nicht geklont werden." >&2
-    exit 1
-  fi
   rm -rf backend
-  git clone --depth 1 --branch main "${GH_BASE}nimmsel23/backend.git" backend
+  git clone --depth 1 --branch main "https://github.com/Vital-OS/backend.git" backend
 fi
 
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
