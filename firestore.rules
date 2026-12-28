@@ -45,6 +45,14 @@ service cloud.firestore {
             && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role == 'coach')
       );
     }
+    // true, wenn ein Schreibzugriff clientStatus anlegt oder ändert.
+    function touchesClientStatus() {
+      return request.resource != null && (
+        resource == null
+          ? request.resource.data.keys().hasAny(['clientStatus'])
+          : request.resource.data.diff(resource.data).affectedKeys().hasAny(['clientStatus'])
+      );
+    }
 
     // Rollen: eigene Rolle lesbar, Schreiben nur via Console/Admin SDK
     match /roles/{uid} {
@@ -214,7 +222,10 @@ service cloud.firestore {
     // schreibgeschützt; Versionen sind nach dem Anlegen unveränderlich. Completions bleiben offen.
     match /fitness/{uid}/{document=**} {
       allow read: if owner(uid) || isCoach();
-      allow write: if isCoach() || (owner(uid) && !string(request.path).matches('.*/macrocycles/.*'));
+      // touchesClientStatus() kommt aus dem zentralen VitalOS-Ruleset.
+      allow write: if isCoach() || (owner(uid)
+        && !string(request.path).matches('.*/macrocycles/.*')
+        && !touchesClientStatus());
     }
     match /fitness/{uid}/macrocycles/{planId} {
       allow create: if owner(uid) && request.resource.data.coachUid == uid;

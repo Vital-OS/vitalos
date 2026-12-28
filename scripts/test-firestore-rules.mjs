@@ -523,6 +523,41 @@ async function main() {
     database(actors.coach).doc(habit).set({ coachFeedback: 'ok' }),
   );
 
+  const metadataPath = `fitness/${OWNER}/profile/metadata`;
+  await wipe(metadataPath);
+  await check(
+    'clientStatus owner create without field',
+    true,
+    database(actors.owner).doc(metadataPath).set({ displayName: 'Alice' }),
+  );
+  await wipe(metadataPath);
+  await check(
+    'clientStatus owner create',
+    false,
+    database(actors.owner).doc(metadataPath).set({ clientStatus: 'client' }),
+  );
+  await seed(metadataPath, { displayName: 'Alice' });
+  await check(
+    'clientStatus owner update',
+    false,
+    database(actors.owner).doc(metadataPath).set({ clientStatus: 'client' }, { merge: true }),
+  );
+  await check(
+    'clientStatus owner unrelated update',
+    true,
+    database(actors.owner).doc(metadataPath).set({ displayName: 'Alice updated' }, { merge: true }),
+  );
+  await check(
+    'clientStatus coach update',
+    true,
+    database(actors.coach).doc(metadataPath).set({ clientStatus: 'client' }, { merge: true }),
+  );
+  await check(
+    'clientStatus owner delete',
+    true,
+    database(actors.owner).doc(metadataPath).delete(),
+  );
+
   await exerciseVideos(actors);
 
   const failed = results.filter((item) => !item.ok);
