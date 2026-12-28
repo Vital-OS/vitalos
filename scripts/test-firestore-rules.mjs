@@ -553,9 +553,21 @@ async function main() {
     database(actors.coach).doc(metadataPath).set({ clientStatus: 'client' }, { merge: true }),
   );
   await check(
+    'clientStatus owner remove field',
+    false,
+    database(actors.owner).doc(metadataPath).set({ displayName: 'Alice updated' }),
+  );
+  await check(
     'clientStatus owner delete',
-    true,
+    false,
     database(actors.owner).doc(metadataPath).delete(),
+  );
+  const unrelatedProfilePath = `fitness/${OWNER}/profile/other`;
+  await seed(unrelatedProfilePath, { displayName: 'Alice' });
+  await check(
+    'clientStatus owner delete unrelated',
+    true,
+    database(actors.owner).doc(unrelatedProfilePath).delete(),
   );
 
   await exerciseVideos(actors);
