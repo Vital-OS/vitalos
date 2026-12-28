@@ -40,6 +40,9 @@ for (const retired of ['learn-app', '6pack-app', 'skills-app']) {
 assert(workspace.includes('src/apps/6pack'))
 const wrapper = readFileSync('prod/src/shell/CoreSkillsApp.jsx', 'utf8')
 assert(wrapper.includes('src/apps/6pack/skills/embed.jsx'))
+const pushWrapper = readFileSync('src/shell/sixpackPush.js', 'utf8')
+assert(pushWrapper.includes('../apps/6pack/push.js'))
+assert(!pushWrapper.includes('plan/training/6pack'))
 assert(existsSync(resolve(fitness, 'src/views/Learn/index.jsx')))
 assert(existsSync(resolve('src/apps/journal/apps/habits/src')))
 // The production build must reject a hidden dependency on a retired checkout.
