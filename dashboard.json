@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T23:43:20+00:00",
+  "generated_at": "2026-12-28T01:32:55+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-27T23:42:52Z",
+   "pushed_at": "2026-12-28T01:32:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "323f8aa 2026-12-28T00:42:45+01:00"
+   "master_head": "b702def 2026-12-28T02:32:17+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "323f8aaf24415505defa66b6514218962a0cd4de"
+   "sha": "b702def26417d6f920594c4b98cc535e80dbc393"
   },
   "commits": [
+   {
+    "sha": "b702def",
+    "date": "2026-12-28T02:32:17+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(release): VitalOS-Integrationsstand konsolidieren"
+   },
    {
     "sha": "323f8aa",
     "date": "2026-12-28T00:42:45+01:00",
@@ -138,22 +144,12 @@
     "date": "2026-12-27T19:01:27+01:00",
     "author": "nimmsel23",
     "subject": "fix(vos-fitness): Pulse-Parser versteht Wdh x Gewicht (5x84kg)"
-   },
-   {
-    "sha": "c5fbce5",
-    "date": "2026-12-27T18:53:30+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(vos-fitness): Pulse schreibt Übungen in Session-Tab-Form, gleiche Sätze als ein Chip"
    }
   ],
   "activity": [
    {
-    "day": "2026-12-07",
-    "n": 0
-   },
-   {
     "day": "2026-12-08",
-    "n": 6
+    "n": 3
    },
    {
     "day": "2026-12-09",
@@ -229,19 +225,43 @@
    },
    {
     "day": "2026-12-27",
-    "n": 29
+    "n": 30
+   },
+   {
+    "day": "2026-12-28",
+    "n": 6
    }
   ],
   "workflows": [
+   {
+    "name": "Close superseded Dependabot PRs",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T01:32:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52202952553",
+    "sha": "b702def"
+   },
    {
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T23:42:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52189808783",
-    "sha": "323f8aa"
+    "created_at": "2026-12-28T01:32:33Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52202952435",
+    "sha": "b702def"
+   },
+   {
+    "name": "Product shared-source preparation",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-28T01:32:32Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52202952345",
+    "sha": "b702def"
    },
    {
     "name": "Shell pin and lockfile guard",
@@ -249,8 +269,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T23:42:55Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52189808759",
+    "created_at": "2026-12-28T01:32:32Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52202952305",
+    "sha": "b702def"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T00:16:59Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52193732920",
     "sha": "323f8aa"
    },
    {
@@ -259,9 +289,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T23:09:25Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185995261",
-    "sha": "42a12a6"
+    "created_at": "2026-12-27T23:44:53Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52190023832",
+    "sha": "323f8aa"
    },
    {
     "name": "Auto Shell Pins",
@@ -269,9 +299,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T23:09:18Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185981143",
-    "sha": "42a12a6"
+    "created_at": "2026-12-27T23:44:53Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52190023829",
+    "sha": "323f8aa"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -281,16 +311,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-27T23:08:39Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185908118",
-    "sha": "42a12a6"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T23:08:39Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185908018",
     "sha": "42a12a6"
    },
    {
@@ -314,16 +334,6 @@
     "sha": "56cac95"
    },
    {
-    "name": "Close superseded Dependabot PRs",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T23:07:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185757314",
-    "sha": "329aa02"
-   },
-   {
     "name": "Deploy VOS Fitness PWA",
     "branch": "master",
     "event": "push",
@@ -331,16 +341,6 @@
     "conclusion": "success",
     "created_at": "2026-12-27T23:07:21Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185757304",
-    "sha": "329aa02"
-   },
-   {
-    "name": "Product shared-source preparation",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-27T23:07:21Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185757288",
     "sha": "329aa02"
    },
    {
@@ -852,14 +852,8 @@
   }
  },
  "assessment": {
-  "status": "red",
+  "status": "yellow",
   "signals": [
-   {
-    "level": "red",
-    "key": "ci:Product shared-source preparation:master",
-    "text": "„Product shared-source preparation“ auf master ist rot (failure, 329aa02)",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52185757288"
-   },
    {
     "level": "yellow",
     "key": "pr:192",
