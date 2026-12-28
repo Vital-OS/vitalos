@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T08:00:48+00:00",
+  "generated_at": "2026-12-28T13:40:40+00:00",
   "repo": "Vital-OS/vitalos",
   "meta": {
    "name": "vitalos",
    "description": null,
    "html_url": "https://github.com/Vital-OS/vitalos",
-   "pushed_at": "2026-12-28T08:00:22Z",
+   "pushed_at": "2026-12-28T08:00:53Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/vitalos/"
@@ -234,11 +234,51 @@
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T09:42:36Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52268577724",
+    "sha": "cebaf38"
+   },
+   {
+    "name": "Live Smoke (VitalOS)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T08:02:07Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52252865618",
+    "sha": "cebaf38"
+   },
+   {
+    "name": "Auto Shell Pins",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T08:02:07Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52252865554",
+    "sha": "cebaf38"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-28T08:01:00Z",
+    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52252700761",
+    "sha": "cebaf38"
+   },
+   {
     "name": "Deploy VitalOS Shell",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-28T08:00:24Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52252604985",
     "sha": "cebaf38"
@@ -247,41 +287,11 @@
     "name": "Shell pin and lockfile guard",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-28T08:00:24Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52252604957",
     "sha": "cebaf38"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T06:50:51Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52242767902",
-    "sha": "a86dc49"
-   },
-   {
-    "name": "Live Smoke (VitalOS)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T02:13:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52207854528",
-    "sha": "a86dc49"
-   },
-   {
-    "name": "Auto Shell Pins",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T02:13:24Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52207854513",
-    "sha": "a86dc49"
    },
    {
     "name": "Deploy Firestore Rules",
@@ -332,16 +342,6 @@
     "created_at": "2026-12-28T02:10:36Z",
     "url": "https://github.com/Vital-OS/vitalos/actions/runs/52207507430",
     "sha": "19ac8c3"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T01:41:07Z",
-    "url": "https://github.com/Vital-OS/vitalos/actions/runs/52203968112",
-    "sha": "3b25957"
    },
    {
     "name": "Close superseded Dependabot PRs",
@@ -787,13 +787,13 @@
    {
     "level": "yellow",
     "key": "pr:192",
-    "text": "PR #192 seit 11 Tagen offen: ci: bump semver from 7.8.5 to 7.8.6 in /functions",
+    "text": "PR #192 seit 12 Tagen offen: ci: bump semver from 7.8.5 to 7.8.6 in /functions",
     "url": "https://github.com/Vital-OS/vitalos/pull/192"
    },
    {
     "level": "yellow",
     "key": "pr:191",
-    "text": "PR #191 seit 11 Tagen offen: deps: bump vite from 6.4.5 to 6.4.6",
+    "text": "PR #191 seit 12 Tagen offen: deps: bump vite from 6.4.5 to 6.4.6",
     "url": "https://github.com/Vital-OS/vitalos/pull/191"
    },
    {
@@ -817,7 +817,7 @@
    {
     "level": "yellow",
     "key": "pr:120",
-    "text": "PR #120 seit 23 Tagen offen: feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
+    "text": "PR #120 seit 24 Tagen offen: feat(analytics): GA4 + PostHog in VitalOS shell (lazy, env-gated)",
     "url": "https://github.com/Vital-OS/vitalos/pull/120"
    }
   ],
@@ -826,8 +826,8 @@
  },
  "inventory": {
   "status": "missing_secret",
-  "attempted_at": "2026-12-21T12:19:35Z",
-  "source_sha": "eaf280a"
+  "attempted_at": "2026-12-28T13:40:43Z",
+  "source_sha": "cebaf38"
  },
  "product": [],
  "view_audits": []
