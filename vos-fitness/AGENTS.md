@@ -17,6 +17,19 @@ Seiten und Wischen. `PulseApp.jsx` ist die vos-fitness-Hülle darum (Login, Hash
 VitalOS-Shell bindet denselben Kern über den Alias `@pulse` als Fitness-Untertab `pulse` ein
 (`src/shell/FitnessApp.jsx`, `#fitness/pulse`). Änderungen am Kern wirken damit in beiden.
 
+**Datenform (seit 2026-12-27):** Pulse schreibt Übungen in derselben Form wie der Session-Tab
+(`useExerciseList.addEx` in `src/apps/fitness`): ID-Fallback `inbox_<slug>`, `source` = Katalogquelle oder
+`inbox`, `slotId: null`, Freitext-Übungen ohne Katalogtreffer legt `queueForEnrichment` als Entwurf in der Übungs-Inbox an (nur Name + ID; Muskeln liefert die Anreicherung), Katalogtreffer nie.
+Keine Pulse-Sonderfelder mehr (`inferred`, `review_state` als String). Katalogtreffer: identisch (gleiches Wortset) **oder** eindeutig (genau ein kuratierter `expert`-Treffer, Score ≥ 50,
+≥ 50 % der Wörter des Katalognamens abgedeckt – `coversName` in `PulseLog.jsx`);
+„Langhantelrudern stehend“ → „Vorgebeugtes Langhantelrudern (stehend)“, „Bankdrücken“ → „Bankdrücken LH“, „Rudern“ allein bleibt Freitext. Die Eingabe bleibt dann in der Notiz.
+Muskeln kommen nur aus einem Katalogtreffer oder aus der Anreicherung des Inbox-Entwurfs (wger-/yuhonas-Kandidaten → Expert-Eintrag); Pulse leiht keine Muskeln mehr von „ähnlichen“ Übungen. Fehlen Muskeln, zählt die Übung bis zur Freigabe nicht in die Coverage. Identische aufeinanderfolgende Sätze zeigt
+`PulseFeed` als einen Chip (`5 × 5 × 100kg`).
+
+**Eingabe-Notation (`src/pulse/parseLog.js`):** `3x8x60kg` = Sätze × Wdh × Gewicht, `3x8` / `3x8 @60` = Sätze × Wdh,
+`5x84kg` = Wdh × Gewicht (ein Satz; das `kg` direkt hinter der zweiten Zahl entscheidet, seit 2026-12-27 –
+vorher wurde daraus der Name „Klimmzüge 5x“ ohne Wdh).
+
 ## Project Structure & Module Organization
 
 `vos-fitness` (Hosting site `fitness-vos`) is a Vite/React wrapper for the VitalOS fitness Firebase surface.

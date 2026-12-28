@@ -10,6 +10,18 @@ function formatSet(s) {
   return '—'
 }
 
+// Aufeinanderfolgende identische Sätze zu einem Chip: 5 × (5 × 100kg) statt fünf Einzel-Chips.
+export function groupSets(sets) {
+  const out = []
+  for (const s of sets) {
+    const label = formatSet(s)
+    const last = out[out.length - 1]
+    if (last && last.label === label) last.count += 1
+    else out.push({ label, count: 1 })
+  }
+  return out.map(({ label, count }) => (count > 1 ? `${count} × ${label}` : label))
+}
+
 function Beat({ exercise }) {
   const sets = Array.isArray(exercise.setsArray) ? exercise.setsArray : []
   return (
@@ -18,7 +30,7 @@ function Beat({ exercise }) {
       {exercise.note && <div className="pulse-beat-meta">{exercise.note}</div>}
       {!!sets.length && (
         <div className="pulse-chips">
-          {sets.map((s, i) => <span key={i} className="pulse-chip">{formatSet(s)}</span>)}
+          {groupSets(sets).map((label, i) => <span key={i} className="pulse-chip">{label}</span>)}
         </div>
       )}
     </div>

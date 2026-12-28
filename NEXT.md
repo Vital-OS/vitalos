@@ -5,10 +5,12 @@
 - [x] **PostHog:** `VITE_POSTHOG_KEY` ist in `fuel-dev`, `vitalos` und `6pack-dev` konfiguriert; Fuel AI-Events und der 6pack-Pilot sind anonym/cookieless. Der anonyme Fuel-Browser-Nachweis ist erfolgt.
 - [x] **JSON/App-Check-Implementierung:** Der AI-JSON-Fehler ist in der Retry-Grenze behoben; Fuel-Tests und Deploys sind grün. Der authentifizierte Gerätetest bleibt offen.
 - [ ] **App-Check-Gerätestest:** In `vitalos.web.app/#log` Token, reCAPTCHA-Domain-Allowlist für `vitalos.web.app` und „Neu analysieren“ auf einem echten Gerät prüfen. Der grüne Deploy allein ist kein Funktionstest.
-- [ ] **Unabhängige Review:** Für diese Integrationsrunde ist keine frische Review erfolgt; der Owner hat für die vorherigen Fuel-/Shell-Runden einen Waiver gewählt. Die Meta-Push-Freigabe ist erteilt.
+- [ ] **Unabhängige Review:** Für diese Integrationsrunde ist keine frische Review erfolgt. Der Owner-Waiver für die vorherigen Fuel-/Shell-Runden ist kein bestandener Review; der aktuelle Merge wurde separat integriert.
 - [x] **Vos-release:** `ec4572f4` und `fda648f0` sind vom Owner zur Integration freigegeben und in diesem Merge enthalten.
-- [x] **Module:** Fuel-Pin auf `0f31737`, Training auf `44ff1ef` und 6pack auf `04af5777` sind übernommen; fremde dirty Pins/Checkout bleiben unverändert.
-- [ ] **6pack-Pilot:** `cca7672b` liegt auf `vibe/posthog-pilot`; PR/Preview/Live-Deploy wartet auf das ausdrückliche Owner-Go trotz Review-Waiver.
+- [x] **Module:** Der Merge übernimmt Remote `323f8aaf` mit Fuel `45b99067` (enthält `0f31737`), 6pack `f6f3294`, Fitness `6e4eb131`, Relax `d3a99261` und Training `c810712f`; fremde dirty Checkouts bleiben unverändert.
+- [x] **Remote-Integration:** Pulse-Fixes und Shell-Navigation-Fixtures aus `323f8aaf` sind enthalten. Der 6pack-Pilot ist als PR #96 gemergt; für `f6f3294` sind Check und Deploy grün.
+- [x] **6pack-Pilot-Merge:** PR #96 ist gemergt; `f6f3294` hat denselben Baum wie `cca7672b`, Check und Preview/Standalone-Deploy sind grün.
+- [ ] **6pack-Live-Verifikation:** Reellen anonymen Event-Eingang und die Abwesenheit von Analytics-Cookies im Deploy prüfen.
 - [ ] **Coach-dev:** `origin/master` enthält bereits die Backend-Pins `7a491f54` und `cda313f0`; der lokale Checkout ist zwei Commits zurück und bleibt wegen fremder Dateien/Symlink unangetastet.
 - [ ] Beim nächsten `vos-release` den Direktpush der coach-dev-Pins real beobachten (bisher nur Dry-Run); `Check (Coach)` auf coach-dev `master` ist rot (curl 503 beim Nachladen von `free-exercise-db`, Ursache ungeklärt), erst danach Pflicht-Check dort setzen.
 - [ ] `src/apps/plan`: `submodule.*.ignore=all` ist nur lokale Konfig; Symlinks vs. Submodul-Einträge dauerhaft klären (coach-dev hat dieselben Symlinks, dortiger rekursiver Fetch scheitert). Zusätzlich liegen 21 gestagete Dateien fremder Arbeit im Plan-Checkout.
