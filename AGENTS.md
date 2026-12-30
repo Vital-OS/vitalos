@@ -9,6 +9,16 @@
 
 # AGENTS.md — gemeinsames VitalOS-Meta-Repo
 
+## Dokumentationspflicht und Architektur-Einstieg
+
+Jede Änderung und Erweiterung muss im selben Commit in der fachlich passenden
+Dokumentation beschrieben werden. Der Einstieg und die Zuständigkeitskarte
+stehen in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); von dort aus sind
+Firebase- und Cloud-Functions-Dokumente nach Deploy-Ziel und Quellcode-Owner
+verlinkt. Produkt-Firebase bleibt separat unter
+[prod/docs/FIREBASE.md](prod/docs/FIREBASE.md). Bei Dokuänderungen Links und
+benachbarte Owner-Dokumente gemeinsam aktuell halten.
+
 ## Simplicity (Owner 2026-11-11)
 
 Alles so simpel wie möglich — Meta-`vitalos` und die `*-dev`-Repos dünn
